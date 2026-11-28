@@ -24,6 +24,7 @@ import { taggerFor } from "@/lib/vurdering-tagger";
 import type { Kutt } from "@/lib/segmenter";
 import { TRENGER, type Trenger } from "@/lib/trenger";
 import { kuttDag, startKutt } from "@/lib/kutt-jobb";
+import { taIBrukEtterDom } from "@/lib/media-promote";
 
 /** «ok» = usable with flaws; its note is a lesson for later generation. */
 /** «kutt» (✂, Julius segments only) = trim the take at `kutt`, no new call. */
@@ -361,12 +362,28 @@ export async function POST(req: NextRequest) {
           (id) => !!vurderinger[id]?.vurdering,
         );
       const entry = v && oppføring(v);
-      return Response.json({ ok: true, path: cleanPath, entry, vurderinger });
+      return { ok: true, path: cleanPath, entry, vurderinger };
     });
     // Saved ✂ cuts at once (authorizeMedia above: lan mode and a parent only).
     const dag = seg && vurdering === "kutt" ? kuttDag(Number(seg[1])) : null;
-    if (dag && svar.ok) startKutt(dag);
-    return svar;
+    if (dag) startKutt(dag);
+    // Hans' G/O on a candidate takes it into use when every check passes; else it says why not.
+    const taIBruk =
+      av === "hans" && (vurdering === "godkjent" || vurdering === "ok")
+        ? await taIBrukEtterDom(dir, cleanPath).catch(() => undefined)
+        : undefined;
+    return Response.json(
+      taIBruk
+        ? {
+            ...svar,
+            taIBruk,
+            // The promotion moved the verdicts with the files.
+            ...("tatt" in taIBruk
+              ? { vurderinger: await visning(dir, await lesLager(dir)) }
+              : {}),
+          }
+        : svar,
+    );
   } catch (err) {
     return ugyldig ? badRequest() : feilSvar(err);
   }

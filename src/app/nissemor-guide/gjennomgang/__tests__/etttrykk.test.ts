@@ -8,7 +8,14 @@ import {
   jest,
 } from "@jest/globals";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
@@ -16,6 +23,7 @@ import { GET as hentVurderinger, POST } from "@/app/api/media/vurdering/route";
 import { GET as hentKo } from "@/app/api/media/ko/route";
 import { memoryStore } from "@/lib/db";
 import { mediaStatus } from "@/lib/media-server";
+import { versionKey } from "@/lib/media-status";
 import { segmentId } from "@/lib/segmenter";
 import { prioriter, svarVurdering } from "@/lib/vurdering-lager";
 import type { Sesong } from "../../_kveld/felles";
@@ -119,7 +127,10 @@ async function ettTrykk(id: string, verdikt = "godkjent") {
   expect(før.venter).toContain(id);
   for (const k of knapper(før, id)) await lagre(k, verdikt, "");
   const etter = await ko();
-  expect(etter.b.venter.filter((l) => l.id === id)).toEqual([]);
+  // By family: G on a candidate also takes it into use, and the element is then the plain name.
+  expect(
+    etter.b.venter.filter((l) => versionKey(l.id) === versionKey(id)),
+  ).toEqual([]);
   return etter;
 }
 
@@ -277,5 +288,90 @@ describe("ett trykk på G tar elementet ut av «Venter på deg»", () => {
       }),
     );
     await ettTrykk("dag/08/kveld");
+  });
+});
+
+describe("G eller O på en kandidat tar den i bruk", () => {
+  const les = (rel: string) => readFileSync(path.join(dir, rel), "utf8");
+  const trykk = async (id: string, vurdering: string, headers = auth) =>
+    (
+      await POST(
+        new NextRequest("http://lan/api/media/vurdering", {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            path: id,
+            vurdering,
+            ...(settTagning.has(id) ? { raw: settTagning.get(id) } : {}),
+          }),
+        }),
+      )
+    ).json();
+
+  it("radio -v2: O flytter den til det rene navnet, og dommen følger med", async () => {
+    fil("audio/rampenissen/dag-02.mp3", "gammel");
+    fil("audio/rampenissen/dag-02-v2.mp3", "ny");
+    await lagre("manus/radio/dag-02", "godkjent", "");
+    // An agent's verdict promotes nothing: «Ta i bruk» is Hans' call.
+    const agent = await trykk("audio/rampenissen/dag-02-v2.mp3", "ok", {
+      authorization: "Bearer parenttoken1",
+    } as unknown as typeof auth);
+    expect(agent.taIBruk).toBeUndefined();
+    const svar = await trykk("audio/rampenissen/dag-02-v2.mp3", "ok");
+    expect(svar.taIBruk).toEqual({
+      tatt: "audio/rampenissen/dag-02-v2.mp3",
+      key: "audio/rampenissen/dag-02.mp3",
+    });
+    expect(les("audio/rampenissen/dag-02.mp3")).toBe("ny");
+    expect(les("audio/rampenissen/dag-02.old-1.mp3")).toBe("gammel");
+    expect(svar.vurderinger["audio/rampenissen/dag-02.mp3"].vurdering).toBe(
+      "ok",
+    );
+    const k = await ko();
+    expect(k.venter).not.toContain("audio/rampenissen/dag-02.mp3");
+    expect(
+      k.b.agent.filter((l) => l.id === "audio/rampenissen/dag-02.mp3"),
+    ).toEqual([]);
+  });
+
+  it("filen i bruk og en eldre -vN tas aldri i bruk av en dom", async () => {
+    fil("video/tv/kontor-tom.mp4", "v3");
+    fil("video/tv/kontor-tom.mp4.meta.json", '{"fra_versjon":3}');
+    fil("video/tv/kontor-tom-v2.mp4", "v2");
+    expect(
+      (await trykk("video/tv/kontor-tom.mp4", "godkjent")).taIBruk,
+    ).toBeUndefined();
+    expect(
+      (await trykk("video/tv/kontor-tom-v2.mp4", "godkjent")).taIBruk,
+    ).toBeUndefined();
+    expect(les("video/tv/kontor-tom.mp4")).toBe("v3");
+  });
+
+  it("Julius: sier hvilket segment den venter på, og tas i bruk med det siste trykket", async () => {
+    const v = "video/julius/dag-04-v2.mp4";
+    fil("video/julius/dag-04.mp4", "gammel");
+    fil(v, "ny");
+    segmenter(
+      v,
+      [1, 2, 3, 4].map((s) => ({ s, raw: `r${s}` })),
+    );
+    const sid = (n: number) => `video/julius/dag-04#s${n}`;
+    for (const n of [1, 2, 3, 4]) settTagning.set(sid(n), `r${n}`);
+    for (const n of [1, 2]) await trykk(sid(n), "godkjent");
+    // No whole-video verdict yet: a segment verdict is just progress.
+    expect((await trykk(sid(3), "ok")).taIBruk).toBeUndefined();
+    expect((await trykk(v, "godkjent")).taIBruk).toEqual({
+      venter: "s4 er ikke godkjent",
+    });
+    expect(existsSync(path.join(dir, v))).toBe(true);
+    expect((await trykk(sid(4), "godkjent")).taIBruk).toMatchObject({
+      tatt: v,
+    });
+    expect(les("video/julius/dag-04.mp4")).toBe("ny");
+    expect(existsSync(path.join(dir, v))).toBe(false);
+    const k = await ko();
+    expect(
+      k.b.venter.filter((l) => l.id === "video/julius/dag-04.mp4"),
+    ).toEqual([]);
   });
 });

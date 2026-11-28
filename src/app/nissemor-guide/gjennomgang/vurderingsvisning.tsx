@@ -17,7 +17,13 @@ import {
 } from "./historikk";
 import { SegmentBar, StatusBrikke, useCelle, useData, useKo } from "./celle";
 import { GJENSTAAR } from "../media/filter";
-import { SkjulVurder, Vurder, taggTast, vurderTast } from "../vurdering";
+import {
+  SkjulVurder,
+  Vurder,
+  taggTast,
+  useTattIBruk,
+  vurderTast,
+} from "../vurdering";
 import {
   alleElementer,
   egenVurdering,
@@ -140,6 +146,7 @@ export function Vurdering({
   );
   const { neste, forrige } = nav;
   const [filterÅpen, setFilterÅpen] = useState(false);
+  const tatt = useTattIBruk();
   const nesteIKo = nav.iKo;
   const nabo = { rundt: nav.rundt };
   const nesteNavn = nesteIKo
@@ -399,6 +406,19 @@ export function Vurdering({
         </Kort>
       )}
       <Sloyfe id={e.id} media={e.media} d={d} />
+      {tatt &&
+        e.media.some(
+          (m) =>
+            versionKey(m) === versionKey(tatt.id.replace(/#s\d+$/, ".mp4")),
+        ) && (
+          <p
+            role="status"
+            data-testid="tatt-i-bruk"
+            className={tatt.ok ? "text-(--gold)" : "text-(--cold-blue)"}
+          >
+            {tatt.tekst}
+          </p>
+        )}
       {!ikkeLaget &&
         (!segStatus || segStatus.slutt) &&
         e.media.map((p) => <TaIBruk key={p} path={p} data={d.media} />)}

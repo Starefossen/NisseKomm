@@ -180,6 +180,70 @@ export async function taIBruk(dir: string, kandidat: string) {
   return { key, old, flyttet: flytt };
 }
 
+/** The family's candidate on disk: the highest -vN above the plain file's `fra_versjon`. */
+async function kandidatFor(dir: string, key: string) {
+  const ext = path.extname(key);
+  const base = path.basename(key, ext);
+  const names = await readdir(path.join(dir, path.dirname(key))).catch(
+    () => [] as string[],
+  );
+  const n = Math.max(
+    0,
+    ...names.map((f) =>
+      Number(
+        f.match(new RegExp(`^${escape(base)}-v(\\d+)${escape(ext)}$`))?.[1] ??
+          0,
+      ),
+    ),
+  );
+  const fra = await readJson<{ fra_versjon?: number }>(
+    path.join(dir, `${key}.meta.json`),
+    {},
+  )
+    .then((m) => Number(m.fra_versjon) || 0)
+    .catch(() => 0);
+  return n > fra ? `${key.slice(0, -ext.length)}-v${n}${ext}` : null;
+}
+
+// One at a time: each promotion rewrites media-inventar.json (a grid saves many verdicts at once).
+let kø: Promise<unknown> = Promise.resolve();
+
+/**
+ * Hans' G/O on a candidate is also his «Ta i bruk» (Hans 28 Nov): `id` is the verdict's id,
+ * the family's candidate itself or a Julius segment of a day whose candidate already has its
+ * whole-video verdict. Same checks as the button (`taIBruk`). Undefined = nothing to
+ * promote; `venter` = why it could not be yet.
+ */
+export function taIBrukEtterDom(
+  dir: string,
+  id: string,
+): Promise<{ tatt: string; key: string } | { venter: string } | undefined> {
+  const neste = kø.then(async () => {
+    const seg = id.match(/^video\/julius\/dag-(\d\d)#s\d+$/);
+    if (!seg && (id.includes("#") || !path.extname(id))) return undefined;
+    const key = seg ? `video/julius/dag-${seg[1]}.mp4` : versionKey(id);
+    const kandidat = await kandidatFor(dir, key);
+    if (!kandidat || (!seg && kandidat !== id)) return undefined;
+    if (seg) {
+      const hele = (await lesLager(dir)).elementer[key]?.vurderinger.find(
+        (x) => x.fil === kandidat,
+      );
+      if (hele?.vurdering !== "godkjent" && hele?.vurdering !== "ok")
+        return undefined;
+    }
+    try {
+      await taIBruk(dir, kandidat);
+      return { tatt: kandidat, key };
+    } catch (err) {
+      return {
+        venter: String((err as Error).message).replace(`${kandidat}: `, ""),
+      };
+    }
+  });
+  kø = neste.catch(() => {});
+  return neste;
+}
+
 // Same computation as the inventory (medie.py), for one file; run from the repo root.
 async function statusFor(dir: string, key: string) {
   try {

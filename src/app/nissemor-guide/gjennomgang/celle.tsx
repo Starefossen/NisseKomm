@@ -15,6 +15,7 @@ import type { Laerdom } from "@/lib/laerdom";
 import { useSesong, type Sesong } from "../_kveld/felles";
 import { kilde, useMediaData } from "../media/kort";
 import {
+  FILER_BYTTET,
   lastVurderinger,
   StatusI,
   useOppfrisk,
@@ -65,6 +66,12 @@ export function useData() {
     lastVurderinger();
     hentKo();
   });
+  // A verdict that took a candidate into use renamed files: show them at once.
+  useEffect(() => {
+    const frisk = () => void load();
+    window.addEventListener(FILER_BYTTET, frisk);
+    return () => window.removeEventListener(FILER_BYTTET, frisk);
+  }, [load]);
   // A local edit ahead of the server: the next answer always counts.
   const settServer = (f: (s: KoServer) => KoServer) => {
     sist.current.tekst = "";

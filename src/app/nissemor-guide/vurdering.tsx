@@ -142,10 +142,43 @@ export async function post(body: { path: string; [k: string]: unknown }) {
     throw new Error("får ikke svar fra serveren");
   });
   await sjekkSvar(r);
-  data = (await r.json()).vurderinger;
+  const svar = (await r.json()) as {
+    vurderinger: MediaVurderinger;
+    taIBruk?: { tatt: string; key: string } | { venter: string };
+  };
+  data = svar.vurderinger;
   nr++;
   tekst = "";
+  // G/O on a candidate took it into use, or says why it could not yet.
+  const t = svar.taIBruk;
+  if (t) {
+    tattIBruk = {
+      id: body.path,
+      ok: "tatt" in t,
+      tekst:
+        "tatt" in t
+          ? `✓ ${t.tatt.match(/-(v\d+)\.\w+$/)?.[1] ?? t.tatt} er tatt i bruk`
+          : `Ikke tatt i bruk ennå: ${t.venter}`,
+    };
+    if ("tatt" in t) globalThis.dispatchEvent?.(new Event(FILER_BYTTET));
+  } else if (tattIBruk?.id !== body.path && "vurdering" in body)
+    tattIBruk = null;
   varsle();
+}
+
+/** Fired when a verdict promoted a candidate: the file list on screen is old. */
+export const FILER_BYTTET = "nissekomm-filer-byttet";
+let tattIBruk: { id: string; ok: boolean; tekst: string } | null = null;
+/** What the last verdict did about «Ta i bruk», until the next verdict on something else. */
+export function useTattIBruk() {
+  return useSyncExternalStore(
+    (l) => {
+      lyttere.add(l);
+      return () => lyttere.delete(l);
+    },
+    () => tattIBruk,
+    () => null,
+  );
 }
 
 export const slug = (s: string) =>
