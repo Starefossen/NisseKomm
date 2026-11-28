@@ -11,7 +11,7 @@ import {
   type StatusKilde,
 } from "@/lib/media-status";
 import type { Sesong } from "../_kveld/felles";
-import { juliusFiles } from "../media/oversikt";
+import { juliusFiles, radioFiles } from "../media/oversikt";
 import { slug } from "../vurdering";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
 import { ETAPPER } from "@/components/windows/snofall-tv/slede";
@@ -94,8 +94,8 @@ export function dagElement(
       return { ...e(fil, [fil]), eldre };
     }
     case "radio": {
-      const fil = `audio/rampenissen/dag-${dd}.mp3`;
-      return e(fil, [fil]);
+      const [fil, ...eldre] = radioFiles(n, filer);
+      return { ...e(fil, [fil]), eldre };
     }
     case "tekster":
       return e(`dag/${dd}/tekster`);

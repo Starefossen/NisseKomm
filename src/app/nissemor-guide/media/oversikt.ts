@@ -25,12 +25,27 @@ export function juliusFiles(
   day: number,
   files: MediaStatus[] | null,
 ): string[] {
-  const main = `video/julius/dag-${pad(day)}.mp4`;
+  return newestFirst(`video/julius/dag-${pad(day)}`, ".mp4", files);
+}
+
+/** Newest candidate first, so a new radio take is the one under review. */
+export function radioFiles(
+  day: number,
+  files: MediaStatus[] | null,
+): string[] {
+  return newestFirst(`audio/rampenissen/dag-${pad(day)}`, ".mp3", files);
+}
+
+function newestFirst(
+  stem: string,
+  ext: string,
+  files: MediaStatus[] | null,
+): string[] {
   const variants = (files ?? [])
     .map((f) => f.path)
-    .filter((p) => p.startsWith(`video/julius/dag-${pad(day)}-v`))
+    .filter((p) => p.startsWith(`${stem}-v`) && p.endsWith(ext))
     .sort((a, b) => variantOf(b) - variantOf(a));
-  return [...variants, main];
+  return [...variants, `${stem}${ext}`];
 }
 
 export interface ChannelView {
