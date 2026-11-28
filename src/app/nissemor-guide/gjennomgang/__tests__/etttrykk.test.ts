@@ -375,3 +375,61 @@ describe("G eller O på en kandidat tar den i bruk", () => {
     ).toEqual([]);
   });
 });
+
+describe("Hans' åpne spørsmål", () => {
+  const hosAgent = async (id: string) =>
+    (await ko()).b.agent.filter((l) => l.id === id).map((l) => l.hva);
+
+  it("en ny dom lukker spørsmålet; notatet og historikken står", async () => {
+    const id = "dag/09/kveld";
+    await lagre(id, "ok", "Er dette bra nok?");
+    // Asked with the verdict: it is the agent's until a reply or the next verdict.
+    expect(await hosAgent(id)).toEqual([
+      "Spørsmål fra Hans: Er dette bra nok?",
+    ]);
+    // The button sends the note in the field with the verdict.
+    await lagre(id, "godkjent", "Er dette bra nok?");
+    const k = await ko();
+    expect(k.b.agent.filter((l) => l.id === id)).toEqual([]);
+    const lagret = JSON.parse(
+      readFileSync(path.join(dir, "media-vurdering.json"), "utf8"),
+    ).elementer[id];
+    expect(lagret.vurderinger[0]).toMatchObject({
+      vurdering: "godkjent",
+      notat: "Er dette bra nok?",
+    });
+    expect(
+      lagret.historikk.map((h: { merknad?: string }) => h.merknad),
+    ).toContain("spørsmål lukket av dom");
+    // The same verdict once more, or a tag-free note save, never asks it again.
+    await lagre(id, "godkjent", "Er dette bra nok?");
+    expect(await hosAgent(id)).toEqual([]);
+    // A new question is a new question.
+    await lagre(id, "godkjent", "Og fargen?");
+    expect(await hosAgent(id)).toEqual(["Spørsmål fra Hans: Og fargen?"]);
+  });
+
+  it("et besvart spørsmål åpnes ikke av at dommen bekreftes; spørsmål på en eldre versjon lukkes av dom på den nye", async () => {
+    const id = "dag/11/kveld";
+    await lagre(id, "ok", "Hvorfor så mørk?");
+    await svarVurdering(dir, { id, tekst: "det er natt" }, "agent:t");
+    await lagre(id, "ok", "Hvorfor så mørk?");
+    expect(await hosAgent(id)).toEqual([]);
+
+    fil("video/tv/kontor-tom.mp4");
+    await lagre(
+      "video/tv/kontor-tom.mp4",
+      "lag_paa_nytt",
+      "Hvorfor ryker det?",
+    );
+    fil("video/tv/kontor-tom-v2.mp4");
+    const el = "video/tv/kontor-tom-v2.mp4";
+    expect((await hosAgent(el)).join()).toContain("Spørsmål fra Hans");
+    await lagre(el, "godkjent", "");
+    expect(
+      (await ko()).b.agent.filter(
+        (l) => versionKey(l.id) === "video/tv/kontor-tom.mp4",
+      ),
+    ).toEqual([]);
+  });
+});

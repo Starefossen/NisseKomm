@@ -93,7 +93,7 @@ export function sløyfe(l: Lager, nå = Date.now()) {
             !["godkjent", "ok"].includes(v.vurdering ?? ""),
         ) &&
         !tråd.some((x) => x.når > når) &&
-        !((e.spmLukket ?? "") > når)
+        !(e.spmLukket && e.spmLukket >= når)
       )
         spørsmål[k] = { fil: v.fil, notat: v.notat!, når };
     }
@@ -104,6 +104,35 @@ export function sløyfe(l: Lager, nå = Date.now()) {
       };
   }
   return { svar, spørsmål, arbeid };
+}
+
+/**
+ * Call before a save on `fil`; the returned function runs after it. A save that leaves the
+ * note as it was never opens its question again (the new `oppdatert` would pass the reply or
+ * the close), and Hans' verdict (`dom`) closes his open question: on this id when the note
+ * is unchanged, on another version of the element unless the new note asks something itself.
+ */
+export function spørsmålVedLagring(l: Lager, fil: string) {
+  const key = versionKey(fil);
+  const åpent = sløyfe(l).spørsmål[key];
+  const før = l.elementer[key]?.vurderinger.find((v) => v.fil === fil)?.notat;
+  return (notat: string, dom: boolean, når: string, av: string) => {
+    const e = l.elementer[key];
+    if (!e) return;
+    const spør = erSpørsmål(notat);
+    const uendret = spør && notat === (før ?? "");
+    const lukk = !!åpent && dom && (åpent.fil === fil ? uendret : !spør);
+    if (!lukk && !(uendret && åpent?.fil !== fil)) return;
+    e.spmLukket = når;
+    if (lukk)
+      e.historikk.push({
+        hash: ALLTID,
+        fil,
+        oppdatert: når,
+        av,
+        merknad: "spørsmål lukket av dom",
+      });
+  };
 }
 
 /** Hans has seen the replies (opened the item, or gave a verdict). */

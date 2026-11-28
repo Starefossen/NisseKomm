@@ -12,6 +12,7 @@ import {
   kjentId,
   lukkPrioritetAvDom,
   merkSvarSett,
+  spørsmålVedLagring,
   lesLager,
   oppføring,
   stemple,
@@ -250,6 +251,7 @@ export async function POST(req: NextRequest) {
         (v) => v.fil === cleanPath,
       );
       const prev: Partial<Vurdering> = lagret ?? {};
+      const etterSpørsmål = spørsmålVedLagring(l, cleanPath);
       const nextVerdict =
         vurdering !== undefined
           ? (vurdering as Verdikt | null | "")
@@ -350,6 +352,13 @@ export async function POST(req: NextRequest) {
           felt,
           raw as string | undefined,
         );
+      // Hans' verdict closes his own open question; an unchanged note never asks it again.
+      etterSpørsmål(
+        nextNote,
+        av === "hans" && !!nextVerdict && vurdering !== undefined,
+        now,
+        av,
+      );
       // A new verdict means Hans has read the agents' replies.
       if (nextVerdict) merkSvarSett(l, cleanPath, now);
       const vurderinger = await visning(dir, l);
