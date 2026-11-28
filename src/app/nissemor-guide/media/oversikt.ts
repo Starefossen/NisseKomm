@@ -28,11 +28,6 @@ export function juliusFiles(
   return newestFirst(`video/julius/dag-${pad(day)}`, ".mp4", files);
 }
 
-/** Newest candidate first, so a new radio take is the one under review. */
-export function radioFiles(day: number, files: MediaStatus[] | null): string[] {
-  return newestFirst(`audio/rampenissen/dag-${pad(day)}`, ".mp3", files);
-}
-
 function newestFirst(
   stem: string,
   ext: string,
