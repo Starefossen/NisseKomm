@@ -733,18 +733,29 @@ export async function stemple(dir: string, l: Lager, fil: string) {
   if (tekst != null) Object.assign(v, { tekst, hashVersjon: HASH_VERSJON });
 }
 
-/** The day's newest Julius join's segments: the highest dag-NN-vN.segmenter.json, else the plain name's. */
+/**
+ * The day's newest Julius join's segments: the highest dag-NN-vN.segmenter.json above the
+ * version in use (a -vN at or below the plain file's `fra_versjon` is history), else the plain name's.
+ */
 export async function nyesteSegmenter<T = unknown>(
   dir: string,
   dag: number,
 ): Promise<T[]> {
   const mappe = path.join(dir, "video/julius");
+  const dd = String(dag).padStart(2, "0");
+  const fra = await readFile(
+    path.join(mappe, `dag-${dd}.mp4.meta.json`),
+    "utf8",
+  )
+    .then((t) => Number(JSON.parse(t).fra_versjon) || 0)
+    .catch(() => 0);
   const navn = (await readdir(mappe).catch(() => [] as string[]))
-    .filter((f) =>
-      new RegExp(
-        `^dag-${String(dag).padStart(2, "0")}(-v\\d+)?\\.segmenter\\.json$`,
-      ).test(f),
-    )
+    .filter((f) => {
+      const m = f.match(
+        new RegExp(`^dag-${dd}(?:-v(\\d+))?\\.segmenter\\.json$`),
+      );
+      return !!m && (!m[1] || Number(m[1]) > fra);
+    })
     .sort(
       (a, b) =>
         variantOf(b.replace(".segmenter.json", ".mp4")) -
@@ -755,6 +766,12 @@ export async function nyesteSegmenter<T = unknown>(
     .then((t) => JSON.parse(t) as T[])
     .catch(() => []);
 }
+
+/** The segment numbers of a Julius script day (julius-manus.json). */
+export const manusSegmenter = (dag: number): number[] =>
+  ((manus as Record<string, { s: number }[]>)[String(dag)] ?? []).map(
+    (x) => x.s,
+  );
 
 /**
  * Whether a verdict id names something that exists: a Julius segment of the script

@@ -174,4 +174,23 @@ describe("Trenger mer (?)", () => {
     expect(onTrenger).toHaveBeenCalledWith("skisse", "hvor står den?");
     expect(onSave).not.toHaveBeenCalled();
   });
+
+  it("et trykk på den aktive vurderingen lagrer den på nytt, fjerner den aldri; ✕ fjerner", () => {
+    act(() =>
+      root.render(
+        <Vurderingsknapper
+          onSave={onSave}
+          vurdering={{ vurdering: "godkjent" }}
+        />,
+      ),
+    );
+    act(() =>
+      boks
+        .querySelector<HTMLButtonElement>('[data-verdikt="godkjent"]')!
+        .click(),
+    );
+    expect(onSave).toHaveBeenLastCalledWith("godkjent", "");
+    act(() => boks.querySelector<HTMLButtonElement>("[data-fjern]")!.click());
+    expect(onSave).toHaveBeenLastCalledWith(null, "");
+  });
 });

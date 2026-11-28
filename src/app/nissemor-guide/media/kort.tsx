@@ -434,7 +434,8 @@ export function Vurderingsknapper({
             aria-label={navn[v]}
             aria-pressed={currentVerdict === v}
             // Never disabled: a click while a save runs is its own save, not lost.
-            onClick={() => lagre(currentVerdict === v ? null : v)}
+            // The active verdict saves again (it closes a priority, a cut check, a question); ✕ clears.
+            onClick={() => lagre(v)}
             className={`min-h-11 min-w-11 px-2 text-base font-bold cursor-pointer border ${
               currentVerdict === v
                 ? farge

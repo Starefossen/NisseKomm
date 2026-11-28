@@ -2,6 +2,7 @@ import type { MediaVurderinger } from "@/app/api/media/vurdering/route";
 import {
   MERKE,
   brukbar,
+  variantOf,
   versionRank,
   versionKey,
   celleAv,
@@ -11,7 +12,6 @@ import {
   type StatusKilde,
 } from "@/lib/media-status";
 import type { Sesong } from "../_kveld/felles";
-import { juliusFiles, radioFiles } from "../media/oversikt";
 import { slug } from "../vurdering";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
 import { ETAPPER } from "@/components/windows/snofall-tv/slede";
@@ -43,18 +43,30 @@ export interface Element {
   eldre?: string[];
 }
 
-/** `<stamme>-vN.mp4` with the highest N, else `<stamme>.mp4`. */
-export function nyesteVersjon(
-  stamme: string,
-  filer: { path: string }[] | null,
-) {
-  const v = (p: string) => Number(p.match(/-v(\d+)\.mp4$/)?.[1] ?? 0);
-  return (
-    (filer ?? [])
-      .map((f) => f.path)
-      .filter((p) => p === `${stamme}.mp4` || p.startsWith(`${stamme}-v`))
-      .sort((a, b) => v(b) - v(a))[0] ?? `${stamme}.mp4`
-  );
+type Fil = { path: string; size?: number | null; fraVersjon?: number };
+
+/**
+ * A family's versions with the one Hans judges first: the newest -vN above the version in
+ * use (media-status `familie().kandidat`, what the queue line waits on), else the plain
+ * name. A -vN at or below `fraVersjon` is history: judging it would never clear the line.
+ */
+export function versjonsliste(key: string, filer: Fil[] | null): string[] {
+  const iBruk = filer?.find((f) => f.path === key);
+  const fra = iBruk?.fraVersjon ?? 0;
+  const andre = (filer ?? [])
+    .filter(
+      (f) => f.path !== key && versionKey(f.path) === key && f.size !== null,
+    )
+    .map((f) => f.path)
+    .sort((a, b) => versionRank(b) - versionRank(a));
+  const kand = andre.find((p) => variantOf(p) > fra);
+  return kand
+    ? [
+        kand,
+        ...(iBruk && iBruk.size !== null ? [key] : []),
+        ...andre.filter((p) => p !== kand),
+      ]
+    : [key, ...andre];
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -64,7 +76,7 @@ export function dagElement(
   kol: Kolonne,
   n: number,
   sesong: Sesong,
-  filer: { path: string; size: number | null }[] | null,
+  filer: Fil[] | null,
 ): Element | null {
   const dd = pad(n);
   const e = (id: string, media: string[] = []): Element => ({
@@ -90,11 +102,17 @@ export function dagElement(
     case "gaate":
       return e(`dag/${dd}/gaatekart`);
     case "julius": {
-      const [fil, ...eldre] = juliusFiles(n, filer);
+      const [fil, ...eldre] = versjonsliste(
+        `video/julius/dag-${dd}.mp4`,
+        filer,
+      );
       return { ...e(fil, [fil]), eldre };
     }
     case "radio": {
-      const [fil, ...eldre] = radioFiles(n, filer);
+      const [fil, ...eldre] = versjonsliste(
+        `audio/rampenissen/dag-${dd}.mp3`,
+        filer,
+      );
       return { ...e(fil, [fil]), eldre };
     }
     case "tekster":
@@ -115,7 +133,7 @@ export const egenVurdering = (id: string) =>
 /** Sections below the matrix, in display order. */
 export function ekstraRader(
   sesong: Sesong,
-  filer: { path: string }[] | null,
+  filer: Fil[] | null,
   krypto: number,
 ): Element[] {
   const r = (
@@ -152,13 +170,10 @@ export function ekstraRader(
       ),
     ]
       .sort()
-      .map((key) => ({
-        ...r("Snøfall TV", key, key.slice(9), [key]),
-        eldre: (filer ?? [])
-          .map((f) => f.path)
-          .filter((p) => p !== key && versionKey(p) === key)
-          .sort((a, b) => versionRank(b) - versionRank(a)),
-      })),
+      .map((key) => {
+        const [id, ...eldre] = versjonsliste(key, filer);
+        return { ...r("Snøfall TV", id, key.slice(9), [id]), eldre };
+      }),
     r("Finale", "finale", "Dag 24: snill liste og diplom"),
     r("Symboler og krypto", "symboler", "Symbolkortene"),
     ...Array.from({ length: krypto }, (_, i) =>
@@ -177,7 +192,7 @@ export function ekstraRader(
       r("Historien", `historien/${slug(h.tittel)}`, h.tittel),
     ),
     ...(["A", "B"] as const).map((x) => {
-      const fil = nyesteVersjon(`promo/julius-promo-${x}`, filer);
+      const [fil] = versjonsliste(`promo/julius-promo-${x}.mp4`, filer);
       return r(
         "Promo",
         fil,
@@ -218,7 +233,7 @@ const dekket = (key: string) =>
  * Every other media file, one element per version family: the id is the
  * newest version (the candidate to judge), the rest are `eldre`.
  */
-export function filRader(filer: { path: string }[] | null): Element[] {
+export function filRader(filer: Fil[] | null): Element[] {
   const fam = new Map<string, string[]>();
   for (const { path: p } of filer ?? []) {
     const key = versionKey(p);
@@ -227,8 +242,8 @@ export function filRader(filer: { path: string }[] | null): Element[] {
   }
   return [...fam]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, ps]) => {
-      const [id, ...eldre] = ps.sort((a, b) => versionRank(b) - versionRank(a));
+    .map(([key]) => {
+      const [id, ...eldre] = versjonsliste(key, filer);
       const gruppe =
         FILGRUPPER.find(([r]) => r.test(key))?.[1] ??
         `Andre: ${key.split("/")[0]}`;
@@ -246,7 +261,7 @@ export function filRader(filer: { path: string }[] | null): Element[] {
 export function alleElementer(
   rekkefolge: "dag" | "kolonne",
   sesong: Sesong,
-  filer: { path: string; size: number | null }[] | null,
+  filer: Fil[] | null,
   krypto: number,
 ): Element[] {
   const dager = Array.from({ length: 24 }, (_, i) => i + 1);

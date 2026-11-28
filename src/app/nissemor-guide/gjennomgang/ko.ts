@@ -652,8 +652,16 @@ export function byggKo(
   }));
 
   const pr = s.prioriteter ?? {};
+  // A priority on one segment marks that segment's line (or a line for the whole element), never
+  // another segment's: G there would not close it, and the mark would wander from line to line.
+  const segAv = (x: string) => Number(x.match(/#s(\d+)$/)?.[1]) || undefined;
   for (const l of [...venter, ...agent]) {
-    const p = prioritetFor(l.id, pr, liste.find((e) => e.id === l.id)?.media);
+    const media = liste.find((e) => e.id === l.id)?.media;
+    const p = Object.values(pr).find(
+      (x) =>
+        prioritetFor(l.id, { [x.fil]: x }, media) &&
+        (!l.seg || !segAv(x.fil) || segAv(x.fil) === l.seg),
+    );
     if (p) l.prioritet = p;
   }
   // A priority on something with no line for Hans yet (a script segment on a day with a video, a

@@ -209,9 +209,10 @@ export function DagManus({ n }: { n: number }) {
   const segs = d.manusport.map((m) => m.s);
   const nytt = segs.filter((s) => v(s) === "lag_paa_nytt");
   const alleTil = (verdikt: "godkjent" | "ok") => {
-    const rest = segs.filter(
-      (s) => v(s) !== "lag_paa_nytt" && v(s) !== verdikt,
-    );
+    const andre = segs.filter((s) => v(s) !== "lag_paa_nytt");
+    const nye = andre.filter((s) => v(s) !== verdikt);
+    // All there already: the press confirms them, which closes a priority on the day.
+    const rest = nye.length ? nye : andre;
     if (
       nytt.length &&
       !confirm(`${nytt.length} er Lag på nytt — godkjenn resten?`)

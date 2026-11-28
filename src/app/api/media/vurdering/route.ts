@@ -10,7 +10,7 @@ import {
   FinnesIkke,
   LagerNyere,
   kjentId,
-  lukkPrioritet,
+  lukkPrioritetAvDom,
   merkSvarSett,
   lesLager,
   oppføring,
@@ -349,18 +349,19 @@ export async function POST(req: NextRequest) {
           felt,
           raw as string | undefined,
         );
-      // A verdict answers an agent's «look at this first».
-      if (nextVerdict && vurdering !== undefined)
-        lukkPrioritet(l, cleanPath, "prioritet lukket av dom", now);
       // A new verdict means Hans has read the agents' replies.
       if (nextVerdict) merkSvarSett(l, cleanPath, now);
+      const vurderinger = await visning(dir, l);
+      // A verdict answers an agent's «look at this first».
+      if (nextVerdict && vurdering !== undefined)
+        lukkPrioritetAvDom(
+          l,
+          cleanPath,
+          now,
+          (id) => !!vurderinger[id]?.vurdering,
+        );
       const entry = v && oppføring(v);
-      return Response.json({
-        ok: true,
-        path: cleanPath,
-        entry,
-        vurderinger: await visning(dir, l),
-      });
+      return Response.json({ ok: true, path: cleanPath, entry, vurderinger });
     });
     // Saved ✂ cuts at once (authorizeMedia above: lan mode and a parent only).
     const dag = seg && vurdering === "kutt" ? kuttDag(Number(seg[1])) : null;

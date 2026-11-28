@@ -3,6 +3,7 @@ import {
   ALLTID,
   endreLager,
   kjentId,
+  manusSegmenter,
   type Arbeid,
   type Lager,
   type Prioritet,
@@ -220,6 +221,30 @@ export function lukkPrioritet(
   });
   delete e.prioritet;
   return true;
+}
+
+/**
+ * Hans' verdict on `fil` answers the agents' «look at this first»: on the id itself and on
+ * what its buttons stand for. Rampestrek's buttons save on the section, so its sketch's
+ * priority closes too; a script day is judged per segment, so the day's priority closes
+ * once every segment has a verdict that counts (`harDom`).
+ */
+export function lukkPrioritetAvDom(
+  l: Lager,
+  fil: string,
+  når: string,
+  harDom: (id: string) => boolean,
+) {
+  const merknad = "prioritet lukket av dom";
+  lukkPrioritet(l, fil, merknad, når);
+  const strek = fil.match(/^dag\/(\d\d)\/rampestrek$/);
+  if (strek) lukkPrioritet(l, `strek/dag${strek[1]}.png`, merknad, når);
+  const seg = fil.match(/^(manus\/julius\/dag-(\d\d))#s\d+$/);
+  if (
+    seg &&
+    manusSegmenter(Number(seg[2])).every((s) => harDom(`${seg[1]}#s${s}`))
+  )
+    lukkPrioritet(l, seg[1], merknad, når);
 }
 
 /** Set (or with `fjern` remove) an agent's priority on one id; validated here for API, MCP and CLI. */

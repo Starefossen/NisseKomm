@@ -1,0 +1,281 @@
+/** @jest-environment node */
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from "@jest/globals";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { NextRequest } from "next/server";
+import { GET as hentVurderinger, POST } from "@/app/api/media/vurdering/route";
+import { GET as hentKo } from "@/app/api/media/ko/route";
+import { memoryStore } from "@/lib/db";
+import { mediaStatus } from "@/lib/media-server";
+import { segmentId } from "@/lib/segmenter";
+import { prioriter, svarVurdering } from "@/lib/vurdering-lager";
+import type { Sesong } from "../../_kveld/felles";
+import { lagre, settTagning } from "../../vurdering";
+import { alleElementer, egenVurdering } from "../elementer";
+import { byggKo, koElementer, type KoServer } from "../ko";
+
+/**
+ * One press of G on an item in «Venter på deg» takes it out of the queue, for every kind
+ * of queue line. The press goes through `lagre` (what the buttons call) into the real
+ * route and store; the queue is built from the real routes' answers.
+ */
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+const auth = { cookie: "__Host-nissekomm-guide=parent" };
+const sesong = {
+  dager: Array.from({ length: 24 }, () => ({ utskrifter: [] })),
+  for: { radio: [] },
+  historien: [],
+} as unknown as Sesong;
+
+let dir: string;
+const fil = (rel: string, innhold = rel) => {
+  mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+  writeFileSync(path.join(dir, rel), innhold);
+};
+const segmenter = (
+  video: string,
+  segs: { s: number; raw: string; flagg?: string[] }[],
+) =>
+  fil(
+    video.replace(/\.mp4$/, ".segmenter.json"),
+    JSON.stringify(
+      segs.map((x) => ({ start: 0, slutt: 1, hash: "h", flagg: [], ...x })),
+    ),
+  );
+const lager = (elementer: Record<string, unknown>) =>
+  fil(
+    "media-vurdering.json",
+    JSON.stringify({ format: 2, sesong: 2026, elementer }),
+  );
+
+beforeEach(async () => {
+  dir = mkdtempSync(path.join(tmpdir(), "etttrykk-"));
+  process.env.MEDIA_DIR = dir;
+  process.env.NISSEKOMM_MODE = "lan";
+  process.env.MCP_DEV_TOKEN = "read:readtoken1,parent:parenttoken1";
+  jest.spyOn(process, "cwd").mockReturnValue(dir);
+  memoryStore.reset();
+  await memoryStore.setSession(sha("parent"), {
+    role: "parent",
+    expires: Date.now() + 60_000,
+  });
+  settTagning.clear();
+  // The buttons' fetch, straight into the route.
+  globalThis.fetch = (async (url: string, init?: RequestInit) =>
+    POST(
+      new NextRequest(`http://lan${url}`, {
+        method: "POST",
+        headers: { ...auth, "Content-Type": "application/json" },
+        body: init?.body as string,
+      }),
+    )) as typeof fetch;
+});
+afterEach(() => {
+  jest.restoreAllMocks();
+  rmSync(dir, { recursive: true, force: true });
+  delete process.env.MEDIA_DIR;
+  delete process.env.NISSEKOMM_MODE;
+});
+
+const get = (url: string) =>
+  new NextRequest(`http://lan${url}`, { headers: auth });
+
+async function ko() {
+  const filer = await mediaStatus(dir);
+  const vurderinger = await (
+    await hentVurderinger(get("/api/media/vurdering"))
+  ).json();
+  const s = (await (await hentKo(get("/api/media/ko"))).json()) as KoServer;
+  const liste = alleElementer("dag", sesong, filer, 0);
+  const b = byggKo(liste, { filer, vurderinger }, s);
+  return { liste, b, s, venter: koElementer(b.venter, liste) };
+}
+
+/** The ids the visible buttons of the element save to, for the lines it has in the queue. */
+function knapper(k: Awaited<ReturnType<typeof ko>>, id: string): string[] {
+  const linjer = k.b.venter.filter((l) => l.id === id);
+  // A script day has no box of its own: «Godkjenn alle» saves every segment.
+  if (!egenVurdering(id))
+    return k.s.manus[Number(id.slice(-2))].map((n) => `${id}#s${n}`);
+  const seg = linjer.flatMap((l) => {
+    const n = l.seg ?? Number(l.prioritet?.fil.match(/#s(\d+)$/)?.[1]);
+    return n ? [segmentId(id, n)] : [];
+  });
+  return seg.length ? seg : [id];
+}
+
+/** In the queue, one G on what the element shows, out of the queue. */
+async function ettTrykk(id: string, verdikt = "godkjent") {
+  const før = await ko();
+  expect(før.venter).toContain(id);
+  for (const k of knapper(før, id)) await lagre(k, verdikt, "");
+  const etter = await ko();
+  expect(etter.b.venter.filter((l) => l.id === id)).toEqual([]);
+  return etter;
+}
+
+describe("ett trykk på G tar elementet ut av «Venter på deg»", () => {
+  it("ny kandidat (-vN): radio, TV, bilde", async () => {
+    fil("audio/rampenissen/dag-02.mp3");
+    fil("audio/rampenissen/dag-02-v2.mp3");
+    fil("video/tv/landsby-rolig.mp4");
+    fil("video/tv/landsby-rolig-v2.mp4");
+    fil("spill/piksel/ikon/hyssing.png");
+    fil("spill/piksel/ikon/hyssing-v3.png");
+    await lagre("video/tv/landsby-rolig.mp4", "godkjent", "");
+    await lagre("manus/radio/dag-02", "godkjent", "");
+    await ettTrykk("audio/rampenissen/dag-02-v2.mp3");
+    // The TV loop in use is approved: the line is the candidate's, and so are the buttons.
+    await ettTrykk("video/tv/landsby-rolig-v2.mp4");
+    await ettTrykk("spill/piksel/ikon/hyssing-v3.png", "ok");
+  });
+
+  it("en -vN eldre enn filen i bruk er historikk: elementet er filen i bruk", async () => {
+    fil("video/julius/dag-12.mp4");
+    fil("video/julius/dag-12.mp4.meta.json", '{"fra_versjon":3}');
+    fil("video/julius/dag-12-v2.mp4");
+    segmenter("video/julius/dag-12-v2.mp4", [
+      { s: 1, raw: "gammel", flagg: ["x"] },
+    ]);
+    const k = await ko();
+    expect(k.venter).not.toContain("video/julius/dag-12-v2.mp4");
+    // The stale join's machine flags are no queue lines either.
+    expect(k.s.flagg?.["12"]).toBeUndefined();
+    await ettTrykk("video/julius/dag-12.mp4");
+  });
+
+  it("radiomanus før radio", async () => {
+    fil("audio/rampenissen/dag-03.mp3");
+    await ettTrykk("manus/radio/dag-03");
+  });
+
+  it("aldri vurdert dagseksjon, og seksjon med notat uten vurdering", async () => {
+    await ettTrykk("dag/05/kveld");
+    await lagre("dag/06/kveld", null, "se på denne");
+    await ettTrykk("dag/06/kveld", "ok");
+  });
+
+  it("rampestrek med ny skisse og prioritet på skissen", async () => {
+    fil("strek/dag10.png");
+    fil("strek/dag10-v1.png");
+    await prioriter(
+      dir,
+      { id: "strek/dag10.png", grunn: "ny skisse" },
+      "agent:t",
+    );
+    const etter = await ettTrykk("dag/10/rampestrek");
+    expect(etter.s.prioriteter).toEqual({});
+  });
+
+  it("manusdag: segmenter venter, og prioritet på dagen lukkes når alle har dom", async () => {
+    await prioriter(
+      dir,
+      { id: "manus/julius/dag-04", grunn: "les først" },
+      "agent:t",
+    );
+    const etter = await ettTrykk("manus/julius/dag-04");
+    expect(etter.s.prioriteter).toEqual({});
+  });
+
+  it("prioritet på noe som alt er godkjent: samme dom en gang til lukker den", async () => {
+    await lagre("manus/julius/dag-04#s2", "godkjent", "");
+    for (const n of [1, 3, 4])
+      await lagre(`manus/julius/dag-04#s${n}`, "ok", "");
+    await prioriter(
+      dir,
+      { id: "manus/julius/dag-04#s2", grunn: "endret" },
+      "agent:t",
+    );
+    await ettTrykk("manus/julius/dag-04");
+    fil("video/tv/kontor-tom.mp4");
+    await lagre("video/tv/kontor-tom.mp4", "ok", "");
+    await prioriter(
+      dir,
+      { id: "video/tv/kontor-tom.mp4", grunn: "se igjen" },
+      "agent:t",
+    );
+    await ettTrykk("video/tv/kontor-tom.mp4", "ok");
+  });
+
+  it("Julius-video: flagget segment, kuttsjekk, prioritert segment, så hele videoen", async () => {
+    const v = "video/julius/dag-04-v2.mp4";
+    fil("video/julius/dag-04.mp4");
+    fil(v);
+    segmenter(v, [
+      { s: 1, raw: "r1", flagg: ["0:01 mumler"] },
+      { s: 2, raw: "r2" },
+      { s: 3, raw: "r3" },
+      { s: 4, raw: "r4" },
+    ]);
+    for (const n of [1, 2, 3, 4]) settTagning.set(segmentId(v, n), `r${n}`);
+    const sid = (n: number) => `video/julius/dag-04#s${n}`;
+    // s2: the cut take carries the old ✓ and an open cut check; s3 is ✓ and prioritised.
+    lager({
+      [sid(2)]: {
+        historikk: [],
+        vurderinger: [
+          {
+            fil: sid(2),
+            hash: "r2",
+            versjon: "r2",
+            vurdering: "godkjent",
+            kuttsjekk: { retning: "slutt", t: 1 },
+          },
+        ],
+      },
+    });
+    await lagre(sid(3), "godkjent", "");
+    await prioriter(dir, { id: sid(3), grunn: "lytt" }, "agent:t");
+    let k = await ko();
+    expect(k.b.venter.filter((l) => l.id === v).map((l) => l.seg)).toEqual(
+      expect.arrayContaining([1, 2, 3]),
+    );
+    // One G per waiting segment: the flag, the cut check and the priority are gone.
+    k = await ettTrykk(v);
+    expect(k.b.venter.filter((l) => l.id === v && l.seg)).toEqual([]);
+    expect(k.s.prioriteter).toEqual({});
+    await lagre(sid(4), "ok", "");
+    // Every segment ✓/◐: the video's own line, closed by G on the whole video.
+    await ettTrykk(v);
+  });
+
+  it("svar fra agent og levert «trenger mer»", async () => {
+    await lagre("dag/07/kveld", "lag_paa_nytt", "hva er dette?");
+    await svarVurdering(
+      dir,
+      { id: "dag/07/kveld", tekst: "en lykt" },
+      "agent:t",
+    );
+    await ettTrykk("dag/07/kveld");
+    await POST(
+      new NextRequest("http://lan/api/media/vurdering", {
+        method: "POST",
+        headers: { ...auth, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path: "dag/08/kveld",
+          trenger: { hva: "forklaring" },
+        }),
+      }),
+    );
+    await POST(
+      new NextRequest("http://lan/api/media/vurdering", {
+        method: "POST",
+        headers: {
+          authorization: "Bearer parenttoken1",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ path: "dag/08/kveld", forklaring: "slik" }),
+      }),
+    );
+    await ettTrykk("dag/08/kveld");
+  });
+});

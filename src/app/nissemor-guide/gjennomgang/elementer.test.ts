@@ -9,7 +9,7 @@ import {
   naboI,
   naboer,
   type Element,
-  nyesteVersjon,
+  versjonsliste,
   tilstand,
 } from "./elementer";
 import type { Sesong } from "../_kveld/felles";
@@ -50,13 +50,33 @@ describe("gjennomgang", () => {
       })?.id,
     ).toBe("video/julius/dag-01.mp4");
   });
-  it("picks the newest version", () => {
+  it("the id is the version the queue waits on: newest -vN above the one in use, else the plain name", () => {
+    const k = "promo/julius-promo-A.mp4";
     expect(
-      nyesteVersjon("promo/julius-promo-A", [
-        { path: "promo/julius-promo-A.mp4" },
+      versjonsliste(k, [
+        { path: k },
+        { path: "promo/julius-promo-A-v2.mp4" },
+        { path: "promo/julius-promo-A.old-1.mp4" },
+      ]),
+    ).toEqual([
+      "promo/julius-promo-A-v2.mp4",
+      k,
+      "promo/julius-promo-A.old-1.mp4",
+    ]);
+    // v2 is older than the version in use (taken from v3): history, never the id.
+    expect(
+      versjonsliste(k, [
+        { path: k, fraVersjon: 3 },
         { path: "promo/julius-promo-A-v2.mp4" },
       ]),
-    ).toBe("promo/julius-promo-A-v2.mp4");
+    ).toEqual([k, "promo/julius-promo-A-v2.mp4"]);
+    // Only a candidate on disk: the missing plain name is no «eldre».
+    expect(
+      versjonsliste(k, [
+        { path: k, size: null },
+        { path: "promo/julius-promo-A-v1.mp4" },
+      ]),
+    ).toEqual(["promo/julius-promo-A-v1.mp4"]);
   });
 });
 
