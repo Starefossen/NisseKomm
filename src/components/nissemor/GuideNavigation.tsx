@@ -62,59 +62,63 @@ export function GuideNavigation() {
     }`;
   return (
     <nav className="max-w-4xl mx-auto mb-6 print:hidden font-retro">
-      {/* Wraps on a phone: seven tabs don't fit in 390 px, and a hidden scroll hides Søk and the gear. */}
-      <ul className="flex flex-wrap gap-1 sm:gap-2 text-base sm:text-lg">
-        {faner.map(([href, navn, aktiv]) => (
-          <li key={navn}>
+      {/* One line on a phone: the tabs scroll sideways, map and gear stay pinned on the right. */}
+      <div className="flex gap-1 sm:gap-2 text-base sm:text-lg">
+        <ul className="flex flex-1 min-w-0 gap-1 sm:gap-2 overflow-x-auto [scrollbar-width:none]">
+          {faner.map(([href, navn, aktiv]) => (
+            <li key={navn}>
+              <Link
+                href={href}
+                aria-current={aktiv ? "page" : undefined}
+                aria-label={navn}
+                className={fane(aktiv)}
+              >
+                {navn === "Søk" ? (
+                  <>
+                    <Icon
+                      name="search"
+                      size={20}
+                      color={aktiv ? "gray" : "green"}
+                      className="sm:hidden"
+                    />
+                    <span className="hidden sm:inline">Søk</span>
+                  </>
+                ) : (
+                  navn
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="flex shrink-0 gap-1 sm:gap-2">
+          <li>
             <Link
-              href={href}
-              aria-current={aktiv ? "page" : undefined}
-              aria-label={navn}
-              className={fane(aktiv)}
+              href="/nissemor-guide/sesong"
+              aria-label="Sesongkart"
+              title="Sesongkart"
+              aria-current={kart ? "page" : undefined}
+              className={fane(kart)}
             >
-              {navn === "Søk" ? (
-                <>
-                  <Icon
-                    name="search"
-                    size={20}
-                    color={aktiv ? "gray" : "green"}
-                    className="sm:hidden"
-                  />
-                  <span className="hidden sm:inline">Søk</span>
-                </>
-              ) : (
-                navn
-              )}
+              <Icon name="map" size={24} color={kart ? "gray" : "green"} />
             </Link>
           </li>
-        ))}
-        <li className="ml-auto">
-          <Link
-            href="/nissemor-guide/sesong"
-            aria-label="Sesongkart"
-            title="Sesongkart"
-            aria-current={kart ? "page" : undefined}
-            className={fane(kart)}
-          >
-            <Icon name="map" size={24} color={kart ? "gray" : "green"} />
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/nissemor-guide/innstillinger"
-            title="Innstillinger"
-            aria-label="Innstillinger"
-            aria-current={tannhjul ? "page" : undefined}
-            className={fane(tannhjul)}
-          >
-            <Icon
-              name="settings-cog"
-              size={24}
-              color={tannhjul ? "gray" : "green"}
-            />
-          </Link>
-        </li>
-      </ul>
+          <li>
+            <Link
+              href="/nissemor-guide/innstillinger"
+              title="Innstillinger"
+              aria-label="Innstillinger"
+              aria-current={tannhjul ? "page" : undefined}
+              className={fane(tannhjul)}
+            >
+              <Icon
+                name="settings-cog"
+                size={24}
+                color={tannhjul ? "gray" : "green"}
+              />
+            </Link>
+          </li>
+        </ul>
+      </div>
     </nav>
   );
 }
