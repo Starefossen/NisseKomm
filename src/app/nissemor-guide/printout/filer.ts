@@ -1,14 +1,13 @@
 /** Print list from docs/gaater-2026.md §(b), served at /nissemor-guide/printout/<navn>. */
 const INFO = {
-  runetavle: ["Runetavla", 1],
+  runetavle: ["Runetavla", 2],
   "runer-fasit": ["Runefasit (bare for Nissemor)", 0],
-  "dag01-tradkort": ["Trådkort", 1],
-  "dag01-linjekort": ["Linjekort og konvoluttpåskrift", 1],
-  "dag01-frakt": ["Fraktetiketter og stempler", 1],
-  "dag01-ferdskriver": ["Merker til ferdskriveren", 1],
-  "dag01-flylogg": ["Flyloggen", 1],
-  operasjonsbrett: ["Operasjonsbrettet", 1],
-  "dag02-tallkort": ["Romertallkort", 2],
+  "dag02-tradkort": ["Trådkort", 2],
+  "dag02-linjekort": ["Linjekort og konvoluttpåskrift", 2],
+  "dag02-frakt": ["Fraktetiketter og stempler", 2],
+  "dag02-ferdskriver": ["Merker til ferdskriveren", 2],
+  "dag02-flylogg": ["Flyloggen", 2],
+  operasjonsbrett: ["Operasjonsbrettet", 2],
   "dag03-frostlapp": ["Frostlapp (speilvendt)", 3],
   "dag04-skokort": ["Skokort", 4],
   "dag05-brevfugl": ["Brevfuglen", 5],
@@ -50,7 +49,7 @@ export const UTSKRIFTER = Object.keys(INFO) as Utskriftnavn[];
 export const utskriftDag = (navn: string) =>
   (INFO as Record<string, readonly [string, number]>)[navn]?.[1];
 
-/** Readable name, e.g. «Trådkort (dag 1)». */
+/** Readable name, e.g. «Trådkort (dag 2)». */
 export function utskriftTittel(navn: string) {
   const i = (INFO as Record<string, readonly [string, number]>)[navn];
   if (!i) return navn;

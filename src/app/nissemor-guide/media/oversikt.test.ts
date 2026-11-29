@@ -31,12 +31,13 @@ describe("manifest groups", () => {
     ]);
   });
 
-  it("has 24 Julius videos and 24 Rampenissen clips", () => {
+  it("has a Julius video and a Rampenissen clip per day (2–24)", () => {
     const count = (id: string) =>
       paths.filter((p) => mediaGroup(p) === id).length;
-    expect(count("julius")).toBe(24);
-    expect(count("rampenissen")).toBe(24);
-    expect(paths).toContain("audio/rampenissen/dag-01.mp3");
+    expect(count("julius")).toBe(23);
+    expect(count("rampenissen")).toBe(23);
+    expect(paths).not.toContain("audio/rampenissen/dag-01.mp3");
+    expect(paths).toContain("audio/rampenissen/dag-02.mp3");
     expect(paths).toContain("audio/rampenissen/dag-24.mp3");
   });
 });
@@ -55,8 +56,8 @@ describe("lookThrough", () => {
     ]);
   });
 
-  it("day 1: calm loops, no Kulde yet", () => {
-    const v = src(1, false);
+  it("day 2: calm loops, no Kulde yet", () => {
+    const v = src(2, false);
     expect(v["1-90"].src).toBe("/media/video/tv/landsby-rolig.mp4");
     expect(v["4-85"].src).toBeNull();
     expect(v["4-85"].fx.hijack).toBe(false);

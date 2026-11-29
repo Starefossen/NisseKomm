@@ -1,6 +1,6 @@
 # Julius' videodagbok 2026 – manus
 
-**Status: LÅST 10. november 2026 (steg 2).** Endringer krever eksplisitt ja fra Hans. Hilsen «God [tall] søndag i advent» (ikke «God [tall]. advent») endret 13.11 etter ja fra Hans. Tittel dag 5 («Skriften på vingen») endret 13.11 etter ja fra Hans; replikkene er uendret. Dag 16 seg 2 («i kveld») og dag 18 seg 2 («rundt Ulriken», «geviret» etter Trixter-kanonen) endret 13.11 etter ja fra Hans. Kjør `python3 scripts/manus-check.py` etter endringer. Dag 2 seg 5, dag 4 seg 4 og dag 6 seg 3–4 endret 13.11 etter ja fra Hans. Dag 5 seg 1 og dag 6 seg 1 endret 13.11 etter ja fra Hans (for lange for 15 s). Dag 8 seg 4, dag 10 seg 4 og dag 11 seg 2–4 endret 13.11 etter ja fra Hans. Dag 15 seg 4–5, dag 16 seg 3–4, dag 17 seg 2–4 og dag 21 seg 1 og 4 endret 13.11 etter ja fra Hans (replikken gir ikke ordet alene; huset trengs). Dag 17 seg 2–3 endret igjen 13.11 etter ja fra Hans («lys» bare én gang). Tittel dag 5 og 17 endret 13.11 etter ja fra Hans. Dag 6 seg 1 delt i to (hilsenen alene), dag 7 seg 2 («en stemme») og dag 12 seg 1 (kortere) endret 13.11 etter ja fra Hans. Dag 12 seg 1 og dag 13–24 (herdingsplanen §4, A- og B-lista: rapportsegmentene, haler, taleregi og mime i Handling, brikkene 15-5, 18-4 og 19-4) endret 13.11 etter ja fra Hans. Avskjeden i 4-4 og 6-5 forkortet til «Vi ses!» (siste gjennomgang) endret 13.11 etter ja fra Hans. Julius' gjengivelse av Rampenissen i 6-2, 8-1, 11-1, 12-1, 13-1 og 23-1 på bokmål (Julius snakker aldri nordlandsk) endret 13.11 etter ja fra Hans.
+**Status: LÅST 10. november 2026 (steg 2).** Endringer krever eksplisitt ja fra Hans. Hilsen «God [tall] søndag i advent» (ikke «God [tall]. advent») endret 13.11 etter ja fra Hans. Tittel dag 5 («Skriften på vingen») endret 13.11 etter ja fra Hans; replikkene er uendret. Dag 16 seg 2 («i kveld») og dag 18 seg 2 («rundt Ulriken», «geviret» etter Trixter-kanonen) endret 13.11 etter ja fra Hans. Kjør `python3 scripts/manus-check.py` etter endringer. Dag 2 seg 5, dag 4 seg 4 og dag 6 seg 3–4 endret 13.11 etter ja fra Hans. Dag 5 seg 1 og dag 6 seg 1 endret 13.11 etter ja fra Hans (for lange for 15 s). Dag 8 seg 4, dag 10 seg 4 og dag 11 seg 2–4 endret 13.11 etter ja fra Hans. Dag 15 seg 4–5, dag 16 seg 3–4, dag 17 seg 2–4 og dag 21 seg 1 og 4 endret 13.11 etter ja fra Hans (replikken gir ikke ordet alene; huset trengs). Dag 17 seg 2–3 endret igjen 13.11 etter ja fra Hans («lys» bare én gang). Tittel dag 5 og 17 endret 13.11 etter ja fra Hans. Dag 6 seg 1 delt i to (hilsenen alene), dag 7 seg 2 («en stemme») og dag 12 seg 1 (kortere) endret 13.11 etter ja fra Hans. Dag 12 seg 1 og dag 13–24 (herdingsplanen §4, A- og B-lista: rapportsegmentene, haler, taleregi og mime i Handling, brikkene 15-5, 18-4 og 19-4) endret 13.11 etter ja fra Hans. Avskjeden i 4-4 og 6-5 forkortet til «Vi ses!» (siste gjennomgang) endret 13.11 etter ja fra Hans. Julius' gjengivelse av Rampenissen i 6-2, 8-1, 11-1, 12-1, 13-1 og 23-1 på bokmål (Julius snakker aldri nordlandsk) endret 13.11 etter ja fra Hans. **Renummerert 29. november 2026 (Hans):** sesongen starter 2. desember. Direktelinjen er dag 2, dag 1 finnes ikke (1. desember er førsesong), og den gamle dag 2 (Sikringsboksen til IQ) er tatt ut; fra dag 2 er dato lik dag.
 
 **Revisjon 10. november (vanskelighet, godkjent):** nye segmenter dag 5/4, 7/3, 7/5, 8/3, 9/4, 11/4 og 11/5 (nytt), 20/5. Etter uavhengig gjennomgang også 4/4, 4/5, 12/4, 12/5, 14/4, 14/5, 18/4, 18/5 (brikken ga ordet alene). Brikkene står ordrett som i `gaater-2026.md` etter revisjonen.
 
@@ -24,7 +24,7 @@ Steg 2. Kilder (låst): `docs/historie-2026.md`, `docs/storyboard-2026.md`, `doc
 
 ## Slik leses manuset
 
-- Ett klipp per dag, 30–60 s, delt i 4–6 segmenter (dag 1: åtte). Hvert segment er én generert videosnutt på høyst 20 ord (dag 1–3: 22) og 11–15 s (målt på 69 råklipp: videomodellen snakker 1,79 ord i sekundet, begynner etter et halvt sekund og trenger 2 s stillhet på slutten; klipp over 15 s er ikke mulig). Segmenter med ordrett brikke er merket «låst» på Varighet-linjen og kan være opptil 22 ord (fra dag 4 bare når halen er en avskjed; dag 1–3 opptil 26); `python3 assets/bin/julius-dag.py lint` stopper på alt annet over 22.
+- Ett klipp per dag, 30–60 s, delt i 4–6 segmenter (dag 2: åtte). Hvert segment er én generert videosnutt på høyst 20 ord (dag 2–3: 22) og 11–15 s (målt på 69 råklipp: videomodellen snakker 1,79 ord i sekundet, begynner etter et halvt sekund og trenger 2 s stillhet på slutten; klipp over 15 s er ikke mulig). Segmenter med ordrett brikke er merket «låst» på Varighet-linjen og kan være opptil 22 ord (fra dag 4 bare når halen er en avskjed; dag 2–3 opptil 26); `python3 assets/bin/julius-dag.py lint` stopper på alt annet over 22.
 - Fast form: åpning → dagens betydning eller lore → hva skjedde i natt → **brikke S** (ordrett fra `gaater-2026.md`) → kort avskjed. Brikken står alltid i nest siste eller siste segment, og avskjeden etter den er så kort at Kristian kan spole til slutten og høre brikken.
 - Julius sitter ved pulten og snakker inn i mikrofonen til usynlige lyttere. Han ser aldri i kameraet. Mikrofonen er alltid i høyre hånd; hvert segment har én handling med venstre hånd, og bare med det som er i stillbildet (trekoppen, sentralbordet med ledninger, den åpne boka, brevbunken). Et ark fra bunken løftes og legges ned i samme segment; ingenting holdes over et klipp, for hvert klipp starter fra referansebildet. Mikrofonkomikk er lov: han banker på den, den «sitter fast» i hånda (han vrikker på håndleddet, fingrene holder rundt håndtaket; aldri «rister mikrofonen», det gir flytende mikrofon).
 - Barna ser videoen etter at de har vært i huset om morgenen. Julius viser aldri til noe de skal gjøre i huset; det fysiske han ber om, er tull sammen med ham (strekke seg, gjespe, hoppe).
@@ -34,7 +34,7 @@ Steg 2. Kilder (låst): `docs/historie-2026.md`, `docs/storyboard-2026.md`, `doc
 
 ---
 
-## Dag 1 (ti) – Direktelinjen · SIGNAL · M1
+## Dag 2 (on) – Direktelinjen · SIGNAL · M1
 
 Kulde-nivå 1. Svak knitring i lyden hele klippet, lett snø i bildet. Rommet er ellers som på referansebildet. Åtte segmenter (åpneren er lengre, godkjent). Skrevet om 11. november etter tilbakemelding fra visning (hakkete flyt, «én nisse» uforståelig): hvert segment er hele setninger som slutter på en naturlig pause, klementinene og Rampenissen sies rett ut, og brikke S står ordrett. Segment 3 og 6 er nye (godkjent 11. november) og setter opp sesongen: NisseKomm er hovedkvarteret og linjen inn i stua, Julius trenger hjelpen deres i år, rimet legger seg om natten, og hver kode holder linjen varm. Det som lytter, har ikke navn før dag 7; prosenten IQ teller, vises i sidepanelet fra dag 7 (A7). Etter klippet legger appen på en 4 s hale (T14: snø, «LINJE 90,0 · BÆREBØLGE USTABIL», frekvensen sklir til 85,0 og tilbake); den er kode, ikke en del av videofilen.
 
@@ -70,31 +70,6 @@ Kulde-nivå 1. Svak knitring i lyden hele klippet, lett snø i bildet. Rommet er
    - Varighet: 15 s (22 ord)
    - Handling: Humrer, ser ned på mikrofonen i høyre hånd og vrikker på håndleddet som om den sitter fast; fingrene holder hele tiden rundt håndtaket. Ler.
    - Kulde: Svak knitring, klikk når mikrofonen slås av.
-
-## Dag 2 (on) – Sikringsboksen til IQ · 48
-
-Kulde-nivå 1. Svak knitring, lett snø. Morgensangen for første gang, og den skjærer seg etter tre linjer.
-
-1. **Replikk:** «Goooood morgen, Snøfall! Og ekstra god morgen til dere tre med sovesveis. Det har jeg også. Andre desember, favorittdagen min.»
-   - Varighet: 14 s (20 ord)
-   - Handling: Stryker seg over sitt eget skallete hode med venstre hånd og ler lavt.
-   - Kulde: Svak knitring.
-2. **Replikk:** «Jeg har laget en morgensang: God morgen, kopp. God morgen, bok. God morgen, ledninger… nei. Nå røk rimet. Vi tar den senere.»
-   - Varighet: 15 s (22 ord)
-   - Handling: Dirigerer med venstre pekefinger i takt, stopper midt i, slår ut med hånden og ler av seg selv.
-   - Kulde: Svak knitring.
-3. **Replikk:** «I natt koblet IQ kaffetrakteren på forsterkeren. Tre sikringer røk, og Kanal to ble mørk. IQ skylder på været. Det var trakteren.»
-   - Varighet: 15 s (22 ord)
-   - Handling: Rister på hodet med et skjevt smil, slår ut med venstre hånd.
-   - Kulde: Svak knitring, lampen blinker én gang på «forsterkeren».
-4. **Replikk:** «Vi kaster ingenting her. Går noe i stykker, åpner vi det og ser hvorfor. Reparerte ting har historie. IQ har én regel.»
-   - Varighet: 15 s (22 ord)
-   - Handling: Legger venstre hånd på sentralbordet ved siden av seg og lar den ligge.
-   - Kulde: Svak knitring.
-5. **Replikk:** «IQs regel er enkel: finn alle sikringene, og legg tallene sammen. Summen er koden til sikringsskapet. Ha en riktig fin dag!»
-   - Varighet: 15 s (21 ord) · låst
-   - Handling: Holder opp én finger på venstre hånd, så samler han fingrene til en knyttneve, og vinker kort.
-   - Kulde: Svak knitring, klikk.
 
 ## Dag 3 (to) – Rimfrost på Ruten · PRISME · grønt hjerte
 
@@ -446,7 +421,7 @@ Kulde-nivå 2. Lampen flakker, bildet fryser i segment 2 (etterarbeid). Hjelmen 
 
 ## Dag 19 (lø) – Eksplosjon i Fôringsautomaten · GULROT · pusterom
 
-Kulde-nivå 0. Helt rent bilde og ren lyd for første gang siden dag 1 (ingen filterstøy i etterarbeid). Barna skal merke stillheten. Ingen omtale av lys på Landås-siden (betinget innhold, bare i PS). Fire segmenter: brikkens to første setninger står i halen av segment 2, resten delt over 3–4.
+Kulde-nivå 0. Helt rent bilde og ren lyd for første gang siden dag 2 (ingen filterstøy i etterarbeid). Barna skal merke stillheten. Ingen omtale av lys på Landås-siden (betinget innhold, bare i PS). Fire segmenter: brikkens to første setninger står i halen av segment 2, resten delt over 3–4.
 
 1. **Replikk:** «Gooood morgen, Snøfall. Hysj. Hører dere det? Ingenting knitrer. Første gang siden første desember. Hanna, kan du være helt stille?»
    - Varighet: 14 s (20 ord)
@@ -598,11 +573,10 @@ Ord = talte ord i alle segmenter. Tale = ord / 2,0 (grovt; målt tempo er 1,79 o
 
 | Dag | Kode         | Ord | Tale s | Klipp s | Segm. | Lengste | Brikke S-andel                     | Merknad                                                               |
 | --- | ------------ | --- | ------ | ------- | ----- | ------- | ---------------------------------- | --------------------------------------------------------------------- |
-| 1   | SIGNAL       | 177 | 88     | 120     | 8     | 25      | 0 % (bruk, ingen bokstaver)        | Omskrevet 11. nov (flyt, åtte segm.); 85,0-hale i appen, ikke i filen |
-| 2   | 48           | 107 | 54     | 74      | 5     | 22      | regel, ingen tall                  | Morgensangen første gang (skjærer seg)                                |
+| 2   | SIGNAL       | 177 | 88     | 120     | 8     | 25      | 0 % (bruk, ingen bokstaver)        | Omskrevet 11. nov (flyt, åtte segm.); 85,0-hale i appen, ikke i filen |
 | 3   | PRISME       | 113 | 56     | 75      | 5     | 25      | 0 %                                | Låst brikke delt over segm. 4–5                                       |
 | 4   | KOMPASS      | 79  | 40     | 57      | 4     | 21      | 0 %                                | Fire segm. 12. nov; brikke delt over segm. 3–4                        |
-| 5   | ULRIKEN      | 75  | 38     | 54      | 4     | 20      | nøkkel som oppslag (dag 2)         | Fire segm. 12. nov; rapporten i åpningen; brikke delt over 3–4        |
+| 5   | ULRIKEN      | 75  | 38     | 54      | 4     | 20      | nøkkel som oppslag (varsel dag 3)  | Fire segm. 12. nov; rapporten i åpningen; brikke delt over 3–4        |
 | 6   | LYKT         | 76  | 38     | 58      | 5     | 21      | 0 % (velger figur)                 | Fire segm. 12. nov; rapporten i åpningen; brikke delt over 3–4        |
 | 7   | KULDE        | 78  | 39     | 55      | 4     | 22      | 0 % + peker til kortet             | Bildet fryser der navnet skulle vært sagt; Frostgraden i halen av 4   |
 | 8   | KRETSKORT    | 78  | 39     | 56      | 4     | 20      | 0 % + regel om strøm               | Fire segm. 12. nov; strømregelen i segm. 2; brikke delt over 3–4      |
@@ -623,4 +597,4 @@ Ord = talte ord i alle segmenter. Tale = ord / 2,0 (grovt; målt tempo er 1,79 o
 | 23  | STJERNEKLART | 92  | 46     | 67      | 5     | 19      | 0 %                                | Brikkesetningen delt i to 12. nov (speilet i gaater); segm. 3–5       |
 | 24  | JULEMAGI     | 101 | 50     | 72      | 5     | 22      | 0 %                                | Låst brikke (55 ord) delt over segm. 3–5; morgensangen går hele veien |
 
-Sum: 2 136 ord, snitt 89 per dag (cirka 60 s tale, 70 s med klippause). Fra dag 4 ingen segmenter over 20 ord utenom låste (høyst 22, bare med avskjed i halen); dag 1–3 som filmet; alle klipp 11–15 s (`julius-dag.py lint` er grønn).
+Sum: 2 029 ord, snitt 88 per dag (cirka 60 s tale, 70 s med klippause). Fra dag 4 ingen segmenter over 20 ord utenom låste (høyst 22, bare med avskjed i halen); dag 2–3 som filmet; alle klipp 11–15 s (`julius-dag.py lint` er grønn).

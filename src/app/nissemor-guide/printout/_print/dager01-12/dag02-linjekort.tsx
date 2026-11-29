@@ -3,10 +3,10 @@ import { Utskrift } from "../Utskrift";
 const midt =
   "h-full flex flex-col items-center justify-center font-retro text-center";
 
-export default function Dag01Linjekort() {
+export default function Dag02Linjekort() {
   return (
     <Utskrift
-      navn="dag01-linjekort"
+      navn="dag02-linjekort"
       papir="tykt"
       deler={[
         {

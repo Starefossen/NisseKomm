@@ -18,7 +18,7 @@ const md = (f: string) => readFileSync(f, "utf8");
 describe("manus parsers", () => {
   it("reads every Julius day with segments, action and Kulde", () => {
     const text = md(MANUS.julius);
-    for (let d = 1; d <= 24; d++) {
+    for (let d = 2; d <= 24; d++) {
       const j = parseJulius(text, d);
       expect(j?.tittel).toMatch(new RegExp(`^Dag ${d} \\(`));
       expect(j!.segmenter.length).toBeGreaterThanOrEqual(3);
@@ -28,13 +28,14 @@ describe("manus parsers", () => {
         expect(s.handling).not.toBe("");
       }
     }
-    expect(parseJulius(text, 1)!.segmenter).toHaveLength(8);
+    expect(parseJulius(text, 2)!.segmenter).toHaveLength(8);
+    expect(parseJulius(text, 1)).toBeNull();
     expect(parseJulius(text, 25)).toBeNull();
   });
 
   it("does not leak the next day into a day block", () => {
-    const j = parseJulius(md(MANUS.julius), 1)!;
-    expect(j.intro).not.toContain("## Dag 2");
+    const j = parseJulius(md(MANUS.julius), 2)!;
+    expect(j.intro).not.toContain("## Dag 3");
   });
 
   it("reads radio fields", () => {

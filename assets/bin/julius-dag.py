@@ -399,7 +399,7 @@ def segment_varsler(line: str, secs: int, action: str, locked: bool) -> list:
 def bake_manus() -> dict:
     """{dag: [{s, hash, key, ord, laast, varsler}]} for the guide's script review (src/data/julius-manus.json)."""
     out = {}
-    for day in range(1, 25):
+    for day in medie.DAGER:
         out[str(day)] = [{"s": i, "hash": medie.innholds_hash(k := take_key(*seg)), "key": k, "ord": wcount(seg[0]),
                           "laast": seg[4], "varsler": segment_varsler(seg[0], seg[1], seg[2], seg[4])}
                          for i, seg in enumerate(medie.julius_segments(day), 1)]
@@ -1352,21 +1352,21 @@ if __name__ == "__main__":
             sys.exit(0 if MANUS_JSON.exists() and MANUS_JSON.read_text() == tekst else "src/data/julius-manus.json er utdatert: python3 assets/bin/julius-dag.py manus")
         MANUS_JSON.write_text(tekst)
     elif sys.argv[1:2] == ["segmenter"]:
-        for d in [int(x) for x in sys.argv[2:] if x.isdigit()] or range(1, 25):
+        for d in [int(x) for x in sys.argv[2:] if x.isdigit()] or medie.DAGER:
             for f in segmenter(d):
                 print(f)
     elif sys.argv[1:] == ["test-kutt"]:
         test_kutt()
         test_arv()
     elif sys.argv[1:2] == ["lyd"]:
-        for d in [int(x) for x in sys.argv[2:] if x.isdigit()] or range(1, 25):
+        for d in [int(x) for x in sys.argv[2:] if x.isdigit()] or medie.DAGER:
             for v in sorted(Path(arg("--dest") or DEST).glob(f"dag-{d:02d}*.mp4")):
                 if not v.with_name(f"{v.stem}.lyd.json").exists():
                     print(lyd_kurve(v))
     elif "--kutt" in sys.argv:
         kutt_dag(int(sys.argv[1]))
     elif sys.argv[1:2] == ["lint"]:
-        sys.exit(1 if lint([int(d) for d in sys.argv[2:]] or range(1, 25)) else 0)
+        sys.exit(1 if lint([int(d) for d in sys.argv[2:]] or medie.DAGER) else 0)
     elif "--extend" in sys.argv:
         extend_day(int(sys.argv[1]))
     else:

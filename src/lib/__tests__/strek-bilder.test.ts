@@ -11,6 +11,7 @@ import path from "node:path";
 import { describe, it, expect } from "@jest/globals";
 import { strekBilder } from "../strek-bilder";
 import { strekTitler } from "../guide-sesong";
+import { SPILLDAGER } from "../date-utils";
 
 describe("rampestrekark: bilder", () => {
   it("plain file wins, else newest candidate", () => {
@@ -31,8 +32,9 @@ describe("rampestrekark: bilder", () => {
     expect(b[2]).toBeNull();
   });
 
-  it("alle 24 titler finnes", () => {
-    expect(strekTitler().every((t) => t.length > 0)).toBe(true);
+  it("alle dagene har tittel", () => {
+    const titler = strekTitler();
+    expect(SPILLDAGER.every((n) => titler[n - 1].length > 0)).toBe(true);
   });
 
   // public/strek is gitignored: only checks where the media library is present.

@@ -17,6 +17,7 @@ import {
 } from "@/lib/vurdering-lager";
 import { lesLaerdom } from "@/lib/laerdom";
 import { lesBeslutninger } from "@/lib/beslutninger";
+import { SPILLDAGER } from "@/lib/date-utils";
 
 /** The queue's server half: budget, duplicate files and image job ids (assets/ only exists in a checkout). */
 export async function GET(req: NextRequest) {
@@ -82,7 +83,7 @@ export async function GET(req: NextRequest) {
   // Automatic cuts that failed: a red line in «Hos agent» with the log path.
   const kuttFeil: Record<string, string> = {};
   const sl = sløyfe(lager);
-  for (let d = 1; d <= 24; d++) {
+  for (const d of SPILLDAGER) {
     const k = kuttStatus(d);
     if (k.status === "feil") kuttFeil[d] = k.logg;
     // A running cut is «under arbeid» on its own: the run is the update.

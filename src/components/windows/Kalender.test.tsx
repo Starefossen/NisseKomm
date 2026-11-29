@@ -9,7 +9,7 @@ import type { Oppdrag } from "@/types/innhold";
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
-const missions = [1, 3, 5, 9].map(
+const missions = [2, 3, 5, 9].map(
   (dag) =>
     ({
       dag,
@@ -61,9 +61,9 @@ describe("Kalender in test mode", () => {
     expect(text).toContain("HEMMELIG5");
   });
 
-  it("doors follow dates: door 2 holds day 1, door 1 stays locked (forsinket start)", () => {
+  it("door 1 stays locked (forsinket start), door 2 is the first day", () => {
     const text = open(2);
-    expect(text).toContain("TITTEL1");
+    expect(text).toContain("TITTEL2");
     const dør1 = document.querySelector<HTMLButtonElement>(
       '[aria-label^="1. desember"]',
     )!;

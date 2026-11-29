@@ -11,6 +11,7 @@ import { Oppfrisk } from "../[fil]/Oppfrisk";
 import { Bare, Utskrift } from "../_print/Utskrift";
 import { strekTitler } from "@/lib/guide-sesong";
 import { strekBilder } from "@/lib/strek-bilder";
+import { SPILLDAGER } from "@/lib/date-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -46,8 +47,8 @@ export default async function Rampestreker({
                 Rampenissens rampestreker 2026 · {a + 1}/2
               </h2>
               <div className="grid grid-cols-3 grid-rows-4 gap-x-[5mm] gap-y-[3mm] flex-1">
-                {titler.slice(a * 12, a * 12 + 12).map((t, j) => {
-                  const n = a * 12 + j + 1;
+                {SPILLDAGER.slice(a * 12, a * 12 + 12).map((n) => {
+                  const t = titler[n - 1];
                   return (
                     <figure key={n} className="flex flex-col items-center">
                       {bilder[n - 1] ? (

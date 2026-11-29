@@ -8,7 +8,7 @@
   "avledet_fra": "torget",
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "små boder med lanterner på torget i Snøfall"
     },
     {

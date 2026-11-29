@@ -5,9 +5,11 @@ import { useGuideAuth } from "@/components/nissemor/GuideAuth";
 import { GuideSettings } from "@/components/nissemor/GuideSettings";
 import { GameEngine } from "@/lib/game-engine";
 import {
+  FØRSTE_DAG,
   getCurrentDay,
   getCurrentMonth,
   isTimeMachineEnabled,
+  SPILLDAGER,
 } from "@/lib/date-utils";
 import { sim } from "@/lib/simulation";
 import { GuideSide, Kort } from "../_kveld/felles";
@@ -279,7 +281,7 @@ function Simulering() {
           className={felt}
           aria-label="Dag"
         >
-          {Array.from({ length: 24 }, (_, i) => i + 1).map((d) => (
+          {SPILLDAGER.map((d) => (
             <option key={d} value={d}>
               {d}. des
             </option>
@@ -314,7 +316,10 @@ function Simulering() {
         <button
           className={knapp}
           onClick={() =>
-            kjør(() => sim.solveUntil(dag, { bonus }), `Løste dag 1–${dag}.`)
+            kjør(
+              () => sim.solveUntil(dag, { bonus }),
+              `Løste dag ${FØRSTE_DAG}–${dag}.`,
+            )
           }
         >
           Løs alle dager til og med dag {dag}

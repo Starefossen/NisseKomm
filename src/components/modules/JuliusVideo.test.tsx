@@ -50,7 +50,7 @@ describe("JuliusVideo autoplay", () => {
 
   it("sends nothing before December", () => {
     setTimeOverride({ day: 11, month: 11, hour: 8, minute: 0 });
-    expect(render(1)).toBeNull();
+    expect(render(2)).toBeNull();
   });
 
   it("shows all 24 after Christmas", () => {
@@ -64,8 +64,8 @@ describe("JuliusVideo autoplay", () => {
 describe("getAdventDay", () => {
   it.each([
     [11, 30, 0],
-    [12, 1, 0], // forsinket start: day 1 plays on 2 Dec
-    [12, 2, 1],
+    [12, 1, 0], // the season starts 2 Dec: there is no day 1
+    [12, 2, 2],
     [12, 3, 3],
     [12, 24, 24],
     [12, 25, 24],

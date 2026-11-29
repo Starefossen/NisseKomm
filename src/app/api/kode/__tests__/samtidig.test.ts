@@ -41,7 +41,7 @@ describe("POST /api/kode under parallel load", () => {
                 Origin: "https://nissekomm.no",
                 Cookie: "__Host-nissekomm=samtidig",
               },
-              body: JSON.stringify({ dag: 1, kode: `feil${i}` }),
+              body: JSON.stringify({ dag: 2, kode: `feil${i}` }),
             }),
           ),
         );

@@ -3,7 +3,12 @@
 import { mediaUrl } from "@/lib/media";
 import { useRef, useState } from "react";
 import { GameEngine } from "@/lib/game-engine";
-import { getAdventDay, getCurrentDay, getCurrentMonth } from "@/lib/date-utils";
+import {
+  FØRSTE_DAG,
+  getAdventDay,
+  getCurrentDay,
+  getCurrentMonth,
+} from "@/lib/date-utils";
 import transcripts from "@/data/julius_videoer.json";
 import { fyllDyp, vedNavn } from "@/lib/navn";
 vedNavn(() => fyllDyp(transcripts));
@@ -107,7 +112,8 @@ export function JuliusVideo({
             className="aspect-video w-full border-2 border-(--brass) bg-black"
             onEnded={() => {
               markWatched();
-              if (day === 1 && !GameEngine.isIntroSeen("tail")) setTail(true);
+              if (day === FØRSTE_DAG && !GameEngine.isIntroSeen("tail"))
+                setTail(true);
             }}
             onError={() => {
               // A failed load is not a viewing: the transcript stands in, the red dot stays

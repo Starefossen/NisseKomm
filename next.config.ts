@@ -25,6 +25,17 @@ const nextConfig: NextConfig = {
       ]),
     ),
   },
+  // 2026: the season starts on day 2; old links to day 1 (the opener) land there.
+  // Temporary, so next season's day 1 is not hidden by a cached redirect.
+  async redirects() {
+    return [
+      {
+        source: "/nissemor-guide/dag/1",
+        destination: "/nissemor-guide/dag/2",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

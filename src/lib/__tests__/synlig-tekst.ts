@@ -4,6 +4,7 @@
  * Text that only appears after day k is solved counts from day k + 1.
  */
 import { getAllOppdrag } from "@/lib/oppdrag";
+import { FØRSTE_DAG } from "@/lib/date-utils";
 import statisk from "@/data/statisk_innhold.json";
 import radioHint from "@/data/radio-hint.json";
 import eventyrData from "@/data/eventyr.json";
@@ -42,7 +43,8 @@ export type Visible = { from: number; where: string; text: string };
 
 export const visible: Visible[] = [];
 const add = (from: number, where: string, text?: string) => {
-  if (text) visible.push({ from, where, text });
+  // Nothing shows before the season's first day
+  if (text) visible.push({ from: Math.max(from, FØRSTE_DAG), where, text });
 };
 
 /**

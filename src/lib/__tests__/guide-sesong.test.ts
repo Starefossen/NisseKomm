@@ -22,6 +22,7 @@ import {
 } from "@/lib/guide-sesong";
 import { UTSKRIFTER } from "@/app/nissemor-guide/printout/filer";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
+import { SPILLDAGER } from "@/lib/date-utils";
 
 const filer: Record<string, string> = bakt;
 
@@ -36,7 +37,7 @@ describe("guide-sesong", () => {
     expect(seksjon(md, "A.1")).toBe("### A.1\ny\n");
   });
 
-  it.each(Array.from({ length: 24 }, (_, i) => i + 1))(
+  it.each([...SPILLDAGER])(
     "dag %i har kveldsliste, strek og sammendrag fra docs",
     (n) => {
       const d = kveldDag(n)!;
@@ -80,7 +81,7 @@ describe("guide-sesong", () => {
     expect(f.sjekkliste).toHaveLength(5);
     expect(f.handleliste.varer.length).toBeGreaterThan(20);
     expect(f.handleliste.sum).toMatch(/kr/);
-    expect(f.morgen1).toMatch(/^Morgenen 1\. desember/);
+    expect(f.morgen1).toMatch(/^Morgenen 2\. desember/);
     expect(f.radio.map((r) => r.dato)).toContain("2026-11-30");
   });
 
@@ -107,7 +108,7 @@ describe("reservesett", () => {
 
   describe("handleliste", () => {
     const varer = handleliste();
-    const dager = Array.from({ length: 24 }, (_, i) => kveldDag(i + 1)!);
+    const dager = SPILLDAGER.map((n) => kveldDag(n)!);
     const lenket = (id: string) =>
       dager.filter((d) => d.varer.some((v) => v.id === id)).map((d) => d.dag);
 
@@ -160,9 +161,7 @@ it.each([5, 18, 24])("dag %i: sammendrag har ikke utkastets gåte", (n) => {
 describe("sesongLinje", () => {
   it("has all 24 days and no code without fasit", () => {
     const uten = sesongLinje(false);
-    expect(uten.dager.map((d) => d.dag)).toEqual(
-      Array.from({ length: 24 }, (_, i) => i + 1),
-    );
+    expect(uten.dager.map((d) => d.dag)).toEqual([...SPILLDAGER]);
     for (const d of uten.dager) {
       const q = getAllOppdrag().find((o) => o.dag === d.dag)!;
       const tekst = JSON.stringify(d).toLowerCase();
@@ -209,7 +208,7 @@ describe("sesongFramdrift", () => {
   const f = sesongFramdrift(state);
 
   it("maps solved days, wrong attempts, bonus and milestones", () => {
-    expect(f.lost).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 10, 11]);
+    expect(f.lost).toEqual([2, 3, 4, 5, 6, 7, 8, 10, 11]);
     expect(f.sisteLost).toBe(11);
     expect(f.feil).toEqual({ 9: 3, 12: 1 });
     expect(f.bonus).toEqual([11]);
@@ -278,9 +277,7 @@ describe("sesongFramdrift", () => {
 describe("tråder (historie §4b)", () => {
   const per = traaderPerDag();
   it("dekker alle 24 dager med kjente id-er", () => {
-    expect([...per.keys()].sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 24 }, (_, i) => i + 1),
-    );
+    expect([...per.keys()].sort((a, b) => a - b)).toEqual([...SPILLDAGER]);
     for (const ids of per.values())
       for (const id of ids) expect(TRAAD_IDER).toContain(id);
   });

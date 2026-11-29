@@ -5,7 +5,7 @@ import { RetroWindow } from "../ui/RetroWindow";
 import { GameEngine, type MetricDisplayType } from "@/lib/game-engine";
 import { LEDIndicator } from "../ui/LEDIndicator";
 import { useSounds } from "@/lib/sounds";
-import { getCurrentDate } from "@/lib/date-utils";
+import { getCurrentDate, SPILLDAGER } from "@/lib/date-utils";
 import { TIDBITS, visible } from "@/lib/tidbits";
 import { KAPITLER } from "./nissespill/kapitler";
 import { ETAPPER } from "./snofall-tv/slede";
@@ -191,10 +191,10 @@ export function NisseStats({ onClose, currentDay }: NisseStatsProps) {
             value={`${questProgress}/${GameEngine.getAllQuests().length}`}
           >
             <div className="grid grid-cols-12 gap-0.5">
-              {Array.from({ length: 24 }, (_, i) => (
+              {SPILLDAGER.map((d) => (
                 <div
-                  key={i}
-                  className={`h-2 ${completedDays.has(i + 1) ? "bg-(--gold)" : i + 1 <= currentDay ? "bg-(--neon-green)/40" : "bg-(--neon-green)/10"}`}
+                  key={d}
+                  className={`h-2 ${completedDays.has(d) ? "bg-(--gold)" : d <= currentDay ? "bg-(--neon-green)/40" : "bg-(--neon-green)/10"}`}
                 />
               ))}
             </div>

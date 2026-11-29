@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write days 2-24 from the locked app texts into src/data.
+"""Write days 3-24 from the locked app texts into src/data.
 
-Source: docs/manus/app-tekster-2026.md (section A and B). Day 1 is left alone
-(its section may still change). Codes, symbols and challenge sequences are
+Source: docs/manus/app-tekster-2026.md (section A and B). Day 2, the first
+day of the season, is left alone (hand-kept). Codes, symbols and challenge sequences are
 never touched. Safe to re-run.
 
 Run: python3 scripts/oppdrag-innhold.py [--check]
@@ -36,7 +36,7 @@ def write(p, text):
         p.write_text(text, encoding="utf-8")
 
 
-DAYS = range(2, 25)
+DAYS = range(3, 25)
 EVENTYR_ID = "spokelseskoden"
 
 # Emoji render in colour on iPad Safari. A lone ❄ (a frost square in the setup
@@ -83,7 +83,7 @@ for d in DAYS:
         julius_ps=field(s, "julius_ps"),
         julius_ps_bonus=field(s, "julius_ps_bonus"),
         julius_ps_krypto_mangler=field(s, "julius_ps_krypto_mangler"),
-        alerts=[a for a in (field(s, "daily_alerts") or "").split(" · ") if a],  # a dropped day has none
+        alerts=[a for a in (field(s, "daily_alerts") or "").split(" · ") if a],
         symbol=field(s, "symbol_clue.description"),
         fysisk_hint=field(s, "fysisk_hint"),
         materialer=[x.strip().strip("`") for x in field(s, "materialer_nødvendig").split("·")],
@@ -192,7 +192,7 @@ for f in ("uke1", "uke2", "uke3", "uke4"):
         new = [n for (_, n, fd, _, _) in NEW_FILES if fd == d and n not in DECRYPTED]
         rev["files"] = new if d >= 8 else [fn for fn in rev.get("files", []) if fn not in DELETE]
         mods = rev.setdefault("modules", [])
-        # Snøfall TV is open from day 1; a day-10 unlock does nothing
+        # Snøfall TV is open from the first day; a day-10 unlock does nothing
         if "SNØFALL_TV" in mods:
             mods.remove("SNØFALL_TV")
         if d == 3 and "SYMBOLSKANNER" not in mods:
@@ -218,13 +218,13 @@ def strek_i_dokumenter():
 
     p = ROOT / "docs/manus/rampenissen-radio-2026.md"
     t = p.read_text(encoding="utf-8")
-    for d in range(1, 25):
+    for d in range(2, 25):
         t = re.sub(rf"(^## Dag {d} .*?^\*\*Strek:\*\* ).+?$", lambda m: m[1] + KORT[d][1], t, count=1, flags=re.S | re.M)
     write(p, t)
 
     p = ROOT / "docs/gaater-2026.md"
     t = p.read_text(encoding="utf-8")
-    for d in range(1, 25):
+    for d in range(2, 25):
         t = re.sub(rf"(^##+ Dag {d} \(.*?^  - Rampestrek: ).+?$", lambda m: m[1] + KORT[d][2], t, count=1, flags=re.S | re.M)
     write(p, t)
 

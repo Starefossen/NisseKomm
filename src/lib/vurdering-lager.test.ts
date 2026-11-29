@@ -33,8 +33,8 @@ const antall = (l: Lager) =>
 async function mappe(vurd: Flat) {
   const dir = await mkdtemp(path.join(tmpdir(), "vurd-lager-"));
   await mkdir(path.join(dir, "strek"), { recursive: true });
-  await writeFile(path.join(dir, "strek/dag01.png"), "a");
-  await writeFile(path.join(dir, "strek/dag01-v2.png"), "b");
+  await writeFile(path.join(dir, "strek/dag02.png"), "a");
+  await writeFile(path.join(dir, "strek/dag02-v2.png"), "b");
   await writeFile(path.join(dir, "media-vurdering.json"), JSON.stringify(vurd));
   return dir;
 }
@@ -42,17 +42,17 @@ async function mappe(vurd: Flat) {
 describe("vurdering-lager (format 2)", () => {
   it("flytter format 1 én gang, med kopi i _arkiv, -vN i samme element", async () => {
     const dir = await mappe({
-      "strek/dag01.png": { vurdering: "Lag på nytt", notat: "mørk" },
-      "strek/dag01-v2.png": { vurdering: "godkjent" },
-      "dag/01/fritt": { notat: "uten vurdering" },
+      "strek/dag02.png": { vurdering: "Lag på nytt", notat: "mørk" },
+      "strek/dag02-v2.png": { vurdering: "godkjent" },
+      "dag/02/fritt": { notat: "uten vurdering" },
     });
     const l = await lesLager(dir);
     expect(Object.keys(l.elementer).sort()).toEqual([
-      "dag/01/fritt",
-      "strek/dag01.png",
+      "dag/02/fritt",
+      "strek/dag02.png",
     ]);
     expect(antall(l)).toBe(3);
-    expect(flat(l)["strek/dag01.png"].vurdering).toBe("lag_paa_nytt");
+    expect(flat(l)["strek/dag02.png"].vurdering).toBe("lag_paa_nytt");
     const lagret = await readFile(
       path.join(dir, "media-vurdering.json"),
       "utf8",
@@ -74,28 +74,28 @@ describe("vurdering-lager (format 2)", () => {
   it("vurderingen hører til innholdet; overskrevet går til historikk", async () => {
     const dir = await mappe({});
     await endreLager(dir, (l) =>
-      settVurdering(dir, l, "strek/dag01.png", { vurdering: "godkjent" }),
+      settVurdering(dir, l, "strek/dag02.png", { vurdering: "godkjent" }),
     );
     // Same bytes, new mtime: still approved.
-    await writeFile(path.join(dir, "strek/dag01.png"), "a");
+    await writeFile(path.join(dir, "strek/dag02.png"), "a");
     let l = await lesLager(dir);
-    expect((await visning(dir, l))["strek/dag01.png"].vurdering).toBe(
+    expect((await visning(dir, l))["strek/dag02.png"].vurdering).toBe(
       "godkjent",
     );
-    await writeFile(path.join(dir, "strek/dag01.png"), "cc");
-    expect((await visning(dir, l))["strek/dag01.png"].forrige?.vurdering).toBe(
+    await writeFile(path.join(dir, "strek/dag02.png"), "cc");
+    expect((await visning(dir, l))["strek/dag02.png"].forrige?.vurdering).toBe(
       "godkjent",
     );
     await endreLager(dir, (l) =>
-      settVurdering(dir, l, "strek/dag01.png", {
+      settVurdering(dir, l, "strek/dag02.png", {
         vurdering: "lag_paa_nytt",
         notat: "x",
       }),
     );
-    await endreLager(dir, (l) => settVurdering(dir, l, "strek/dag01.png", {}));
+    await endreLager(dir, (l) => settVurdering(dir, l, "strek/dag02.png", {}));
     l = await lesLager(dir);
-    expect(flat(l)["strek/dag01.png"]).toBeUndefined();
-    expect(l.elementer["strek/dag01.png"].historikk).toHaveLength(2);
+    expect(flat(l)["strek/dag02.png"]).toBeUndefined();
+    expect(l.elementer["strek/dag02.png"].historikk).toHaveLength(2);
   });
 
   const ekte = process.env.MEDIA_DIR ?? path.join(process.cwd(), "public");
@@ -269,8 +269,8 @@ describe("fable r3: «*» og eldre kode", () => {
       elementer: {
         "spill/retro/kom.png": v("spill/retro/kom.png"),
         "spill/retro/borte.png": v("spill/retro/borte.png"),
-        "dag/01/tekster": v("dag/01/tekster"),
         "dag/02/tekster": v("dag/02/tekster"),
+        "dag/03/tekster": v("dag/03/tekster"),
       },
     };
     const uendret = async () => uendretSvar.shift()!;
@@ -284,11 +284,11 @@ describe("fable r3: «*» og eldre kode", () => {
     expect(vis["spill/retro/kom.png"].vurdering).toBeUndefined();
     expect(vis["spill/retro/borte.png"]).toBeUndefined();
     expect(l.elementer["spill/retro/borte.png"].historikk).toHaveLength(1);
-    expect(vis["dag/01/tekster"].vurdering).toBe("godkjent");
-    expect(l.elementer["dag/01/tekster"].vurderinger[0].hash).toMatch(
+    expect(vis["dag/02/tekster"].vurdering).toBe("godkjent");
+    expect(l.elementer["dag/02/tekster"].vurderinger[0].hash).toMatch(
       /^[0-9a-f]{12}$/,
     );
-    expect(vis["dag/02/tekster"].vurdering).toBeUndefined();
+    expect(vis["dag/03/tekster"].vurdering).toBeUndefined();
     // Idempotent.
     expect(await ryddAlltid(dir, l, uendret)).toEqual({
       nyVersjon: 0,
@@ -325,12 +325,12 @@ describe("fable r3: «*» og eldre kode", () => {
     const { dagBlokk } = await import("./guide-innhold");
     const { default: bakt } = await import("@/data/guide-innhold.json");
     const gaater = (bakt as Record<string, string>)["docs/gaater-2026.md"];
-    const blokk = dagBlokk(seksjon(gaater, "Dag for dag"), 1);
+    const blokk = dagBlokk(seksjon(gaater, "Dag for dag"), 2);
     // The bake at the verdict's time had one more field, which kveld does not show.
     const gammel = blokk.replace("\n", "\n- **Oppsettskisse:** gammel\n");
     const gammelMd = gaater.replace(blokk, () => gammel);
-    const hel = (await øyeblikkTekst("dag/01/kveld"))!;
-    const snitt = utsnitt("dag/01/kveld", hel);
+    const hel = (await øyeblikkTekst("dag/02/kveld"))!;
+    const snitt = utsnitt("dag/02/kveld", hel);
     const mk = (fil: string, tekst: string): Lager => ({
       format: 2,
       sesong: 2026,
@@ -349,21 +349,21 @@ describe("fable r3: «*» og eldre kode", () => {
         },
       },
     });
-    const l = mk("dag/01/kveld", snitt);
+    const l = mk("dag/02/kveld", snitt);
     expect(await utvidSnapshots(l, async () => gammelMd)).toEqual([
-      "dag/01/kveld",
+      "dag/02/kveld",
     ]);
-    const v = l.elementer["dag/01/kveld"].vurderinger[0];
+    const v = l.elementer["dag/02/kveld"].vurderinger[0];
     expect(v.tekst).toContain("Oppsettskisse:** gammel");
     // Cut back it is the stored text, so a wider FELT.kveld cannot stale it.
-    expect(utsnitt("dag/01/kveld", v.tekst!)).toBe(snitt);
-    expect(l.elementer["dag/01/kveld"].historikk[0].merknad).toBe(
+    expect(utsnitt("dag/02/kveld", v.tekst!)).toBe(snitt);
+    expect(l.elementer["dag/02/kveld"].historikk[0].merknad).toBe(
       "snapshot utvidet",
     );
     // Idempotent.
     expect(await utvidSnapshots(l, async () => gammelMd)).toEqual([]);
     // A cut that does not match what the old bake gives is left alone.
-    const l2 = mk("dag/01/kveld", snitt + "\nannet");
+    const l2 = mk("dag/02/kveld", snitt + "\nannet");
     expect(await utvidSnapshots(l2, async () => gammelMd)).toEqual([]);
   });
 

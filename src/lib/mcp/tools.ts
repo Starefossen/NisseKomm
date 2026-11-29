@@ -17,7 +17,7 @@ import merker from "@/data/merker.json";
 import videoer from "@/data/julius_videoer.json";
 import gaatebiter from "@/data/gaatebiter.json";
 import { getAllOppdrag } from "@/lib/oppdrag";
-import { dagFor, erHoppet, getServerDate } from "@/lib/date-utils";
+import { dagFor, FØRSTE_DAG, getServerDate } from "@/lib/date-utils";
 import {
   FROST_UNTIL_HOUR,
   frostLevelFor,
@@ -363,7 +363,7 @@ export function getScreen(state: State, at?: Date) {
       day: i + 1,
       frost_day: isFrostDay(i + 1) && today >= frostFrom(i + 1),
       state:
-        i + 1 > today || erHoppet(i + 1)
+        i + 1 > today || i + 1 < FØRSTE_DAG
           ? "locked"
           : solved.has(i + 1)
             ? "completed"
@@ -477,8 +477,7 @@ export function getKidContext(state: State, at?: Date) {
     v: Record<string, unknown>;
   };
   const items: Item[] = [];
-  for (let day = 1; day <= today; day++) {
-    if (erHoppet(day)) continue; // a dropped day has nothing the kids saw
+  for (let day = FØRSTE_DAG; day <= today; day++) {
     const q = getAllOppdrag().find((x) => x.dag === day)!;
     if (!solved.has(day)) {
       items.push({
@@ -720,7 +719,7 @@ export const TOOLS: Record<string, Tool> = {
         throw new ArgError("ugyldig argument: date");
       }
       const m = /^2026-12-(\d\d)$/.exec(d);
-      // The clip follows the advent day (date-utils): none on a December date before day 1
+      // The clip follows the advent day (date-utils): none on a December date before the first day
       const day = m && Number(m[1]) <= 24 ? dagFor(12, Number(m[1])) : 0;
       // A later date would be a spoiler; ISO dates compare as strings.
       const {
@@ -731,7 +730,7 @@ export const TOOLS: Record<string, Tool> = {
       // The hosts only talk about today's prank and challenge.
       const iDag = d === today && { rampestrek, utfordring };
       const clips =
-        day >= 1 && day <= 24 && d <= today
+        day >= FØRSTE_DAG && day <= 24 && d <= today
           ? [{ ...(await getClip(day)), ...hint, ...iDag }]
           : [];
       // Pre-season chatter only on the day itself, never ahead.

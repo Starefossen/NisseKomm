@@ -7,7 +7,7 @@ import { getAllOppdrag } from "@/lib/oppdrag";
  * day it is printed; a ❄ card only carries a rune when it is new that day.
  */
 const KORTDAGER: Record<number, { uten?: string; ekstra?: string }> = {
-  1: { ekstra: "ET" },
+  2: { ekstra: "ET" },
   3: {},
   4: {},
   6: { ekstra: "AO" },

@@ -240,7 +240,7 @@ function SymbolerContent() {
               })}
             </div>
             <p className="text-center mt-4">
-              Tips: Du kan gjemme alle symbolene på dag 1, eller gjemme dem
+              Tips: Du kan gjemme alle symbolene på dag 2, eller gjemme dem
               gradvis når hvert oppdrag starter
             </p>
           </div>

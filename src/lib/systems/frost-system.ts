@@ -6,7 +6,7 @@
  */
 
 import { StorageManager } from "../storage";
-import { effektivDag, getCurrentDate } from "../date-utils";
+import { effektivDag, FØRSTE_DAG, getCurrentDate } from "../date-utils";
 import { frostLevelFor, frostModeFor, type FrostMode } from "../frost";
 import { getAllQuests } from "../data-loader";
 import {
@@ -27,7 +27,7 @@ export function runerFor(
     if (day === 5 || day === 22) continue;
     for (const ch of kodeFor(day)?.toUpperCase() ?? "")
       if (/[A-ZÆØÅ]/.test(ch)) learned.add(ch);
-    if (day === 1) ["E", "T"].forEach((c) => learned.add(c));
+    if (day === FØRSTE_DAG) ["E", "T"].forEach((c) => learned.add(c));
   }
   return learned;
 }

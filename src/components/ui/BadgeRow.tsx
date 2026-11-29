@@ -89,7 +89,7 @@ export function BadgeRow() {
           } else if (c.type === "dayCompleted") {
             return `LÅST: ${badge.navn} - Løs dag ${c.day}`;
           }
-          return `LÅST: ${badge.navn} - Fullfør alle 24 dager`;
+          return `LÅST: ${badge.navn} - Fullfør alle dagene`;
         };
 
         return (

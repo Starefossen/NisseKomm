@@ -25,7 +25,7 @@ for line in SRC.read_text(encoding="utf-8").splitlines():
         text = line.split("**Replikk:**", 1)[1].strip()
         days[day].append(text[text.index("«") + 1 : text.rindex("»")])
 
-assert len(days) == 24 and all(days.values()), "expected 24 days with lines"
+assert len(days) == 23 and all(days.values()), "expected days 2-24 with lines"
 OUT.write_text(
     json.dumps(
         [{"dag": d, "transkripsjon": " ".join(r)} for d, r in sorted(days.items())],

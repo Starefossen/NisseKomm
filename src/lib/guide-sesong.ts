@@ -10,6 +10,7 @@ import tidbits from "@/data/tidbits.json";
 import radioHint from "@/data/radio-hint.json";
 import { getAllOppdrag, getOppdrag as getQuestByDay } from "./oppdrag";
 import { frostLevelFor, frostModeFor } from "./frost";
+import { FØRSTE_DAG, SPILLDAGER } from "./date-utils";
 import { runerFor } from "./game-engine";
 import { getKidContext, solvedDays } from "./mcp/tools";
 import { lagMinner } from "./minner";
@@ -70,7 +71,7 @@ export const SEKSJONER: readonly [keyof typeof DOK, string][] = [
   ["gaater", "Dag for dag"],
   ["gaater", "(a) Handleliste"],
   ["gaater", "(c) Forberedelseskalender"],
-  ["gaater", "Byggeplan 28.–30. november"],
+  ["gaater", "Byggeplan 28. november–1. desember"],
   ["gaater", "Sjekkliste"],
 ];
 const del = (k: keyof typeof DOK, tittel: string) => seksjon(md(k), tittel);
@@ -121,15 +122,14 @@ export const strekTitler = (): string[] => {
 
 // --- Tonight (gaater-2026.md) ------------------------------------------
 
-/** gaater «Kveld for kveld»: the evening before day n (day 1: 28.–30. nov). */
+/** gaater «Kveld for kveld»: the evening before day n. */
 function kveldRad(n: number): string {
   const rader = tabell(
     del("gaater", "(c) Forberedelseskalender").split(
       "**Kveld for kveld**",
     )[1] ?? "",
   );
-  const kveld = n === 1 ? "28.–30. nov" : `${n - 1}. des`;
-  return ren(rader.find((r) => ren(r[0]) === kveld)?.[1] ?? "");
+  return ren(rader.find((r) => ren(r[0]) === `${n - 1}. des`)?.[1] ?? "");
 }
 
 /**
@@ -138,7 +138,7 @@ function kveldRad(n: number): string {
  * alphabet strip (day 5 → 22). The evening checklist asks for a spare set.
  */
 export const RESERVESETT: Record<number, string> = {
-  1: "dag01-tradkort",
+  2: "dag02-tradkort",
   3: "dag03-frostlapp",
   4: "dag04-skokort",
   5: "alfabetstrimmel",
@@ -340,8 +340,8 @@ export function handleliste() {
       lenke: lenke.split(" ")[0],
       // «(søk)» marks a shop search, not a checked product page.
       sok: lenke.includes("(søk)"),
-      /** Needed for the day-1 build 28.–30. Nov, or for every card. */
-      tidlig: dagListe.includes(1) || /alle/.test(dager),
+      /** Needed for the first day's build in November, or for every card. */
+      tidlig: dagListe.includes(FØRSTE_DAG) || /alle/.test(dager),
       /** No single day: paper for all cards, the catch-all row at home. */
       generell: !dagListe.length,
       ord: vareOrd(vare, ord),
@@ -372,7 +372,7 @@ const punkter = (tekst: string) =>
 
 export function forSesongen() {
   const kal = del("gaater", "(c) Forberedelseskalender");
-  const plan = del("gaater", "Byggeplan 28.–30. november");
+  const plan = del("gaater", "Byggeplan 28. november–1. desember");
   const handel = del("gaater", "(a) Handleliste");
   const plan1 = byggeplan(plan);
   const sjekk1 = sjekklisteDag1();
@@ -383,7 +383,7 @@ export function forSesongen() {
   return {
     innen25: punkter(kal.split("**Kveld for kveld**")[0]),
     byggeplan: plan1,
-    morgen1: ren(plan.match(/^Morgenen 1\. desember.+$/m)?.[0] ?? ""),
+    morgen1: ren(plan.match(/^Morgenen 2\. desember.+$/m)?.[0] ?? ""),
     sjekkliste: sjekk1,
     /** Shopping items named in the day-1 build plan and checklists. */
     dag1,
@@ -403,7 +403,7 @@ export function forSesongen() {
 
 /** Day list: title and print files per day (Dager, Utskrifter). */
 export const dagListe = () =>
-  Array.from({ length: 24 }, (_, i) => kveldDag(i + 1)!).map((d) => ({
+  SPILLDAGER.map((n) => kveldDag(n)!).map((d) => ({
     dag: d.dag,
     tittel: d.tittel,
     utskrifter: d.utskrifter,
@@ -715,7 +715,7 @@ export function gaatekart(n: number) {
   const hjemme: Bit[] = setninger(felt("Brikke H")).map((tekst, i) => ({
     id: `H${i + 1}`,
     hvor: "Hjemme",
-    naar: n === 1 ? "Morgenen 1. desember" : `Morgenen ${n}. desember`,
+    naar: `Morgenen ${n}. desember`,
     tekst,
   }));
 

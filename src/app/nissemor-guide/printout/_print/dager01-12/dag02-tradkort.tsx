@@ -6,7 +6,7 @@ import { Iskrystall, Klipphjorne, Prikker } from "./felles";
 const KORT = [null, "I", null, "N", null, null, "E", "T"];
 const TRAAD = 6;
 // Every rune is new on day 1, so every card gets a cut-off corner (Meta 1).
-const HJORNE = klipphjorner(1, [..."SIGNALET"]);
+const HJORNE = klipphjorner(2, [..."SIGNALET"]);
 
 function Forside({ vis, rune }: { vis: string | null; rune?: string }) {
   return (
@@ -17,10 +17,10 @@ function Forside({ vis, rune }: { vis: string | null; rune?: string }) {
   );
 }
 
-export default function Dag01Tradkort() {
+export default function Dag02Tradkort() {
   return (
     <Utskrift
-      navn="dag01-tradkort"
+      navn="dag02-tradkort"
       papir="tykt"
       tosidig
       deler={[
@@ -40,7 +40,7 @@ export default function Dag01Tradkort() {
         hjorne: true,
         klipp:
           "åtte kort langs de stiplede linjene. Kort 1–6 har prikker bak (1–6); E og T har ingen.",
-        hvor: "Søndag 29. november: klyp kort 1–6 på 4 m rødt garn i rekkefølge fra TV-enden (krystall, I, krystall, N, krystall, krystall), første 40 cm fra TV-en, så cirka 55 cm mellom. Mandag kveld: tråden fra TV-foten til Rampenissens arm, kortene opp. E og T løse mellom klementinene i elva, uten klype.",
+        hvor: "Søndag 29. november: klyp kort 1–6 på 4 m rødt garn i rekkefølge fra TV-enden (krystall, I, krystall, N, krystall, krystall), første 40 cm fra TV-en, så cirka 55 cm mellom. Tirsdag kveld 1. desember: tråden fra TV-foten til Rampenissens arm, kortene opp. E og T løse mellom klementinene i elva, uten klype.",
       }}
     />
   );

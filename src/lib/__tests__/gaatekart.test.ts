@@ -3,8 +3,9 @@ import { describe, it, expect } from "@jest/globals";
 import juliusVideoer from "@/data/julius_videoer.json";
 import { getOppdrag as getQuestByDay } from "@/lib/oppdrag";
 import { gaatekart, norm, sesongKart } from "@/lib/guide-sesong";
+import { SPILLDAGER } from "@/lib/date-utils";
 
-const dager = Array.from({ length: 24 }, (_, i) => i + 1);
+const dager = [...SPILLDAGER];
 
 /** The text the kids actually see for a piece that points at mail, PS or video. */
 function barnetekst(kilde: string, dag: number): string {

@@ -4,12 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Icon, symbolFarge, type IconColor } from "@/lib/icons";
 import { GuideSide } from "../_kveld/felles";
-import {
-  getCurrentDate,
-  effektivDag,
-  erHoppet,
-  sesongFase,
-} from "@/lib/date-utils";
+import { getCurrentDate, effektivDag, sesongFase } from "@/lib/date-utils";
 import type {
   Framdrift,
   SesongFramdrift,
@@ -416,8 +411,7 @@ function Kart() {
       : "";
   const fd = data.framdrift;
   const dagStatus = (d: Dag): DagStatus =>
-    // The dropped day is never a missed day
-    !fd || erHoppet(d.dag)
+    !fd
       ? null
       : fd.lost.includes(d.dag)
         ? "lost"

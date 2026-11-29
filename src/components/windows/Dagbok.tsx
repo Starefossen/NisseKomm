@@ -3,7 +3,7 @@
 import { RetroWindow } from "../ui/RetroWindow";
 import { JuliusVideo } from "../modules/JuliusVideo";
 import { Oppdrag } from "@/types/innhold";
-import { getAdventDay } from "@/lib/date-utils";
+import { FØRSTE_DAG, getAdventDay } from "@/lib/date-utils";
 
 interface DagbokProps {
   missions: Oppdrag[];
@@ -29,7 +29,7 @@ export function Dagbok({
       <div className="h-full overflow-y-auto p-4 md:p-6 space-y-4 bg-(--dark-crt)">
         {days.length === 0 && (
           <div className="text-(--gold) text-center text-lg">
-            Første melding fra Julius kommer 1. desember.
+            Første melding fra Julius kommer {FØRSTE_DAG}. desember.
           </div>
         )}
         {days.map((m) =>

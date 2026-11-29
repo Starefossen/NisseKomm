@@ -3,8 +3,9 @@ import { describe, it, expect } from "@jest/globals";
 import { readFileSync } from "fs";
 import { gaatekart, kveldDag } from "../guide-sesong";
 import { diagramKanter } from "../gaate-diagram";
+import { SPILLDAGER } from "@/lib/date-utils";
 
-const dager = Array.from({ length: 24 }, (_, i) => i + 1);
+const dager = [...SPILLDAGER];
 
 describe("gåtediagram", () => {
   it("reads explicit ids, numbered things and screen sources; never the kids", () => {

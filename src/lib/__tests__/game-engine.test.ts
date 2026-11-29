@@ -283,7 +283,7 @@ describe("GameEngine", () => {
 
   describe("Progression Summary", () => {
     it("should provide comprehensive progression data", async () => {
-      // Complete 10 quests (day 2 is dropped: forsinket start)
+      // Complete the first 10 quests
       for (const i of SPILLDAGER.slice(0, 10)) {
         const code = getQuestCode(i);
         await GameEngine.submitCode(code, i);
@@ -351,7 +351,7 @@ describe("GameEngine", () => {
   describe("Dynamic Alert System", () => {
     it("should return alerts for current day", () => {
       const completedDays = new Set<number>();
-      const day1Alerts = GameEngine.getDailyAlerts(1, completedDays);
+      const day1Alerts = GameEngine.getDailyAlerts(2, completedDays);
 
       expect(day1Alerts.length).toBeGreaterThan(0);
       expect(day1Alerts[0].tekst).toBeDefined();
@@ -585,8 +585,8 @@ describe("GameEngine", () => {
         expect(d16.FROSTGRADEN.status).toBe("kritisk");
         expect(d16.FROSTRUNER.verdi).toBe(0);
         expect(d16["KULDE PÅ 85,0"].verdi).toBe(6);
-        const code1 = getQuestCode(1);
-        await GameEngine.submitCode(code1, 1);
+        const code1 = getQuestCode(2);
+        await GameEngine.submitCode(code1, 2);
         expect(by(16).FROSTRUNER.verdi).toBe(GameEngine.getLearnedRunes().size);
         expect(by(16).FROSTRUNER.verdi).toBeGreaterThan(0);
       });

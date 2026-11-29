@@ -225,10 +225,10 @@ describe("GameEngine Integration", () => {
   });
 
   it("should work with GameEngine facade", async () => {
-    const password = getOppdrag(1)!.kode;
+    const password = getOppdrag(2)!.kode;
     await StorageManager.setAuthenticated(true);
 
-    const result = await GameEngine.submitCode(password, 1);
+    const result = await GameEngine.submitCode(password, 2);
 
     expect(result.success).toBe(true);
 
@@ -238,14 +238,14 @@ describe("GameEngine Integration", () => {
 
     // Verify through GameEngine
     const state = GameEngine.loadGameState();
-    expect(state.completedQuests.has(1)).toBe(true);
+    expect(state.completedQuests.has(2)).toBe(true);
   });
 
   it("should persist game progression", async () => {
     await StorageManager.setAuthenticated(true);
 
-    await GameEngine.submitCode(getOppdrag(1)!.kode, 1);
     await GameEngine.submitCode(getOppdrag(2)!.kode, 2);
+    await GameEngine.submitCode(getOppdrag(3)!.kode, 3);
 
     const progression = GameEngine.getProgressionPercentage();
     expect(progression).toBeGreaterThan(0);

@@ -5,7 +5,7 @@
   "id": "julius",
   "navn": ["Julius"],
   "pronomen": "han",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": {
     "standard": "ref-v3.jpg",
     "tom": "ref-v3-tom.jpg",
@@ -22,7 +22,7 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "sender videologg fra kontoret hver dag, med radiomikrofon i hånden"
     },
     {

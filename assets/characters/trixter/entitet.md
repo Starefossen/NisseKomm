@@ -5,7 +5,7 @@
   "id": "trixter",
   "navn": ["Trixter"],
   "pronomen": "han",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": {},
   "notat": "Kanon 13.11 (Hans): rein som trekker sleden; blir nisse bare inne i den magiske hagen i Snøfall.",
   "forhold": {
@@ -16,11 +16,11 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "en rein som trekker Julius' slede; inne i den magiske hagen i Snøfall kan han bli nisse"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "lue, kart og hjelm hører til nisseformen hans i hagen; det er da han skriver logg, tegner rutekart og pakker sleden"
     },
     {

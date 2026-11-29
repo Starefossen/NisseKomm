@@ -44,7 +44,7 @@ export default function Runetavle() {
       deler={[{ str: "A5", forside: () => <RunetavleKids /> }]}
       instruks={{
         klipp: "langs den stiplede linja (A5).",
-        hvor: "I ferdskriveren sammen med operasjonsbrettet, kvelden 30. november. Etter koden dag 1 limes den i feltet «RUNETAVLE HER» på brettet. Barna tegner inn tegnene etter hvert som ord løses; de krysset-ut rutene læres aldri.",
+        hvor: "I ferdskriveren sammen med operasjonsbrettet, kvelden 1. desember. Etter koden dag 2 limes den i feltet «RUNETAVLE HER» på brettet. Barna tegner inn tegnene etter hvert som ord løses; de krysset-ut rutene læres aldri.",
       }}
     />
   );

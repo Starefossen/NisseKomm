@@ -39,7 +39,7 @@ import { HamburgerMenu } from "@/components/ui/HamburgerMenu";
 import { GameEngine } from "@/lib/game-engine";
 import { useHourTick } from "@/lib/use-clock";
 import {
-  datoFor,
+  FØRSTE_DAG,
   getAdventDay,
   getCurrentDay,
   getCurrentMonth,
@@ -361,14 +361,14 @@ export default function Home() {
     }
   }
 
-  // T14: first login of the season on 1 December gets the tune-in, once
+  // T14: first login on the season's first day gets the tune-in, once
   const [day1BootDone, setDay1BootDone] = useState(false);
   const showDay1Boot =
     bootComplete &&
     effectiveAuthenticated &&
     !isInitializing &&
     !day1BootDone &&
-    getCurrentDay() === 1 &&
+    getCurrentDay() === FØRSTE_DAG &&
     !GameEngine.isIntroSeen("boot");
 
   // Show access denied if outside December 1-24 in production mode
@@ -385,7 +385,7 @@ export default function Home() {
               SYSTEMET ER STENGT UTENFOR JULESONEN
             </div>
             <div className="text-base opacity-70 pt-4">
-              NisseKomm er åpen fra {datoFor(1)}. desember til 31. januar
+              NisseKomm er åpen fra {FØRSTE_DAG}. desember til 31. januar
             </div>
           </div>
         </div>

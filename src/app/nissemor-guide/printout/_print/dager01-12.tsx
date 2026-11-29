@@ -1,11 +1,10 @@
 import type { ComponentType } from "react";
 import Alfabetstrimmel from "./dager01-12/alfabetstrimmel";
-import Dag01Ferdskriver from "./dager01-12/dag01-ferdskriver";
-import Dag01Flylogg from "./dager01-12/dag01-flylogg";
-import Dag01Frakt from "./dager01-12/dag01-frakt";
-import Dag01Linjekort from "./dager01-12/dag01-linjekort";
-import Dag01Tradkort from "./dager01-12/dag01-tradkort";
-import Dag02Tallkort from "./dager01-12/dag02-tallkort";
+import Dag02Ferdskriver from "./dager01-12/dag02-ferdskriver";
+import Dag02Flylogg from "./dager01-12/dag02-flylogg";
+import Dag02Frakt from "./dager01-12/dag02-frakt";
+import Dag02Linjekort from "./dager01-12/dag02-linjekort";
+import Dag02Tradkort from "./dager01-12/dag02-tradkort";
 import Dag03Frostlapp from "./dager01-12/dag03-frostlapp";
 import Dag04Skokort from "./dager01-12/dag04-skokort";
 import Dag05Brevfugl from "./dager01-12/dag05-brevfugl";
@@ -31,12 +30,11 @@ import Dag16Hyllelapper from "./dager13-16/dag16-hyllelapper";
 /** Printables in the <Utskrift> frame (days 1–16), per docs/gaater-2026.md; served by [fil]/page.tsx. */
 export const SIDER_01_12: Record<string, ComponentType> = {
   alfabetstrimmel: Alfabetstrimmel,
-  "dag01-ferdskriver": Dag01Ferdskriver,
-  "dag01-flylogg": Dag01Flylogg,
-  "dag01-frakt": Dag01Frakt,
-  "dag01-linjekort": Dag01Linjekort,
-  "dag01-tradkort": Dag01Tradkort,
-  "dag02-tallkort": Dag02Tallkort,
+  "dag02-ferdskriver": Dag02Ferdskriver,
+  "dag02-flylogg": Dag02Flylogg,
+  "dag02-frakt": Dag02Frakt,
+  "dag02-linjekort": Dag02Linjekort,
+  "dag02-tradkort": Dag02Tradkort,
   "dag03-frostlapp": Dag03Frostlapp,
   "dag04-skokort": Dag04Skokort,
   "dag05-brevfugl": Dag05Brevfugl,

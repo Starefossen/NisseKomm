@@ -118,7 +118,7 @@ export default function Operasjonsbrett() {
       deler={[{ str: "A3", forside: () => <Brett /> }]}
       instruks={{
         brett: "i fire når det er limt, så det får plass i ferdskriveren.",
-        hvor: "I ferdskriveren med runetavla og et ark med seks runde gullklistremerker, kvelden 30. november. Etter koden dag 1 henges det opp ved skjermen, runetavla limes i feltet nederst, og sirkel 1 får sitt klistremerke. Symbolkortene festes i rutene med datoene.",
+        hvor: "I ferdskriveren med runetavla og et ark med seks runde gullklistremerker, kvelden 1. desember. Etter koden dag 2 henges det opp ved skjermen, runetavla limes i feltet nederst, og sirkel 1 får sitt klistremerke. Symbolkortene festes i rutene med datoene.",
       }}
     />
   );

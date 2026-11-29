@@ -7,11 +7,11 @@
   "refs": {},
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "står på torget til høyre for klokketårnet, foran pakkesentralen"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "her lander brevfuglene barna sender; Winter tømmer den og arkiverer brevene (assets/objects/brevfugl)"
     },
     {

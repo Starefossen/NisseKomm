@@ -1,16 +1,10 @@
 {
   "dag": {
-    "1": {
+    "2": {
       "intro_hint": "Birk: Vi har fått et lydklipp i innboksen i natt. Ingen avsender, bare et navn: Rampenissen. Han sier han e tilbake på jobb. Lyng: Tilbake fra kor? Og kem har sendt oss det? Eg stoler ikkje på klipp uten avsender. Birk: Mottakeren min knitret hele forrige uke. Kanskje det henger sammen. Vi spiller det, så får dokker dømme selv.",
       "reaksjon_hint": "Lyng: Okei. Han sov i en garnkurv. I et helt år. Og landet i nokke gult og buet. Eg sier banan. Birk: Han sa ikkje banan. Men hørte du det bak stemmen hans? Det knitret. Det var ikkje vår linje. Lyng: Snøfall. Eg har aldri hørt om et sted som heter Snøfall. Eg skal finne det på kartet før i morgen. Birk: Han sa Snøfall trenger hjelp, og han sa det til tre barn i Bergen. Vi tar ham inn hver morgen i desember, så lenge han ringer.",
       "rampestrek_hint": "Rampenissen ligger begravd under et skred av klementiner foran TV-benken, med en banan som pute og rød garntråd viklet rundt seg.",
       "utfordring_hint": "Dagens utfordring er den første: det ligger noe å finne i stua, og Julius har en ledetråd i videoen sin. Begge deler trengs for å finne koden til NisseKomm."
-    },
-    "2": {
-      "intro_hint": "Han ringte inn fra en skål. Han ville ikke si hva slags skål.",
-      "reaksjon_hint": "Lyng: En skål. Han sov i en skål. Eg har sovnet på bussen, men aldri i en skål.",
-      "rampestrek_hint": "Rampenissen sitter i sukkerskålen med en teskje, tatt på fersken med sukker rundt munnen.",
-      "utfordring_hint": "Rampenissen har gjemt noe i huset, og det må letes godt. Julius forteller i videoen hva som skal gjøres med det som blir funnet."
     },
     "3": {
       "intro_hint": "Dagens gjest har sovet dårlig og har pusset tenner. Grundig.",

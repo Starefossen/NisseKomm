@@ -5,7 +5,7 @@ import { RetroWindow } from "../ui/RetroWindow";
 import { JuliusVideo } from "../modules/JuliusVideo";
 import { SoundManager } from "@/lib/sounds";
 import { GameEngine } from "@/lib/game-engine";
-import { getCurrentDay, getCurrentDate } from "@/lib/date-utils";
+import { FØRSTE_DAG, getCurrentDay, getCurrentDate } from "@/lib/date-utils";
 import { LiveCam } from "./snofall-tv/LiveCam";
 import { MiniGames, gamesFor } from "./snofall-tv/MiniGames";
 import {
@@ -25,7 +25,6 @@ import { runeLineFor } from "./snofall-tv/runer";
 import { RuneText } from "../ui/Frostrune";
 import { mediaUrl } from "@/lib/media";
 import { TIDBITS, visible } from "@/lib/tidbits";
-import { DarkChannel } from "./snofall-tv/DarkChannel";
 import { PressureGauge } from "./snofall-tv/PressureGauge";
 
 interface SnøfallTVProps {
@@ -71,7 +70,7 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
   const mode = GameEngine.getFrostMode().level;
   const hour = getCurrentDate().getHours();
 
-  const tuneTick = useTicker(day === 1 && !solved, TUNE_DONE);
+  const tuneTick = useTicker(day === FØRSTE_DAG && !solved, TUNE_DONE);
   const tuning = tuneTick < TUNE_DONE;
   const tunedChannels = tuning
     ? Math.max(0, Math.floor((tuneTick - SWEEP_TICKS) / TICKS_PER_CHANNEL))
@@ -79,7 +78,7 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
   const thawTick = useTicker(day === 21 && solved, THAW_TICKS * 4);
   const thawed = Math.floor(thawTick / THAW_TICKS);
 
-  const [channel, setChannel] = useState<ChannelId>(day === 1 ? 1 : 3);
+  const [channel, setChannel] = useState<ChannelId>(day === FØRSTE_DAG ? 1 : 3);
   const [freq, setFreq] = useState(FREQ_HOME);
   const [playing, setPlaying] = useState(false);
 
@@ -132,44 +131,32 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
           <JuliusVideo day={day} videoOnly />
         ) : (
           <div className="relative w-full aspect-video border-4 border-(--neon-green) bg-black overflow-hidden">
-            {shownChannel === 2 && day === 2 && !solved ? (
-              <DarkChannel />
-            ) : (
-              <>
-                <LiveCam
-                  key={`${shownChannel}`}
-                  src={
-                    // Day 1: a channel shows snow until its carrier comes in.
-                    shownChannel > tunedChannels && !sweeping
-                      ? null
-                      : odd
-                        ? odd.bilde
-                          ? mediaUrl(odd.bilde)
-                          : null
-                        : channelSource(
-                            shownChannel,
-                            day,
-                            hour,
-                            shownFreq,
-                            solved,
-                          )
-                  }
-                  fallback={channelFallback(shownChannel, shownFreq, day)}
-                  label={label}
-                  {...fx}
-                  eventAt={
-                    // Overlays are placed on the calm loop's framing only.
-                    shownChannel === 1 &&
-                    channelSource(1, day, hour, FREQ_HOME, solved)?.endsWith(
-                      "landsby-rolig.mp4",
-                    )
-                      ? () => activeLandsbyEvent(getCurrentDate(), day, solved)
-                      : undefined
-                  }
-                />
-                {shownChannel === 2 && day === 20 && <PressureGauge />}
-              </>
-            )}
+            <LiveCam
+              key={`${shownChannel}`}
+              src={
+                // First day: a channel shows snow until its carrier comes in.
+                shownChannel > tunedChannels && !sweeping
+                  ? null
+                  : odd
+                    ? odd.bilde
+                      ? mediaUrl(odd.bilde)
+                      : null
+                    : channelSource(shownChannel, day, hour, shownFreq, solved)
+              }
+              fallback={channelFallback(shownChannel, shownFreq, day)}
+              label={label}
+              {...fx}
+              eventAt={
+                // Overlays are placed on the calm loop's framing only.
+                shownChannel === 1 &&
+                channelSource(1, day, hour, FREQ_HOME, solved)?.endsWith(
+                  "landsby-rolig.mp4",
+                )
+                  ? () => activeLandsbyEvent(getCurrentDate(), day, solved)
+                  : undefined
+              }
+            />
+            {shownChannel === 2 && day === 20 && <PressureGauge />}
             {day >= 7 && day < 24 && (
               <div className="absolute top-2 left-1/2 -translate-x-1/2 px-2 bg-black/70 border border-(--cold-blue) text-(--cold-blue) text-base pointer-events-none">
                 FROST {frost} %

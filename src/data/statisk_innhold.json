@@ -7,7 +7,7 @@
   },
   "daily_alerts": [
     {
-      "day": 1,
+      "day": 2,
       "tekst": "JULIUS: Direktelinjen er åpen. Ny video på kanal 3.",
       "type": "info"
     },
@@ -188,7 +188,7 @@
         {
           "navn": "om-snofall.txt",
           "type": "fil",
-          "innhold": "SNØFALL – KART OG VELKOMST\n\nSnøfall ligger nord for alt, under Nordtoppen. Her bor Julius, Hjerterud, IQ, Winter, Pil, Orakelet, Trixter og Rudolf.\n\nLANDSBYEN: verkstedet, bakeriet, pakkesentralen og slusen ved tjernet.\nANTENNEN VED TJERNET: Direktelinjen, 90,0 MHz.\nNORDTOPPEN: fjellet over landsbyen. Under det ligger gamle ganger ingen bruker lenger.\n\nIQ bygde linjen i november og åpnet den 1. desember. Hvis den skurrer, er det ikke dere. Det jobber vi med.\n\n– Winter, for Snøfall kommandosenter"
+          "innhold": "SNØFALL – KART OG VELKOMST\n\nSnøfall ligger nord for alt, under Nordtoppen. Her bor Julius, Hjerterud, IQ, Winter, Pil, Orakelet, Trixter og Rudolf.\n\nLANDSBYEN: verkstedet, bakeriet, pakkesentralen og slusen ved tjernet.\nANTENNEN VED TJERNET: Direktelinjen, 90,0 MHz.\nNORDTOPPEN: fjellet over landsbyen. Under det ligger gamle ganger ingen bruker lenger.\n\nIQ bygde linjen i november og åpnet den 2. desember. Hvis den skurrer, er det ikke dere. Det jobber vi med.\n\n– Winter, for Snøfall kommandosenter"
         },
         {
           "navn": "system.log",
@@ -226,7 +226,7 @@
             {
               "navn": "feilrapport-uke-1.txt",
               "type": "fil",
-              "innhold": "IQ – FEILRAPPORT UKE 1\n\nTirsdag: direktelinje åpnet. Bærebølge ustabil. Ikke min feil.\nOnsdag: tre sikringer. Kaffetrakter på forsterkeren. Delvis min feil.\nTorsdag: blått glimt på 85,0. Orakelets avdeling.\nFredag: Rudolf i snøfonn. Tåke med feil temperatur.\nSøndag: 40 lys hengt rundt antennen. Batteri til 20. desember.\nMandag: signaturen har navn. Lodder nå noe som skal holde den ute av kanal 1–4. Ferdig i morgen.\n\nKonklusjon: alt virker, bortsett fra det som ikke virker.",
+              "innhold": "IQ – FEILRAPPORT UKE 1\n\nOnsdag: direktelinje åpnet. Bærebølge ustabil. Ikke min feil.\nOnsdag kveld: tre sikringer. Kaffetrakter på forsterkeren. Delvis min feil.\nTorsdag: blått glimt på 85,0. Orakelets avdeling.\nFredag: Rudolf i snøfonn. Tåke med feil temperatur.\nSøndag: 40 lys hengt rundt antennen. Batteri til 20. desember.\nMandag: signaturen har navn. Lodder nå noe som skal holde den ute av kanal 1–4. Ferdig i morgen.\n\nKonklusjon: alt virker, bortsett fra det som ikke virker.",
               "unlockConditions": {
                 "afterDay": 8
               }
@@ -515,15 +515,15 @@
   "kalender": [],
   "nissestats_feed": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "IQ: Direktelinjen er oppe. 90,0 MHz. Bærebølgen hakker litt. Det er været."
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "ORAKELET: Noe sender på 85,0 MHz. Lytter."
     },
     {
-      "fra_dag": 2,
+      "fra_dag": 3,
       "tekst": "IQ: Tre sikringer byttet. Alle sammen, ikke én."
     },
     {

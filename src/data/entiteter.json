@@ -24,21 +24,21 @@
     "id": "hjerterud",
     "navn": ["Hjerterud"],
     "pronomen": "hun",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": ["Nissemor", "Mor Nisse"]
   },
   {
     "id": "iq",
     "navn": ["IQ"],
     "pronomen": "han",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": ["I.Q.", "Iq"]
   },
   {
     "id": "julius",
     "navn": ["Julius"],
     "pronomen": "han",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": [
       "Julenissen Julius",
       "julenisse-Julius",
@@ -54,7 +54,7 @@
     "id": "pil",
     "navn": ["Pil", "PIL"],
     "pronomen": "han",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": ["Pila", "jenta Pil", "Pil, hun"]
   },
   {
@@ -68,7 +68,7 @@
     "id": "rampenissen",
     "navn": ["Rampenissen"],
     "pronomen": "han",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": ["Rampe-nissen", "RampeNissen"]
   },
   {
@@ -96,14 +96,14 @@
     "id": "trixter",
     "navn": ["Trixter"],
     "pronomen": "han",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": []
   },
   {
     "id": "winter",
     "navn": ["Winter", "Ole Winter"],
     "pronomen": "han",
-    "fra_dag": 1,
+    "fra_dag": 2,
     "ikke": ["Ole Vinter", "fru Winter", "frøken Winter"]
   }
 ]

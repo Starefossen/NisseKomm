@@ -42,6 +42,7 @@ ROOT = Path(os.environ.get("NISSEKOMM_ROOT") or Path(__file__).resolve().parents
 BIN = ROOT / "assets" / "bin"
 SESONG = 2026  # = SESONG in src/lib/vurdering-lager.ts
 HASH_VERSJON = 3  # = HASH_VERSJON in src/lib/vurdering-versjon.ts
+DAGER = range(2, 25)  # the season's days: it starts 2 Dec, there is no day 1
 JULIUS_MS = f"docs/manus/julius-{SESONG}.md"
 RAMPE_MS = f"docs/manus/rampenissen-radio-{SESONG}.md"
 
@@ -233,7 +234,7 @@ def radio_id(day: int) -> str:
 def radio_manus(root: Path = ROOT) -> dict:
     """{dag: {hash, tekst, ord, sek}}: the text rampenissen-tts.sh speaks; its innholds_hash is the review version."""
     out = {}
-    for d in range(1, 25):
+    for d in DAGER:
         t = rampenissen_text(d, root)
         if t:
             n = len(t.split())

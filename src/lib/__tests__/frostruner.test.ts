@@ -8,7 +8,7 @@ import { RUNE_ALPHABET } from "@/components/ui/Frostrune";
 const code = (day: number) => getOppdrag(day)!.kode;
 
 async function solveThrough(last: number) {
-  for (let d = 1; d <= last; d++) {
+  for (let d = 2; d <= last; d++) {
     await GameEngine.submitCode(code(d), d);
   }
 }
@@ -20,9 +20,9 @@ describe("Frostrunene (gaater-2026, meta 1)", () => {
     process.env.NEXT_PUBLIC_MOCK_MONTH = "12";
   });
 
-  it("learns E and T on day 1, U on day 7, B on day 18", async () => {
+  it("learns E and T on the first day (2), U on day 7, B on day 18", async () => {
     expect(GameEngine.getLearnedRunes().size).toBe(0);
-    await solveThrough(1);
+    await solveThrough(2);
     const day1 = GameEngine.getLearnedRunes();
     expect(day1.has("E") && day1.has("T")).toBe(true);
     expect(day1.has("U")).toBe(false);

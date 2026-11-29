@@ -13,19 +13,19 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "barna sender dem: et brev til Julius, skrevet i den virkelige verden (Landås), blir en brevfugl"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "retningen er Landås → Snøfall; ruten går gjennom nordlyset"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "de lander i postkassen på torget i Snøfall; Winter tømmer den og arkiverer brevene i arkivet over hva alle barn ønsker seg til jul, Julius leser dem"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "når brevet er levert, flyr fuglen hjem til avsenderen; Winter kan skrive et svar på vingen først"
     },
     {
@@ -33,7 +33,7 @@
       "tekst": "dag 5: Rampenissen sendte årets første brevfugl fra Bergen; den kom hjem med Winters hemmelige skrift på vingen"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "kremhvitt brettet papir, ikke fjær; den blå fuglen er eneste unntak i farge"
     },
     {
@@ -45,7 +45,7 @@
       "tekst": "den blå fuglen er unntaket: ingen har sendt den, den kom fra Krystallgrotten med Vintervokterens brev fryst fast til vingen, og den flyr hjem til grotten dag 24"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "Winter setter en merkelapp av kremhvitt papir med jernmalje i foten på alle fugler som lander (ankomst og avsender); den blå fuglens lapp har tomt avsenderfelt, bare frostrunen K i rim"
     }
   ],

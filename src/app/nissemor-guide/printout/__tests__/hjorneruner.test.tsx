@@ -24,7 +24,7 @@ const runer = (n: number) =>
  * cut-off corner per copy. `skjult` = the letters on ❄ cards.
  */
 const KORT: Record<string, { dag: number; skjult: string; kopier?: number }> = {
-  "dag01-tradkort": { dag: 1, skjult: "SGAL" },
+  "dag02-tradkort": { dag: 2, skjult: "SGAL" },
   "dag03-frostlapp": { dag: 3, skjult: "PIME" },
   "dag04-skokort": { dag: 4, skjult: "KOPSS" },
   "dag06-silhuetter": { dag: 6, skjult: "LKT" },

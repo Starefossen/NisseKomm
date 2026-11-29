@@ -5,7 +5,7 @@
   "id": "rampenissen",
   "navn": ["Rampenissen"],
   "pronomen": "han",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": {
     "ekte": "ref-ekte.jpg"
   },
@@ -18,19 +18,19 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "feltagent hos familien på Landås; kom ned linjen med Hjerteruds proviant"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "bor i familiens hus hele desember: IQ sendte ham ned direktelinjen fra loftet i Snøfall natt til 1. desember; han sitter i hylla i stua (Ugleposten, puff) og er i Snøfall bare over radio og linjen, aldri i egen person før han reiser"
     },
     {
-      "fra_dag": 1,
-      "tekst": "ringer inn på Morgenrådet med radioklipp; dag 1–23 fra gulvet på Landås, dag 24 fra loftet i Snøfall etter hjemkomsten"
+      "fra_dag": 2,
+      "tekst": "ringer inn på Morgenrådet med radioklipp; dag 2–23 fra gulvet på Landås, dag 24 fra loftet i Snøfall etter hjemkomsten"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "oppdraget er også det klassiske: han ser hva barna gjør og rapporterer til Julius (rapporten Julius leser i videoene, Snill-listen dag 22–24); på listen kommer man for å ha prøvd igjen, ikke for å ha gjort alt riktig"
     },
     {

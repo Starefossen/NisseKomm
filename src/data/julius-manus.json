@@ -1,5 +1,5 @@
 {
- "1": [
+ "2": [
   {
    "s": 1,
    "hash": "cbddc95002bc",
@@ -101,70 +101,6 @@
    ],
    "ord": 22,
    "laast": false,
-   "varsler": []
-  }
- ],
- "2": [
-  {
-   "s": 1,
-   "hash": "0144d44a9e80",
-   "key": [
-    "Goooood morgen, Snøfall! Og ekstra god morgen til dere tre med sovesveis. Det har jeg også. Andre desember, favorittdagen min.",
-    14,
-    "Stryker seg over sitt eget skallete hode med venstre hånd og ler lavt. Kuldes påvirkning: Svak knitring."
-   ],
-   "ord": 20,
-   "laast": false,
-   "varsler": []
-  },
-  {
-   "s": 2,
-   "hash": "377bf8a15012",
-   "key": [
-    "Jeg har laget en morgensang: God morgen, kopp. God morgen, bok. God morgen, ledninger… nei. Nå røk rimet. Vi tar den senere.",
-    15,
-    "Dirigerer med venstre pekefinger i takt, stopper midt i, slår ut med hånden og ler av seg selv. Kuldes påvirkning: Svak knitring."
-   ],
-   "ord": 22,
-   "laast": false,
-   "varsler": []
-  },
-  {
-   "s": 3,
-   "hash": "cae553bc3a04",
-   "key": [
-    "I natt koblet IQ kaffetrakteren på forsterkeren. Tre sikringer røk, og Kanal to ble mørk. IQ skylder på været. Det var trakteren.",
-    15,
-    "Rister på hodet med et skjevt smil, slår ut med venstre hånd. Kuldes påvirkning: Svak knitring."
-   ],
-   "ord": 22,
-   "laast": false,
-   "varsler": [
-    "kort halesetning kan falle bort: «Det var trakteren.»"
-   ]
-  },
-  {
-   "s": 4,
-   "hash": "2c9ecc455737",
-   "key": [
-    "Vi kaster ingenting her. Går noe i stykker, åpner vi det og ser hvorfor. Reparerte ting har historie. IQ har én regel.",
-    15,
-    "Legger venstre hånd på sentralbordet ved siden av seg og lar den ligge. Kuldes påvirkning: Svak knitring."
-   ],
-   "ord": 22,
-   "laast": false,
-   "varsler": []
-  },
-  {
-   "s": 5,
-   "hash": "07f9416aa6d8",
-   "key": [
-    "IQs regel er enkel: finn alle sikringene, og legg tallene sammen. Summen er koden til sikringsskapet. Ha en riktig fin dag!",
-    15,
-    "Holder opp én finger på venstre hånd, så samler han fingrene til en knyttneve, og vinker kort. Kuldes påvirkning: Svak knitring."
-   ],
-   "ord": 21,
-   "laast": true,
    "varsler": []
   }
  ],

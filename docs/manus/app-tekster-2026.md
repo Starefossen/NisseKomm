@@ -1,6 +1,6 @@
 # NisseKomm 2026 – App-tekster (steg 2)
 
-**Status: LÅST 10. november 2026 (steg 2).** Endringer krever eksplisitt ja fra Hans. Hilsen «God [tall] søndag i advent» (ikke «God [tall]. advent») endret 13.11 etter ja fra Hans. Dag 24: tre lilla ametystklynger og fargen som kommer tilbake (13.11, etter ja fra Hans). Brevfuglenes kanon: tittel og varsel dag 5, PS og varsel dag 14, `brevfugl-historie.txt` og A8 endret 13.11 etter ja fra Hans. Kjør `python3 scripts/manus-check.py` etter endringer. Endret etter ja fra Hans 10. november. Kontinuitet rettet 11. november etter ja fra Hans. Dag 6, 10, 13 og 20 endret 13.11 etter ja fra Hans. Dag 5, 9, 15, 16, 17, 21 og 22 (vanskelighet) endret 13.11 etter ja fra Hans. Rampestrekene samlet til én kilde 13.11 etter ja fra Hans: teksten skrives fra `historie-2026.md` §8 og §8.1 av `scripts/oppdrag-innhold.py`. Dag 24: «tre krystallbiter» (ikke «krystallet») i NisseMail, brevfuglbrevet og radioklippet endret 13.11 etter ja fra Hans. Feilene fra gjennomgangen av dagtekstene (dag 1, 3, 5, 9, 13, 14, 15, 17, 19, 21, 22 og 24) endret 13.11 etter ja fra Hans. Mail dag 17, 23 og 24 (siste gjennomgang) endret 13.11 etter ja fra Hans.
+**Status: LÅST 10. november 2026 (steg 2).** Endringer krever eksplisitt ja fra Hans. Hilsen «God [tall] søndag i advent» (ikke «God [tall]. advent») endret 13.11 etter ja fra Hans. Dag 24: tre lilla ametystklynger og fargen som kommer tilbake (13.11, etter ja fra Hans). Brevfuglenes kanon: tittel og varsel dag 5, PS og varsel dag 14, `brevfugl-historie.txt` og A8 endret 13.11 etter ja fra Hans. Kjør `python3 scripts/manus-check.py` etter endringer. Endret etter ja fra Hans 10. november. Kontinuitet rettet 11. november etter ja fra Hans. Dag 6, 10, 13 og 20 endret 13.11 etter ja fra Hans. Dag 5, 9, 15, 16, 17, 21 og 22 (vanskelighet) endret 13.11 etter ja fra Hans. Rampestrekene samlet til én kilde 13.11 etter ja fra Hans: teksten skrives fra `historie-2026.md` §8 og §8.1 av `scripts/oppdrag-innhold.py`. Dag 24: «tre krystallbiter» (ikke «krystallet») i NisseMail, brevfuglbrevet og radioklippet endret 13.11 etter ja fra Hans. Feilene fra gjennomgangen av dagtekstene (dag 1, 3, 5, 9, 13, 14, 15, 17, 19, 21, 22 og 24) endret 13.11 etter ja fra Hans. Mail dag 17, 23 og 24 (siste gjennomgang) endret 13.11 etter ja fra Hans. **Renummerert 29. november 2026 (Hans):** sesongen starter 2. desember. Direktelinjen er dag 2, dag 1 finnes ikke (1. desember er førsesong), og den gamle dag 2 (Sikringsboksen til IQ) er tatt ut; fra dag 2 er dato lik dag.
 
 **Revisjon 10. november (vanskelighet, godkjent):** e-poster, PS, krypto-hint, NisseNet-filer og Nissemor-tekster fulgt opp etter revisjonen i `gaater-2026.md` (to meta-gåter, blindspor, Hanna uten kodebærende steg). Nye felt: `transcript_runer` i `kulde_spokelsesbilde` (dag 10, 13, 16, 21) og `julius_ps_krypto_mangler` (dag 20).
 
@@ -8,7 +8,7 @@ Utkast 10. november 2026. Kilder, alle låst: `docs/historie-2026.md`, `docs/sto
 
 ## Regler brukt
 
-- Kodeordet står aldri i noen tekst samme dag, og ingen tekst viser mer enn 40 % av bokstavene. Dag 1–7 heter inntrengeren bare «noe på linjen» eller «signaturen»; fra dag 8 brukes «Kulde».
+- Kodeordet står aldri i noen tekst samme dag, og ingen tekst viser mer enn 40 % av bokstavene. Dag 2–7 heter inntrengeren bare «noe på linjen» eller «signaturen»; fra dag 8 brukes «Kulde».
 - NisseMail: Rampenissen er avsender alle 24 dager, maks 90 ord. Hva som skjedde, og hva hvert barn har gjort eller gjør videre i appen. E-posten leses etter huset: den viser tilbake til det barna fant, og gir ingen instruks for det. Det som må gjøres på stedet, står på Rampenissens lapp (`fysisk_hint`). Aldri bokstaver, aldri hvor noe ligger utover det gåtedesignet selv sier, og aldri en gjentakelse av Julius' siste setning.
 - PS fra Julius: 2–4 setninger, låses opp når koden er inne. Dag 16–19 har en variant som vises når bonusen `LYKT2026` er godkjent (`julius_ps_bonus`).
 - Etter dag 15 bruker ingen tekst «fiende», «slå», «knuse» eller «angrep».
@@ -43,7 +43,7 @@ Linjen heter **«Direktelinjen»** i all tekst, med «90,0 MHz» der det trengs 
 
 | Sted                                                           | I dag                                                                                     | Blir                                                                                                                  |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `src/data/uke1_oppdrag.json` dag 1 `tittel`                    | «Direktelinje Landås»                                                                     | «Direktelinjen» (se dag 1)                                                                                            |
+| `src/data/uke1_oppdrag.json` dag 2 `tittel`                    | «Direktelinje Landås»                                                                     | «Direktelinjen» (se dag 2)                                                                                            |
 | `src/data/statisk_innhold.json` `varsler[0]`                   | «LANDÅS-LINK: AKTIV (90.0 MHz)»                                                           | fjernes (hele `varsler` erstattes av Frostgraden, A7)                                                                 |
 | `src/components/windows/SnøfallTV.tsx:53` `VLOG_ENTRIES` dag 1 | «Direktelinje til Landås!»                                                                | slettes (T8)                                                                                                          |
 | `SnøfallTV.tsx:100, 108–109, 327–343` teletext/`codeHint`      | «BERGEN / LANDÅS», «Innflyging Landås», «= LANDÅS»                                        | slettes (T8; fasit)                                                                                                   |
@@ -54,7 +54,7 @@ Linjen heter **«Direktelinjen»** i all tekst, med «90,0 MHz» der det trengs 
 | `src/components/windows/Brevfugler.tsx:221, 253, 534`          | «LUFTKORRIDOR: LANDÅS … », «MELLOM LANDÅS OG SNØFALL», «RUTE: SNØFALL → ULRIKEN → LANDÅS» | «LUFTKORRIDOR: BERGEN (60,37°N) ⇄ SNØFALL», «BREVFUGLER MELLOM BERGEN OG SNØFALL», «RUTE: SNØFALL → ULRIKEN → BERGEN» |
 | `Brevfugler.tsx:161` kodekommentar                             | –                                                                                         | uendret (ikke synlig)                                                                                                 |
 
-Tekster i dette dokumentet som sier «Landås» om stedet (varsler dag 1, 19, 24; «Landås-siden» i PS; Varden-kort) er beholdt: de gjelder andre dager enn 22. **Julius-manus** (`docs/manus/julius-2026.md`): overskriften for dag 1 (linje 16) bruker «Direktelinje Landås» og må følge den nye tittelen; replikkene sier «direktelinjen fra verkstedet til stua deres» og trenger ingen endring. Dag 22-replikkene nevner ikke Landås.
+Tekster i dette dokumentet som sier «Landås» om stedet (varsler dag 2, 19, 24; «Landås-siden» i PS; Varden-kort) er beholdt: de gjelder andre dager enn 22. **Julius-manus** (`docs/manus/julius-2026.md`): overskriften for dag 2 bruker «Direktelinje Landås» og må følge den nye tittelen; replikkene sier «direktelinjen fra verkstedet til stua deres» og trenger ingen endring. Dag 22-replikkene nevner ikke Landås.
 
 ### A1. Passordskjerm (`PasswordPrompt.tsx`)
 
@@ -87,12 +87,12 @@ Ikoner velges i steg 3 fra `public/badges/`. De seks gamle merkene slettes (list
 - `navn`: Spøkelseskoden
 - `beskrivelse`: Noe sender på 85,0 MHz og legger rim på direktelinjen mellom Snøfall og Landås. Det kaller seg Kulde. Tre søsken holder varmen i både hus og server gjennom desember, og finner ut hva som egentlig fryser linjen.
 - `tema`: Samhold i mørket · Å bli sett · Varme er noe man deler
-- `første_opplåsingsdag`: 1 · `belønning`: merket `snofalls-venn`
+- `første_opplåsingsdag`: 2 · `belønning`: merket `snofalls-venn`
 - `milepaeler` (vises som én fremdriftslinje):
 
 | #   | Dag | `navn`          | `tekst` (én linje i EventyrOversikt)                       |
 | --- | --- | --------------- | ---------------------------------------------------------- |
-| M1  | 1   | Linjen          | Direktelinjen åpnet. Bærebølgen hakker.                    |
+| M1  | 2   | Linjen          | Direktelinjen åpnet. Bærebølgen hakker.                    |
 | M2  | 7   | Navnet          | Orakelet fanget signaturen. Den har et navn.               |
 | M3  | 12  | Sukket i isen   | Isen sprakk. Det som svarte, hørtes alene ut.              |
 | M4  | 15  | Vintervokteren  | Notatboken fortalte hvem Kulde var, og hvem som bygde det. |
@@ -146,7 +146,7 @@ Alltid rolig, kort, ensom. Aldri trusler, aldri utropstegn. Spøkelsesbildet (`k
 
 Reservetekst (dager uten egen linje, erstatter dagens «Is-krystallene mine vokser»): `transcript`: «…» · `telemetry`: `85,0 MHz // KRYSTALLGROTTEN // INGEN STEMME` (til og med dag 13: `UNDER NORDTOPPEN`; grotta navngis først fra dag 15).
 
-`transcript_runer` er Kuldes egen stemme i Snøfalls gamle skrift (meta 1), vist med tegnsettet under den norske linjen. Den er historie, aldri kode, og alle bokstavene er lært av kortene før dagen den vises (SE MEG: dag 1, 3, 4; ALENE: dag 1, 3; SE OPP: dag 1, 3, 4; LYSET DERES: dag 1, 3, 6, 7).
+`transcript_runer` er Kuldes egen stemme i Snøfalls gamle skrift (meta 1), vist med tegnsettet under den norske linjen. Den er historie, aldri kode, og alle bokstavene er lært av kortene før dagen den vises (SE MEG: dag 2, 3, 4; ALENE: dag 2, 3; SE OPP: dag 2, 3, 4; LYSET DERES: dag 2, 3, 6, 7).
 
 **Frostskjerm (`/api/frost` → `message`, ≤ 120 tegn, låst i historien):**
 
@@ -162,7 +162,7 @@ Reservetekst (dager uten egen linje, erstatter dagens «Is-krystallene mine voks
 
 ### A7. Sidepanel (Frostgraden)
 
-- Dag 1–6 (ingen prosent): `ORAKELET LYTTER …`
+- Dag 2–6 (ingen prosent): `ORAKELET LYTTER …`
 - Dag 7–23: `FROSTGRAD` + prosent fra tabellen under hver dag. Undertekst når dagen er løst: `Koden senket frosten.`
 - Dag 21 etter kode: `PORTEN STÅR ÅPEN` med tegnet port.
 - Dag 24 etter kode: `TØVÆR · 0 %`
@@ -200,13 +200,13 @@ Fjernes: «JULAFTEN BERGET!», «ACHIEVEMENT UNLOCKED», «GYATT Storage Unlocke
 
 Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `daily_alerts` · symbol · NisseNet · Kulde · Nissemor-guiden (`fysisk_hint`, `materialer_nødvendig`, `oppsett_tid`) · frost.
 
-### Dag 1 (ti) – Direktelinjen · SIGNAL · M1
+### Dag 2 (on) – Direktelinjen · SIGNAL · M1
 
 - `tittel`: Direktelinjen (gammel: «Direktelinje Landås»; avgjort, se A0)
 - `nissemail_tekst` (86 ord): Hei Kristian, Håkon og Hanna! 🎄 Jeg er tilbake! I natt sendte IQ meg ned linjen sammen med Hjerteruds niste. Eskene landet først. Dere har sett hvordan det gikk. Linjen går fra Snøfall til stua deres, med Snøfall TV og video fra Julius. Men den hakker. Noe knitrer på den, og det er ikke meg. Håkon, du fulgte den røde tråden min: bare det som hang på linjen, teller. Det som falt av i skredet, teller ikke. Kristian: se Julius, og heng opp tavla fra IQ. – Rampenissen
 - `julius_ps`: Rampenissen kom ned linjen sammen med tre esker C-vitamin, og landet under dem. Med en banan som pute. Jeg har sett ham lande i verre ting. Linjen bærer nå; takk for at dere kom. IQ skal koble kaffetrakteren på forsterkeren i natt. Hva kan vel gå galt.
 - `daily_alerts`: 🎅 JULIUS: Direktelinjen er åpen. Ny video på kanal 3.
-- NisseNet: `SYSTEM/om-snofall.txt` **skrives om** (åpen fra dag 1):
+- NisseNet: `SYSTEM/om-snofall.txt` **skrives om** (åpen fra dag 2):
 
   > SNØFALL – KART OG VELKOMST
   >
@@ -216,7 +216,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
   > ANTENNEN VED TJERNET: direktelinjen til Landås, 90,0 MHz.
   > NORDTOPPEN: fjellet over landsbyen. Under det ligger gamle ganger ingen bruker lenger.
   >
-  > IQ bygde linjen i november og åpnet den 1. desember. Hvis den skurrer, er det ikke dere. Det jobber vi med.
+  > IQ bygde linjen i november og åpnet den 2. desember. Hvis den skurrer, er det ikke dere. Det jobber vi med.
   >
   > – Winter, for Snøfall kommandosenter
 
@@ -242,21 +242,9 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 
   **Slettes:** `OPPGAVER/hint_arkiv.txt`, `JULIUS-ARKIV/hemmelig_kode.txt`.
 
-- `fysisk_hint`: Rød garntråd fra TV-en («LINJE 90,0») ned skråningen og langs klementinelva til Rampenissens håndledd (scene: «Dag 1: byggeplan» i `gaater-2026.md`). Seks A7-kort med klesklyper, talt fra TV-en: ❄, **I**, ❄, **N**, ❄, ❄, tegn i hjørnet, prikker 1–6 bak. To løse kort **E** og **T** uten klype blant klementinene (blindspor). Runetavla (`runetavle.pdf`) i ferdskriveren sammen med IQs konvolutt. Løsning: Håkon tar kortene av tråden i rekkefølge, de løse legges bort, Kristian ser `_ I _ N _ _` og hører Julius (ordet radioen leter etter når den skurrer). Kode SIGNAL. Etterpå: skriv ordet på kortene og før tegnene for S, I, G, N, A, L, E, T inn på tavla. Hanna, hvis hun vil: tar kortene av mens Håkon holder tråden.
-- `materialer_nødvendig`: rødt garn · 6 små klesklyper · maskeringsteip · `dag01-tradkort.pdf` (6 + 2 kort) · `runetavle.pdf` · scenen: 3 esker klementiner, 3–4 tomme esker, lyst laken, klesvaskkurv, håndkle, avispapir, ferdskriver (svart skoeske), `dag01-frakt.pdf`, `dag01-ferdskriver.pdf`, `dag01-linjekort.pdf`, `dag01-flylogg.pdf`, `operasjonsbrett.pdf`, fruktskål, banan, 2 servietter, dorullhylse, hårstrikk
-- `oppsett_tid`: 3 min gåten + 25 min scenen 30. nov (forarbeid 28.–29. nov, se «Dag 1: byggeplan»)
-- frost: ikke synlig
-
-### Dag 2 (on) – Sikringsboksen til IQ · 48 · jakt
-
-- `tittel`: Sikringsboksen til IQ
-- `nissemail_tekst` (73 ord): Det smalt i Snøfall i natt! 💥 IQ koblet kaffetrakteren på forsterkeren, og tre sikringer røk. Kanal 2 er mørk. IQ sier det ikke var kaffetrakteren. Det var kaffetrakteren. Jeg reddet sikringene og gjemte dem lavt. Fant dere alle tre? Takk for at dere krabbet, Håkon og Hanna. Kristian: IQ skriver tall slik gamle klokker gjør, og han har en regel for sikringer. Julius forteller den. Ikke gjett før dere har hørt den. – Rampenissen
-- `julius_ps`: Tre sikringer. Én kaffetrakter. Én IQ. Rampenissen satt i sukkerskålen da jeg ringte, og påsto at det var «for å roe nervene». Kanal 2 har strøm igjen.
-- Varselet er flyttet til dag 3: dag 2 utgår etter forsinket start (29.11).
-- NisseNet: ingen.
-- `fysisk_hint`: Tre A7-kort teipet under tre spisestoler, hvert med ett regnestykke i romertall: **IX + III**, **XIX − III**, **XIV + VI** (= 12, 16, 20), og et lite iskrystall. Ett lavt nok for Hanna. Løsning: Håkon finner kortene, Kristian regner ut hvert kort (IX = 9, XIX = 19, XIV = 14), Julius sier «legg alle sammen». 48. Etter koden lyser sikringsboksen på kanal 2. Reserve: e-posten sier «slik gamle klokker skriver tall». Lapp fra Rampenissen i sukkerskålen ved Rampenissen (håndskrevet): «Tre sikringer røk. Jeg gjemte dem lavt. Veldig lavt. Krabb! – R»
-- `materialer_nødvendig`: maskeringsteip · `dag02-tallkort.pdf` · sukkerskål og teskje
-- `oppsett_tid`: 3 min
+- `fysisk_hint`: Rød garntråd fra TV-en («LINJE 90,0») ned skråningen og langs klementinelva til Rampenissens håndledd (scene: «Dag 2: byggeplan» i `gaater-2026.md`). Seks A7-kort med klesklyper, talt fra TV-en: ❄, **I**, ❄, **N**, ❄, ❄, tegn i hjørnet, prikker 1–6 bak. To løse kort **E** og **T** uten klype blant klementinene (blindspor). Runetavla (`runetavle.pdf`) i ferdskriveren sammen med IQs konvolutt. Løsning: Håkon tar kortene av tråden i rekkefølge, de løse legges bort, Kristian ser `_ I _ N _ _` og hører Julius (ordet radioen leter etter når den skurrer). Kode SIGNAL. Etterpå: skriv ordet på kortene og før tegnene for S, I, G, N, A, L, E, T inn på tavla. Hanna, hvis hun vil: tar kortene av mens Håkon holder tråden.
+- `materialer_nødvendig`: rødt garn · 6 små klesklyper · maskeringsteip · `dag02-tradkort.pdf` (6 + 2 kort) · `runetavle.pdf` · scenen: 3 esker klementiner, 3–4 tomme esker, lyst laken, klesvaskkurv, håndkle, avispapir, ferdskriver (svart skoeske), `dag02-frakt.pdf`, `dag02-ferdskriver.pdf`, `dag02-linjekort.pdf`, `dag02-flylogg.pdf`, `operasjonsbrett.pdf`, fruktskål, banan, 2 servietter, dorullhylse, hårstrikk
+- `oppsett_tid`: 3 min gåten + 25 min scenen 1. des (forarbeid 28.–29. nov, se «Dag 2: byggeplan»)
 - frost: ikke synlig
 
 ### Dag 3 (to) – Rimfrost på Ruten · PRISME · grønt hjerte · første spor
@@ -301,7 +289,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 
   **Slettes:** `SNOFALL-HISTORIER/dekoder_reinsdyr.txt`.
 
-- `fysisk_hint`: Papirfugl (`dag05-brevfugl.pdf`) med **X O U L N H Q** på vingen, gjemt høyt i stua. Ved fuglen: alfabetstrimmel A–Å og «trehopper» (papirbit tre ruter bred), ingen tall. Løsning: Julius sier «så mange skritt som IQ sprengte sikringer onsdag» (dag 2: tre; transkriptet ligger i arkivet). Håkon setter fingeren på bokstaven, hopperen legges inntil, bokstaven ved venstre kant er svaret. Kode ULRIKEN. Ta vare på strimmelen til dag 22. Hanna, hvis hun vil: legger hopperen inntil. Lapp fra Rampenissen ved marshmallowfortet (håndskrevet): «Årets første brevfugl landet i natt. Den satte seg et sted høyt oppe i stua. – R»
+- `fysisk_hint`: Papirfugl (`dag05-brevfugl.pdf`) med **X O U L N H Q** på vingen, gjemt høyt i stua. Ved fuglen: alfabetstrimmel A–Å og «trehopper» (papirbit tre ruter bred), ingen tall. Løsning: Julius sier «så mange skritt som IQ sprengte sikringer onsdag» (tre: IQs varsel dag 3 og NisseStats-loggen). Håkon setter fingeren på bokstaven, hopperen legges inntil, bokstaven ved venstre kant er svaret. Kode ULRIKEN. Ta vare på strimmelen til dag 22. Hanna, hvis hun vil: legger hopperen inntil. Lapp fra Rampenissen ved marshmallowfortet (håndskrevet): «Årets første brevfugl landet i natt. Den satte seg et sted høyt oppe i stua. – R»
 - `materialer_nødvendig`: `dag05-brevfugl.pdf` · `alfabetstrimmel.pdf` · tusj · marshmallows, puter, plaster
 - `oppsett_tid`: 6 min
 - frost: ikke synlig
@@ -340,7 +328,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
   > – Orakelet
 
 - Kulde: spøkelsesbilde dag 7 (A6). Skjerm-kort 06:00–08:30 (A6).
-- `fysisk_hint`: Frostkortet (`dag07-frostlapp.pdf`: fem ruter, tegn for **L** i rute 3 og **E** i rute 5, resten ❄ med tegn i hjørnet; ingen bokstaver) i liten zip-pose, fryst flatt i plastbeger (aldri glass) med 1 cm vann. **I fryseren senest søndag 6. kl. 20.** Begeret står ved lua. Løsning: Håkon finner og tiner (2–3 min under lunkent vann), Kristian kjenner igjen tegnene fra tavla (L fra dag 1, E fra dag 3): `_ _ L _ E`. Julius: det motsatte av det som slår mot ansiktet fra ovnen. Kode KULDE. Frostgraden vises første gang. Før K, U, D på tavla. Reserve: `runer-fasit.pdf` i denne guiden. Hanna, hvis hun vil: holder begeret under springen. Lapp fra Rampenissen teipet på begeret i fryseren (håndskrevet): «Tin meg! Lunkent vann, og en voksen. – R»
+- `fysisk_hint`: Frostkortet (`dag07-frostlapp.pdf`: fem ruter, tegn for **L** i rute 3 og **E** i rute 5, resten ❄ med tegn i hjørnet; ingen bokstaver) i liten zip-pose, fryst flatt i plastbeger (aldri glass) med 1 cm vann. **I fryseren senest søndag 6. kl. 20.** Begeret står ved lua. Løsning: Håkon finner og tiner (2–3 min under lunkent vann), Kristian kjenner igjen tegnene fra tavla (L fra dag 2, E fra dag 3): `_ _ L _ E`. Julius: det motsatte av det som slår mot ansiktet fra ovnen. Kode KULDE. Frostgraden vises første gang. Før K, U, D på tavla. Reserve: `runer-fasit.pdf` i denne guiden. Hanna, hvis hun vil: holder begeret under springen. Lapp fra Rampenissen teipet på begeret i fryseren (håndskrevet): «Tin meg! Lunkent vann, og en voksen. – R»
 - `materialer_nødvendig`: plastbeger eller silikonform · liten zip-pose · `dag07-frostlapp.pdf` · nisselue og votter
 - `oppsett_tid`: 3 min + frysetid
 - frost: 30 → 22
@@ -355,8 +343,8 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 
   > IQ – FEILRAPPORT UKE 1
   >
-  > Tirsdag: direktelinje åpnet. Bærebølge ustabil. Ikke min feil.
-  > Onsdag: tre sikringer. Kaffetrakter på forsterkeren. Delvis min feil.
+  > Onsdag: direktelinje åpnet. Bærebølge ustabil. Ikke min feil.
+  > Onsdag kveld: tre sikringer. Kaffetrakter på forsterkeren. Delvis min feil.
   > Torsdag: blått glimt på 85,0. Orakelets avdeling.
   > Fredag: Rudolf i snøfonn. Tåke med feil temperatur.
   > Søndag: 40 lys hengt rundt antennen. Batteri til 20. desember.
@@ -762,7 +750,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
   > – Rampenissen
 
 - `fysisk_hint`: Dukken legges bort natt til 24. Pappesken med sløyfe under treet, konvolutten i treet der han satt: perlen (dag 3) med lapp `tegn U · 2`, rødfilteret (dag 10) `tegn E · 4`, båndbiten (dag 17) `tegn G · 7` (`dag24-suvenirlapper.pdf`). I konvolutten: avskjedsbrevet, rutekort med åtte ruter og **alltid** de tre reservelappene («IQs kopi») under brevet. De tre små ametystklyngene (lilla, hver i sin lille eske, én til hvert barn) under treet, med `dag24-krystallkort.pdf`: «TAKK FOR LYSET» i tegn. Løsning: Håkon leser brevet og legger lappene, Kristian slår opp tegnene: `_ U _ E _ _ G _`. Julius: høytiden foran, pluss det trollmenn later som de har. Kode JULEMAGI. Så brevet i Brevfugler, finale, diplom, merket Snøfalls venn. Lett med vilje; mangler tavla et tegn, er bokstavene U, E, G. Hanna, hvis hun vil: åpner kofferten og sier hvilken dag hver ting kommer fra.
-- `materialer_nødvendig`: liten pappeske (den tomme fraktesken fra dag 1) · sløyfe · gullkonvolutt · den siste klementinen, ved krystallet, uten lapp · perle, filter og båndbit fra konvolutten «24» · `dag24-suvenirlapper.pdf` · `dag24-krystallkort.pdf` · diplomene «Snøfalls venn» (3) · tre små ametystklynger i eske
+- `materialer_nødvendig`: liten pappeske (den tomme fraktesken fra dag 2) · sløyfe · gullkonvolutt · den siste klementinen, ved krystallet, uten lapp · perle, filter og båndbit fra konvolutten «24» · `dag24-suvenirlapper.pdf` · `dag24-krystallkort.pdf` · diplomene «Snøfalls venn» (3) · tre små ametystklynger i eske
 - `oppsett_tid`: 4 min
 - frost: 12 → 0
 
@@ -774,8 +762,7 @@ Sjekket per dag: `tittel`, `nissemail_tekst`, `julius_ps` (+ bonusvariant), `dai
 
 | Dag | Kode         | Lekkasje i barnetekst                                                                   | Rettet                                                                                                                                                                                                    |
 | --- | ------------ | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | SIGNAL       | nei                                                                                     | –                                                                                                                                                                                                         |
-| 2   | 48           | nei                                                                                     | –                                                                                                                                                                                                         |
+| 2   | SIGNAL       | nei                                                                                     | –                                                                                                                                                                                                         |
 | 3   | PRISME       | nei                                                                                     | –                                                                                                                                                                                                         |
 | 4   | KOMPASS      | nei                                                                                     | –                                                                                                                                                                                                         |
 | 5   | ULRIKEN      | nei                                                                                     | –                                                                                                                                                                                                         |
@@ -799,9 +786,9 @@ Sjekket per dag: `tittel`, `nissemail_tekst`, `julius_ps` (+ bonusvariant), `dai
 | 23  | STJERNEKLART | **ja**, låst tittel «Stjernevakt» = STJERNE 7 av 12                                     | ny tittel «Nattevakt»; e-posten sier «de tolv som henger i treet», ikke stjerner                                                                                                                          |
 | 24  | JULEMAGI     | nei («God Jul» = 3 av 8)                                                                | –                                                                                                                                                                                                         |
 
-Ordet «Landås» står i `daily_alerts` dag 1, 19 og 24 og i Varden-tekster; det er andre dager enn kode LANDÅS og lekker ikke.
+Ordet «Landås» står i `daily_alerts` dag 2, 19 og 24 og i Varden-tekster; det er andre dager enn kode LANDÅS og lekker ikke.
 
-Etter vanskelighetsrevisjonen: ingen ny tekst nevner et kodeord eller et skjelett over 40 %. Blindsporbokstavene (E dag 1 og 8, R dag 10, A dag 12, gurkemeie dag 13, K dag 16) står bare i `fysisk_hint` (foreldretekst). `transcript_runer`-linjene (SE MEG, ALENE, SE OPP, LYSET DERES) inneholder ingen kodeord og vises i tegnsettet, ikke som bokstaver.
+Etter vanskelighetsrevisjonen: ingen ny tekst nevner et kodeord eller et skjelett over 40 %. Blindsporbokstavene (E dag 2 og 8, R dag 10, A dag 12, gurkemeie dag 13, K dag 16) står bare i `fysisk_hint` (foreldretekst). `transcript_runer`-linjene (SE MEG, ALENE, SE OPP, LYSET DERES) inneholder ingen kodeord og vises i tegnsettet, ikke som bokstaver.
 
 ## D. Tekster som fjernes
 

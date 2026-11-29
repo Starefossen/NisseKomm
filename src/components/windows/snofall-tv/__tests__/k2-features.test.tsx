@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "@jest/globals";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { DarkChannel } from "../DarkChannel";
 import { PressureGauge, pressureForDate } from "../PressureGauge";
 import { MiniGames, gamesFor } from "../MiniGames";
 import { SnøfallTV } from "../../SnøfallTV";
@@ -61,7 +60,7 @@ function mount(node: React.ReactNode) {
   return el;
 }
 
-describe("K2 Features: DarkChannel, Sentrifuge, PressureGauge", () => {
+describe("K2 Features: Sentrifuge, PressureGauge", () => {
   beforeEach(() => {
     localStorage.clear();
     document.body.innerHTML = "";
@@ -71,96 +70,6 @@ describe("K2 Features: DarkChannel, Sentrifuge, PressureGauge", () => {
   afterEach(() => {
     delete process.env.NEXT_PUBLIC_TEST_MODE;
     setTimeOverride(null);
-  });
-
-  describe("Day 2: Dark channel on K2", () => {
-    it("renders dark channel with faint fuse-box drawing and toggle", () => {
-      const el = mount(<DarkChannel />);
-      expect(el.textContent).toContain("K2 IQS VERKSTED");
-      expect(el.textContent).toContain("MØRK KANAL // SIKRING BRUTT");
-      expect(el.querySelector("svg")).not.toBeNull();
-      expect(el.textContent).toContain("HOVEDSIKRING");
-      expect(el.textContent).toContain("AV");
-      expect(el.textContent).not.toContain("Det var IKKE kaffetrakteren");
-    });
-
-    it("flipping the toggle shows IQ's short line without revealing day 2 code (48)", () => {
-      const el = mount(<DarkChannel />);
-      const btn = el.querySelector<HTMLButtonElement>("button[role='switch']")!;
-      expect(btn).not.toBeNull();
-      // 44 px touch target check
-      expect(btn.className).toContain("min-h-11");
-
-      act(() => {
-        btn.click();
-      });
-
-      expect(el.textContent).toContain("UTLØST");
-      expect(el.textContent).toContain(
-        "IQ: «Det var IKKE kaffetrakteren! Sikringen holder ikke før kretsen er hel!»",
-      );
-      // Verify no secret leak
-      expect(el.textContent).not.toContain("48");
-      expect(el.textContent).not.toContain("romertall");
-      expect(el.textContent).not.toContain("stol");
-    });
-
-    it("gates dark channel to Day 2 when unsolved in SnøfallTV", () => {
-      // Day 2 unsolved: shows dark channel
-      const elDay2 = mount(<SnøfallTV currentDay={2} onClose={() => {}} />);
-      // Switch to K2
-      const btnK2 = Array.from(elDay2.querySelectorAll("button")).find((b) =>
-        b.textContent?.includes("K2"),
-      );
-      expect(btnK2).toBeDefined();
-      act(() => {
-        btnK2!.click();
-      });
-      expect(elDay2.textContent).toContain("MØRK KANAL // SIKRING BRUTT");
-      expect(elDay2.textContent).toContain("HOVEDSIKRING");
-
-      // Day 1: K2 does not show dark channel
-      document.body.innerHTML = "";
-      const elDay1 = mount(<SnøfallTV currentDay={1} onClose={() => {}} />);
-      const btnK2Day1 = Array.from(elDay1.querySelectorAll("button")).find(
-        (b) => b.textContent?.includes("K2"),
-      );
-      if (btnK2Day1 && !btnK2Day1.disabled) {
-        act(() => {
-          btnK2Day1.click();
-        });
-      }
-      expect(elDay1.textContent).not.toContain("MØRK KANAL // SIKRING BRUTT");
-
-      // Day 3: K2 does not show dark channel
-      document.body.innerHTML = "";
-      const elDay3 = mount(<SnøfallTV currentDay={3} onClose={() => {}} />);
-      const btnK2Day3 = Array.from(elDay3.querySelectorAll("button")).find(
-        (b) => b.textContent?.includes("K2"),
-      );
-      act(() => {
-        btnK2Day3!.click();
-      });
-      expect(elDay3.textContent).not.toContain("MØRK KANAL // SIKRING BRUTT");
-    });
-
-    it("power is restored on Day 2 when solved", () => {
-      // Mark day 2 completed
-      StorageManager.addSubmittedCode({
-        kode: "TEST2",
-        dato: new Date().toISOString(),
-        day: 2,
-      });
-      const el = mount(<SnøfallTV currentDay={2} onClose={() => {}} />);
-      const btnK2 = Array.from(el.querySelectorAll("button")).find((b) =>
-        b.textContent?.includes("K2"),
-      );
-      act(() => {
-        btnK2!.click();
-      });
-      expect(el.textContent).not.toContain("MØRK KANAL // SIKRING BRUTT");
-      expect(el.textContent).not.toContain("HOVEDSIKRING");
-    });
   });
 
   describe("K4 TEKNISK HUD", () => {

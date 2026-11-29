@@ -54,7 +54,7 @@ export function Kalender({
   );
 
   const isDayLocked = (day: number) => {
-    // A December date before day 1 (date-utils HOPPET_DAG) has no quest: its door never opens
+    // A December date before the first day (date-utils FØRSTE_DAG) has no quest: its door never opens
     if (!day) return true;
     // In test mode, allow all days
     if (process.env.NEXT_PUBLIC_TEST_MODE === "true") {

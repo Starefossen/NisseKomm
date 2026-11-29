@@ -6,14 +6,14 @@
       "beskrivelse": "Noe sender på 85,0 MHz og legger rim på direktelinjen mellom Snøfall og Landås. Det kaller seg Kulde. Tre søsken holder varmen i både hus og server gjennom desember, og finner ut hva som egentlig fryser linjen.",
       "farge": "#7ec8e3",
       "ikon": "eye",
-      "første_opplåsingsdag": 1,
+      "første_opplåsingsdag": 2,
       "belønning": {
         "type": "badge",
         "badge_id": "snofalls-venn"
       },
       "milepaeler": [
         {
-          "dag": 1,
+          "dag": 2,
           "navn": "Linjen",
           "tekst": "Direktelinjen åpnet. Bærebølgen hakker."
         },

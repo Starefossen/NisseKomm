@@ -41,20 +41,18 @@ const missions = [1, 2, 3, 4]
       readFileSync(join(ROOT, `src/data/uke${i}_oppdrag.json`), "utf8"),
     ),
   )
-  // Day 2 is dropped (date-utils HOPPET_DAG): sim.goTo(1) is 2 Dec
-  .filter((m) => m.dag !== 2)
   .sort((a, b) => a.dag - b.dag);
 
 const FROST_DAYS = { 10: ".frost-vhs", 21: ".frost-edge:not(.frost-thaw)" };
 const TV_LOOPS = {
-  1: "landsby-rolig.mp4",
+  2: "landsby-rolig.mp4",
   17: "landsby-nordlys.mp4",
   18: "landsby-storm.mp4",
 };
 
 // Target days: at least 1, 7, 10, 14, 21, 24 as requested
 // 8 = Sledeflukt unlocked (portrait prompt), 22 = name form
-const defaultDays = [1, 7, 8, 10, 14, 22, 24];
+const defaultDays = [2, 7, 8, 10, 14, 22, 24];
 const days = process.env.DAYS
   ? process.env.DAYS === "all"
     ? missions.map((m) => m.dag)
@@ -310,7 +308,7 @@ await waitFor(
 await evaluate("localStorage.clear()");
 
 // solveUntil fetches the codes from /api/kode/fasit, which needs a session
-if (days[0] > 1) {
+if (days[0] > 2) {
   await evaluate(
     `fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: ${JSON.stringify(KID_CODE)} }) })`,
   );
@@ -332,8 +330,8 @@ for (let i = 0; i < days.length; i++) {
   consoleErrors.length = 0;
 
   try {
-    // If we jumped over previous days (e.g., from 1 to 7), fast-forward game state
-    if (day > 1) {
+    // If we jumped over previous days (e.g., from 2 to 7), fast-forward game state
+    if (day > 2) {
       await evaluate(async (prevDay) => {
         await window.nissekomm.sim.solveUntil(prevDay);
       }, day - 1);
@@ -366,12 +364,12 @@ for (let i = 0; i < days.length; i++) {
     check(barn?.length > 0, "/api/familie gir ikke navnene etter innlogging");
     const navn = barn?.[0] ?? "Kristian";
 
-    // 2. DAY 1: Day1Boot
-    if (day === 1) {
+    // 2. First day (2): Day1Boot
+    if (day === 2) {
       await waitFor(
         () => has("[aria-label='Hopp over']"),
         8000,
-        "Day1Boot (innsøking) vises ikke dag 1",
+        "Day1Boot (innsøking) vises ikke dag 2",
       )
         .then(async () => {
           await page.locator("[aria-label='Hopp over']").tap();
@@ -391,14 +389,14 @@ for (let i = 0; i < days.length; i++) {
       "«NY MELDING FRA JULIUS» åpner ikke",
     ).catch((e) => fails.push(e.message));
 
-    // Julius video poster & playback verification (specifically on Day 1 where video exists)
-    if (day === 1) {
+    // Julius video poster & playback verification (specifically on day 2 where video exists)
+    if (day === 2) {
       await waitFor(
         async () =>
           (await has("video")) ||
           (await text()).includes("FORBINDELSEN ER SVAK"),
         8000,
-        "Dagbok viser ikke Julius' video dag 1",
+        "Dagbok viser ikke Julius' video dag 2",
       )
         .then(async () => {
           const vInfo = await evaluate(async () => {
@@ -439,19 +437,19 @@ for (let i = 0; i < days.length; i++) {
 
           if (vInfo.exists) {
             check(
-              vInfo.poster.endsWith("dag-01.jpg"),
-              "Julius video mangler plakat dag-01.jpg",
+              vInfo.poster.endsWith("dag-02.jpg"),
+              "Julius video mangler plakat dag-02.jpg",
             );
             check(
               vInfo.posterLoaded,
-              "Julius video-plakat dag-01.jpg kunne ikke lastes av WebKit",
+              "Julius video-plakat dag-02.jpg kunne ikke lastes av WebKit",
             );
 
             // WebKit autoplay policy check:
             // Since audio is unmuted (muted = false), WebKit blocks autoplay as expected.
             if (vInfo.autoplayAttr && !vInfo.muted && vInfo.paused) {
               webkitObservations.autoplay.push(
-                "JuliusVideo (Dag 1): Safari/WebKit håndhever udempet autoplay-blokkering (v.paused === true trass i autoPlay=true). Dette er forventet iOS/WebKit-oppførsel som krever brukerberøring.",
+                "JuliusVideo (Dag 2): Safari/WebKit håndhever udempet autoplay-blokkering (v.paused === true trass i autoPlay=true). Dette er forventet iOS/WebKit-oppførsel som krever brukerberøring.",
               );
             }
 
@@ -481,7 +479,7 @@ for (let i = 0; i < days.length; i++) {
               playResult.currentTime > 0
             ) {
               webkitObservations.videoFormats.push(
-                `JuliusVideo (Dag 1): H.264/MP4 dekodes og spilles korrekt av WebKit etter brukerberøring (${playResult.videoWidth}x${playResult.videoHeight}, tid: ${playResult.currentTime.toFixed(2)}s).`,
+                `JuliusVideo (Dag 2): H.264/MP4 dekodes og spilles korrekt av WebKit etter brukerberøring (${playResult.videoWidth}x${playResult.videoHeight}, tid: ${playResult.currentTime.toFixed(2)}s).`,
               );
             } else {
               fails.push(
@@ -492,7 +490,7 @@ for (let i = 0; i < days.length; i++) {
         })
         .catch((e) => fails.push(e.message));
 
-      await shot("dag-01-julius.png");
+      await shot("dag-02-julius.png");
     }
 
     await sleep(800);
@@ -575,7 +573,7 @@ for (let i = 0; i < days.length; i++) {
     // Snøfall TV loop test
     if (TV_LOOPS[day]) {
       await openApp("SNØFALL TV");
-      if (day !== 1)
+      if (day !== 2)
         check(await clickButton("K1 "), "fant ikke K1 i Snøfall TV");
       await waitFor(
         async () => (await livecam())?.src?.endsWith(TV_LOOPS[day]),
@@ -677,7 +675,7 @@ for (let i = 0; i < days.length; i++) {
       await openApp("BREVFUGLER");
       check(
         !(await text()).includes("En fugl ingen har sendt"),
-        "den blå fuglen skal ikke vises i Brevfugler før dag 14",
+        "den blå fuglen skal ikke vises i Brevfugler før dag 24",
       );
       check(await clickText(navn.toUpperCase()), `fant ikke skriveren ${navn}`);
       await page
@@ -701,7 +699,7 @@ for (let i = 0; i < days.length; i++) {
       const bt = await text();
       check(
         bt.includes("En fugl ingen har sendt"),
-        "den blå fuglen mangler i Brevfugler dag 14: " +
+        "den blå fuglen mangler i Brevfugler dag 24: " +
           bt.replace(/\s+/g, " ").slice(-300),
       );
       webkitObservations.css.push(
@@ -841,14 +839,14 @@ ${results.map((r) => `| Dag ${String(r.day).padStart(2, "0")} | ${r.ok ? "✅ OK
 - **JuliusVideo (\`src/components/modules/JuliusVideo.tsx:91\`)**:
   - \`<video>\` har attributtet \`autoPlay={autoPlay && isToday && !watched}\`, men har ikke \`muted\`.
   - **WebKit-oppførsel**: I WebKit/iPad Safari nektes udempet lyd/video å starte automatisk uten en forutgående brukergest (tap/klikk). Løftet fra \`v.play()\` avvises med \`NotAllowedError\`.
-  - **Brukeropplevelse for barna**: Når Dagbok åpnes på dag 1 (eller dagens dato), begynner ikke videoen å spille av seg selv. Barna må berøre videoruten eller Play-knappen for å starte avspillingen. Kontrollene er synlige (\`controls\` er satt), så videoen kan startes manuelt.
+  - **Brukeropplevelse for barna**: Når Dagbok åpnes på dag 2 (eller dagens dato), begynner ikke videoen å spille av seg selv. Barna må berøre videoruten eller Play-knappen for å starte avspillingen. Kontrollene er synlige (\`controls\` er satt), så videoen kan startes manuelt.
 - **Snøfall TV LiveCam (\`src/components/windows/snofall-tv/LiveCam.tsx:142\`)**:
   - Bakgrunnsvideoene for TV-kanalene har eksplisitt \`video.muted = true\` og \`video.playsInline = true\`.
   - **WebKit-oppførsel**: Muted video autospiller uten problemer og mates direkte inn i HTML5 Canvas for CRT- og frost-effekter.
 
 ### 2. Videoformater og maskinvaredekoding
 - **H.264 / MP4**: Både Julius-videoene (\`video/julius/dag-*.mp4\`) og landsby-sløyfene (\`feed/landsby-*.mp4\`) dekodes med full oppløsning (f.eks. 1280×720) i WebKit på Apple Silicon uten synkroniserings- eller artefaktfeil.
-- **Plakater (poster)**: \`<video poster="...dag-01.jpg">\` lastes og vises umiddelbart før videoen startes.
+- **Plakater (poster)**: \`<video poster="...dag-02.jpg">\` lastes og vises umiddelbart før videoen startes.
 
 ### 3. Berøring og touch-interaksjoner
 - **Tre-felts innlogging (\`Ord 1 av 3\`, \`Ord 2 av 3\`, \`Ord 3 av 3\`)**:
@@ -872,7 +870,7 @@ ${results.map((r) => `| Dag ${String(r.day).padStart(2, "0")} | ${r.ok ? "✅ OK
 ### 4. CSS og responsiv layout (1180×820 landscape)
 - **Skrivebord**: Layouten på 1180×820 passer fint i bredden og høyden. Vinduer (Dagbok, KodeTerminal, Snøfall TV, Brevfugler) har god plass og overlapper naturlig.
 - **CRT-effekter**: Scanline-overlays, vingettering og fargejusteringer i CSS (Tailwind v4 variabler som \`bg-(--crt-bg)\`, \`border-(--brass)\`) fungerer konsistent i WebKit.
-- **Frostgraden og VHS-striper**: Både VHS-striper (\`.frost-vhs\`) på dag 10 og iskant (\`.frost-edge\`) på dag 21 rendres med korrekt CSS-maskering og animasjon.
+- **Frostgraden og VHS-striper**: Både VHS-striper (\`.frost-vhs\`) på dag 20 og iskant (\`.frost-edge\`) på dag 21 rendres med korrekt CSS-maskering og animasjon.
 
 ---
 
@@ -893,8 +891,8 @@ ${results.map((r) => `| Dag ${String(r.day).padStart(2, "0")} | ${r.ok ? "✅ OK
 
 Skjermbilder fra gjennomspillingen finnes i \`${SHOTS}\`:
 - \`innlogging-utfylt.png\`
-- \`dag-01-julius.png\`
-- \`dag-01-skrivebord.png\`
+- \`dag-02-julius.png\`
+- \`dag-02-skrivebord.png\`
 - \`brevfugler-dag7.png\`
 - \`dag-10-skrivebord.png\`
 - \`brevfugler-dag14.png\`

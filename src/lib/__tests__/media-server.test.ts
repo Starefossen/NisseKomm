@@ -21,7 +21,7 @@ import { MEDIA_MANIFEST, mediaUrl } from "../media";
 
 const dir = mkdtempSync(path.join(tmpdir(), "media-"));
 mkdirSync(path.join(dir, "video/julius"), { recursive: true });
-writeFileSync(path.join(dir, "video/julius/dag-01.mp4"), "0123456789");
+writeFileSync(path.join(dir, "video/julius/dag-02.mp4"), "0123456789");
 
 afterEach(() => {
   delete process.env.NISSEKOMM_MODE;
@@ -36,7 +36,7 @@ test("rejects path traversal", async () => {
 
 test("Range returns 206 with the requested bytes", async () => {
   const res = await serveMedia(
-    ["video", "julius", "dag-01.mp4"],
+    ["video", "julius", "dag-02.mp4"],
     "bytes=2-4",
     dir,
   );
@@ -49,18 +49,18 @@ test("Range returns 206 with the requested bytes", async () => {
 test("manifest lists missing files", async () => {
   const status = await mediaStatus(dir);
   expect(status).toHaveLength(MEDIA_MANIFEST.length);
-  expect(status.find((s) => s.path === "video/julius/dag-01.mp4")?.size).toBe(
+  expect(status.find((s) => s.path === "video/julius/dag-02.mp4")?.size).toBe(
     10,
   );
   expect(
-    status.find((s) => s.path === "video/julius/dag-02.mp4")?.size,
+    status.find((s) => s.path === "video/julius/dag-03.mp4")?.size,
   ).toBeNull();
 });
 
 test("upload is rejected in public mode", async () => {
   process.env.NISSEKOMM_MODE = "public";
   const res = await uploadMedia(
-    ["video", "julius", "dag-02.mp4"],
+    ["video", "julius", "dag-03.mp4"],
     "video/mp4",
     new ArrayBuffer(4),
     dir,
@@ -70,7 +70,7 @@ test("upload is rejected in public mode", async () => {
 
 test("lan upload writes manifest files only, with the right type", async () => {
   process.env.NISSEKOMM_MODE = "lan";
-  const p = ["video", "julius", "dag-02.mp4"];
+  const p = ["video", "julius", "dag-03.mp4"];
   expect(
     (await uploadMedia(p, "image/png", new ArrayBuffer(4), dir)).status,
   ).toBe(415);
@@ -94,7 +94,7 @@ test("lan upload writes manifest files only, with the right type", async () => {
       )
     ).status,
   ).toBe(201);
-  expect(readFileSync(path.join(dir, "video/julius/dag-02.mp4"), "utf8")).toBe(
+  expect(readFileSync(path.join(dir, "video/julius/dag-03.mp4"), "utf8")).toBe(
     "abcd",
   );
 });
@@ -117,7 +117,7 @@ test("symlink out of MEDIA_DIR is not served", async () => {
 });
 
 test("suffix range and unsatisfiable range", async () => {
-  const p = ["video", "julius", "dag-01.mp4"];
+  const p = ["video", "julius", "dag-02.mp4"];
   const suffix = await serveMedia(p, "bytes=-3", dir);
   expect(suffix.status).toBe(206);
   expect(await suffix.text()).toBe("789");
@@ -127,8 +127,8 @@ test("suffix range and unsatisfiable range", async () => {
 });
 
 test("ETag revalidates and changes when the file is swapped", async () => {
-  const p = ["video", "julius", "dag-01.mp4"];
-  const file = path.join(dir, "video/julius/dag-01.mp4");
+  const p = ["video", "julius", "dag-02.mp4"];
+  const file = path.join(dir, "video/julius/dag-02.mp4");
   const first = await serveMedia(p, null, dir);
   const etag = first.headers.get("etag");
   expect(first.headers.get("cache-control")).toBe("no-cache");

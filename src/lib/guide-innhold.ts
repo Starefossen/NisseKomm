@@ -8,6 +8,7 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { getOppdrag as getQuestByDay } from "./oppdrag";
+import { FØRSTE_DAG } from "./date-utils";
 import statisk from "@/data/statisk_innhold.json";
 import bakt from "@/data/guide-innhold.json";
 import juliusManus from "@/data/julius-manus.json";
@@ -201,8 +202,9 @@ export async function dagInnhold(dag: number) {
     julius: parseJulius(julius, dag),
     /** Per segment: review hash and julius-dag.py's lint (python3 assets/bin/julius-dag.py manus). */
     manusport:
-      (juliusManus as Record<string, (typeof juliusManus)["1"]>)[String(dag)] ??
-      [],
+      (juliusManus as Record<string, (typeof juliusManus)["24"]>)[
+        String(dag)
+      ] ?? [],
     radio: parseRadio(radio, dag),
     oppdrag: q ?? null,
     filer: dagFiler(dag, q?.reveals?.files ?? []),
@@ -361,12 +363,12 @@ async function dokumenter(): Promise<Dok[]> {
     string,
   ][]) {
     const md = await read(fil);
-    // Split on day headings; the text before day 1 links to the file's day 1.
+    // Split on day headings; the text before the first day links to the file's first day.
     for (const del of md.split(/^(?=#{2,3} Dag \d+ \()/m)) {
       const dag = Number(del.match(/^#{2,3} Dag (\d+) \(/)?.[1]);
       docs.push({
         kilde: `${dag ? `Dag ${dag} · ` : ""}${MANUSNAVN[nokkel]}`,
-        lenke: `/nissemor-guide/dag/${dag || 1}`,
+        lenke: `/nissemor-guide/dag/${dag || FØRSTE_DAG}`,
         tekst: somTekst(del),
       });
     }

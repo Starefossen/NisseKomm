@@ -14,12 +14,13 @@
 
 import type { OppdragFull as Oppdrag } from "@/types/innhold";
 import { getAllEventyr } from "../eventyr";
+import { SPILLDAGER } from "../date-utils";
 
 /**
  * Validates a single quest (oppdrag) has all required fields
  *
  * REQUIRED FIELDS:
- * - dag: Quest day (1-24)
+ * - dag: Quest day (SPILLDAGER)
  * - tittel: Quest title
  * - nissemail_tekst: Email content from Rampenissen
  * - kode: Completion code (unique per quest)
@@ -280,7 +281,8 @@ export function validateEventyr(quests: Oppdrag[]): void {
   eventyrPhases.forEach((phases, eventyrId) => {
     const sortedPhases = [...phases].sort((a, b) => a - b);
     for (let i = 0; i < sortedPhases.length; i++) {
-      const expectedPhase = i + 1;
+      // Phases follow the days, which start at the season's first day
+      const expectedPhase = sortedPhases[0] + i;
       if (sortedPhases[i] !== expectedPhase) {
         throw new Error(
           `Validation Error: Eventyr '${eventyrId}' has non-sequential phases. ` +
@@ -348,8 +350,8 @@ export function validateSymbolReferences(quests: Oppdrag[]): void {
  * Validate quest collection integrity
  *
  * CHECKS:
- * 1. Exactly 24 quests exist (1 per day)
- * 2. Day numbers 1-24 all present (no gaps)
+ * 1. One quest per day of the season (SPILLDAGER)
+ * 2. Every day present (no gaps)
  * 3. No duplicate day numbers
  * 4. All codes are unique (case-insensitive)
  *
@@ -361,17 +363,16 @@ export function validateQuestCollection(
   quests: Oppdrag[],
   weekCounts: { week1: number; week2: number; week3: number; week4: number },
 ): void {
-  // Validate we have exactly 24 days
-  if (quests.length !== 24) {
+  if (quests.length !== SPILLDAGER.length) {
     throw new Error(
-      `Validation Error: Expected 24 quests, found ${quests.length}. ` +
+      `Validation Error: Expected ${SPILLDAGER.length} quests, found ${quests.length}. ` +
         `Week counts: W1=${weekCounts.week1}, W2=${weekCounts.week2}, W3=${weekCounts.week3}, W4=${weekCounts.week4}`,
     );
   }
 
-  // Validate all day numbers 1-24 are present (no duplicates, no gaps)
+  // Validate every day of the season is present (no duplicates, no gaps)
   const dayNumbers = quests.map((o) => o.dag).sort((a, b) => a - b);
-  for (let expectedDay = 1; expectedDay <= 24; expectedDay++) {
+  for (const expectedDay of SPILLDAGER) {
     if (!dayNumbers.includes(expectedDay)) {
       throw new Error(`Validation Error: Missing day ${expectedDay}`);
     }
@@ -379,7 +380,7 @@ export function validateQuestCollection(
 
   // Check for duplicate day numbers
   const daySet = new Set(dayNumbers);
-  if (daySet.size !== 24) {
+  if (daySet.size !== SPILLDAGER.length) {
     const duplicates = dayNumbers.filter(
       (day, index) => dayNumbers.indexOf(day) !== index,
     );
@@ -400,7 +401,7 @@ export function validateQuestCollection(
     });
     throw new Error(
       `Validation Error: Duplicate codes found: ${duplicateCodes.join(", ")}. ` +
-        `All 24 codes must be unique.`,
+        `All codes must be unique.`,
     );
   }
 }

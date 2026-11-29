@@ -144,7 +144,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### Hjerterud (`assets/characters/hjerterud/entitet.md`)
 
-- **Navn:** Hjerterud; **pronomen:** hun; **fra dag:** 1
+- **Navn:** Hjerterud; **pronomen:** hun; **fra dag:** 2
 - **Personlighet:** Sprudlende, omsorgsfull og herlig overveldende. Har alltid en klem på lur og mener bestemt at alle bekymringer, frosne tær og floker kan løses med varm kakao, nystekte boller og en skje ekstra sirup. Den naturlige motvekten til Winters stive paragrafer.
 - **Stemme:** Store, varme ord; hjertelig, rask og omsorgsfull, alltid én bolle til og ett spørsmål om du har spist.
 - **Forhold:** julius: venn; ikke en del av husstanden hans; pil: baker sammen; rampenissen: sendte proviant ned linjen med ham
@@ -152,7 +152,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### IQ (`assets/characters/iq/entitet.md`)
 
-- **Navn:** IQ; **pronomen:** han; **fra dag:** 1
+- **Navn:** IQ; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Genial, distré og hjertevarm. Elsker tekniske ord og forkortelser. Har dårlig samvittighet i år.
 - **Stemme:** Tekniske ord og ivrige forklaringer, gjerne forkortelser. Lys, rask og ivrig, mild trøndersk i lyd.
 - **Forhold:** julius: sjef; pil: lærling; winter: kollega; Winter blir irritert over rotet; kulde: laget Vintervokteren for mange år siden og glemte den
@@ -160,7 +160,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### Julius (`assets/characters/julius/entitet.md`)
 
-- **Navn:** Julius; **pronomen:** han; **fra dag:** 1
+- **Navn:** Julius; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Klok, varm og jordnær, en bestefar og travel håndverker. Av og til oppgitt over Rampenissen og over teknikk som svikter. Bryr seg om hvordan det går med barna.
 - **Stemme:** Faderlig og vennlig, med autoritet uten å bli kald. Takker barna. Reflekterende i videologgen. Snakker inn i mikrofonen som i en radiosending, ikke inn i kameraet. Gir aldri koden selv; han peker på regelen eller ordet (historie-2026 §3.4). Snakker alltid bokmål; gjengir Rampenissen på bokmål, aldri nordlandsk (som referat eller bokmålssitat). Nordlandsk er Rampenissens stemme.
 - **Forhold:** rampenissen: sjef; oppgitt, men glad i ham; iq: stoler på oppfinnelsene; winter: sekretær; lar ham passe papirene; hjerterud: venn; drikker kakaoen hennes
@@ -168,7 +168,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### Pil (`assets/characters/pil/entitet.md`)
 
-- **Navn:** Pil, PIL; **pronomen:** han; **fra dag:** 1
+- **Navn:** Pil, PIL; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Ivrig lærling, hjelpsom, spør mye og ser opp til IQ. Litt usikker, men modig.
 - **Stemme:** Nysgjerrig og rask, gleder seg over alt han finner ut. Bokmål.
 - **Forhold:** iq: læremester; Pil er lærlingen hans i verkstedet; hjerterud: baker sammen med henne; julius: sitter i døra på kontoret og tegner krystaller for ham
@@ -184,7 +184,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### Rampenissen (`assets/characters/rampenissen/entitet.md`)
 
-- **Navn:** Rampenissen; **pronomen:** han; **fra dag:** 1
+- **Navn:** Rampenissen; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Entusiastisk, rotete og litt klønete. Aldri slem; alt rot er godt ment. Trenger barnas hjelp og sier det.
 - **Stemme:** Lang skrevet tekst (NisseMail, lapper, avskjedsbrev, dagbok): bokmål, direkte til barna, emojier (🎄 ❄️ 🎁 ⭐), litt selvironi, Gen Alpha-slang sparsomt (høyst 2–4 per uke). Muntlig (radioklipp, Ugleposten) og korte innskudd i appen (puff, varsler, idle-linjer, kalender-sitater, Sledeflukt-radio): nordlandsk, Bodø/Salten; reglene står i docs/manus/rampenissen-radio-2026.md «Skrivemåte». Navn, steder og gåteord står som i bokmål. Radiostemmen (TTS) står i assets/prompts/radio/rampenissen-profil.txt: én frossen profil, bare manuset skifter.
 - **Forhold:** julius: sjef; iq: beundrer oppfinnelsene; barna: feltagent hos familien på Landås; ser etter dem og rapporterer til Julius; trenger hjelpen deres
@@ -216,7 +216,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### Trixter (`assets/characters/trixter/entitet.md`)
 
-- **Navn:** Trixter; **pronomen:** han; **fra dag:** 1
+- **Navn:** Trixter; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Rolig, stolt av sleden sin og glad i dårlig vær. Tar ting på alvor som andre ler av, som vind og kurs.
 - **Stemme:** Korte meldinger i loggen, som en pilot: «Rister, men holder.» Ingen replikker i video eller radio; andre forteller om ham.
 - **Forhold:** julius: Julius' favorittrein; leder sleden; rudolf: flyr foran; Rudolf følger etter og får gjesteroller; rampenissen: Rampenissen sitter bakpå sleden hans, til Landås og hjem igjen; portvokterne: står vakt med dem i nisseform, inne i hagen
@@ -224,7 +224,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 
 #### Winter (`assets/characters/winter/entitet.md`)
 
-- **Navn:** Winter, Ole Winter; **pronomen:** han; **fra dag:** 1
+- **Navn:** Winter, Ole Winter; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Pedantisk og formell. Arkivet over barnas juleønsker er hovedjobben hans, og det viktigste han vet om. Aldri kald eller uvennlig: han brenner for at alt skal bli riktig, og blir synlig lettet, nesten mild, når alt er godkjent.
 - **Stemme:** Presist og forretningsmessig, i paragrafer og lister («Paragraf 101»), med skjemanumre (4112-B). Flosshatten bare ved porten og når han opptrer formelt (FLOSSHATT i beskrivelse.txt). Skriftlig: bokmål. Muntlig (hvis han noen gang får stemme i TTS eller video): typisk bergensk, med skarre-r, «eg», «ikkje» og bergensk tonefall, men like presist og formelt. Replikkene hans i Ugleposten er lett bergensk (beslutning 2026-11-11): «eg», «ikkje», «kor», ellers bokmål, så en niåring leser dem uten å stoppe.
 - **Forhold:** julius: sjef; iq: kollega, irritert over rot; froya: bibliotekaren i Lærdommens hus; han er overbibliotekar; barna: krever skjemaer, blir mild når alt er i orden; brevfuglene: arkiverer brevene de kommer med; hovedjobben hans er arkivet over hva alle barn ønsker seg til jul

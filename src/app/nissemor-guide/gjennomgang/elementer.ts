@@ -15,6 +15,7 @@ import type { Sesong } from "../_kveld/felles";
 import { slug } from "../vurdering";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
 import { ETAPPER } from "@/components/windows/snofall-tv/slede";
+import { SPILLDAGER } from "@/lib/date-utils";
 
 /**
  * Everything Hans reviews in Gjennomgang, with the same ids the rest of the
@@ -118,7 +119,7 @@ export function dagElement(
     case "tekster":
       return e(`dag/${dd}/tekster`);
     case "utskrifter":
-      return sesong.dager[n - 1]?.utskrifter.length
+      return sesong.dager.find((d) => d.dag === n)?.utskrifter.length
         ? e(`dag/${dd}/utskrifter`)
         : null;
     case "oppsett":
@@ -143,15 +144,11 @@ export function ekstraRader(
     media: string[] = [],
   ) => ({ id, gruppe, tittel, media }) as Element;
   return [
-    ...Array.from({ length: 24 }, (_, i) =>
-      r("Julius-manus", `manus/julius/dag-${pad(i + 1)}`, `Manus dag ${i + 1}`),
+    ...SPILLDAGER.map((n) =>
+      r("Julius-manus", `manus/julius/dag-${pad(n)}`, `Manus dag ${n}`),
     ),
-    ...Array.from({ length: 24 }, (_, i) =>
-      r(
-        "Radio-manus",
-        `manus/radio/dag-${pad(i + 1)}`,
-        `Radiomanus dag ${i + 1}`,
-      ),
+    ...SPILLDAGER.map((n) =>
+      r("Radio-manus", `manus/radio/dag-${pad(n)}`, `Radiomanus dag ${n}`),
     ),
     ...KAPITLER.map((k) =>
       r("Ugleposten", `ugleposten/k${k.n}`, `Kapittel ${k.n}: ${k.tittel}`),
@@ -186,7 +183,7 @@ export function ekstraRader(
         `Morgenrådet ${Number(x.dato.slice(8))}. november`,
       ),
     ),
-    r("Før sesongen", "forsesong/byggeplan", "Byggeplan dag 1"),
+    r("Før sesongen", "forsesong/byggeplan", "Byggeplan dag 2"),
     r("Før sesongen", "forsesong/handleliste", "Handleliste"),
     ...sesong.historien.map((h) =>
       r("Historien", `historien/${slug(h.tittel)}`, h.tittel),
@@ -264,7 +261,7 @@ export function alleElementer(
   filer: Fil[] | null,
   krypto: number,
 ): Element[] {
-  const dager = Array.from({ length: 24 }, (_, i) => i + 1);
+  const dager = SPILLDAGER;
   const celler =
     rekkefolge === "dag"
       ? dager.flatMap((n) =>

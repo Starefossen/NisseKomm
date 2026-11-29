@@ -14,7 +14,7 @@
   "avledet_fra": "torget",
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "Hjerterud driver kaféen og bakeriet og bor der; Pil baker sammen med henne"
     },
     {

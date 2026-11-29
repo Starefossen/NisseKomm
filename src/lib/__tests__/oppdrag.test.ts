@@ -12,16 +12,16 @@ import { getAllOppdrag } from "../oppdrag";
 
 describe("Oppdrag Loader", () => {
   describe("getAllOppdrag", () => {
-    it("should return exactly 24 quests", () => {
+    it("should return one quest per day of the season (2–24)", () => {
       const quests = getAllOppdrag();
-      expect(quests).toHaveLength(24);
+      expect(quests).toHaveLength(23);
     });
 
-    it("should have quests for all days 1-24", () => {
+    it("should have quests for all days 2-24", () => {
       const quests = getAllOppdrag();
       const days = quests.map((q) => q.dag);
 
-      for (let day = 1; day <= 24; day++) {
+      for (let day = 2; day <= 24; day++) {
         expect(days).toContain(day);
       }
     });

@@ -73,11 +73,11 @@ describe("POST /api/kode", () => {
   it("rate-limits wrong tries per role: a new login or bogus cookie gets no fresh bucket", async () => {
     const a = await kidToken();
     for (let i = 0; i < 10; i++)
-      expect((await post({ dag: 1, kode: `feil${i}` }, a)).json).toEqual({
+      expect((await post({ dag: 2, kode: `feil${i}` }, a)).json).toEqual({
         ok: false,
       });
     const b = await kidToken();
-    expect((await post({ dag: 1, kode: "feil" }, b)).status).toBe(429);
-    expect((await post({ dag: 1, kode: "feil" }, "falsk")).status).toBe(401);
+    expect((await post({ dag: 2, kode: "feil" }, b)).status).toBe(429);
+    expect((await post({ dag: 2, kode: "feil" }, "falsk")).status).toBe(401);
   });
 });

@@ -7,7 +7,7 @@ import { memoryStore } from "../db";
 import { callTool } from "../mcp/tools";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
-const P = "video/julius/dag-01.mp4";
+const P = "video/julius/dag-02.mp4";
 
 const req = (headers: Record<string, string> = {}, query = "") =>
   new NextRequest(`http://lan/api/media/${P}${query}`, { headers });
@@ -45,7 +45,7 @@ test("public mode hides it", async () => {
 
 test("ticket is single-use and bound to its path", async () => {
   const t = await createUploadTicket(P);
-  const other = "video/julius/dag-02.mp4";
+  const other = "video/julius/dag-03.mp4";
   expect(await status(req({}, `?ticket=${t}`), other)).toBe(403);
   const t2 = await createUploadTicket(P);
   expect(await status(req({}, `?ticket=${t2}`), P)).toBe(200);

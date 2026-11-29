@@ -5,7 +5,7 @@
   "id": "iq",
   "navn": ["IQ"],
   "pronomen": "han",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": {
     "standard": "ref.jpg"
   },
@@ -18,11 +18,11 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "bygde direktelinjen fra Snøfall (90,0 MHz) til stua på Landås"
     },
     {
-      "fra_dag": 2,
+      "fra_dag": 3,
       "tekst": "sprengte tre sikringer"
     },
     {

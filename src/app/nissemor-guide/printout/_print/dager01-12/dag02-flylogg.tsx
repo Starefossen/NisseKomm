@@ -11,26 +11,26 @@ const LOGG = [
   "LAST SLUPPET:",
   "VITAMIN C, 3 KOLLI",
   "",
-  "01.12 00:04",
+  "02.12 00:04",
   "NISSE SLUPPET.",
   "FALLSKJERM: SERVIETT",
   "",
-  "01.12 00:05",
+  "02.12 00:05",
   "LANDING.",
   "UNDERLAG: MYKT.",
   "GULT. BUET.",
   "",
-  "01.12 00:06",
+  "02.12 00:06",
   "BÆREBØLGE 90,0 …",
   "90,0 … 85,0 ? …",
   "90,0",
   "",
-  "01.12 00:07",
+  "02.12 00:07",
   "ORAKELET:",
   "NOE LYTTER.",
   "OVERVÅKES.",
   "",
-  "01.12 00:08",
+  "02.12 00:08",
   "LOGG SLUTT",
   "================",
 ];
@@ -51,10 +51,10 @@ function Strimmel({ linjer, lim }: { linjer: string[]; lim: boolean }) {
   );
 }
 
-export default function Dag01Flylogg() {
+export default function Dag02Flylogg() {
   return (
     <Utskrift
-      navn="dag01-flylogg"
+      navn="dag02-flylogg"
       papir="vanlig"
       deler={[
         {

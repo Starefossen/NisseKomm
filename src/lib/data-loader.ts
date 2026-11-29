@@ -6,13 +6,9 @@
 import type { Oppdrag } from "@/types/innhold";
 import klient from "@/data/oppdrag-klient.json";
 import { fyllDyp, vedNavn } from "@/lib/navn";
-import { erHoppet } from "@/lib/date-utils";
 vedNavn(() => fyllDyp(klient));
 
-// A dropped day (date-utils HOPPET_DAG) is no quest: no mail, code or unlocks
-const ALL_QUESTS = (klient.oppdrag as Oppdrag[]).filter(
-  (q) => !erHoppet(q.dag),
-);
+const ALL_QUESTS = klient.oppdrag as Oppdrag[];
 
 /** Every rune letter the season teaches (all codes' letters, minus day 5 and 22). */
 export const ALLE_RUNER: ReadonlySet<string> = new Set(klient.runer);

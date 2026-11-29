@@ -10,7 +10,7 @@ import { hasRole, jsonError, readJsonBody } from "@/lib/auth";
 import { isLanMode } from "@/lib/mode";
 import { getAllOppdrag } from "@/lib/oppdrag";
 import { getStore, storageBackend } from "@/lib/db";
-import { erHoppet, getServerDate } from "@/lib/date-utils";
+import { getServerDate } from "@/lib/date-utils";
 
 const testmodus = () =>
   process.env.NEXT_PUBLIC_TEST_MODE === "true" ||
@@ -27,8 +27,7 @@ export async function POST(request: NextRequest) {
   const til = body.til;
   if (typeof til !== "number" || !Number.isInteger(til) || til < 0 || til > 24)
     return jsonError("Ugyldig forespørsel", 400);
-  // A dropped day (date-utils HOPPET_DAG) is never solved
-  const løste = getAllOppdrag().filter((o) => o.dag <= til && !erHoppet(o.dag));
+  const løste = getAllOppdrag().filter((o) => o.dag <= til);
   if (storageBackend() === "server" && løste.length) {
     const store = getStore();
     const dato = getServerDate(

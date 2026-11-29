@@ -3,8 +3,9 @@ import { describe, it, expect } from "@jest/globals";
 import { gaatekart, kveldDag } from "../guide-sesong";
 import { getOppdrag } from "../oppdrag";
 import { losningstavle } from "../losningstavle";
+import { SPILLDAGER } from "@/lib/date-utils";
 
-const dager = Array.from({ length: 24 }, (_, i) => i + 1);
+const dager = [...SPILLDAGER];
 const tavle = (n: number) => {
   const k = gaatekart(n);
   return losningstavle(

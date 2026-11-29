@@ -3,7 +3,7 @@
     "minutter": 4,
     "linjer": [
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "tekst": "Hallo? E det nån der? Æ gjømme mæ ikkje, æ bare titte."
       },
       { "fraDag": 2, "tekst": "Æ ser dæ. Du ser mæ. Da e vi skuls." },
@@ -56,87 +56,87 @@
   "terminal": {
     "hemmeligeOrd": [
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["HJELP"],
         "tekst": "HJELP ER PÅ VEI. Den kommer på en kjelke. Den er litt treg."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["RAMPENISSEN", "RAMPEN"],
         "tekst": "Det e mæ! Men æ e ikkje en kode. Æ e mye bedre enn en kode."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["JULIUS"],
         "tekst": "Julius sover middag. Han snorker i C-dur."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["IQ"],
         "tekst": "IQ sier: Systemet er helt i orden. Nesten. Kanskje."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["KAKAO"],
         "tekst": "Kakaomaskinen er tom. Rampenissen nekter for alt."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["HJERTERUD"],
         "tekst": "Hjerterud sier: Har du spist? Spis først. Så kan du kode."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["KLEMENTIN"],
         "tekst": "Klementin godkjent. Skrell oppdaget i tastaturet. Igjen."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["SKIBIDI"],
         "tekst": "Rampenissen: «Skibidi! Det betyr... nåkka. Æ sei det med trykk.»"
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["GRØT", "GROT"],
         "tekst": "Terminalen har fått grøt på seg. Den sier takk."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["RUDOLF", "REINSDYR"],
         "tekst": "Rudolf svarer ikke. Rudolf tygger."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["TRIXTER"],
         "tekst": "Trixter sier ingenting. Trixter blunker. Sleden har en ny bulk."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["PIL"],
         "tekst": "Pil spør: Er dette riktig? Og dette? Og dette? Julius sier ja til alle tre."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["WINTER"],
         "tekst": "Winter: Henvendelsen er mottatt, nummerert og arkivert. Nr. 4 112."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["SNØFALL", "SNOFALL"],
         "tekst": "Snøfall ligger der det alltid har ligget. Rett bak der du ikke ser."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["HEI", "HALLO"],
         "tekst": "Hallo! Terminalen vinker. Du ser det ikke, men den gjør det."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["PASSORD"],
         "tekst": "Passordet er hemmelig. Så hemmelig at terminalen har glemt det."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "ord": ["HANNA", "HÅKON", "KRISTIAN"],
         "tekst": "Navnet er kjent i Snøfall. Winter har det i boka si, skrevet med gullpenn."
       },
@@ -152,18 +152,18 @@
       }
     ],
     "feilKode": [
-      { "fraDag": 1, "tekst": "Terminalen hikket. Det var nok ikke den." },
-      { "fraDag": 1, "tekst": "Den koden smaker som gammel lefse." },
+      { "fraDag": 2, "tekst": "Terminalen hikket. Det var nok ikke den." },
+      { "fraDag": 2, "tekst": "Den koden smaker som gammel lefse." },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "tekst": "Rampenissen prøvde den i går også. Det gikk ikke da heller."
       },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "tekst": "IQ: Negativ. Men fin innsats. Det står ikke i loggen."
       },
-      { "fraDag": 1, "tekst": "Terminalen later som den ikke så det." },
-      { "fraDag": 1, "tekst": "Nei. Men tastaturet likte lyden." },
+      { "fraDag": 2, "tekst": "Terminalen later som den ikke så det." },
+      { "fraDag": 2, "tekst": "Nei. Men tastaturet likte lyden." },
       { "fraDag": 2, "tekst": "Rudolf nøs. Det var ikke et ja." },
       {
         "fraDag": 2,
@@ -205,13 +205,13 @@
   },
   "tv": [
     {
-      "fraDag": 1,
+      "fraDag": 2,
       "frekvens": 97.5,
       "tekst": "... og nå været for nisser: snø, mer snø, og litt snø til ...",
       "bilde": "feed/snøfall-day.png"
     },
     {
-      "fraDag": 1,
+      "fraDag": 2,
       "frekvens": 81.5,
       "tekst": "Rampenissen synger. Det skal være Musevisa. Det er i tre tonearter samtidig."
     },
@@ -247,7 +247,7 @@
   ],
   "spam": [
     {
-      "fraDag": 1,
+      "fraDag": 2,
       "fra": "NISSEPRINS@NORDPOLEN.INFO",
       "emne": "DU HAR VUNNET 1000 PEPPERKAKER",
       "tekst": "Send oss bare en sokk, så sender vi pepperkakene. Kanskje."
@@ -327,11 +327,10 @@
   ],
   "kalender": [
     {
-      "fraDag": 1,
-      "dag": 1,
+      "fraDag": 2,
+      "dag": 2,
       "tekst": "Bak luken ligger en smule. Rampenissen spiste resten."
     },
-    { "fraDag": 2, "dag": 2, "tekst": "Det lukter litt brent grøt her." },
     {
       "fraDag": 3,
       "dag": 3,
@@ -499,7 +498,7 @@
       {
         "fraDag": 3,
         "navn": "slem-lista.txt",
-        "tekst": "RAMPENISSENS SLEM-LISTE (uoffisiell)\n\nJulius sier at lista hans ikke har noen slem side.\nDa må noen andre ha en. Her er den.\n\n1. Rampenissen (sukkerskålen)\n2. Rampenissen (speilet)\n3. Rampenissen (fruktskålen, men det var landingen sin feil)\n4. Kaffetrakteren til IQ (mistenkt)\n5. Rudolf (tygger alt)\n6. Rampenissen igjen, for å ha skrevet denne lista\n\nSnill side: se Julius. Han har den."
+        "tekst": "RAMPENISSENS SLEM-LISTE (uoffisiell)\n\nJulius sier at lista hans ikke har noen slem side.\nDa må noen andre ha en. Her er den.\n\n1. Rampenissen (fruktskålen, men det var landingen sin feil)\n2. Rampenissen (speilet)\n3. Kaffetrakteren til IQ (mistenkt)\n4. Rudolf (tygger alt)\n5. Rampenissen igjen, for å ha skrevet denne lista\n\nSnill side: se Julius. Han har den."
       },
       {
         "fraDag": 2,
@@ -543,15 +542,15 @@
       }
     ],
     "feilPassord": [
-      { "fraDag": 1, "tekst": "Feil passord. Filen fniser." },
+      { "fraDag": 2, "tekst": "Feil passord. Filen fniser." },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "tekst": "Nei. Rampenissen rister på hodet. Lua faller av."
       },
-      { "fraDag": 1, "tekst": "Winter: Avvist. Nummerert. Arkivert." },
-      { "fraDag": 1, "tekst": "Filen later som den ikke hørte det." },
+      { "fraDag": 2, "tekst": "Winter: Avvist. Nummerert. Arkivert." },
+      { "fraDag": 2, "tekst": "Filen later som den ikke hørte det." },
       {
-        "fraDag": 1,
+        "fraDag": 2,
         "tekst": "Feil. Filen låste seg enda mer. På ordentlig? Nei."
       }
     ]

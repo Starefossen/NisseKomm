@@ -27,6 +27,7 @@ import { mp3Duration } from "@/lib/mcp/clips";
 import { POST } from "@/app/mcp/route";
 
 const quests = getAllOppdrag();
+const dagens = (dag: number) => quests.find((q) => q.dag === dag)!;
 const at = (day: number, hour: number, month = 12) =>
   new Date(
     `2026-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}:00:00+01:00`,
@@ -55,8 +56,8 @@ describe("get_screen", () => {
     expect(s.doors[3].state).toBe("completed");
     expect(s.doors[4].state).toBe("available");
     expect(s.doors[5].state).toBe("locked");
-    expect(s.title).toBe(quests[4].tittel);
-    expect(s.today.skjerm_teaser).toBe(quests[4].skjerm_teaser);
+    expect(s.title).toBe(dagens(5).tittel);
+    expect(s.today.skjerm_teaser).toBe(dagens(5).skjerm_teaser);
     expect(s.teaser).toBeUndefined();
   });
 
@@ -156,7 +157,7 @@ describe("get_screen", () => {
     jest.useFakeTimers({ now: at(7, 10) });
     let s = await screen();
     expect(s.today).toEqual({
-      skjerm_teaser: quests[6].skjerm_teaser,
+      skjerm_teaser: dagens(7).skjerm_teaser,
       solved: false,
       solved_at: null,
       milestone_reached: false,
@@ -175,7 +176,7 @@ describe("get_screen", () => {
     );
     s = await screen();
     expect(s.today).toEqual({
-      skjerm_teaser: quests[6].skjerm_teaser,
+      skjerm_teaser: dagens(7).skjerm_teaser,
       solved: true,
       solved_at: "2026-12-07T09:42:00+01:00",
       milestone_reached: true,
@@ -324,11 +325,11 @@ describe("get_clips", () => {
     expect(d3.clips[0].intro_hint).toMatch(/pusset tenner/);
     expect(d3.clips[0]).not.toHaveProperty("reaksjon_hint");
     expect(d3).not.toHaveProperty("host_hint");
-    // Forsinket start: 2 Dec plays day 1's clip
+    // The season starts 2 Dec with day 2's clip
     const d2 = JSON.parse(
       await callTool("read", "get_clips", { date: "2026-12-02" }),
     );
-    expect(d2.clips[0].url).toBe("/media/audio/rampenissen/dag-01.mp3");
+    expect(d2.clips[0].url).toBe("/media/audio/rampenissen/dag-02.mp3");
     expect(d2.clips[0].reaksjon_hint).toMatch(
       /^Lyng: Okei\. Han sov i en garnkurv/,
     );
@@ -343,7 +344,7 @@ describe("get_clips", () => {
     expect(des.host_hint).toMatch(/Æ e forsinka/);
     jest.useFakeTimers({ now: at(2, 7) });
     const des2 = JSON.parse(await callTool("read", "get_clips"));
-    expect(des2.clips[0].url).toBe("/media/audio/rampenissen/dag-01.mp3");
+    expect(des2.clips[0].url).toBe("/media/audio/rampenissen/dag-02.mp3");
     expect(des2.clips[0].rampestrek).toBeTruthy();
     expect(des2).not.toHaveProperty("host_hint");
   });

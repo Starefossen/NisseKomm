@@ -81,7 +81,7 @@ export function useAvkrysning(nokkel: string) {
   return { krysset, veksle };
 }
 
-/** `dag02-tallkort.pdf` in a checklist line shows as the print's title, linked. */
+/** `dag03-frostlapp.pdf` in a checklist line shows as the print's title, linked. */
 export const medUtskrifter =
   (f: (s: string) => ReactNode = (s) => s) =>
   (p: string) =>

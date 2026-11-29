@@ -33,6 +33,7 @@ import {
   useUtvalg,
   utvalgUrl,
 } from "./felles";
+import { SPILLDAGER } from "@/lib/date-utils";
 
 function Celle({
   c,
@@ -116,7 +117,7 @@ export function Matrise({
     (e) => KOLONNER.every(([k]) => k !== u.t) && vis(e),
   );
   const grupper = [...new Set(ekstra.map((e) => e.gruppe))];
-  const dager = Array.from({ length: 24 }, (_, i) => i + 1).filter((n) =>
+  const dager = SPILLDAGER.filter((n) =>
     kolonner.some(([k]) => vis(dagElement(k, n, sesong, d.media.files))),
   );
   const forste = nesteUvurdert(utvalgt, "", vurd);
@@ -164,8 +165,8 @@ export function Matrise({
             <tr className="text-(--gold)">
               <th className="p-1 text-left">Dag</th>
               {kolonner.map(([k, navn]) => {
-                const rad = Array.from({ length: 24 }, (_, i) =>
-                  dagElement(k, i + 1, sesong, d.media.files),
+                const rad = SPILLDAGER.map((n) =>
+                  dagElement(k, n, sesong, d.media.files),
                 );
                 return (
                   <th key={k} className="p-1">

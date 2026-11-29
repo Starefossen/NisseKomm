@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Icons } from "@/lib/icons";
 import { Varsel } from "@/types/innhold";
 import { GameEngine } from "@/lib/game-engine";
+import { FØRSTE_DAG } from "@/lib/date-utils";
 
 interface VarselKonsollProps {
   alerts: Varsel[]; // Base alerts (fallback)
@@ -27,13 +28,13 @@ export function VarselKonsoll({
 }: VarselKonsollProps) {
   const [dynamicAlerts, setDynamicAlerts] = useState<Varsel[]>(() =>
     typeof window !== "undefined"
-      ? GameEngine.getDailyAlerts(currentDay || 1)
+      ? GameEngine.getDailyAlerts(currentDay || FØRSTE_DAG)
       : alerts,
   );
 
   useEffect(() => {
     requestAnimationFrame(() => {
-      setDynamicAlerts(GameEngine.getDailyAlerts(currentDay || 1));
+      setDynamicAlerts(GameEngine.getDailyAlerts(currentDay || FØRSTE_DAG));
     });
   }, [currentDay]);
 

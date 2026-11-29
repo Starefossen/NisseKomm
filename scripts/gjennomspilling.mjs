@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Automated playthrough of day 1..24 in a headless browser.
+// Automated playthrough of day 2..24 in a headless browser.
 // Usage: node scripts/gjennomspilling.mjs   (or BASE_URL=http://localhost:3000, DAYS=10,21, WIDTH=1024 HEIGHT=768)
 // SHARDS=4 splits the days into contiguous ranges, one browser each against one dev server.
 // A shard starts from sim.solveUntil (codes + symbol cards) instead of playing earlier days.
@@ -31,8 +31,6 @@ const missions = [1, 2, 3, 4]
       readFileSync(join(ROOT, `src/data/uke${i}_oppdrag.json`), "utf8"),
     ),
   )
-  // Day 2 is dropped (date-utils HOPPET_DAG): sim.goTo(1) is 2 Dec
-  .filter((m) => m.dag !== 2)
   .sort((a, b) => a.dag - b.dag);
 // Short codes printed under the QR on each symbol card
 const SHORT_CODES = Object.fromEntries(
@@ -338,7 +336,7 @@ const livecam = () =>
     `(() => { const c = document.querySelector('[data-testid=livecam]'); return c && { src: c.dataset.src, event: c.dataset.event }; })()`,
   );
 const TV_LOOPS = {
-  1: "landsby-rolig.mp4",
+  2: "landsby-rolig.mp4",
   // Before the code: the northern lights on K1 would give day 17 away.
   17: "landsby-rolig.mp4",
   18: "landsby-storm.mp4",
@@ -378,7 +376,7 @@ await waitFor(
   "window.nissekomm.sim: dev server not ready / restart it (BASE_URL-serveren må kjøre i lan-modus med NEXT_PUBLIC_TEST_MODE=true; ellers stopp og start `mise run dev` på nytt, eller slett .next etter en Next-oppgradering)",
 );
 await evaluate("localStorage.clear()");
-if (days[0] > 1) {
+if (days[0] > 2) {
   // Reload first: the app stamps the season on load and wipes progress without the stamp
   await send("Page.navigate", { url: base });
   await waitFor(() => evaluate("!!window.nissekomm?.sim"), 30000, "sim");
@@ -406,12 +404,12 @@ for (const day of days) {
       await shot("innlogging.png");
       await typeInto(LOGIN, KID_CODE);
       await waitFor(async () => !(await has(LOGIN)), 15000, "innlogging");
-    } // T14: Day1Boot covers the desktop on the first login of 1 December; skip it like a kid would
-    if (day === 1) {
+    } // T14: Day1Boot covers the desktop on the first login of 2 December (the first day); skip it like a kid would
+    if (day === 2) {
       await waitFor(
         () => has("[aria-label='Hopp over']"),
         8000,
-        "Day1Boot (innsøking) vises ikke dag 1",
+        "Day1Boot (innsøking) vises ikke dag 2",
       )
         .then(async () => {
           await evaluate(
@@ -428,12 +426,12 @@ for (const day of days) {
       await waitFor(
         async () =>
           (await has(
-            `video[aria-label="Julius' video for 1. desember"][poster$="dag-01.jpg"]`,
+            `video[aria-label="Julius' video for 2. desember"][poster$="dag-02.jpg"]`,
           )) || (await text()).includes("FORBINDELSEN ER SVAK"),
         8000,
-        "Dagbok viser ikke Julius' video dag 1 (plakat) etter Day1Boot",
+        "Dagbok viser ikke Julius' video dag 2 (plakat) etter Day1Boot",
       ).catch((e) => fails.push(e.message));
-      await shot("dag-01-julius.png");
+      await shot("dag-02-julius.png");
     }
     await waitFor(
       async () => (await text()).includes("NY MELDING FRA JULIUS"),
@@ -487,8 +485,8 @@ for (const day of days) {
 
     if (TV_LOOPS[day]) {
       await openApp("SNØFALL TV");
-      // Day 1 starts on K1 after the tune-in sweep; other days open on K3 (Julius)
-      if (day !== 1)
+      // The first day starts on K1 after the tune-in sweep; other days open on K3 (Julius)
+      if (day !== 2)
         check(await clickButton("K1 "), "fant ikke K1 i Snøfall TV");
       await waitFor(
         async () => (await livecam())?.src?.endsWith(TV_LOOPS[day]),
@@ -502,7 +500,7 @@ for (const day of days) {
       await openApp("NISSEMUSIKK");
       check(
         (await text()).includes("FROSSET"),
-        "NisseMusikk er ikke frosset før dag 12-koden",
+        "NisseMusikk er ikke frosset før dag 22-koden",
       );
       await closeWindow();
     }
@@ -543,13 +541,13 @@ for (const day of days) {
           return t.includes("8-BIT JUKEBOX") && !t.includes("FROSSET");
         },
         6000,
-        "NisseMusikk åpner ikke tint etter dag 12-koden",
+        "NisseMusikk åpner ikke tint etter dag 22-koden",
       ).catch((e) => fails.push(e.message));
       // Headless Chrome may refuse play() without a fresh gesture; the player then shows «Spill av»
       check(
         (await has("[aria-label=Pause]")) ||
           warnings.some((w) => w.includes("NisseMusikk playback blocked")),
-        "NisseMusikk prøver ikke å spille etter dag 12-koden",
+        "NisseMusikk prøver ikke å spille etter dag 22-koden",
       );
       if (!(await has("[aria-label=Pause]")))
         console.log(
@@ -560,7 +558,7 @@ for (const day of days) {
     if (day === 17) {
       check(
         await evaluate("window.__aurora"),
-        "nordlyset (.aurora-wash) kom ikke etter dag 17-koden",
+        "nordlyset (.aurora-wash) kom ikke etter dag 27-koden",
       );
       await shot("nordlys-dag17.png");
     }
@@ -647,7 +645,7 @@ for (const day of days) {
       await openApp("BREVFUGLER");
       check(
         !(await text()).includes("En fugl ingen har sendt"),
-        "den blå fuglen skal ikke vises i Brevfugler før dag 14",
+        "den blå fuglen skal ikke vises i Brevfugler før dag 24",
       );
       check(await clickText("KRISTIAN"), "fant ikke skriveren KRISTIAN");
       await evaluate(`document.querySelector('#brev-til-julius').focus()`);
@@ -667,7 +665,7 @@ for (const day of days) {
       await openApp("BREVFUGLER");
       check(
         (await text()).includes("En fugl ingen har sendt"),
-        "den blå fuglen mangler i Brevfugler dag 14",
+        "den blå fuglen mangler i Brevfugler dag 24",
       );
       await shot("brevfugler-dag14.png");
       await closeWindow();

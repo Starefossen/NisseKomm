@@ -68,5 +68,37 @@
       "av": "hans",
       "dato": "2026-11-14"
     }
+  },
+  {
+    "slug": "julius-dag-19-forste-desember",
+    "spørsmål": "Julius dag 19 sier «Første gang siden første desember». Linjen åpnet 2. desember.",
+    "kontekst": "Etter renummereringen starter sesongen 2. desember. Segment 1 i videoen dag 19 og loggen `foringsautomat.log` (dag 19) sier 1. desember. Radioen knitret hos Birk allerede i november, så setningen kan forsvares.",
+    "lenker": [
+      "video/julius/dag-19.mp4",
+      "manus/julius/dag-19",
+      "dag/19/tekster"
+    ],
+    "valg": [
+      "La begge stå",
+      "Ta om segment 1 med «andre desember» og rett loggen",
+      "Rett bare loggen til 2. desember"
+    ],
+    "anbefalt": 0,
+    "av": "agent:renummer-dag",
+    "opprettet": "2026-11-29T15:00:00.000Z"
+  },
+  {
+    "slug": "finale-24-dager",
+    "spørsmål": "Finalen og diplomet sier «24 dager». Sesongen har 23 dager i år.",
+    "kontekst": "GrandFinaleModal: «Linjen holdt. 24 dager.» Diplomet: «Du holdt lyset tent i 24 dager». Dag 1 finnes ikke etter renummereringen (start 2. desember).",
+    "lenker": ["finale"],
+    "valg": [
+      "Bytt til «23 dager» begge steder",
+      "La «24 dager» stå (adventstiden, ikke antall koder)",
+      "Skriv om uten tall"
+    ],
+    "anbefalt": 0,
+    "av": "agent:renummer-dag",
+    "opprettet": "2026-11-29T15:00:00.000Z"
   }
 ]

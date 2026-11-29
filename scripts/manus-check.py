@@ -9,7 +9,7 @@ read_ = lambda f: Path(f).read_text(encoding="utf-8")
 write_ = lambda f, t: Path(f).write_text(t, encoding="utf-8")
 J, R, A = D + "julius-2026.md", D + "rampenissen-radio-2026.md", D + "app-tekster-2026.md"
 WRITE = "--write" in sys.argv
-CODES = {1:"SIGNAL",2:"48",3:"PRISME",4:"KOMPASS",5:"ULRIKEN",6:"LYKT",7:"KULDE",8:"KRETSKORT",9:"24",
+CODES = {2:"SIGNAL",3:"PRISME",4:"KOMPASS",5:"ULRIKEN",6:"LYKT",7:"KULDE",8:"KRETSKORT",9:"24",
  10:"SPEKTER",11:"75",12:"MELODI",13:"SAFRAN",14:"ORIGAMI",15:"KARAMELL",16:"SORTERING",17:"NORDLYS",
  18:"TURBULENS",19:"GULROT",20:"TURBO",21:"BRANNMUR",22:"LANDÅS",23:"STJERNEKLART",24:"JULEMAGI"}
 wc = lambda s: len(s.split())
@@ -46,8 +46,8 @@ def jrow(m):
     return f"| {m.group(1):<3} | {m.group(2)} | {tot:<3} | {tale:<6} | {klipp:<7} | {seg:<5} | {longest:<7} |"
 jt2 = re.sub(r"^\| (\d+)\s* \| (\S+\s*) \| \d+\s* \| \d+\s* \| \d+\s* \| \d\s* \| \d+\s* \|", jrow, jt, flags=re.M)
 jsum = sum(v[0] for v in jrows.values())
-jt2 = re.sub(r"Sum: [\d ]+ ord, snitt \d+ per dag", f"Sum: {jsum:,}".replace(",", " ") + f" ord, snitt {round(jsum/24)} per dag", jt2)
-print("JULIUS sum", jsum, "snitt", round(jsum / 24))
+jt2 = re.sub(r"Sum: [\d ]+ ord, snitt \d+ per dag", f"Sum: {jsum:,}".replace(",", " ") + f" ord, snitt {round(jsum/len(jrows))} per dag", jt2)
+print("JULIUS sum", jsum, "snitt", round(jsum / len(jrows)))
 if WRITE and jt2 != read_(J): write_(J, jt2)
 
 # ---------- Radio ----------
@@ -62,7 +62,7 @@ def rrow(m):
     return f"| {m.group(1):<3} | {m.group(2)} | {n:<3} | {round(n/2.4):<3} |"
 rt2 = re.sub(r"^\| (\d+)\s* \| (\S+\s*) \| \d+\s* \| \d+\s* \|", rrow, rt, flags=re.M)
 rsum = sum(rrows.values())
-rt2 = re.sub(r"Sum: [\d ]+ ord, snitt \d+ per dag \(cirka \d+ s\)", f"Sum: {rsum:,}".replace(",", " ") + f" ord, snitt {round(rsum/24)} per dag (cirka {round(rsum/24/2.4)} s)", rt2)
+rt2 = re.sub(r"Sum: [\d ]+ ord, snitt \d+ per dag \(cirka \d+ s\)", f"Sum: {rsum:,}".replace(",", " ") + f" ord, snitt {round(rsum/len(rrows))} per dag (cirka {round(rsum/len(rrows)/2.4)} s)", rt2)
 print("RADIO sum", rsum)
 if WRITE and rt2 != read_(R): write_(R, rt2)
 

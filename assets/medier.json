@@ -984,22 +984,13 @@
     "mal": "assets/prompts/strek/oppsett.txt",
     "notat": "oppsettskisse av gåta (Gåtekart i guiden, dag N); Oppsettskisse-linjen i docs/gaater-2026.md"
   },
-  "strek/dag01": {
-    "generator": "still",
-    "dag": 1,
-    "format": "1:1",
-    "ut": "strek/dag01.png",
-    "bilde": "characters/rampenissen#ekte",
-    "mal": "assets/prompts/strek/skisse-dag01.txt",
-    "notat": "oppsettskisse av rampestreken (guiden, dag N); Strek-linjen i radiomanuset, skrevet fra historie §8.1 Tegnbar"
-  },
   "strek/dag02": {
     "generator": "still",
     "dag": 2,
     "format": "1:1",
     "ut": "strek/dag02.png",
     "bilde": "characters/rampenissen#ekte",
-    "mal": "assets/prompts/strek/skisse.txt",
+    "mal": "assets/prompts/strek/skisse-dag02.txt",
     "notat": "oppsettskisse av rampestreken (guiden, dag N); Strek-linjen i radiomanuset, skrevet fra historie §8.1 Tegnbar"
   },
   "strek/dag03": {

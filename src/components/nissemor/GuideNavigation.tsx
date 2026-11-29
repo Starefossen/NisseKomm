@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { effektivDag, getCurrentDate, sesongFase } from "@/lib/date-utils";
+import {
+  effektivDag,
+  FØRSTE_DAG,
+  getCurrentDate,
+  sesongFase,
+} from "@/lib/date-utils";
 import { Icon } from "@/lib/icons";
 
 /** Advent day at `offset` days from now, else null. */
@@ -15,9 +20,9 @@ function desemberdag(offset: number): number | null {
 /** Shared navigation for the parent guide: one row on a phone. */
 export function GuideNavigation() {
   const sti = usePathname();
-  const iKveld = desemberdag(1) ?? 1;
-  const iDag = desemberdag(0) ?? 1;
-  // Before December «I dag» is the pre-season page (24–30 Nov).
+  const iKveld = desemberdag(1) ?? FØRSTE_DAG;
+  const iDag = desemberdag(0) ?? FØRSTE_DAG;
+  // Before December «I dag» is the pre-season page (24 Nov–1 Dec).
   const forSesong = sesongFase() === "før";
   const dagSti = (n: number) => `/nissemor-guide/dag/${n}`;
   const faner = [

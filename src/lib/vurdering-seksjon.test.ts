@@ -65,7 +65,7 @@ describe("seksjonsvurderinger", () => {
   it("ny hashdefinisjon gjør 0 vurderinger utdatert", async () => {
     const dir = await mappe();
     const l = ny();
-    const ider = [ID, "dag/01/gaatekart", "manus/radio/dag-01"];
+    const ider = [ID, "dag/02/gaatekart", "manus/radio/dag-02"];
     for (const id of ider)
       await settVurdering(dir, l, id, { vurdering: "godkjent" });
     expect(l.elementer[ID].vurderinger[0].hashVersjon).toBe(HASH_VERSJON);

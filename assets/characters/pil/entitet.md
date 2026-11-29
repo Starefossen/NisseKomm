@@ -5,7 +5,7 @@
   "id": "pil",
   "navn": ["Pil", "PIL"],
   "pronomen": "han",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": {},
   "forhold": {
     "iq": "læremester; Pil er lærlingen hans i verkstedet",

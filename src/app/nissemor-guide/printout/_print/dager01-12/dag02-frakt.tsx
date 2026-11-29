@@ -127,10 +127,10 @@ function Stempel({ i }: { i: number }) {
   );
 }
 
-export default function Dag01Frakt() {
+export default function Dag02Frakt() {
   return (
     <Utskrift
-      navn="dag01-frakt"
+      navn="dag02-frakt"
       papir="vanlig"
       farge
       deler={[

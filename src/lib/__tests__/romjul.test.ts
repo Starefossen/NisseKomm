@@ -1,9 +1,7 @@
 import { describe, it, expect, afterEach, jest } from "@jest/globals";
 import {
   dagFor,
-  datoFor,
   effektivDag,
-  erHoppet,
   faseFor,
   getCurrentMonth,
   SPILLDAGER,
@@ -55,10 +53,10 @@ describe("sesongFase", () => {
   });
   it.each([
     ["2026-11-30T12:00:00", "før", 0],
-    // Forsinket start 2026: 1 Dec is still pre-season, day 1 plays on 2 Dec
+    // 2026: 1 Dec is still pre-season, the season starts 2 Dec with day 2
     ["2026-12-01T12:00:00", "før", 0],
-    ["2026-12-02T00:30:00", "advent", 1],
-    ["2026-12-02T23:30:00", "advent", 1],
+    ["2026-12-02T00:30:00", "advent", 2],
+    ["2026-12-02T23:30:00", "advent", 2],
     ["2026-12-03T00:30:00", "advent", 3],
     ["2026-12-24T23:00:00", "advent", 24],
     ["2026-12-25T00:30:00", "romjul", 24],
@@ -81,25 +79,19 @@ describe("sesongFase", () => {
   });
 });
 
-describe("forsinket start 2026: dag 1 går 2. desember, dag 2 utgår", () => {
+describe("sesongen starter 2. desember: dag 1 finnes ikke", () => {
   afterEach(() => {
     jest.useRealTimers();
   });
   it("dato → dag", () => {
     expect(faseFor(12, 1)).toBe("før");
     expect(dagFor(12, 1)).toBe(0);
-    expect(dagFor(12, 2)).toBe(1);
-    for (let d = 3; d <= 24; d++) expect(dagFor(12, d)).toBe(d);
+    for (let d = 2; d <= 24; d++) expect(dagFor(12, d)).toBe(d);
     expect(dagFor(12, 25)).toBe(24);
     expect(dagFor(1, 31)).toBe(24);
-    // No date gives the dropped day
-    for (let d = 1; d <= 31; d++) expect(erHoppet(dagFor(12, d))).toBe(false);
+    expect(SPILLDAGER).toEqual(Array.from({ length: 23 }, (_, i) => i + 2));
   });
-  it("dag → dato er den omvendte", () => {
-    expect(SPILLDAGER).toHaveLength(23);
-    for (const dag of SPILLDAGER) expect(dagFor(12, datoFor(dag))).toBe(dag);
-  });
-  it("1. desember er førsesong i appen, 2. desember er dag 1", () => {
+  it("1. desember er førsesong i appen, 2. desember er dag 2", () => {
     på("2026-12-01T12:00:00");
     expect(isCalendarActive(false)).toBe(false);
     expect(getCurrentMonth()).toBe(11);
@@ -108,17 +100,15 @@ describe("forsinket start 2026: dag 1 går 2. desember, dag 2 utgår", () => {
     på("2026-12-02T08:00:00");
     expect(isCalendarActive(false)).toBe(true);
     expect(getCurrentMonth()).toBe(12);
-    expect(getCurrentDay()).toBe(1);
-    expect(dagÅpen(1, 0)).toBe(true);
-    på("2026-12-03T08:00:00");
-    expect(getCurrentDay()).toBe(3);
-    expect(dagÅpen(3, 0)).toBe(true);
-    // The dropped day never opens: no code, no media
-    expect(dagÅpen(2, 0)).toBe(false);
+    expect(getCurrentDay()).toBe(2);
+    expect(dagÅpen(2, 0)).toBe(true);
+    // Day 1 never opens: no code, no media
+    expect(dagÅpen(1, 0)).toBe(false);
     på("2026-12-24T08:00:00");
     expect(getCurrentDay()).toBe(24);
+    expect(dagÅpen(1, 0)).toBe(false);
   });
-  it("dagen som utgår er ikke et oppdrag", () => {
+  it("oppdragene er dag 2–24", () => {
     expect(getAllQuests().map((q) => q.dag)).toEqual([...SPILLDAGER]);
   });
 });

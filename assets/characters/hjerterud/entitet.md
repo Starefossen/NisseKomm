@@ -5,7 +5,7 @@
   "id": "hjerterud",
   "navn": ["Hjerterud"],
   "pronomen": "hun",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": { "portrett": "ref-portrett.jpg" },
   "forhold": {
     "julius": "venn; ikke en del av husstanden hans",
@@ -14,19 +14,19 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "kafévertinne og bakermester i Snøfall; driver bakeriet og kaféen Sukkerstua og bor der"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "gyllen hudtone med lette fregner, mørke øyne, varmt smil med synlige tenner; mørkt, fyldig og krøllete hår samlet opp under et bredt, rustrødt tøyskaut med en tøyende langs nakken"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "går i løs, kremhvit linskjorte med V-utringning og et grovt, vevd, sennepsgult forkle med frynsete kanter og hvetemel på brystet"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "har nesten alltid en tresleiv, en kurv kanelboller eller en krukke nissesirup med seg"
     },
     {

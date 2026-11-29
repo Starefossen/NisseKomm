@@ -34,7 +34,7 @@ describe("kveldens sjekkliste (gaater-2026.md, feltet «Sjekkliste»)", () => {
           expect(UTSKRIFTER as readonly string[]).toContain(u);
       }
       // Everything is printed in November; the evening list only fetches it.
-      if (n > 1) expect(linjer[0]).toMatch(/^Ta fram/);
+      if (n > 2) expect(linjer[0]).toMatch(/^Ta fram/);
       expect(linjer.filter((l) => l.startsWith("Skriv ut"))).toEqual([]);
       expect(linjer.filter((l) => l.startsWith("Rampestrek: "))).toHaveLength(
         1,

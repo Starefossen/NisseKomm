@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { datoFor, getCurrentMonth } from "@/lib/date-utils";
+import { FØRSTE_DAG, getCurrentMonth } from "@/lib/date-utils";
 import { Vurder } from "../vurdering";
 import {
   Avkrysning,
@@ -55,10 +55,13 @@ function Forberedelser() {
         FØR SESONGEN 24. NOVEMBER–1. DESEMBER
       </h1>
 
-      <Kort tittel="Morgenrådet før dag 1" farge="border-(--cold-blue)">
+      <Kort
+        tittel={`Morgenrådet før dag ${FØRSTE_DAG}`}
+        farge="border-(--cold-blue)"
+      >
         <p>
           Birk og Lyng hinter om at noe er på vei. Rampenissen er ikke med ennå;
-          han kommer ned linjen natt til {datoFor(1)}. desember.
+          han kommer ned linjen natt til {FØRSTE_DAG}. desember.
         </p>
         <dl className="space-y-2">
           {radio.map((r) => (
@@ -85,7 +88,7 @@ function Forberedelser() {
           b.tittel.toLowerCase().startsWith(s.tittel.slice(0, 3).toLowerCase()),
         );
         return (
-          <Kort key={s.tittel} tittel={`Dag 1-scenen: ${s.tittel}`}>
+          <Kort key={s.tittel} tittel={`Dag ${FØRSTE_DAG}-scenen: ${s.tittel}`}>
             <Avkrysning
               punkter={s.punkter}
               {...avkrysning}

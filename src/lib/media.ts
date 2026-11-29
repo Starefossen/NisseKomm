@@ -3,6 +3,8 @@ export function mediaUrl(path: string): string {
   return "/media/" + path.split("/").map(encodeURIComponent).join("/");
 }
 
+import { SPILLDAGER } from "./date-utils";
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export interface MediaManifestEntry {
@@ -95,11 +97,8 @@ const MUSIC: readonly MediaManifestEntry[] = [
 
 /** Every media file the app expects. Uploads are only accepted for these paths. */
 export const MEDIA_MANIFEST: readonly ManifestEntry[] = [
-  ...Array.from({ length: 24 }, (_, i) => `video/julius/dag-${pad(i + 1)}.mp4`),
-  ...Array.from(
-    { length: 24 },
-    (_, i) => `audio/rampenissen/dag-${pad(i + 1)}.mp3`,
-  ),
+  ...SPILLDAGER.map((d) => `video/julius/dag-${pad(d)}.mp4`),
+  ...SPILLDAGER.map((d) => `audio/rampenissen/dag-${pad(d)}.mp3`),
   "video/tv/landsby-rolig.mp4",
   "video/tv/landsby-nordlys.mp4",
   "video/tv/landsby-storm.mp4",

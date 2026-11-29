@@ -30,11 +30,11 @@ MARK = {medie.CURRENT: "✓", medie.STALE: "⚠", medie.UNKNOWN: "?", medie.MISS
 
 
 def manifest(root: Path = ROOT):
-    """Paths in MEDIA_MANIFEST and the MUSIC playlist; the two 24-day series are generated in TS."""
+    """Paths in MEDIA_MANIFEST and the MUSIC playlist; the two day series are generated in TS."""
     src = (root / "src/lib/media.ts").read_text()
     paths = re.findall(r'"((?:video|audio|feed|music)/[^"]+\.\w+)"', src)
-    days = [f"video/julius/dag-{d:02d}.mp4" for d in range(1, 25)]
-    days += [f"audio/rampenissen/dag-{d:02d}.mp3" for d in range(1, 25)]
+    days = [f"video/julius/dag-{d:02d}.mp4" for d in medie.DAGER]
+    days += [f"audio/rampenissen/dag-{d:02d}.mp3" for d in medie.DAGER]
     ports = [f"video/tv/port-{c}.mp4" for c in ("julius", "hjerterud", "iq", "winter")]
     # every medier.json job with an output in the media dirs: no file yet = «mangler»
     jobs = [j["ut"] for j in (medie.jobs(root).values() if (root / medie.MEDIER).exists() else []) if j.get("ut", "").split("/")[0] in DIRS]

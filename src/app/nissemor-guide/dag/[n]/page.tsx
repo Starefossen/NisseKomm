@@ -12,6 +12,7 @@ import type { dagInnhold } from "@/lib/guide-innhold";
 import { Foreldredel, Rampestrek } from "./foreldre";
 import { Gaatekart, skjul } from "./gaatekart";
 import { Lukkbar, StatusFor, useVisVurdering, Vurder } from "../../vurdering";
+import { FØRSTE_DAG, SPILLDAGER } from "@/lib/date-utils";
 
 type Dag = Awaited<ReturnType<typeof dagInnhold>>;
 
@@ -40,7 +41,7 @@ function Seksjon({
 
 function DagInnhold() {
   const n = Number(useParams<{ n: string }>().n);
-  const gyldig = Number.isInteger(n) && n >= 1 && n <= 24;
+  const gyldig = Number.isInteger(n) && n >= FØRSTE_DAG && n <= 24;
   const visVurdering = useVisVurdering();
   const [dag, setDag] = useState<Dag | null>(null);
   const [feil, setFeil] = useState(false);
@@ -109,7 +110,7 @@ function DagInnhold() {
               ‹
             </Link>
             <ol className="flex gap-1 overflow-x-auto flex-1 py-1">
-              {Array.from({ length: 24 }, (_, i) => i + 1).map((d) => (
+              {SPILLDAGER.map((d) => (
                 <li key={d}>
                   <Link
                     href={`/nissemor-guide/dag/${d}`}

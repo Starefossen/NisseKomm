@@ -15,11 +15,11 @@
   "notat": "ref-v2.jpg er mellomstillbildet still/landsby-v2 (tomt torg, lukket port, rød postkasse)",
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "det finnes ingen leketøysfabrikk i Snøfall, og ingen lager leker der"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "IQs verksted er for oppfinnelser; pakkesentralen pakker, sorterer og arkiverer, den lager ingenting"
     }
   ],

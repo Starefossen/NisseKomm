@@ -1,6 +1,6 @@
 # Rampenissen på Morgenrådet 2026 – radioklipp
 
-**Status: LÅST 10. november 2026 (steg 2).** Endringer krever eksplisitt ja fra Hans. Hilsen «God [tall] søndag i advent» (ikke «God [tall]. advent») endret 13.11 etter ja fra Hans. Dag 24: tre lilla ametystklynger og fargen som kommer tilbake (13.11, etter ja fra Hans). Tittel dag 5 («Skriften på vingen») og én linje i klipp dag 14 (postkassen) endret 13.11 etter ja fra Hans; lyden for dag 14 er spilt inn på nytt. Klipp dag 8, 10, 12, 14, 17, 23 og 24 og `reaksjon_hint` dag 7 endret 13.11 etter ja fra Hans (gjennomgangen av talemanus); lyden for disse må lages på nytt. Kjør `python3 scripts/manus-check.py` etter endringer. Klippene ble satt om til nordlandsk 10. november 2026 (etter ja fra Hans); innholdet er uendret. Endret etter ja fra Hans 10. november. Kontinuitet rettet 11. november etter ja fra Hans. Strek-linjene dag 13 og 20 endret 13.11 etter ja fra Hans. Klipp dag 17 og 22 og `reaksjon_hint` dag 17 endret 13.11 etter ja fra Hans (klippene røpet svaret); lyden for dag 17 og 22 må lages på nytt. Flyt rettet 11. november (dag 6 strek/instrument, 9 kortet, 12 tidsanker, 13 «død. Nesten.», 15 skåla, 23 tempus) etter ja fra Hans. Klargjort for TTS 11. november etter ja fra Hans: lengde og bekreftelser (dag 6, 14, 15, 24), tallet i dag 8, Hanna i dag 21, apokope (7, 16, 17, 18, 22), dag 23 tempus. Dag 24 skrevet om 11. november etter ja fra Hans: sendt fra Snøfall etter hjemkomsten, hilsener fra de andre, rapporten levert (se `docs/beslutninger.md`). Utvidet 12. november etter ja fra Hans: dag 1 er sesongåpning (60–75 s), dag 24 litt lengre (50–65 s), Birk og Lyng får introduksjon og reaksjon dag 1 og 24 og én reaksjonslinje (`reaksjon_hint`) på utvalgte dager, og førsesongen 24.–30. november står nederst. Lyd for dag 1 og 24 må lages på nytt; Hans leser teksten først. `rampestrek_hint` og `utfordring_hint` for alle 24 dager lagt til 13.11 etter ja fra Hans. Rampestrekene samlet til én kilde 13.11 etter ja fra Hans: teksten skrives fra `historie-2026.md` §8 og §8.1 av `scripts/oppdrag-innhold.py`. Dag 24: «tre krystallbiter» (ikke «krystallet») i NisseMail, brevfuglbrevet og radioklippet endret 13.11 etter ja fra Hans. Dag 24 «krystallklynga» og `utfordring_hint` dag 6 og 10 (siste gjennomgang) endret 13.11 etter ja fra Hans.
+**Status: LÅST 10. november 2026 (steg 2).** Endringer krever eksplisitt ja fra Hans. Hilsen «God [tall] søndag i advent» (ikke «God [tall]. advent») endret 13.11 etter ja fra Hans. Dag 24: tre lilla ametystklynger og fargen som kommer tilbake (13.11, etter ja fra Hans). Tittel dag 5 («Skriften på vingen») og én linje i klipp dag 14 (postkassen) endret 13.11 etter ja fra Hans; lyden for dag 14 er spilt inn på nytt. Klipp dag 8, 10, 12, 14, 17, 23 og 24 og `reaksjon_hint` dag 7 endret 13.11 etter ja fra Hans (gjennomgangen av talemanus); lyden for disse må lages på nytt. Kjør `python3 scripts/manus-check.py` etter endringer. Klippene ble satt om til nordlandsk 10. november 2026 (etter ja fra Hans); innholdet er uendret. Endret etter ja fra Hans 10. november. Kontinuitet rettet 11. november etter ja fra Hans. Strek-linjene dag 13 og 20 endret 13.11 etter ja fra Hans. Klipp dag 17 og 22 og `reaksjon_hint` dag 17 endret 13.11 etter ja fra Hans (klippene røpet svaret); lyden for dag 17 og 22 må lages på nytt. Flyt rettet 11. november (dag 6 strek/instrument, 9 kortet, 12 tidsanker, 13 «død. Nesten.», 15 skåla, 23 tempus) etter ja fra Hans. Klargjort for TTS 11. november etter ja fra Hans: lengde og bekreftelser (dag 6, 14, 15, 24), tallet i dag 8, Hanna i dag 21, apokope (7, 16, 17, 18, 22), dag 23 tempus. Dag 24 skrevet om 11. november etter ja fra Hans: sendt fra Snøfall etter hjemkomsten, hilsener fra de andre, rapporten levert (se `docs/beslutninger.md`). Utvidet 12. november etter ja fra Hans: dag 1 er sesongåpning (60–75 s), dag 24 litt lengre (50–65 s), Birk og Lyng får introduksjon og reaksjon dag 1 og 24 og én reaksjonslinje (`reaksjon_hint`) på utvalgte dager, og førsesongen 24.–30. november står nederst. Lyd for dag 1 og 24 må lages på nytt; Hans leser teksten først. `rampestrek_hint` og `utfordring_hint` for alle 24 dager lagt til 13.11 etter ja fra Hans. Rampestrekene samlet til én kilde 13.11 etter ja fra Hans: teksten skrives fra `historie-2026.md` §8 og §8.1 av `scripts/oppdrag-innhold.py`. Dag 24: «tre krystallbiter» (ikke «krystallet») i NisseMail, brevfuglbrevet og radioklippet endret 13.11 etter ja fra Hans. Dag 24 «krystallklynga» og `utfordring_hint` dag 6 og 10 (siste gjennomgang) endret 13.11 etter ja fra Hans. **Renummerert 29. november 2026 (Hans):** sesongen starter 2. desember. Direktelinjen er dag 2, dag 1 finnes ikke (1. desember er førsesong), og den gamle dag 2 (Sikringsboksen til IQ) er tatt ut; fra dag 2 er dato lik dag.
 
 Steg 2. Kilder (låst): `docs/historie-2026.md` (§3.3, §4, §8), `docs/storyboard-2026.md` (§2 kunnskapstidslinje, §3 radiolinjer), `docs/gaater-2026.md`. Format: `varden-morgenradet.md`.
 
@@ -11,7 +11,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 - Pronomen: æ, mæ, dæ, sæ, han/ho, vi/oss, dokker/dokkers (dere/deres), dem (de/dem; også «dem kalde fingran»), en (man; «da pusse en tenna»). Eiendom gjerne etterstilt: «skjermen dokkers», «pappa si jakkelomme».
 - Nekting: ikkje. Spørreord: ka, kor, kem, kossen, koffer (hvorfor). Vilkår: vess (hvis).
 - Småverb: e (er), va (var), ska (skal), kjem (kommer), sei (sier), veit (vet), trur (tror), såg (så), blei (ble), gjord (gjorde), ligg/sitt/står/hold (ligger/sitter/står/holder). Presens av svake verb uten -r: snakke, hjelpe, lytte, stole.
-- Apokope der det er naturlig: infinitiv (å sov, å lag, å kast, å snakk, å bygg) og fortid på -te/-de blir -t/-d (prøvd, tenkt, trengt, hørt, bakt; dag 1–5 har noen former på -te, siden lyden allerede er laget). Fortid på -et blir -a (landa, rydda, dansa, pakka).
+- Apokope der det er naturlig: infinitiv (å sov, å lag, å kast, å snakk, å bygg) og fortid på -te/-de blir -t/-d (prøvd, tenkt, trengt, hørt, bakt; dag 2–5 har noen former på -te, siden lyden allerede er laget). Fortid på -et blir -a (landa, rydda, dansa, pakka).
 - Endinger: hunkjønn bestemt -a (stua, lua, linja, antenna, nesa, grotta); hankjønn og hunkjønn bestemt flertall -an (bamsan, fargan, lysan, føttan), intetkjønn bestemt flertall -a (kosedyra, beina, tenna); ubestemt flertall -a (sikringa, bolla, ganga); ord på -er får -ern (kaffetraktern). Gradbøying -are/-aste (høgare, viktigaste).
 - Andre faste ord: no (nå), nåkka (noe), nån (noen), heile/heilt, heim/heime, meir, høgt, kvit, sjøl, sia (siden), aleina, morra (morgen, «i morra»), bestandig, spring (løper), golvet.
 - Partikler, sparsomt og høyst én per klipp: «sjø», «ja, sjø», «herregud», «ka du sei». «Itte» brukes ikke; Bodø sier ikkje.
@@ -20,8 +20,8 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 ## Slik brukes klippene
 
-- Ett ferdiginnspilt klipp per dag med Rampenissens faste stemme, 30–50 s. Dag 1 er sesongåpningen og får 60–75 s; dag 24 får 50–65 s. Leveres til Morgenrådet som gjesteinnslag og spilles ordrett. Birk og Lyng introduserer og reagerer; de kjenner ikke Snøfall og sier aldri noe om koder.
-- `intro_hint` er det Birk eller Lyng sier før klippet: én linje, eller dag 1 og 24 en kort replikkveksling («Birk: … Lyng: …»). `reaksjon_hint` er reaksjonen etter klippet, på dagene som har en. Begge er innholdsforslag til Varden, som eier Birk og Lyng (stemme, dialekt og framtoning); Varden skriver dem om i sin egen stil. De røper ingenting: ingen bokstaver, tall, steder eller gjenstander fra gåten. Dagens Morgenrådet-manus lages av produksjonen; disse linjene er det den skal bygge på.
+- Ett ferdiginnspilt klipp per dag med Rampenissens faste stemme, 30–50 s. Dag 2 er sesongåpningen og får 60–75 s; dag 24 får 50–65 s. Leveres til Morgenrådet som gjesteinnslag og spilles ordrett. Birk og Lyng introduserer og reagerer; de kjenner ikke Snøfall og sier aldri noe om koder.
+- `intro_hint` er det Birk eller Lyng sier før klippet: én linje, eller dag 2 og 24 en kort replikkveksling («Birk: … Lyng: …»). `reaksjon_hint` er reaksjonen etter klippet, på dagene som har en. Begge er innholdsforslag til Varden, som eier Birk og Lyng (stemme, dialekt og framtoning); Varden skriver dem om i sin egen stil. De røper ingenting: ingen bokstaver, tall, steder eller gjenstander fra gåten. Dagens Morgenrådet-manus lages av produksjonen; disse linjene er det den skal bygge på.
 - `rampestrek_hint` og `utfordring_hint` er det Birk og Lyng snakker om etter klippet: hva barna ser når de står opp, og hva slags utfordring dagen har. De oppfordrer barna til å løse den i NisseKomm, og de gjetter aldri og gir aldri hint. Linjene er nøytralt bokmål som Varden skriver om, og `get_clips` gir dem bare for dagens klipp. De inneholder aldri koden, bokstaver eller tall fra den, eller noe som snevrer inn svaret (`radio-hint.test.ts`).
 - Førsesongen (24. november–1. desember) står nederst i fila: Birk og Lyng hinter om at noe er på vei, uten Rampenissen (han er forsinket og kommer natt til 2. desember). Navnet NisseKomm sies første gang 30. november.
 - Hverdager går klippet i 06-sendingen, helg (5, 6, 12, 13, 19, 20) i 09-sendingen; helgeklippene er skrevet for en familie som er hjemme.
@@ -32,7 +32,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 ---
 
-## Dag 1 (ti) – Direktelinjen
+## Dag 2 (on) – Direktelinjen
 
 **Strek:** begravd under et skred av klementiner fra TV-benken, bare lua og én vinkende arm stikker opp, banan som pute, rød garntråd fra TV-en til håndleddet hans.
 
@@ -46,25 +46,11 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 **utfordring_hint:** «Dagens utfordring er den første: det ligger noe å finne i stua, og Julius har en ledetråd i videoen sin. Begge deler trengs for å finne koden til NisseKomm.»
 
-## Dag 2 (on) – Sikringsboksen til IQ
-
-**Strek:** sitter i sukkerskålen med teskje, tatt på fersken.
-
-**Klipp:** «God morra! Rampenissen her, direkte fra… ei skål. Hør, det SMALT i Snøfall i natt. Tre sikringa. Pang, pang, pang. IQ sei det ikkje va kaffetraktern. Det va kaffetraktern, sjø. Og æ blei så skremt at æ trengt nåkka søtt. Litt. Ei teskje. Kanskje to. Kanskje æ sovna i skåla. Det e ikkje bevist. Dokker fikk linja til å bær i går, forresten, heile verkstedet hørt det! IQ ropt så høgt at Hjerterud kom med teppe. I dag e Kanal to heilt mørk, og IQ spring rundt med ei lita lampe i munnen. Æ hjelpe til heimefra. Fra skåla. Over.»
-
-**intro_hint:** «Han ringte inn fra en skål. Han ville ikke si hva slags skål.»
-
-**reaksjon_hint:** «Lyng: En skål. Han sov i en skål. Eg har sovnet på bussen, men aldri i en skål.»
-
-**rampestrek_hint:** «Rampenissen sitter i sukkerskålen med en teskje, tatt på fersken med sukker rundt munnen.»
-
-**utfordring_hint:** «Rampenissen har gjemt noe i huset, og det må letes godt. Julius forteller i videoen hva som skal gjøres med det som blir funnet.»
-
 ## Dag 3 (to) – Rimfrost på Ruten
 
 **Strek:** tannkrem på badespeilet, «RAMPEN VAR HER. NO CAP.», surt fjes, tom tube i vasken.
 
-**Klipp:** «Rampenissen her. Litt lav stemme i dag, for æ sov dårlig. Klokka tre såg æ et blått glimt på stueruta. Æ sei det va en bil. Æ trur ikkje det va en bil. Orakelet oppi Snøfall sei nån lytte på linja. Nån som ikkje e oss. Så da mått æ ro mæ ned, og da pusse en tenna, ikkje sant? Og så blei det… kunst. På speilet. Æ skreiv bare sannheta. Æ VA der. Tuben va nesten tom fra før. Nesten. Det e ikkje rot, det e en signatur. Dokker fikk strøm på Kanal to i går, bra jobba! Pil klappa. Over og ut, nesten.»
+**Klipp:** «Rampenissen her. Litt lav stemme i dag, for æ sov dårlig. Klokka tre såg æ et blått glimt på stueruta. Æ sei det va en bil. Æ trur ikkje det va en bil. Orakelet oppi Snøfall sei nån lytte på linja. Nån som ikkje e oss. Så da mått æ ro mæ ned, og da pusse en tenna, ikkje sant? Og så blei det… kunst. På speilet. Æ skreiv bare sannheta. Æ VA der. Tuben va nesten tom fra før. Nesten. Det e ikkje rot, det e en signatur. Dokker fikk linja til å bær i går, bra jobba! Pil klappa. Over og ut, nesten.»
 
 **intro_hint:** «Dagens gjest har sovet dårlig og har pusset tenner. Grundig.»
 
@@ -384,8 +370,7 @@ Ord = talte ord i klippet. Sek = ord × 0,44 (målt tempo på dag 1–5). «Kode
 
 | Dag | Kode         | Ord | Sek | Sending | Kode/hvor       | Merknad                                                                                                                        |
 | --- | ------------ | --- | --- | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | SIGNAL       | 158 | 66  | 06      | ok              | Sesongåpning, 60–75 s; Birk og Lyng før og etter                                                                               |
-| 2   | 48           | 100 | 42  | 06      | ok              | «Tre sikringer» er antall, ikke tall fra koden (gåtedok. reserve)                                                              |
+| 2   | SIGNAL       | 158 | 66  | 06      | ok              | Sesongåpning, 60–75 s; Birk og Lyng før og etter                                                                               |
 | 3   | PRISME       | 105 | 44  | 06      | ok              |                                                                                                                                |
 | 4   | KOMPASS      | 115 | 48  | 06      | ok              | «Jeg har laget en pil. Av noe.» (låst storyboard), ingen plass                                                                 |
 | 5   | ULRIKEN      | 107 | 45  | 09      | ok              | Fuglen nevnes uten sted                                                                                                        |
@@ -409,7 +394,7 @@ Ord = talte ord i klippet. Sek = ord × 0,44 (målt tempo på dag 1–5). «Kode
 | 23  | STJERNEKLART | 111 | 46  | 06      | ok              |                                                                                                                                |
 | 24  | JULEMAGI     | 149 | 62  | 06      | ok              | «God jul» er høytidsnavnet Julius selv ber dem sette foran; sendt fra Snøfall, ingen strek; 50–65 s, Birk og Lyng før og etter |
 
-Sum: 2 671 ord, snitt 111 per dag (cirka 46 s).
+Sum: 2 571 ord, snitt 112 per dag (cirka 46 s).
 
 ---
 
@@ -462,7 +447,7 @@ Birk og Lyng, uten gjest. Rampenissen er forsinket: han kommer ned linjen natt t
 
 ### 1. desember (ti) · forsinket start
 
-Lagt til 29. november: Rampenissen er forsinket, så dag 1 går 2. desember og dag 2 utgår. Ingen klipp denne dagen. Lappen er hans egne ord (nordlandsk); vertene kjenner ikke navnet hans før klippet 2. desember.
+Lagt til 29. november: Rampenissen er forsinket, så sesongen starter 2. desember med dag 2 (Direktelinjen); dag 1 finnes ikke. Ingen klipp denne dagen. Lappen er hans egne ord (nordlandsk); vertene kjenner ikke navnet hans før klippet 2. desember.
 
 **Birk:** «Vi lovet dokker en gjest i dag. Han har ikkje ringt. Men det lå en lapp i innboksen i natt, og eg leser den akkurat som den står: Æ e forsinka. Æ kjæm i mårra. Hold linja varm.»
 **Lyng:** «Forsinket? Kem melder seg som gjest og kommer for sent første dagen?»

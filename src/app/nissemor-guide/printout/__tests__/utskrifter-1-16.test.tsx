@@ -3,13 +3,12 @@ import type { ComponentType } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 
-import Tradkort from "../_print/dager01-12/dag01-tradkort";
-import Linjekort from "../_print/dager01-12/dag01-linjekort";
-import Frakt from "../_print/dager01-12/dag01-frakt";
-import Ferdskriver from "../_print/dager01-12/dag01-ferdskriver";
-import Flylogg from "../_print/dager01-12/dag01-flylogg";
+import Tradkort from "../_print/dager01-12/dag02-tradkort";
+import Linjekort from "../_print/dager01-12/dag02-linjekort";
+import Frakt from "../_print/dager01-12/dag02-frakt";
+import Ferdskriver from "../_print/dager01-12/dag02-ferdskriver";
+import Flylogg from "../_print/dager01-12/dag02-flylogg";
 import Operasjonsbrett from "../_print/dager01-12/operasjonsbrett";
-import Tallkort2 from "../_print/dager01-12/dag02-tallkort";
 import Frostlapp3 from "../_print/dager01-12/dag03-frostlapp";
 import Skokort from "../_print/dager01-12/dag04-skokort";
 import Brevfugl from "../_print/dager01-12/dag05-brevfugl";
@@ -37,9 +36,9 @@ import Hyllelapper from "../_print/dager13-16/dag16-hyllelapper";
 // har: text that must be printed (corner runes: hjorneruner.test.tsx).
 // ikke: the code, which must never appear on the sheets.
 const SIDER: [string, ComponentType, { har: string[]; ikke?: string }][] = [
-  ["dag01-tradkort", Tradkort, { har: ["I", "N", "E", "T"], ikke: "SIGNAL" }],
+  ["dag02-tradkort", Tradkort, { har: ["I", "N", "E", "T"], ikke: "SIGNAL" }],
   [
-    "dag01-linjekort",
+    "dag02-linjekort",
     Linjekort,
     {
       har: [
@@ -52,7 +51,7 @@ const SIDER: [string, ComponentType, { har: string[]; ikke?: string }][] = [
     },
   ],
   [
-    "dag01-frakt",
+    "dag02-frakt",
     Frakt,
     {
       har: [
@@ -68,7 +67,7 @@ const SIDER: [string, ComponentType, { har: string[]; ikke?: string }][] = [
     },
   ],
   [
-    "dag01-ferdskriver",
+    "dag02-ferdskriver",
     Ferdskriver,
     {
       har: [
@@ -81,7 +80,7 @@ const SIDER: [string, ComponentType, { har: string[]; ikke?: string }][] = [
     },
   ],
   [
-    "dag01-flylogg",
+    "dag02-flylogg",
     Flylogg,
     {
       har: ["LOGG LINJE 90,0", "UNDERLAG: MYKT.", "LOGG SLUTT"],
@@ -92,11 +91,6 @@ const SIDER: [string, ComponentType, { har: string[]; ikke?: string }][] = [
     "operasjonsbrett",
     Operasjonsbrett,
     { har: ["OPERASJON DIREKTELINJEN", "23. DES", "24"] },
-  ],
-  [
-    "dag02-tallkort",
-    Tallkort2,
-    { har: ["IX + III", "XIX − III", "XIV + VI"], ikke: "48" },
   ],
   [
     "dag03-frostlapp",

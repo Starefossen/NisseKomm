@@ -4,7 +4,7 @@
  */
 import "server-only";
 import { getAllOppdrag } from "./oppdrag";
-import { effektivDag, erHoppet, getServerDate, testEnv } from "./date-utils";
+import { effektivDag, FØRSTE_DAG, getServerDate, testEnv } from "./date-utils";
 
 export type KodeSvar =
   | { ok: true; dag: number; kode: string } // the day's code, canonical spelling
@@ -56,6 +56,6 @@ export function åpenTilDag(dayOffset: unknown): number {
   return effektivDag(getServerDate(dayOffset));
 }
 
-/** A day whose code and media are open now: not ahead of today and not dropped. */
+/** A day whose code and media are open now: a day of the season, not ahead of today. */
 export const dagÅpen = (dag: number, dayOffset: unknown) =>
-  !erHoppet(dag) && dag <= åpenTilDag(dayOffset);
+  dag >= FØRSTE_DAG && dag <= åpenTilDag(dayOffset);

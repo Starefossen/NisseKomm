@@ -8,7 +8,7 @@
   "avledet_fra": "torget",
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "Winter er sjef for pakkesentralen; den ligger bak postkassen på torget"
     },
     {

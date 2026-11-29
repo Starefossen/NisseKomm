@@ -6,7 +6,7 @@ import { getCurrentDay, SPILLDAGER } from "../date-utils";
 describe("Simulering", () => {
   afterEach(() => localStorage.clear());
 
-  it("solveUntil solves days 1..N with videos, bonus only on request", async () => {
+  it("solveUntil solves the days up to N with videos, bonus only on request", async () => {
     await sim.solveUntil(11);
     expect([...GameEngine.getCompletedDays()].sort((a, b) => a - b)).toEqual(
       SPILLDAGER.filter((d) => d <= 11),
@@ -26,7 +26,7 @@ describe("Simulering", () => {
     await sim.solveUntil(9);
     sim.goTo(9);
     sim.importSnapshot(bilde);
-    expect(GameEngine.getCompletedQuestCount()).toBe(4); // day 2 is dropped
+    expect(GameEngine.getCompletedQuestCount()).toBe(4); // days 2–5
     expect(getCurrentDay()).toBe(5);
     expect(sim.exportSnapshot()).toBe(bilde);
   });

@@ -16,7 +16,8 @@ import {
 import type { Sesong } from "../_kveld/felles";
 
 const sesong = {
-  dager: Array.from({ length: 24 }, (_, i) => ({
+  dager: Array.from({ length: 23 }, (_, i) => ({
+    dag: i + 2,
     utskrifter: i === 0 ? ["x"] : [],
   })),
   for: { radio: [{ dato: "2026-11-24", tekst: "" }] },
@@ -35,21 +36,21 @@ describe("gjennomgang", () => {
       "dag/04/tekster",
       "dag/04/kveld",
     ]);
-    expect(ids).toContain("dag/01/utskrifter");
+    expect(ids).toContain("dag/02/utskrifter");
     expect(ids).toContain("audio/rampenissen/dag-04.mp3");
     expect(ids).toContain("manus/julius/dag-24");
-    expect(ids).toContain("manus/julius/dag-01");
-    expect(egenVurdering("manus/julius/dag-01")).toBe(false);
-    expect(egenVurdering("manus/julius/dag-01#s2")).toBe(true);
+    expect(ids).toContain("manus/julius/dag-02");
+    expect(egenVurdering("manus/julius/dag-02")).toBe(false);
+    expect(egenVurdering("manus/julius/dag-02#s2")).toBe(true);
     expect(ids).toContain("krypto/3");
     expect(ids).toContain("promo/julius-promo-A.mp4");
   });
   it("neste uvurdert skips verdicts", () => {
     expect(
-      nesteUvurdert(liste, "dag/01/rampestrek", {
-        "dag/01/gaatekart": { vurdering: "godkjent" },
+      nesteUvurdert(liste, "dag/02/rampestrek", {
+        "dag/02/gaatekart": { vurdering: "godkjent" },
       })?.id,
-    ).toBe("video/julius/dag-01.mp4");
+    ).toBe("video/julius/dag-02.mp4");
   });
   it("the id is the version the queue waits on: newest -vN above the one in use, else the plain name", () => {
     const k = "promo/julius-promo-A.mp4";
@@ -104,12 +105,12 @@ describe("dekning", () => {
   const filer: { path: string; size: number | null }[] = existsSync(inv)
     ? JSON.parse(readFileSync(inv, "utf8"))
     : [
-        "video/julius/dag-01.mp4",
-        "video/julius/dag-01-v2.mp4",
+        "video/julius/dag-02.mp4",
+        "video/julius/dag-02-v2.mp4",
         "audio/rampenissen/dag-03.mp3",
         "video/tv/landsby-rolig.mp4",
         "video/tv/port-aapen.mp4",
-        "strek/dag01.old-2.png",
+        "strek/dag02.old-2.png",
         "strek/dag10-v1.png",
         "spill/piksel/ikon/bolle.png",
         "spill/piksel/ikon/tesil.old-1.png",

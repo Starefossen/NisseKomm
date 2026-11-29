@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { describe, it, expect } from "@jest/globals";
 import { getAllOppdrag } from "../oppdrag";
 import { kveldDag, seksjon, strekTitler, tabell } from "../guide-sesong";
+import { SPILLDAGER } from "@/lib/date-utils";
 
 const historie = readFileSync("docs/historie-2026.md", "utf8");
 const radio = readFileSync("docs/manus/rampenissen-radio-2026.md", "utf8");
@@ -23,11 +24,14 @@ const s4kol =
     .indexOf("Strek") - 1;
 // Notes for the parent, not the scene: same rule as uten_merknad in oppdrag-innhold.py.
 const utenMerknad = (t: string) => t.replace(/\s*\([^()]*\)$/, "");
-const dager = Array.from({ length: 24 }, (_, i) => i + 1);
+const dager = [...SPILLDAGER];
 
 describe("rampestrek: én kilde (historie §8 og §8.1)", () => {
-  it("har 24 dager i §8, §8.1 og §4", () => {
-    expect([lang.size, kort.size]).toEqual([24, 24]);
+  it("har alle sesongens dager i §8, §8.1 og §4", () => {
+    expect([lang.size, kort.size]).toEqual([
+      SPILLDAGER.length,
+      SPILLDAGER.length,
+    ]);
     expect(s4kol).toBeGreaterThan(0);
   });
 

@@ -8,7 +8,7 @@
   "avledet_fra": "torget",
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "gyllent klokketårn midt på torget; lyset i toppen ses fra hele Snøfall"
     },
     {

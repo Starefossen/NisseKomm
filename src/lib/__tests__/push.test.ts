@@ -110,10 +110,10 @@ describe("20:00 I kveld", () => {
     expect(kveldMelding(new Date("2026-12-07T19:00:00Z"), ting)?.body).toBe(
       "I kveld: 5 ting å sette opp til dag 8.",
     );
-    // Forsinket start: nothing to set up for 1 Dec, 1 Dec sets up day 1, 2 Dec day 3
+    // The season starts 2 Dec: nothing to set up for 1 Dec, 1 Dec sets up day 2
     expect(kveldMelding(new Date("2026-11-30T19:30:00Z"), ting)).toBeNull();
     expect(kveldMelding(new Date("2026-12-01T19:30:00Z"), ting)?.body).toMatch(
-      /dag 1\.$/,
+      /dag 2\.$/,
     );
     expect(kveldMelding(new Date("2026-12-02T19:30:00Z"), ting)?.body).toMatch(
       /dag 3\.$/,
@@ -156,7 +156,8 @@ describe("20:00 I kveld", () => {
 describe("push text leaks nothing", () => {
   it("no codes or names in any push title or body", async () => {
     const texts: string[] = [];
-    for (let d = 1; d <= 24; d++) {
+    for (const q of getAllOppdrag()) {
+      const d = q.dag;
       texts.push(
         kveldMelding(
           new Date(
@@ -168,7 +169,7 @@ describe("push text leaks nothing", () => {
       for (const n of eventsForWrite(
         "nissekomm-codes",
         [],
-        [{ kode: getAllOppdrag()[d - 1].kode, day: d }],
+        [{ kode: q.kode, day: d }],
       ))
         if (n.event === "day_solved")
           texts.push(n.title, "Dagens kode er løst.");

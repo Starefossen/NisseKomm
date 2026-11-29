@@ -5,7 +5,7 @@
   "id": "winter",
   "navn": ["Winter", "Ole Winter"],
   "pronomen": "han",
-  "fra_dag": 1,
+  "fra_dag": 2,
   "refs": {
     "outside": "ref-outside.jpg",
     "tophat": "ref-tophat.jpg"
@@ -21,11 +21,11 @@
   },
   "fakta": [
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "overbibliotekar i Lærdommens hus, der Frøya er bibliotekar (ikke med i årets historie)"
     },
     {
-      "fra_dag": 1,
+      "fra_dag": 2,
       "tekst": "Julius' sekretær og sjef for pakkesentralen; hovedjobben er arkivet: han tømmer postkassen og arkiverer brevene fra brevfuglene, så alt barna ønsker seg til jul står i arkivet; han loggfører ønskene som samles inn på torget"
     },
     {

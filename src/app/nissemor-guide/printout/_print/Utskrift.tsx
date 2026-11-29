@@ -1,7 +1,7 @@
 /*
  * Utskrift: the shared print frame. Hans' printer takes A4 only.
  *
- *   <Utskrift navn="dag01-tradkort" papir="tykt" tosidig
+ *   <Utskrift navn="dag02-tradkort" papir="tykt" tosidig
  *     deler={[{ str: "A7", antall: 6, forside: (i) => …, bakside: (i) => … }]}
  *     instruks={{ klipp: "…", brett: "…", hvor: "…" }} />
  *

@@ -7,7 +7,7 @@ import { innholdsHash, versjonAv } from "./vurdering-versjon";
 
 describe("radioport (rampenissen-tts.sh)", () => {
   it("TS and python hash the spoken text the same way", () => {
-    expect(Object.keys(manus)).toHaveLength(24);
+    expect(Object.keys(manus)).toHaveLength(23);
     for (const m of Object.values(manus))
       expect(innholdsHash(m.tekst)).toBe(m.hash);
   });

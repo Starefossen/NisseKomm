@@ -6,18 +6,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getAllOppdrag } from "@/lib/oppdrag";
 import { memoryStore } from "@/lib/db";
-import { datoFor, erHoppet, SPILLDAGER } from "@/lib/date-utils";
+import { SPILLDAGER } from "@/lib/date-utils";
 import { KID_GUIDANCE, MAX_RESPONSE_BYTES, callTool } from "@/lib/mcp/tools";
 import gaatebiter from "@/data/gaatebiter.json";
 import statisk from "@/data/statisk_innhold.json";
 import videoer from "@/data/julius_videoer.json";
 
-// Forsinket start: the dropped day is never played
-const quests = getAllOppdrag().filter((q) => !erHoppet(q.dag));
+const quests = getAllOppdrag();
 const pieces = gaatebiter.biter;
 const at = (day: number, hour: number) =>
   new Date(
-    `2026-12-${String(datoFor(day)).padStart(2, "0")}T${String(hour).padStart(2, "0")}:00:00+01:00`,
+    `2026-12-${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}:00:00+01:00`,
   );
 
 type Node = { navn: string; type: string; innhold?: string; barn?: Node[] };
@@ -115,7 +114,7 @@ describe("gaatebiter.json mot docs/gaater-2026.md", () => {
     );
 
   it("hver bit har et ordrett sitat fra sin dag og finnes i dataene", () => {
-    expect(section.size).toBe(24);
+    expect(section.size).toBe(SPILLDAGER.length);
     for (const p of pieces) {
       expect(section.get(p.dag)).toContain(p.sitat);
       if (p.type === "fil")
@@ -140,7 +139,6 @@ describe("gaatebiter.json mot docs/gaater-2026.md", () => {
       for (const m of text.matchAll(/symbol (\d)\/9/g)) {
         expect(has(dag, "symbol", symbols[Number(m[1]) - 1])).toBe(true);
       }
-      // The doc still holds the dropped day, which has no quest
       const q = quests.find((x) => x.dag === dag);
       if (q?.symbol_clue)
         expect(has(dag, "symbol", q.symbol_clue.symbolId)).toBe(true);
@@ -229,12 +227,6 @@ describe("get_kid_context", () => {
   });
 
   it("eldre biter i dagens gåte er skjult og merket (dag 21: stjernetegn)", async () => {
-    // The dropped day is never in the kids' context
-    await play(5, 4);
-    expect(
-      (await kid()).days.find((x: { day: number }) => x.day === 2),
-    ).toBeUndefined();
-    memoryStore.reset();
     await play(21, 20);
     const map = (await kid()).files.find((f: { path: string }) =>
       f.path.endsWith("stjernetegn.txt"),
