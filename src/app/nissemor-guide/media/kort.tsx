@@ -296,7 +296,7 @@ const kb = (n: number) => `${Math.round(n / 1024)} kB`;
 function HvaEndret({ f, behold }: { f: Forrige; behold?: () => void }) {
   if (f.endringer)
     return f.endringer.length ? (
-      <div className="mt-1 border-2 border-(--cold-blue) p-2">
+      <div className="mt-1 border-2 border-(--cold-blue) p-2 max-h-[35vh] overflow-y-auto overscroll-contain">
         <TekstDiff
           felter={feltDiff(
             f.endringer
