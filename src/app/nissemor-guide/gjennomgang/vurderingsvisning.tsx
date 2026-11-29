@@ -341,7 +341,8 @@ export function Vurdering({
           data-testid="vurderingsboks"
           className="flex flex-col gap-1 py-1 border-t border-(--neon-green)/20"
         >
-          <div className="flex flex-wrap items-center gap-x-3 min-w-0">
+          {/* One line on a phone: the title truncates and the links stay off; «hele dag» and historikk are on the page itself. */}
+          <div className="flex sm:flex-wrap items-center gap-x-3 min-w-0">
             <h2 className="text-xl text-(--gold) truncate min-w-0" title={e.id}>
               {e.tittel}
             </h2>
@@ -362,7 +363,7 @@ export function Vurdering({
                 <DagManusFremdrift n={e.dag ?? Number(e.id.slice(-2))} />
               )
             )}
-            <span className="ml-auto flex items-center gap-3 text-sm whitespace-nowrap">
+            <span className="ml-auto hidden sm:flex items-center gap-3 text-sm whitespace-nowrap">
               <button
                 type="button"
                 onClick={() => {
