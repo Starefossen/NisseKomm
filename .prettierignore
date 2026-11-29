@@ -31,3 +31,6 @@ src/data/radio-manus.json
 # Agent scratch (dev server, media clone)
 .tmp
 .tmp-*
+# Written by the guide at runtime
+docs/beslutninger-apne.json
+assets/laerdom.json
