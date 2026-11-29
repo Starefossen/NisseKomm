@@ -260,7 +260,7 @@ export function Vurdering({
           >
             {dagF ? `‹ Dag ${dagF}` : "‹ Kø"}
           </Link>
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center min-w-0">
             {/* ‹ is «back»: the item viewed before; the list's previous only when nothing was. */}
             <Link
               href={forrige ? lenke(forrige.id) : "#"}
@@ -280,7 +280,7 @@ export function Vurdering({
             <span
               data-testid="posisjon"
               title={`${nesteNavn}: N`}
-              className="h-11 inline-flex items-center justify-center min-w-20 px-2 border-y border-(--neon-green)/60 tabular-nums whitespace-nowrap"
+              className="h-11 min-w-0 sm:min-w-20 px-2 leading-11 text-center border-y border-(--neon-green)/60 tabular-nums whitespace-nowrap truncate"
             >
               {posisjon}
             </span>
