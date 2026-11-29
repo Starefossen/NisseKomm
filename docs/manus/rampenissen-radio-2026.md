@@ -23,7 +23,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 - Ett ferdiginnspilt klipp per dag med Rampenissens faste stemme, 30–50 s. Dag 1 er sesongåpningen og får 60–75 s; dag 24 får 50–65 s. Leveres til Morgenrådet som gjesteinnslag og spilles ordrett. Birk og Lyng introduserer og reagerer; de kjenner ikke Snøfall og sier aldri noe om koder.
 - `intro_hint` er det Birk eller Lyng sier før klippet: én linje, eller dag 1 og 24 en kort replikkveksling («Birk: … Lyng: …»). `reaksjon_hint` er reaksjonen etter klippet, på dagene som har en. Begge er innholdsforslag til Varden, som eier Birk og Lyng (stemme, dialekt og framtoning); Varden skriver dem om i sin egen stil. De røper ingenting: ingen bokstaver, tall, steder eller gjenstander fra gåten. Dagens Morgenrådet-manus lages av produksjonen; disse linjene er det den skal bygge på.
 - `rampestrek_hint` og `utfordring_hint` er det Birk og Lyng snakker om etter klippet: hva barna ser når de står opp, og hva slags utfordring dagen har. De oppfordrer barna til å løse den i NisseKomm, og de gjetter aldri og gir aldri hint. Linjene er nøytralt bokmål som Varden skriver om, og `get_clips` gir dem bare for dagens klipp. De inneholder aldri koden, bokstaver eller tall fra den, eller noe som snevrer inn svaret (`radio-hint.test.ts`).
-- Førsesongen (24.–30. november) står nederst i fila: Birk og Lyng hinter om at noe er på vei, uten Rampenissen (han kommer natt til 1. desember). Navnet NisseKomm sies første gang 30. november.
+- Førsesongen (24. november–1. desember) står nederst i fila: Birk og Lyng hinter om at noe er på vei, uten Rampenissen (han er forsinket og kommer natt til 2. desember). Navnet NisseKomm sies første gang 30. november.
 - Hverdager går klippet i 06-sendingen, helg (5, 6, 12, 13, 19, 20) i 09-sendingen; helgeklippene er skrevet for en familie som er hjemme.
 - Klippet bærer tre ting: hva som skjedde i natt (sett fra gulvet på Landås; dag 24 fra loftet i Snøfall, dit han reiste i natt), hvordan Rampenissen har det, og en bekreftelse av gårsdagen. Det bærer aldri bokstaver, tall fra koden eller hvor noe ligger. Streken omtaler han fra sin egen side, uten å innrømme alt.
 - Kunnskapstidslinje (storyboard §2): han sier ikke navnet på radio dag 7, hører sukket dag 12, vet hvem Vintervokteren er fra kvelden dag 15, og bruker aldri «fiende» etter det. Dag 20–21: holde varmen inne, porten åpen. Dag 23 vet han ikke hva som ligger under treet.
@@ -413,9 +413,9 @@ Sum: 2 671 ord, snitt 111 per dag (cirka 46 s).
 
 ---
 
-## Førsesongen: Morgenrådet 24.–30. november
+## Førsesongen: Morgenrådet 24. november–1. desember
 
-Birk og Lyng, uten gjest. Rampenissen kommer ned linjen natt til 1. desember og er ikke med her. Linjene er bergensfarget bokmål, 2–4 replikker per dag, lagt der de passer i sendingen (gjerne mellom to innslag). De bygger mot 30. november, da NisseKomm sies første gang. Ingen linje peker på noe i huset; klementinen og garntråden ligger i studio. Helg (28., 29.) går i 09-sendingen.
+Birk og Lyng, uten gjest. Rampenissen er forsinket: han kommer ned linjen natt til 2. desember og er ikke med her. Linjene er bergensfarget bokmål, 2–4 replikker per dag, lagt der de passer i sendingen (gjerne mellom to innslag). De bygger mot 30. november, da NisseKomm sies første gang. Ingen linje peker på noe i huset; klementinen og garntråden ligger i studio. Helg (28., 29.) går i 09-sendingen.
 
 ### 24. november (ti)
 

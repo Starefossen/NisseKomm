@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { getCurrentMonth } from "@/lib/date-utils";
+import { datoFor, getCurrentMonth } from "@/lib/date-utils";
 import { Vurder } from "../vurdering";
 import {
   Avkrysning,
@@ -52,13 +52,13 @@ function Forberedelser() {
     <>
       {desember && handleliste}
       <h1 className="text-4xl font-bold text-(--gold) text-center">
-        FØR SESONGEN 24.–30. NOVEMBER
+        FØR SESONGEN 24. NOVEMBER–1. DESEMBER
       </h1>
 
-      <Kort tittel="Morgenrådet før 1. desember" farge="border-(--cold-blue)">
+      <Kort tittel="Morgenrådet før dag 1" farge="border-(--cold-blue)">
         <p>
           Birk og Lyng hinter om at noe er på vei. Rampenissen er ikke med ennå;
-          han kommer ned linjen natt til 1. desember.
+          han kommer ned linjen natt til {datoFor(1)}. desember.
         </p>
         <dl className="space-y-2">
           {radio.map((r) => (

@@ -6,7 +6,7 @@ import { RetroModal } from "../ui/RetroModal";
 import { TIDBITS, visible } from "@/lib/tidbits";
 import { Icons } from "@/lib/icons";
 import { GameEngine } from "@/lib/game-engine";
-import { erHoppet, getAdventDay, getCurrentDay } from "@/lib/date-utils";
+import { dagFor, getAdventDay, getCurrentDay } from "@/lib/date-utils";
 import type { Oppdrag, CalendarEvent } from "@/types/innhold";
 
 interface KalenderProps {
@@ -54,8 +54,8 @@ export function Kalender({
   );
 
   const isDayLocked = (day: number) => {
-    // A dropped day has no quest: its tile never opens
-    if (erHoppet(day)) return true;
+    // A December date before day 1 (date-utils HOPPET_DAG) has no quest: its door never opens
+    if (!day) return true;
     // In test mode, allow all days
     if (process.env.NEXT_PUBLIC_TEST_MODE === "true") {
       return false;
@@ -102,15 +102,17 @@ export function Kalender({
 
           {/* Calendar grid - responsive (3/4/6 columns) */}
           <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3 p-2">
-            {Array.from({ length: 24 }, (_, i) => i + 1).map((day) => {
+            {Array.from({ length: 24 }, (_, i) => i + 1).map((dato) => {
+              // Doors follow the date; what is behind one is that date's advent day
+              const day = dagFor(12, dato);
               const status = getDayStatus(day);
 
               return (
                 <button
-                  key={day}
+                  key={dato}
                   onClick={() => handleDayClick(day)}
                   disabled={status === "locked"}
-                  aria-label={`${day}. desember, ${STATUS_LABEL[status]}`}
+                  aria-label={`${dato}. desember, ${day ? STATUS_LABEL[status] : "Rampenissen ble forsinket"}`}
                   className={`
                     aspect-square landscape:aspect-[3/2] min-h-12 flex flex-col items-center justify-center p-1 md:p-2
                     border-4 font-bold text-lg md:text-xl lg:text-2xl transition-all relative
@@ -124,7 +126,14 @@ export function Kalender({
                   `}
                 >
                   {/* Day number */}
-                  <span className="text-xl md:text-2xl">{day}</span>
+                  <span className="text-xl md:text-2xl">{dato}</span>
+
+                  {/* Rampenissen's own word (nordlandsk) for the door he missed */}
+                  {!day && (
+                    <span className="absolute bottom-0.5 left-0 right-0 text-sm tracking-wider">
+                      FORSINKA
+                    </span>
+                  )}
 
                   {/* Status icon */}
                   <div className="absolute top-1 right-1">

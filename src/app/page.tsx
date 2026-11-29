@@ -385,7 +385,7 @@ export default function Home() {
               SYSTEMET ER STENGT UTENFOR JULESONEN
             </div>
             <div className="text-base opacity-70 pt-4">
-              NisseKomm er åpen fra {datoFor(1)}. desember til 6. januar
+              NisseKomm er åpen fra {datoFor(1)}. desember til 31. januar
             </div>
           </div>
         </div>

@@ -729,7 +729,7 @@ function Kart() {
           >
             <span
               className="opacity-70 mr-1"
-              title="Før sesongen: Morgenrådet 24.–30. november"
+              title="Før sesongen: Morgenrådet 24. november–1. desember"
             >
               Morgenrådet nov:
             </span>
