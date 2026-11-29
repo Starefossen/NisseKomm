@@ -560,7 +560,7 @@ export const KAPITTEL_2: Kapittel = {
           navn: "Bjørka",
           rect: { x: 0, y: 66, w: 10, h: 18 },
           smart: "se",
-          se: "Ei naken bjørk ved tjernet med rim på hver kvist. Nederst på stammen er barken gnagd bort i en ring. Reinhøyde. Bjørka står fortsatt. Den har sett verre vintre, men ingen med Rudolf i.",
+          se: "Ei naken bjørk ved tjernet med rim på hver kvist. Nederst på stammen er barken gnagd bort i en ring. Reinhøyde. Bjørka står fortsatt. Den har sett verre vintre, men ingen med Rudolf i. Fra bjørka til hytta henger ei lenke juletrelys, lavt over snøen. IQ hengte den opp da Orakelet sa at det som fryser linja, ikke tåler lys. Lenka rakk ikke opp i masta. Den rakk hit.",
           bruk: "Floke lander i bjørka. Greina bøyer seg. Rimet drysser ned over henne som sukker. Hun ser ut som en bolle med briller.",
         },
         {
@@ -643,7 +643,7 @@ export const KAPITTEL_2: Kapittel = {
           navn: "Radiorørene",
           rect: { x: 10, y: 65, w: 11, h: 18 },
           smart: "bruk",
-          se: "Tre glødende rør i rødt, grønt og oransje. Varmen fra dem kjennes helt bort til døra. IQ bruker dem til å tørke sokker. Det er forbudt. Han gjør det likevel. Sokkene har brennmerker formet som radiorør.",
+          se: "Tre glødende rør som pleier å være røde, grønne og oransje. Varmen fra dem kjennes helt bort til døra. IQ bruker dem til å tørke sokker. Det er forbudt. Han gjør det likevel. Sokkene har brennmerker formet som radiorør. I dag er gløden grå i alle tre. IQ har teipet en lapp på det midterste: «Farger må ses. Ellers forsvinner de. – fra arkivet. JEG SER PÅ DEM. HJELPER IKKE.»",
           bruk:
             "Varmt! Du trekker fingeren til deg. " +
             R +
@@ -690,7 +690,7 @@ export const KAPITTEL_2: Kapittel = {
           navn: "Vinduet",
           rect: { x: 51, y: 21, w: 13, h: 39 },
           smart: "se",
-          se: "Rim på rutene. Smilefjeset fra sist er der fortsatt. Noen har tegnet en rein ved siden av. Reinen har kabel i munnen. Noen har tegnet et kryss over reinen. Reinen har tegnet et kryss over krysset. Trolig.",
+          se: "Rim på rutene. Smilefjeset fra sist er der fortsatt. Noen har tegnet en rein ved siden av. Reinen har kabel i munnen. Noen har tegnet et kryss over reinen. Reinen har tegnet et kryss over krysset. Trolig. Nederst i rimet står det tegn som ingen her inne har tegnet: ᚱ:SE MEG",
           prat:
             "Du puster på ruta ved siden av reinen. " +
             R +
@@ -826,7 +826,7 @@ export const KAPITTEL_2: Kapittel = {
           navn: "Skrivebordslampa",
           rect: { x: 87, y: 45, w: 9, h: 19 },
           smart: "se",
-          se: "Messinglampa over sidebordet er bøyd ned mot skuffen med nødrasjonen. Den lyser rett på ordet NØD. IQ har stilt den sånn med vilje. Han vil at nøden skal være lett å finne.",
+          se: "Messinglampa over sidebordet er bøyd ned mot skuffen med nødrasjonen. Den lyser rett på ordet NØD. IQ har stilt den sånn med vilje. Han vil at nøden skal være lett å finne. I lyskanten ligger Pils lupe og et ark med snøkrystaller. Over hver av dem har han skrevet «seks armer» og satt hake. To er strøket over så hardt at blyanten har gått gjennom arket.",
         },
         {
           id: "tengene",
@@ -898,6 +898,11 @@ export const KAPITTEL_2: Kapittel = {
               tekst: "Hva sier «pling» der inne?",
               neste: "pling",
             },
+            {
+              tekst: "Rampenissen frøs fast i fryserdøra hjemme hos oss.",
+              hvis: "iq_snakket",
+              neste: "fryser",
+            },
             { tekst: "Vi går igjen." },
           ],
         },
@@ -957,6 +962,13 @@ export const KAPITTEL_2: Kapittel = {
             "«Det er varmemåleren for tannhjulet. Den sier pling når tannhjulet er kaldt. Den har sagt pling siden klokka tre i natt. Jeg har ikke sovet. Jeg hører pling når det er stille. Det er aldri stille. Pling.»",
           rampenissen: "«Pling.»",
           valg: [{ tekst: "Vi skal få den til å slutte." }],
+        },
+        fryser: {
+          tekst:
+            "«Jeg vet det. Jeg MÅLTE det. Rimet på lua hans var det samme som sitter i tannhjulet mitt. Det kom ned linja, ikke ut av fryseren. Ikke si det til ham. Han tror han bare satt for lenge.»",
+          rampenissen:
+            "«Æ satt ikkje fast. Æ kvilte. I ei dør. Med votta rett ut. Det e en teknikk.»",
+          valg: [{ tekst: "Vi sier ingenting." }],
         },
       },
     },

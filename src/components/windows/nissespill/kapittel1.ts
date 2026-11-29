@@ -419,7 +419,7 @@ export const KAPITTEL_1: Kapittel = {
           navn: "Snøen på torget",
           rect: { x: 24, y: 82, w: 24, h: 18 },
           smart: "se",
-          se: "Snøen er tråkket til en sti mellom bodene og postkassen. Ett spor går fram og tilbake så mange ganger at det har blitt en grøft. Winters. Han går samme vei hver dag, på minuttet. Snøen har gitt opp å dekke den.",
+          se: "Snøen er tråkket til en sti mellom bodene og postkassen. Ett spor går fram og tilbake så mange ganger at det har blitt en grøft. Winters. Han går samme vei hver dag, på minuttet. Snøen har gitt opp å dekke den. Borte ved fonna er det et hull i snøen, formet som en rein med nesa først. Noen har satt en pinne ved siden av med en lapp: «RUDOLF LANDET HER. IKKE SPØR HAM.»",
           bruk: "Floke tegner en sirkel i snøen med foten. Så en til. Winter ser bort og noterer: «Ugle. Tegner. Sirkler. Ukjent formål.»",
         },
       ],
@@ -454,7 +454,7 @@ export const KAPITTEL_1: Kapittel = {
           navn: "Oscilloskopet",
           rect: { x: 21, y: 57, w: 14, h: 15 },
           smart: "se",
-          se: "Den grønne streken tegner en kurve som ser nøyaktig ut som profilen til en gretten grevling. Hver gang noen tråkker på gulvet, hopper halen.",
+          se: "Den grønne streken tegner en kurve som ser nøyaktig ut som profilen til en gretten grevling. Hver gang noen tråkker på gulvet, hopper halen. Under grevlingen går en tynn, blå strek som ikke er koblet til noe. IQ har skrevet «85,0?» på glasset med tusj og satt to streker under spørsmålstegnet.",
           prat: "Du snakker til grevlingen på skjermen. Halen hopper når du snakker. Den hopper mer når Rampenissen snakker. Den har god smak.",
           bruk: "Du vrir på en knott. Grevlingen blir et pinnsvin. Du vrir tilbake. Grevlingen ser ikke fornøyd ut, men det gjorde den ikke før heller.",
         },
@@ -868,7 +868,7 @@ export const KAPITTEL_1: Kapittel = {
           navn: "Protokollene",
           rect: { x: 69, y: 20, w: 12, h: 40 },
           smart: "se",
-          se: "Tunge, innbundne protokoller i rekke: «Klager på IQ, bind 1 til 14», «Klager på Rampenissen, bind 1 til 31», og én tynn liten en: «Ros». Den er ikke åpnet. Den er ikke støvete heller. Winter tørker den.",
+          se: "Tunge, innbundne protokoller i rekke: «Klager på IQ, bind 1 til 14», «Klager på Rampenissen, bind 1 til 31», og én tynn liten en: «Ros». Den er ikke åpnet. Den er ikke støvete heller. Winter tørker den. Fra bind 31 stikker det to ferske ark: «Tannkrem på speil. Gjerningsnissen signerte selv.» Og: «Sitter i en sko. Med solbriller. Sier han holder kursen. Hensikt ukjent.»",
           prat: "Du spør protokollene om det står noe om deg. Fra bind 31 stikker det ut en lapp: «Ugle: se Rampenissen, side 400 og utover.» Du åpner den ikke.",
           bruk: "Du drar ut «Ros». Det står én linje i den: «Hjerterud. Bollene. Alltid.» Så lukker du den fort, før noen ser at du så.",
         },
@@ -1501,6 +1501,16 @@ export const KAPITTEL_1: Kapittel = {
             "«Rampenissen? Han sitter i hylla hos dere og hvisker, sier IQ. Jeg sendte med ham tre poser knekkebrød og en kakaoboks ned linjen. Si fra om han har spist dem. Si fra om han IKKE har spist dem. Da sender jeg flere.»",
           rampenissen:
             "«Æ har spist dem. Alle tre. Første natta. Ikkje sei det. Sei at æ sparer.»",
+          valg: [
+            { tekst: "Og klementinene?", neste: "niste" },
+            { tekst: "Vi skal hilse." },
+          ],
+        },
+        niste: {
+          tekst:
+            "«Tre esker, én til hver av dere. Jeg ba IQ sende dem pent ned linjen. IQ sendte dem. Pent ble det ikke. Julius sier at bare lua og én arm stakk opp av haugen. Armen vinket, så jeg sov godt likevel.»",
+          rampenissen:
+            "«Æ vinka ikkje. Æ ropte på hjelp med handa. Det e en forskjell, og den lukte klementin.»",
           valg: [{ tekst: "Vi skal hilse." }],
         },
       },

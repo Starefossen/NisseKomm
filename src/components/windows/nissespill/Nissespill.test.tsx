@@ -721,6 +721,7 @@ describe("Nissespill: softlock-revisjon av kapitteldata", () => {
       "hjerterud",
       "julius",
       "brevfugl",
+      "blaafugl",
       "winter",
       "slede",
       "skriveplate",

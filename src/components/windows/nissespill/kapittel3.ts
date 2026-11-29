@@ -185,6 +185,20 @@ export const KAPITTEL_3: Kapittel = {
             "«Den blinke te oss. Nei. Den blinke te alle. Men æ tar det personlig, på den gode måten.»",
         },
         {
+          // On the cross rail of the window; drawn by the figure, the still has no bird
+          id: "blaafuglen",
+          figur: "blaafugl",
+          navn: "Den blå fuglen",
+          rect: { x: 72, y: 16, w: 7, h: 9 },
+          smart: "se",
+          se: "En blå papirfugl sitter på sprossa i vinduet. Ingen har sendt den. Winter har lett etter avsenderen i tre protokoller. Julius lar den sitte. Den ser ikke på lysene og ikke på bollene. Den ser mot Nordtoppen.",
+          prat:
+            "Du uler lavt til den blå fuglen. Den snur hodet sakte mot deg, og sakte tilbake. " +
+            R +
+            "«Den der kom ikkje fra nån av oss. Æ har spurt alle. Æ har spurt den òg. Den e ikkje den som yappe.»",
+          bruk: "Du dytter forsiktig borti vingen. Papiret er kaldt, som noe som har ligget ute lenge. Fuglen flytter seg en tomme nærmere lampa. Bare en tomme.",
+        },
+        {
           id: "lysene",
           navn: "Lysene i vinduskarmen",
           rect: { x: 65, y: 46, w: 11, h: 13 },
@@ -666,7 +680,7 @@ export const KAPITTEL_3: Kapittel = {
           navn: "Istappene til høyre",
           rect: { x: 60, y: 0, w: 24, h: 16 },
           smart: "se",
-          se: "Flere istapper, tettere, over de klare hyllene. Disse er blanke som glass og har små bobler inni, frosset fast midt i en bevegelse. Bobler som var på vei opp for lenge siden og aldri kom fram.",
+          se: "Flere istapper, tettere, over de klare hyllene. Disse er blanke som glass og har små bobler inni, frosset fast midt i en bevegelse. Bobler som var på vei opp for lenge siden og aldri kom fram. I isen bak dem er det hugget en setning med gammel, sirlig skrift: «Farger må ses. Ellers forsvinner de.» Fargesamlerens regel. Rimet har lagt seg over de to første ordene.",
         },
         {
           id: "steinene",
@@ -724,6 +738,7 @@ export const KAPITTEL_3: Kapittel = {
               neste: "farlig",
             },
             { tekst: "Hvorfor sitter du her?", neste: "kort" },
+            { tekst: "Har IQ spist noe ennå?", neste: "iq" },
             { tekst: "Ha det, Hjerterud." },
           ],
         },
@@ -757,9 +772,18 @@ export const KAPITTEL_3: Kapittel = {
             "«Ho sei det bedre enn mæ. Ho sei alt bedre enn mæ. Æ sei det høgare, det e min ting.»",
           valg: [{ tekst: "Skjønner." }],
         },
+        iq: {
+          tekst:
+            "«Én bolle. Han tok den med inn i verkstedet og lukket døra. Jeg hørte at han tygget. Det er det første han har spist siden han fant notatboka. Han bygde det som sitter der nede, vet du. Og så glemte vi det, alle sammen. Det er ikke bare hans.»",
+          rampenissen:
+            "«IQ har aldri sagt nei te nåkka søtt før. Da e det alvor. Æ lar han vær i fred. Æ kan det, i korte perioda.»",
+          valg: [{ tekst: "Hils ham fra oss." }],
+        },
         kort: {
           tekst:
             "«Boller. Julius glemmer å spise når IQ måler noe, og IQ måler alltid noe. Så jeg går opp fra kaféen med en kurv og venter. Winter sier det ikke står i noen instruks. Nei. Det er derfor det virker.» Hun løfter på kluten. Det lukter kardemomme. Det er sant.",
+          rampenissen:
+            "«Ho telle bollan no. Elleve lussekatta på Lucia, og æ angre på ingen. Begravelsen va verdig. Kosedyran gråt.»",
           valg: [{ tekst: "Lykke til med ventingen." }],
         },
       },
@@ -798,6 +822,7 @@ export const KAPITTEL_3: Kapittel = {
               neste: "krystall",
             },
             { tekst: "Hva gjør dere ute ved tjernet?", neste: "tjernet" },
+            { tekst: "Sa du unnskyld til Rampenissen?", neste: "unnskyld" },
             { tekst: "Ha det, Julius." },
           ],
         },
@@ -820,6 +845,13 @@ export const KAPITTEL_3: Kapittel = {
           rampenissen:
             "«Prøv dokker fram med lyset. Det e sånn æ gjør alt. Det e sjelden det går så bra, men no e det lov.»",
           valg: [{ tekst: "Vi prøver oss fram." }],
+        },
+        unnskyld: {
+          tekst:
+            "«Det gjorde jeg. Han hørte sukket i isen ved slusen før noen av oss, og jeg trodde ham ikke. Nå hører jeg etter, også når den som sier det er tretti centimeter høy og har dorull rundt livet.»",
+          rampenissen:
+            "«Han sa unnskyld. Æ har det på opptak. Æ spille det av når æ e lei mæ. Og når æ e glad.»",
+          valg: [{ tekst: "Bra, Julius." }],
         },
         tjernet: {
           tekst:

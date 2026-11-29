@@ -353,7 +353,7 @@ export const KAPITTEL_4: Kapittel = {
           navn: "Skiene",
           rect: { x: 64, y: 58, w: 6, h: 22 },
           smart: "se",
-          se: "To par ski lent mot muren. Det ene paret er for en nisse. Det andre er for en rein. Rudolf har aldri brukt dem. Han vil ikke snakke om det. IQ vil gjerne snakke om det. Ingen spør IQ.",
+          se: "To par ski lent mot muren. Det ene paret er for en nisse. Det andre er for en rein. Rudolf har aldri brukt dem. Han vil ikke snakke om det. IQ vil gjerne snakke om det. Ingen spør IQ. På den ene skituppen henger en hjelm med to hull til gevir. Trixters. Han har spist med den på siden uværet.",
           prat: "Du spør skiene om de har vært i bruk. Reinskiene sier ingenting. Nisseskiene har et merke etter et tre. Ett tre. Det var nok.",
         },
         {
@@ -613,7 +613,10 @@ export const KAPITTEL_4: Kapittel = {
           navn: "Bamsen",
           rect: { x: 43, y: 30, w: 8, h: 10 },
           smart: "se",
-          prat: "Du gratulerer bamsen med sløyfa. Han sier ingenting, men sløyfa sitter litt rettere etterpå.",
+          prat:
+            "Du gratulerer bamsen med sløyfa. Han sier ingenting, men sløyfa sitter litt rettere etterpå. " +
+            R +
+            "«Bamsa og æ snakke ikkje sammen for tida. Ikkje etter gavebåndet og pepperkakekravet. Han der e sikkert i slekt med dem.»",
           se: "Bamsen med ett øye har fått ny sløyfe til jul. Han ser ikke mer begeistret ut enn vanlig. Innvendig jubler han. Han har jublet innvendig siden 1920.",
         },
         {
@@ -621,7 +624,7 @@ export const KAPITTEL_4: Kapittel = {
           navn: "Vinduet",
           rect: { x: 56, y: 0, w: 40, h: 40 },
           smart: "se",
-          se: "Gjennom buevinduet ser du porten der nede, vidåpen og gul av lys, og en liten figur med skriveplate som ikke har rørt seg på en time. Han rørte seg nettopp. Han rettet på skjerfet. Nå står han stille igjen.",
+          se: "Gjennom buevinduet ser du porten der nede, vidåpen og gul av lys, og en liten figur med skriveplate som ikke har rørt seg på en time. Han rørte seg nettopp. Han rettet på skjerfet. Nå står han stille igjen. Nederst i rimet på ruta står det tegn. De har stått der siden solverv, og Julius vil ikke tørke dem bort: ᚱ:LYSET DERES",
           prat: "Du banker på ruta. Nede ved porten løfter den lille figuren blyanten. Han så det. Han ser alt, også fra hundre meter og gjennom rim.",
         },
         {
@@ -880,7 +883,7 @@ export const KAPITTEL_4: Kapittel = {
           navn: "Bøkene på gulvet",
           rect: { x: 0, y: 60, w: 15, h: 16 },
           smart: "se",
-          se: "Bøkene på gulvet er pakket i en kasse merket «SLEDEN». «Reinsdyr og andre meninger» ligger øverst. Julius tar den med hvert år og leser høyt for reinen underveis. Reinen er uenig i alt.",
+          se: "Bøkene på gulvet er pakket i en kasse merket «SLEDEN». «Reinsdyr og andre meninger» ligger øverst. Julius tar den med hvert år og leser høyt for reinen underveis. Reinen er uenig i alt. Åtte bøker mangler i kassa. De står i en lav mur under vinduet, og én av dem står på gløtt. Julius ba dere bygge en hjemme. Så bygde han en selv.",
           prat: "Du spør kassa om den er tung. Julius svarer for den: «Bøker er aldri tunge. Det er bare mange av dem.»",
         },
         {
@@ -1071,6 +1074,7 @@ export const KAPITTEL_4: Kapittel = {
             },
             { tekst: "Hva med lykkebjella?", neste: "bjelle" },
             { tekst: "Hva står på listen?", neste: "liste" },
+            { tekst: "Kom det noe gjennom porten i grotta?", neste: "grotta" },
             { tekst: "Ha det, Julius." },
           ],
         },
@@ -1087,6 +1091,13 @@ export const KAPITTEL_4: Kapittel = {
           rampenissen:
             "«Rudolf. Sjølsagt. For trangt for hender, ugler og pinna. Bjella e messing, men ringen i toppen e jern. Ka e det som like jern?»",
           valg: [{ tekst: "Vi finner på noe." }],
+        },
+        grotta: {
+          tekst:
+            "«Ikke i natt heller. Men Orakelet sier det er varmere der nede. Jeg lar porten stå, med varme i. Den som har stått alene lenge, kommer ikke første kvelden. Da venter vi. Det kan vi.»",
+          rampenissen:
+            "«Æ sto bak muren av bøker med grytelokk og visp. Vispen va ikkje planlagt. Og æ satte feil bok på gløtt. Rett tanke, feil bok.»",
+          valg: [{ tekst: "Vi venter, vi også." }],
         },
         liste: {
           tekst:
