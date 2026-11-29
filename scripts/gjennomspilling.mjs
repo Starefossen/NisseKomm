@@ -144,6 +144,7 @@ if (!base) {
 
 const SHARD = process.env.SHARD;
 const SHARDS = Number(process.env.SHARDS ?? 1);
+const SHARD_MIN = Number(process.env.SHARD_MIN ?? 20);
 if (!SHARD && SHARDS > 1) {
   rmSync(SHOTS, { recursive: true, force: true });
   mkdirSync(SHOTS, { recursive: true });
@@ -174,7 +175,13 @@ if (!SHARD && SHARDS > 1) {
           let out = "";
           c.stdout.on("data", (d) => (out += d));
           c.stderr.on("data", (d) => (out += d));
+          // A shard takes about two minutes; one that is still going after this is stuck
+          const vakt = setTimeout(() => {
+            out += `\nFEIL: shard ${i + 1} ble stoppet etter ${SHARD_MIN} min`;
+            c.kill("SIGINT"); // its exit handler takes Chrome down with it
+          }, SHARD_MIN * 60000);
           c.on("exit", (code) => {
+            clearTimeout(vakt);
             console.log(
               `--- shard ${i + 1}: dag ${chunk[0]}–${chunk.at(-1)}\n${out.trim()}`,
             );
@@ -256,10 +263,20 @@ ws.addEventListener("message", ({ data }) => {
   )
     errors.push(`log: ${p.entry.text} ${p.entry.url ?? ""}`);
 });
+// A page that reloads under us (HMR after a merge) can leave a call unanswered for good:
+// fail the step instead of hanging the whole run (port.sh once sat two hours here).
+const CDP_TIMEOUT = Number(process.env.CDP_TIMEOUT ?? 120000);
 const send = (method, params = {}) =>
   new Promise((res, rej) => {
     const id = ++nextId;
-    pending.set(id, { res, rej });
+    const t = setTimeout(() => {
+      pending.delete(id);
+      rej(new Error(`CDP svarte ikke på ${CDP_TIMEOUT / 1000} s: ${method}`));
+    }, CDP_TIMEOUT);
+    pending.set(id, {
+      res: (v) => (clearTimeout(t), res(v)),
+      rej: (e) => (clearTimeout(t), rej(e)),
+    });
     ws.send(JSON.stringify({ id, method, params }));
   });
 const evaluate = async (expr) => {

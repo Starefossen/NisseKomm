@@ -9,8 +9,12 @@
 // Usage: node scripts/sjekk-tilbakerulling.mjs [range] [--siden "48 hours ago"] [--streng]
 import { execFileSync } from "node:child_process";
 
+// quotepath off: a path with æøå (SnøfallTV.tsx) must come back as it is, not octal-escaped
 const git = (...a) =>
-  execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28 });
+  execFileSync("git", ["-c", "core.quotepath=off", ...a], {
+    encoding: "utf8",
+    maxBuffer: 1 << 28,
+  });
 const args = process.argv.slice(2);
 const streng = args.includes("--streng");
 if (streng) args.splice(args.indexOf("--streng"), 1);
