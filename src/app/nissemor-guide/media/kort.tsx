@@ -352,6 +352,7 @@ function HvaEndret({ f, behold }: { f: Forrige; behold?: () => void }) {
 export function Vurderingsknapper({
   vurdering,
   onSave,
+  onDom,
   onBehold,
   onTrenger,
   ekstra,
@@ -363,6 +364,8 @@ export function Vurderingsknapper({
   onTrenger?: (hva: TrengerHva | null, notat: string) => Promise<void>;
   /** Rejects with the reason shown in «Ikke lagret: …». */
   onSave: (v: Verdikt | null, note?: string) => Promise<void>;
+  /** Called after an explicit verdict click/key (G/O/L) succeeds. */
+  onDom?: (v: Verdikt) => void;
   ekstra?: ReactNode;
 }) {
   // The clicked verdict shows at once; it falls back to the saved one on error.
@@ -371,9 +374,13 @@ export function Vurderingsknapper({
     valgt === undefined ? (vurdering?.vurdering ?? null) : valgt
   ) as Verdikt | null;
   const { status, kjør } = useLagring();
-  const send = (v: Verdikt | null, n: string) => {
+  const send = (v: Verdikt | null, n: string, erDom = false) => {
     setValgt(v);
-    void kjør(() => onSave(v, n)).then(() => setValgt(undefined));
+    void kjør(() => onSave(v, n)).then((ok) => {
+      setValgt(undefined);
+      if (ok) ulagret.current = null;
+      if (ok && erDom && v) onDom?.(v);
+    });
   };
   const [note, setNote] = useState(vurdering?.notat ?? "");
   // Leaving the item (Neste, N/P) with an unsaved note: save it on this item, not the next.
@@ -392,7 +399,7 @@ export function Vurderingsknapper({
   // a press on a verdict button marks the blur as part of that click.
   const knappTrykk = useRef(false);
 
-  const lagre = (v: Verdikt | null) => {
+  const lagre = (v: Verdikt | null, erDom = false) => {
     if (v === "lag_paa_nytt" && !note.trim()) {
       setMal(v);
       felt.current?.focus();
@@ -400,7 +407,7 @@ export function Vurderingsknapper({
     }
     setMal(null);
     if (felt.current) delete felt.current.dataset.mal;
-    send(v, note);
+    send(v, note, erDom);
   };
 
   const plassholder =
@@ -435,7 +442,7 @@ export function Vurderingsknapper({
             aria-pressed={currentVerdict === v}
             // Never disabled: a click while a save runs is its own save, not lost.
             // The active verdict saves again (it closes a priority, a cut check, a question); ✕ clears.
-            onClick={() => lagre(v)}
+            onClick={() => lagre(v, true)}
             className={`min-h-11 min-w-11 px-2 text-base font-bold cursor-pointer border ${
               currentVerdict === v
                 ? farge

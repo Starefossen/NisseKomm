@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import type {
   MediaVurderingItem,
   MediaVurderinger,
+  Verdikt,
 } from "@/app/api/media/vurdering/route";
 import { sjekkSvar, Vurderingsknapper } from "./media/kort";
 import { Lagremelding, useLagring } from "./lagring";
@@ -237,7 +238,13 @@ export function useVisVurdering(): boolean {
 }
 
 /** Godkjent / Lag på nytt + note for one guide section. */
-export function Vurder({ id }: { id: string }) {
+export function Vurder({
+  id,
+  onDom,
+}: {
+  id: string;
+  onDom?: (v: Verdikt) => void;
+}) {
   const alle = useVurderinger();
   useSettVersjon(id);
   const status = useContext(StatusI);
@@ -246,11 +253,19 @@ export function Vurder({ id }: { id: string }) {
   if (status) return <div className="mt-2 flex">{status(id)}</div>;
   if (!alle) return null;
   const v: MediaVurderingItem | undefined = alle[id];
-  return <VurderBoks key={id} id={id} v={v} />;
+  return <VurderBoks key={id} id={id} v={v} onDom={onDom} />;
 }
 
 /** Row 2: verdict buttons, note and «Merker ▸»; the tags drop to a row of their own only when open. */
-function VurderBoks({ id, v }: { id: string; v?: MediaVurderingItem }) {
+function VurderBoks({
+  id,
+  v,
+  onDom,
+}: {
+  id: string;
+  v?: MediaVurderingItem;
+  onDom?: (v: Verdikt) => void;
+}) {
   // null = not clicked yet: open when a tag or timecode is set. A click always wins.
   const [åpen, setÅpen] = useState<boolean | null>(null);
   const merker = taggerFor(id).length > 0;
@@ -265,6 +280,7 @@ function VurderBoks({ id, v }: { id: string; v?: MediaVurderingItem }) {
       <Vurderingsknapper
         vurdering={v}
         onSave={(verdict, notat) => lagre(id, verdict, notat ?? "")}
+        onDom={onDom}
         onBehold={() => post({ path: id, behold: true })}
         onTrenger={(hva, notat) => lagreTrenger(id, hva, notat)}
         ekstra={

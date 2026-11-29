@@ -370,3 +370,36 @@ export function naboer(
     rundt: !nesteKo && nabo.rundt,
   };
 }
+
+export type NesteEtterDom =
+  { type: "segment"; s: number } | { type: "element"; id: string } | null;
+
+/**
+ * Where Gjennomgang moves after Hans saves a verdict: G/O on a selected segment of a
+ * Julius video selects the next segment without a verdict on its take; otherwise G/O
+ * navigates to the next item (`nesteId`, same target as ›/N). L, ✂ and clearing stay.
+ */
+export function nesteEtterDom(
+  verdikt: string | null | undefined,
+  nesteId: string | undefined,
+  segment?: {
+    segs: { s: number; raw?: string | null }[];
+    valgt: number | null;
+    dom: (s: number) => { vurdering?: string; versjon?: string } | undefined;
+  },
+): NesteEtterDom {
+  if (verdikt !== "godkjent" && verdikt !== "ok") return null;
+  if (segment && segment.valgt !== null && segment.segs.length) {
+    const i = segment.segs.findIndex((x) => x.s === segment.valgt);
+    const rundt =
+      i >= 0
+        ? [...segment.segs.slice(i + 1), ...segment.segs.slice(0, i)]
+        : segment.segs;
+    const nesteSeg = rundt.find((x) => {
+      const d = segment.dom(x.s);
+      return !d?.vurdering || (!!x.raw && !!d.versjon && d.versjon !== x.raw);
+    });
+    if (nesteSeg) return { type: "segment", s: nesteSeg.s };
+  }
+  return nesteId ? { type: "element", id: nesteId } : null;
+}

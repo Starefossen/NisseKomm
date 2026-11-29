@@ -197,7 +197,13 @@ export function DagManusFremdrift({ n }: { n: number }) {
   );
 }
 
-export function DagManus({ n }: { n: number }) {
+export function DagManus({
+  n,
+  onDom,
+}: {
+  n: number;
+  onDom?: (v: "godkjent" | "ok") => void;
+}) {
   const d = useDag(n);
   const alle = useVurderinger();
   const { status, lagrer, kjør } = useLagring();
@@ -224,7 +230,9 @@ export function DagManus({ n }: { n: number }) {
           rest.map((s) => lagre(id(s), verdikt, alle[id(s)]?.notat ?? "")),
         ),
       `✓ Lagret (${rest.length})`,
-    );
+    ).then((ok) => {
+      if (ok) onDom?.(verdikt);
+    });
   };
   const tekst = notat ?? alle[dagId]?.notat ?? "";
   const oppfylt = alleOppfylt(segs.map(v));

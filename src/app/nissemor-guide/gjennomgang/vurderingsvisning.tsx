@@ -27,13 +27,15 @@ import {
 import {
   alleElementer,
   egenVurdering,
+  nesteEtterDom,
   nesteUvurdert,
   naboer,
   tilstand,
   type Element,
 } from "./elementer";
 import { Historikk, Innhold } from "./visning";
-import { SegmentStatus } from "./segmentstripe";
+import { EtterDom, SegmentStatus } from "./segmentstripe";
+import type { Verdikt } from "@/app/api/media/vurdering/route";
 import type { VideoStatus } from "@/lib/segmenter";
 import {
   omtak,
@@ -171,6 +173,10 @@ export function Vurdering({
     router.push(lenke(mål));
   }, [router, lenke]);
   const harForrigeSett = harForrige(eid);
+  const etterDom = (v: Verdikt) => {
+    const mål = nesteEtterDom(v, neste?.id);
+    if (mål?.type === "element") router.push(lenke(mål.id));
+  };
 
   useEffect(() => {
     const ned = (ev: KeyboardEvent) => {
@@ -393,9 +399,9 @@ export function Vurdering({
                 Status: {segStatus.tekst}
               </p>
             ) : egenVurdering(e.id) ? (
-              <Vurder id={e.id} />
+              <Vurder id={e.id} onDom={etterDom} />
             ) : (
-              <DagManus n={e.dag ?? Number(e.id.slice(-2))} />
+              <DagManus n={e.dag ?? Number(e.id.slice(-2))} onDom={etterDom} />
             )}
           </div>
         </section>
@@ -423,9 +429,11 @@ export function Vurdering({
         (!segStatus || segStatus.slutt) &&
         e.media.map((p) => <TaIBruk key={p} path={p} data={d.media} />)}
       <SkjulVurder.Provider value>
-        <SegmentStatus.Provider value={setSegStatus}>
-          {!ikkeLaget && <Innhold key={e.id} e={e} sesong={sesong} />}
-        </SegmentStatus.Provider>
+        <EtterDom.Provider value={etterDom}>
+          <SegmentStatus.Provider value={setSegStatus}>
+            {!ikkeLaget && <Innhold key={e.id} e={e} sesong={sesong} />}
+          </SegmentStatus.Provider>
+        </EtterDom.Provider>
       </SkjulVurder.Provider>
       <Historikk key={`h-${e.id}`} id={e.id} />
     </>

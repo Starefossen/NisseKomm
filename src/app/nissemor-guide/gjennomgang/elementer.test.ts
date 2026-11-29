@@ -5,6 +5,7 @@ import { versionKey } from "@/lib/media-status";
 import {
   alleElementer,
   egenVurdering,
+  nesteEtterDom,
   nesteUvurdert,
   naboI,
   naboer,
@@ -210,5 +211,87 @@ describe("tilstand", () => {
     };
     expect(tilstand(e, k).celle).toBe("godkjent");
     expect(tilstand(e, { ...k, vurderinger: {} }).celle).not.toBe("godkjent");
+  });
+});
+
+describe("nesteEtterDom", () => {
+  it("G og O går videre til neste element; L, kutt og tomt står stille", () => {
+    expect(nesteEtterDom("godkjent", "dag/02/kveld")).toEqual({
+      type: "element",
+      id: "dag/02/kveld",
+    });
+    expect(nesteEtterDom("ok", "dag/02/kveld")).toEqual({
+      type: "element",
+      id: "dag/02/kveld",
+    });
+    expect(nesteEtterDom("godkjent", undefined)).toBeNull();
+    expect(nesteEtterDom("lag_paa_nytt", "dag/02/kveld")).toBeNull();
+    expect(nesteEtterDom("kutt", "dag/02/kveld")).toBeNull();
+    expect(nesteEtterDom(null, "dag/02/kveld")).toBeNull();
+  });
+
+  it("segmentert Julius-video: velger neste segment uten dom på sin tagning, ellers neste i køen", () => {
+    const segs = [
+      { s: 1, raw: "r1" },
+      { s: 2, raw: "r2" },
+      { s: 3, raw: "r3" },
+    ];
+    // s2 er allerede godkjent på sitt råklipp; s3 mangler dom → velger s3.
+    expect(
+      nesteEtterDom("godkjent", "dag/02/kveld", {
+        segs,
+        valgt: 1,
+        dom: (s) =>
+          s === 2 ? { vurdering: "godkjent", versjon: "r2" } : undefined,
+      }),
+    ).toEqual({ type: "segment", s: 3 });
+
+    // s2 har bare en dom på et gammelt råklipp → teller som uvurdert og velges.
+    expect(
+      nesteEtterDom("ok", "dag/02/kveld", {
+        segs,
+        valgt: 1,
+        dom: (s) =>
+          s === 2
+            ? { vurdering: "godkjent", versjon: "gammel" }
+            : { vurdering: "godkjent", versjon: `r${s}` },
+      }),
+    ).toEqual({ type: "segment", s: 2 });
+
+    // Går rundt til s1 når s3 var valgt og s1 mangler dom.
+    expect(
+      nesteEtterDom("godkjent", "dag/02/kveld", {
+        segs,
+        valgt: 3,
+        dom: (s) => (s === 2 ? { vurdering: "ok", versjon: "r2" } : undefined),
+      }),
+    ).toEqual({ type: "segment", s: 1 });
+
+    // Alle andre segmenter er vurdert på sin tagning → videre til neste i køen.
+    expect(
+      nesteEtterDom("godkjent", "dag/02/kveld", {
+        segs,
+        valgt: 3,
+        dom: (s) => ({ vurdering: "godkjent", versjon: `r${s}` }),
+      }),
+    ).toEqual({ type: "element", id: "dag/02/kveld" });
+
+    // Hele videoen (valgt: null) → neste i køen, ikke et segment.
+    expect(
+      nesteEtterDom("godkjent", "dag/02/kveld", {
+        segs,
+        valgt: null,
+        dom: () => undefined,
+      }),
+    ).toEqual({ type: "element", id: "dag/02/kveld" });
+
+    // L på valgt segment går aldri videre.
+    expect(
+      nesteEtterDom("lag_paa_nytt", "dag/02/kveld", {
+        segs,
+        valgt: 1,
+        dom: () => undefined,
+      }),
+    ).toBeNull();
   });
 });

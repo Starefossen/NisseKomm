@@ -19,7 +19,11 @@ import {
   type Segment,
   type VideoStatus,
 } from "@/lib/segmenter";
-import type { MediaVurderingItem } from "@/app/api/media/vurdering/route";
+import type {
+  MediaVurderingItem,
+  Verdikt,
+} from "@/app/api/media/vurdering/route";
+import { nesteEtterDom } from "./elementer";
 import { Lagremelding, useLagring } from "../lagring";
 import type { KuttStatus } from "@/lib/kutt-jobb";
 import {
@@ -53,6 +57,9 @@ const tid = (t: number) =>
 export const SegmentStatus = createContext<(s: VideoStatus | null) => void>(
   () => {},
 );
+
+/** Provided by Gjennomgang's element view so G/O advances to the next segment or item. */
+export const EtterDom = createContext<((v: Verdikt) => void) | null>(null);
 
 /** Peaks per `dt` seconds, 0–99 (julius-dag.py writes <video>.lyd.json at the join, `lyd` back-fills). */
 export interface Lyd {
@@ -92,6 +99,7 @@ export function SegmentStripe({
   const stopp = useRef<number | null>(null);
   const alle = useVurderinger();
   const meld = useContext(SegmentStatus);
+  const videre = useContext(EtterDom);
   const kuttLagring = useLagring();
   // K only draws the cut on the timeline; «Lagre kutt» (Enter) is what writes ✂.
   const [utkastRå, setUtkast] = useState<{
@@ -587,7 +595,31 @@ export function SegmentStripe({
             </p>
           )}
           <SkjulVurder.Provider value={false}>
-            <Vurder key={seg.s} id={segmentId(path, seg.s)} />
+            <Vurder
+              key={seg.s}
+              id={segmentId(path, seg.s)}
+              onDom={
+                videre
+                  ? (verdikt) => {
+                      const mål = nesteEtterDom(verdikt, "neste", {
+                        segs,
+                        valgt,
+                        dom: vurd,
+                      });
+                      if (mål?.type === "segment") {
+                        const nesteSeg = segs.find((x) => x.s === mål.s);
+                        if (nesteSeg && video.current) {
+                          video.current.currentTime = nesteSeg.start;
+                          setNå(nesteSeg.start);
+                        }
+                        setValgt(mål.s);
+                      } else if (mål?.type === "element") {
+                        videre(verdikt);
+                      }
+                    }
+                  : undefined
+              }
+            />
           </SkjulVurder.Provider>
           {v?.vurdering === "lag_paa_nytt" && (
             <p className="text-sm break-all">
@@ -605,7 +637,7 @@ export function SegmentStripe({
               " Vurder segmentene først."}
           </p>
           <SkjulVurder.Provider value={false}>
-            <Vurder id={path} />
+            <Vurder id={path} onDom={videre ?? undefined} />
           </SkjulVurder.Provider>
         </div>
       )}
