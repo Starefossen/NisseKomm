@@ -1254,7 +1254,7 @@ export const RADIO: Record<string, readonly string[]> = {
   port: ["Gjennom porten! Varmen slapp dæ inn."],
   låst: [
     "Stengt! Det der åpne seinare, sei IQ. Fly en anna plass så lenge.",
-    "Låst, sjø. Kom tilbake når dagen kjem.",
+    "Låst, veit du. Kom tilbake når dagen kjem.",
     "Æ prøvd å rizze låsen. Låsen va ikkje interessert.",
   ],
   snu: [

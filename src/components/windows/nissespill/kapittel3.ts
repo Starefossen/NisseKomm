@@ -757,7 +757,7 @@ export const KAPITTEL_3: Kapittel = {
           tekst:
             "«Gruvefolk hadde lanterner med netting rundt flammen. Luft kommer inn, vind kommer ikke. Jeg har ikke netting.» Hun ser på tekoppen sin. Så på deg. «Jeg har messing med hull i. Sett lyset inni og lukk lokket. Og jeg vil ha den tilbake.»",
           rampenissen:
-            "«Ho meine tesila! Ho sa det ikkje, men ho meine det. Æ ska ikkje glaze, men ho har svar på alt. Det e litt irriterande.»",
+            "«Ho meine tesila! Ho sa det ikkje, men ho meine det. Æ ska ikkje glaze, men ho har svar på alt. Det e litt irriteranes.»",
           valg: [{ tekst: "Vi skal passe på den.", flagg: "hjerterud_ja" }],
         },
         lyset: {

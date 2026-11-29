@@ -325,7 +325,7 @@ export const KAPITTEL_1: Kapittel = {
             tyttebaer:
               "Du gnir et frossent bær mot puta. Det spretter av og treffer Winter i skjerfet. " +
               R +
-              "«Dem e for harde. Dem må tines, sjø. Nåkka varmt.»",
+              "«Dem e for harde. Dem må tines, skjønne du. Nåkka varmt.»",
             kaffekopp:
               "Du heller en dråpe kaffe på puta. Brun. Winter: «Brunt er ikkje en godkjent stempelfarge. Brunt er en godkjent kaffefarge. Det er to forskjellige skjemaer.»",
             syltetoey:
@@ -761,7 +761,7 @@ export const KAPITTEL_1: Kapittel = {
           se:
             "Ei lita, rav-glasert krukke med gyllen sirup og ei treøse i. Det renner en tråd ned på bordet. Den har rent der siden i fjor. " +
             R +
-            "«Aha! Ekte, klissete nissesirup! Én dråpe av det der på et tørt knekkebrød, så kan du lokke med deg sjølvaste Rudolf heilt te Fauske!»",
+            "«Aha! Ekte, klissete nissesirup! Én dråpe av det der på et tørt knekkebrød, så kan du lokke med dæ sjølvaste Rudolf heilt te Fauske!»",
           bruk: "Du stikker nebbet i sirupen. Det sitter fast. Det sitter fast lenge. Hjerterud løsner deg med tresleiva. «Sirup er for knekkebrød, vennen. Ikke for ugler.»",
         },
         {
@@ -1342,7 +1342,7 @@ export const KAPITTEL_1: Kapittel = {
           tekst:
             "«Skjema 4112-B deles ut i verkstedet til IQ. Han har en hel bunke. Han bruker dem som kaffebrikker. Eg har sendt tre klager. Han bruker klagene som kaffebrikker også.»",
           rampenissen:
-            "«Kaffebrikke! Det e jo helt genialt. Æ meine: fryktelig. Fryktelig genialt.»",
+            "«Kaffebrikke! Det e jo heilt genialt. Æ meine: fryktelig. Fryktelig genialt.»",
           valg: [
             { tekst: "Hvem skal signere?", neste: "eier" },
             { tekst: "Og stempelet?", neste: "tort" },

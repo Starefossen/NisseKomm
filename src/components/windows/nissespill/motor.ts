@@ -567,7 +567,7 @@ export function dyttGrunn(
 
 export const DYTT = {
   natt: "Rampenissen: «Æ har tenkt i natt. Og æ trur æ veit nåkka.»",
-  feil: "Rampenissen: «Æ ser dokker strevar litt. Her e et lite puff.»",
+  feil: "Rampenissen: «Æ ser dokker streve litt. Her e et lite puff.»",
 };
 
 /** Resume card after a break: the current goal, the pocket and the feathers. */
@@ -637,7 +637,7 @@ export function losPuslespill(
 
 /** Rampenissen's tease about a new item, heard on demand from his button. */
 const HVISK = [
-  "«Den der… den ska sikkert brukes te nåkka. Æ sir ikkje ka.»",
+  "«Den der… den ska sikkert brukes te nåkka. Æ sei ikkje ka.»",
   "«Ta vare på den. Æ har en følelse. Æ har ofte følelsa.»",
   "«Hm. Prøv den på nåkka i scenen. Eller på nåkka anna i lomma.»",
   "«Ingen plukke opp sånt for moro skyld. Bortsett fra mæ. Men du e smartere.»",

@@ -279,7 +279,7 @@ export const KAPITTEL_2: Kapittel = {
               tekst:
                 "Du holder den varme boksen mot koppen. Isen smelter ... og fryser til igjen før du har snudd deg. Skiva står fast, rett i vinden, og vinden vinner. " +
                 R +
-                "«Boksen e fortsatt varm, heldigvis. Så lenge skiva står fast, fryse koppen på nytt. Tannhjulet først, sjø.»",
+                "«Boksen e fortsatt varm, heldigvis. Så lenge skiva står fast, fryse koppen på nytt. Tannhjulet først, skjønne du.»",
             },
           ],
           feil: {
