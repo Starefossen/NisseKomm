@@ -6,14 +6,14 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 
 | Type | ✓ | ⚠ | ? | ✗ | ○ | ◇ | - |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| julius | 4 | 7 | 0 | 12 | 0 | 30 | 27 |
-| rampenissen | 18 | 5 | 6 | 0 | 0 | 19 | 26 |
+| julius | 6 | 7 | 0 | 10 | 0 | 25 | 30 |
+| rampenissen | 19 | 4 | 6 | 0 | 0 | 15 | 42 |
 | music | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
 | tv | 20 | 4 | 0 | 0 | 15 | 0 | 18 |
 | port | 4 | 0 | 0 | 0 | 0 | 0 | 9 |
 | feed | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
 | spill | 55 | 6 | 1 | 2 | 0 | 3 | 48 |
-| strek | 14 | 14 | 0 | 0 | 0 | 3 | 14 |
+| strek | 13 | 15 | 0 | 0 | 0 | 2 | 15 |
 
 ## julius
 
@@ -31,8 +31,8 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | video/julius/dag-11.mp4 | 9.2 MB | 2026-11-28 | ✓ |
 | video/julius/dag-12.mp4 | 8.5 MB | 2026-11-12 | ⚠ kildeteksten er endret: docs/manus/julius-2026.md Dag 12 |
 | video/julius/dag-13.mp4 |  |  | ✗ |
-| video/julius/dag-14.mp4 |  |  | ✗ |
-| video/julius/dag-15.mp4 |  |  | ✗ |
+| video/julius/dag-14.mp4 | 9.1 MB | 2026-11-29 | ✓ |
+| video/julius/dag-15.mp4 | 9.1 MB | 2026-11-29 | ✓ |
 | video/julius/dag-16.mp4 |  |  | ✗ |
 | video/julius/dag-17.mp4 |  |  | ✗ |
 | video/julius/dag-18.mp4 |  |  | ✗ |
@@ -76,11 +76,9 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | video/julius/dag-13-v3.mp4 | 8.3 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 13; ikke i manifestet |
 | video/julius/dag-13-v4.mp4 | 8.3 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 13; ikke i manifestet |
 | video/julius/dag-13-v5.mp4 | 9.3 MB | 2026-11-28 | ◇ ikke i manifestet |
-| video/julius/dag-14-v3.mp4 | 8.6 MB | 2026-11-13 | ◇ ikke i manifestet |
-| video/julius/dag-14-v4.mp4 | 9.1 MB | 2026-11-29 | ◇ ikke i manifestet |
-| video/julius/dag-15-v1.mp4 | 8.9 MB | 2026-11-13 | ◇ ikke i manifestet |
-| video/julius/dag-15-v2.mp4 | 8.7 MB | 2026-11-29 | ◇ ikke i manifestet |
-| video/julius/dag-15-v3.mp4 | 9.1 MB | 2026-11-29 | ◇ ikke i manifestet |
+| video/julius/dag-14.old-2.mp4 | 8.6 MB | 2026-11-13 | - ikke i manifestet |
+| video/julius/dag-15.old-2.mp4 | 8.9 MB | 2026-11-13 | - ikke i manifestet |
+| video/julius/dag-15.old-3.mp4 | 8.7 MB | 2026-11-29 | - ikke i manifestet |
 | video/julius/dag-16-v1.mp4 | 9.9 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 16; ikke i manifestet |
 | video/julius/dag-16-v2.mp4 | 9.7 MB | 2026-11-15 | ◇ ikke i manifestet |
 | video/julius/dag-17-v1.mp4 | 7.8 MB | 2026-11-13 | ◇ ikke i manifestet |
@@ -105,20 +103,20 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | Fil | Størrelse | Dato | Status |
 |---|---:|---|---|
 | audio/rampenissen/dag-02.mp3 | 1.0 MB | 2026-11-12 | ✓ |
-| audio/rampenissen/dag-03.mp3 | 0.7 MB | 2026-11-29 | ✓ |
-| audio/rampenissen/dag-04.mp3 | 0.8 MB | 2026-11-11 | ✓ |
+| audio/rampenissen/dag-03.mp3 | 0.5 MB | 2026-11-29 | ✓ |
+| audio/rampenissen/dag-04.mp3 | 0.8 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 4 |
 | audio/rampenissen/dag-05.mp3 | 0.6 MB | 2026-11-13 | ✓ |
 | audio/rampenissen/dag-06.mp3 | 0.7 MB | 2026-11-13 | ✓ |
 | audio/rampenissen/dag-07.mp3 | 0.7 MB | 2026-11-11 | ✓ |
-| audio/rampenissen/dag-08.mp3 | 0.6 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 8 |
+| audio/rampenissen/dag-08.mp3 | 0.6 MB | 2026-11-29 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 8 |
 | audio/rampenissen/dag-09.mp3 | 0.7 MB | 2026-11-13 | ✓ |
-| audio/rampenissen/dag-10.mp3 | 0.6 MB | 2026-11-13 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 10 |
+| audio/rampenissen/dag-10.mp3 | 0.6 MB | 2026-11-15 | ✓ |
 | audio/rampenissen/dag-11.mp3 | 0.6 MB | 2026-11-11 | ✓ |
-| audio/rampenissen/dag-12.mp3 | 0.8 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 12 |
+| audio/rampenissen/dag-12.mp3 | 0.7 MB | 2026-11-15 | ✓ |
 | audio/rampenissen/dag-13.mp3 | 0.9 MB | 2026-11-11 | ✓ |
 | audio/rampenissen/dag-14.mp3 | 0.8 MB | 2026-11-29 | ✓ |
 | audio/rampenissen/dag-15.mp3 | 0.6 MB | 2026-11-11 | ✓ |
-| audio/rampenissen/dag-16.mp3 | 0.7 MB | 2026-11-11 | ✓ |
+| audio/rampenissen/dag-16.mp3 | 0.7 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 16 |
 | audio/rampenissen/dag-17.mp3 | 0.7 MB | 2026-11-15 | ✓ |
 | audio/rampenissen/dag-18.mp3 | 0.7 MB | 2026-11-11 | ✓ |
 | audio/rampenissen/dag-19.mp3 | 0.8 MB | 2026-11-11 | ✓ |
@@ -126,7 +124,7 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/dag-21.mp3 | 0.8 MB | 2026-11-13 | ✓ |
 | audio/rampenissen/dag-22.mp3 | 0.7 MB | 2026-11-12 | ✓ |
 | audio/rampenissen/dag-23.mp3 | 0.7 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 23 |
-| audio/rampenissen/dag-24.mp3 | 1.0 MB | 2026-11-12 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 24 |
+| audio/rampenissen/dag-24.mp3 | 1.0 MB | 2026-11-29 | ✓ |
 | audio/rampenissen/_ab/dag14-A-1.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
 | audio/rampenissen/_ab/dag14-A-2.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
 | audio/rampenissen/_ab/dag14-B-1.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
@@ -134,20 +132,26 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/_ab/dag14-C-1.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
 | audio/rampenissen/_ab/dag14-C-2.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
 | audio/rampenissen/dag-02.old-1.mp3 | 0.7 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 2; ikke i manifestet |
-| audio/rampenissen/dag-03-v2.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-03-v3.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-03-v4.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-03-v5.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-03-v6.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-03-v7.mp3 | 0.5 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-03.old-1.mp3 | 0.7 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 3; ikke i manifestet |
+| audio/rampenissen/dag-03.old-2.mp3 | 0.7 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-03.old-3.mp3 | 0.7 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-03.old-4.mp3 | 0.6 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-03.old-5.mp3 | 0.7 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-03.old-6.mp3 | 0.6 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-03.old-7.mp3 | 0.6 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-04-v2.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-04-v3.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-05.old-1.mp3 | 0.9 MB | 2026-11-11 | - ikke i manifestet |
 | audio/rampenissen/dag-06.old-1.mp3 | 0.6 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 6; ikke i manifestet |
-| audio/rampenissen/dag-08-v2.mp3 | 0.5 MB | 2026-11-15 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-08-v2.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-08-v3.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-08.old-1.mp3 | 0.6 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 8; ikke i manifestet |
+| audio/rampenissen/dag-08.old-2.mp3 | 0.5 MB | 2026-11-15 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 8; ikke i manifestet |
+| audio/rampenissen/dag-08.old-3.mp3 | 0.6 MB | 2026-11-29 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 8; ikke i manifestet |
 | audio/rampenissen/dag-09.old-1.mp3 | 1.0 MB | 2026-11-11 | - ikke i manifestet |
-| audio/rampenissen/dag-10-v2.mp3 | 0.6 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-10.old-1.mp3 | 0.8 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 10; ikke i manifestet |
-| audio/rampenissen/dag-12-v2.mp3 | 0.7 MB | 2026-11-15 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-10.old-2.mp3 | 0.6 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 10; ikke i manifestet |
+| audio/rampenissen/dag-12.old-1.mp3 | 0.8 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 12; ikke i manifestet |
 | audio/rampenissen/dag-14.old-1.mp3 | 0.9 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 14; ikke i manifestet |
 | audio/rampenissen/dag-14.old-2.mp3 | 0.8 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 14; ikke i manifestet |
 | audio/rampenissen/dag-14.old-3.mp3 | 0.9 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 14; ikke i manifestet |
@@ -160,6 +164,8 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/dag-17.old-1.mp3 | 0.8 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 17; ikke i manifestet |
 | audio/rampenissen/dag-17.old-2.mp3 | 1.0 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 17; ikke i manifestet |
 | audio/rampenissen/dag-17.old-3.mp3 | 0.7 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 17; ikke i manifestet |
+| audio/rampenissen/dag-20-v2.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-20-v3.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-20.old-1.mp3 | 0.7 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 20; ikke i manifestet |
 | audio/rampenissen/dag-20.old-2.mp3 | 0.7 MB | 2026-11-15 | - ikke i manifestet |
 | audio/rampenissen/dag-20.old-3.mp3 | 0.6 MB | 2026-11-29 | - ikke i manifestet |
@@ -172,12 +178,16 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/dag-23-v4.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-23-v5.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-23-v6.mp3 | 0.8 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-24-v2.mp3 | 0.9 MB | 2026-11-15 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-23-v7.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-23-v8.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-24-v2.mp3 | 1.0 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-24-v3.mp3 | 1.0 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-24-v4.mp3 | 1.0 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-24-v5.mp3 | 1.0 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-24-v6.mp3 | 1.0 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-24.old-1.mp3 | 0.7 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 24; ikke i manifestet |
+| audio/rampenissen/dag-24.old-2.mp3 | 1.0 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 24; ikke i manifestet |
+| audio/rampenissen/dag-24.old-3.mp3 | 0.9 MB | 2026-11-15 | - ikke i manifestet |
+| audio/rampenissen/dag-24.old-4.mp3 | 1.0 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-24.old-5.mp3 | 1.0 MB | 2026-11-29 | - ikke i manifestet |
+| audio/rampenissen/dag-24.old-6.mp3 | 1.0 MB | 2026-11-29 | - ikke i manifestet |
 
 ## music
 
@@ -418,7 +428,7 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 
 | Fil | Størrelse | Dato | Status |
 |---|---:|---|---|
-| strek/oppsett-dag04.png | 1.2 MB | 2026-11-13 | ✓ |
+| strek/oppsett-dag04.png | 1.4 MB | 2026-11-13 | ⚠ kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 4 |
 | strek/oppsett-dag12.png | 1.0 MB | 2026-11-13 | ✓ |
 | strek/oppsett-dag15.png | 1.1 MB | 2026-11-13 | ✓ |
 | strek/oppsett-dag16.png | 1.1 MB | 2026-11-13 | ✓ |
@@ -457,10 +467,10 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | strek/dag16.old-3.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/assets/out/prompts/strek/dag16.txt; ikke i manifestet |
 | strek/dag16.old-4.png | 1.3 MB | 2026-11-12 | - ikke i manifestet |
 | strek/dag22-v1.png | 1.3 MB | 2026-11-12 | ◇ ikke i manifestet |
-| strek/oppsett-dag04-v4.png | 1.4 MB | 2026-11-13 | ◇ kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 4; ikke i manifestet |
 | strek/oppsett-dag04.old-1.png | 1.4 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 4; ikke i manifestet |
 | strek/oppsett-dag04.old-2.png | 1.3 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 4; ikke i manifestet |
 | strek/oppsett-dag04.old-3.png | 1.4 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 4; ikke i manifestet |
+| strek/oppsett-dag04.old-4.png | 1.2 MB | 2026-11-13 | - ikke i manifestet |
 | strek/oppsett-dag16.old-1.png | 1.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 16; ikke i manifestet |
 | strek/oppsett-dag21.old-1.png | 1.1 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/strek/oppsett.txt Dag 21; ikke i manifestet |
 

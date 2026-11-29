@@ -14,7 +14,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 - Apokope der det er naturlig: infinitiv (å sov, å lag, å kast, å snakk, å bygg) og fortid på -te/-de blir -t/-d (prøvd, tenkt, trengt, hørt, bakt; dag 2–5 har noen former på -te, siden lyden allerede er laget). Fortid på -et blir -a (landa, rydda, dansa, pakka).
 - Endinger: hunkjønn bestemt -a (stua, lua, linja, antenna, nesa, grotta); hankjønn og hunkjønn bestemt flertall -an (bamsan, fargan, lysan, føttan), intetkjønn bestemt flertall -a (kosedyra, beina, tenna); ubestemt flertall -a (sikringa, bolla, ganga); ord på -er får -ern (kaffetraktern). Gradbøying -are/-aste (høgare, viktigaste).
 - Andre faste ord: no (nå), nåkka (noe), nån (noen), heile/heilt, heim/heime, meir, høgt, kvit, sjøl, sia (siden), aleina, morra (morgen, «i morra»), bestandig, spring (løper), golvet.
-- Partikler, sparsomt og høyst én per klipp: «sjø», «ja, sjø», «herregud», «ka du sei». «Itte» brukes ikke; Bodø sier ikkje.
+- Partikler, sparsomt og høyst én per klipp: «skjønne du», «veit du», «herregud», «ka du sei». «Sjø» er trøndersk og brukes ikke. «Itte» brukes ikke; Bodø sier ikkje.
 - Beholdes i fast form: navn og steder (Snøfall, Landås, Bergen, Ulriken, Nordtoppen, IQ, Pil, Winter, Trixter, Rudolf, Hjerterud, Julius, Orakelet, Kulde), «Kanal to», «KUN FOR SIGMAS», «seks sju», «sigma», «Over», «Over og ut», «bra jobba», «folkens», sitater med guillemets, og alle ord sjekktabellen under knytter til gåtene (dag 4 «en pil. Av nåkka.», dag 7 «Det som skurre, e kaldt», dag 21 «bokmuren»/«muren», dag 22 uten stedsnavn). Ingen lydskrift ut over dette; ordene skal være lesbare for Hanna (5), Håkon (9) og Kristian (12), som bor i Bergen.
 - Klippene bærer ingen ledetråder (se «Slik brukes klippene»); linjene som er låst fra storyboardet, står i sjekktabellens merknadskolonne og er bare oversatt, ikke skrevet om.
 
@@ -62,7 +62,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 **Strek:** pappas solbriller, sitter i pappas sko i gangen, sko og kosedyr i ring rundt.
 
-**Klipp:** «Fredag! Rampenissen rapportere fra… et høgt sted. Et sko-høgt sted. Rudolf fløy rett i snøfonna i natt. Det låg ei tåke over fjorden som va kald på feil måte, og han sa han fant veien med nesa. Nesa! Han kom heim med snø i begge øra. Så æ tenkt: nån må vis retning her i huset. Æ har laga en pil. Av nåkka. Ikkje si ka. Kosedyra står i ring rundt mæ og vil prøv. Dem får ikkje. Solbrillan e for sikkerhets skyld, det e veldig blankt i snøen. Pappa treng dem ikkje i desember uansett, det e mørkt heile tida. Logisk, sjø. Dokker fikk regnbuen i går, heile Snøfall såg den. God helg snart!»
+**Klipp:** «Fredag! Rampenissen rapportere fra… et høgt sted. Et sko-høgt sted. Rudolf fløy rett i snøfonna i natt. Det låg ei tåke over fjorden som va kald på feil måte, og han sa han fant veien med nesa. Nesa! Han kom heim med snø i begge øra. Så æ tenkt: nån må vis retning her i huset. Æ har laga en pil. Av nåkka. Ikkje si ka. Kosedyra står i ring rundt mæ og vil prøv. Dem får ikkje. Solbrillan e for sikkerhets skyld, det e veldig blankt i snøen. Pappa treng dem ikkje i desember uansett, det e mørkt heile tida. Logisk, skjønne du. Dokker fikk regnbuen i går, heile Snøfall såg den. God helg snart!»
 
 **intro_hint:** «En liten fyr med altfor store solbriller vil si noe om retning.»
 
@@ -122,7 +122,7 @@ _Skjerm-kort fra Orakelet om morgenen._
 
 **Merk:** Slang 1 av 2.
 
-**Klipp:** «Hallo fra toppen! Rampenissen, høgde: alle frokostblandingan i huset. Uke én e ferdig, folkens! Og navnet e ute, dokker veit kem æ meine, den med dem kalde fingran. IQ feire med å bygg nåkka. Han har ikkje sove. Æ feira med å bygg nåkka. Mitt e høgare, sjø. Mitt har skilt. Mitt e, og æ sei det med respekt, sigma. Det e litt frokostblanding på golvet, men det e fordi tårnet trengt støtte. Øsa e flaggstang. Ikkje dytt. Æ meine det. Hjerterud sei frokost e dagens viktigaste måltid, og no e den også dagens høgaste. Hilsen fra toppen. Ikkje dytt!»
+**Klipp:** «Hallo fra toppen! Rampenissen, høgde: alle frokostblandingan i huset. Uke én e ferdig, folkens! Og navnet e ute, dokker veit kem æ meine, den med dem kalde fingran. IQ feire med å bygg nåkka. Han har ikkje sove. Æ feira med å bygg nåkka. Mitt e høgare, veit du. Mitt har skilt. Mitt e, og æ sei det med respekt, sigma. Det e litt frokostblanding på golvet, men det e fordi tårnet trengt støtte. Øsa e flaggstang. Ikkje dytt. Æ meine det. Hjerterud sei frokost e dagens viktigaste måltid, og no e den også dagens høgaste. Hilsen fra toppen. Ikkje dytt!»
 
 **intro_hint:** «Noen ringer inn fra en høyde. En veldig lokal høyde.»
 
@@ -236,7 +236,7 @@ _Skjerm er grå fra 05:30._
 
 **Merk:** Han vet nå hvem Kulde er.
 
-**Klipp:** «God morra fra brødboksen. Ja, sjø, æ sitt i den. Lokket e hatt. I natt blei heile pakkesentralen snudd på hodet. Alt ligg i én haug, og Winter gråte. Nesten. Han har aldri grått. Og dokker veit jo kem det e no. Dokker lest boka i går, og æ satt i stua og hørt. Det e ikkje nåkka slemt der nede. Det e nåkka som vil bli sett. Æ trur den snudd båndet fordi det e det einaste som får Winter til å se opp. Så æ tenkt: æ hjelpe til heime! Æ rydda. Æ trur æ gjord det verre. Fjernkontrollan e trygge. En plass. Tannbørstan også. Ikkje spør. Over.»
+**Klipp:** «God morra fra brødboksen. Ja, æ sitt faktisk i den. Lokket e hatt. I natt blei heile pakkesentralen snudd på hodet. Alt ligg i én haug, og Winter gråte. Nesten. Han har aldri grått. Og dokker veit jo kem det e no. Dokker lest boka i går, og æ satt i stua og hørt. Det e ikkje nåkka slemt der nede. Det e nåkka som vil bli sett. Æ trur den snudd båndet fordi det e det einaste som får Winter til å se opp. Så æ tenkt: æ hjelpe til heime! Æ rydda. Æ trur æ gjord det verre. Fjernkontrollan e trygge. En plass. Tannbørstan også. Ikkje spør. Over.»
 
 **intro_hint:** «Noen har ryddet. Han vil gjerne forklare seg.»
 

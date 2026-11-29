@@ -101,7 +101,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:renummer-dag",
-    "opprettet": "2026-11-29T15:00:00.000Z"
+    "opprettet": "2026-11-29T15:00:00.000Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-29"
+    }
   },
   {
     "slug": "finale-24-dager",
@@ -120,6 +125,30 @@
     "opprettet": "2026-11-29T15:00:00.000Z",
     "svar": {
       "valg": 1,
+      "av": "hans",
+      "dato": "2026-11-29"
+    }
+  },
+  {
+    "slug": "fargesamleren-lore",
+    "spørsmål": "Fargesamleren: hvor mye ny kanon, og hvor skal barna møte den?",
+    "kontekst": "I dag er Fargesamleren bare nevnt: fjorårets figur, arkivet i Krystallgrotten, og tre NisseNet-filer (dag 10, 15 notatboken, 23 siste side). Ingen entitet.md, så ingen test passer på at fakta henger sammen. Det er 3 dager til start. Tekst i NisseNet/tidbits er gratis, kodelekkasje-testet og trenger ingen media.",
+    "lenker": [
+      "dag/10/tekster",
+      "dag/15/tekster",
+      "dag/23/tekster"
+    ],
+    "valg": [
+      "Liten: entitet.md (kanon, tester) + 2–3 korte arkivlapper i NisseNet mellom dag 10 og 23, i tidbits.json. Ingen media.",
+      "Middels: som Liten + én K4-frekvens på Snøfall TV med en linje fra Fargesamleren og én Ugleposten-replikk om arkivet.",
+      "Bare entitet.md (kanon for oss, ingenting nytt for barna).",
+      "La det være som nå."
+    ],
+    "anbefalt": 0,
+    "av": "agent:ukjent",
+    "opprettet": "2026-11-29T21:59:12.560Z",
+    "svar": {
+      "valg": 0,
       "av": "hans",
       "dato": "2026-11-29"
     }
