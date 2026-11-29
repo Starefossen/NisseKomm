@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # rampenissen-tts.sh <dag> [stemme] [--force]: Rampenissen's radio clip from the locked script, via Gemini TTS.
 # Writes public/audio/rampenissen/dag-NN.mp3. Voice: Fenrir, +4 semitones, -16 LUFS (Hans chose it 10 Nov).
-# The director's notes are ONE frozen file, assets/prompts/radio/rampenissen-profil.txt (scene, notes, dialect rules);
-# only the script changes between days (A/B 13 Nov: assets/out/radio-ab-2026-11-13.md). The clips are written in nordlandsk (Bodø/Salten) since 10 Nov; see «Skrivemåte» in the script.
+# The director's notes are assets/prompts/radio/rampenissen-profil.txt plus the pitch/dialect line in prompt(): the November
+# recipe. The 13 Nov profile drifted from the dialect; Hans chose the November recipe back on 29 Nov. Only the script changes between days. The clips are written in nordlandsk (Bodø/Salten) since 10 Nov; see «Skrivemåte» in the script.
 # Script gate: refuses TTS unless manus/radio/dag-NN is approved in the guide on today's text (medie.py radio-port).
 # --uten-manusgodkjenning skips it: use it ONLY when Hans has said yes explicitly.
 # --dry-run prints the director's notes (with the «Unngå:» block) and text, no call.
@@ -28,13 +28,13 @@ kandidat() {
 }
 # Only the words are spoken: drop markdown emphasis and (parenthesised) stage notes; English [tags] stay.
 renskriv() { sed -E 's/\*+//g; s/ *\([^)]*\)//g'; }
-prompt() { printf "### DIRECTOR'S NOTES (never read aloud)\n%s\n\n#### TRANSCRIPT\n%s" "$STIL" "$(renskriv <<<"$1")"; }
+prompt() { printf "### DIRECTOR'S NOTES (never read aloud)\n%s\nKeep the pitch high and the tempo quick and bouncy; strong nordlandsk dialect throughout.\n\n#### TRANSCRIPT\n%s" "$STIL" "$(renskriv <<<"$1")"; }
 if [ "${1:-}" = selftest ]; then
   p=$(STIL=S prompt "Hei.")
-  [[ $p == *"(never read aloud)"$'\n'S$'\n\n'"#### TRANSCRIPT"$'\n'Hei. ]] || { echo "$p"; exit 1; }
+  [[ $p == *"(never read aloud)"$'\n'S$'\n'*"pitch high"*$'\n\n'"#### TRANSCRIPT"$'\n'Hei. ]] || { echo "$p"; exit 1; }
   p=$(STIL=S prompt "Æ e **her** (ler) [short pause] no.")
   [[ $p == *$'\n'"Æ e her [short pause] no." ]] || { echo "renskriv: $p"; exit 1; }
-  grep -q "DIRECTOR'S NOTES" "$ROOT/assets/prompts/radio/rampenissen-profil.txt" || { echo "profil mangler"; exit 1; }
+  grep -q "nordlandsk" "$ROOT/assets/prompts/radio/rampenissen-profil.txt" || { echo "profil mangler"; exit 1; }
   t=$(mktemp -d)
   [ "$(kandidat "$t/dag-01.mp3")" = "$t/dag-01-v2.mp3" ] || { echo "kandidat uten -vN feilet"; exit 1; }
   touch "$t/dag-01-v2.mp3" "$t/dag-01-v10.mp3"
