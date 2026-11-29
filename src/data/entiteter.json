@@ -1,5 +1,12 @@
 [
   {
+    "id": "fargesamleren",
+    "navn": ["Fargesamleren"],
+    "pronomen": "han",
+    "fra_dag": 10,
+    "ikke": []
+  },
+  {
     "id": "floke",
     "navn": ["Floke"],
     "pronomen": "hun",
