@@ -101,7 +101,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:renummer-dag",
-    "opprettet": "2026-11-29T15:00:00.000Z"
+    "opprettet": "2026-11-29T15:00:00.000Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-29"
+    }
   },
   {
     "slug": "finale-24-dager",
@@ -141,6 +146,11 @@
     ],
     "anbefalt": 0,
     "av": "agent:ukjent",
-    "opprettet": "2026-11-29T21:59:12.560Z"
+    "opprettet": "2026-11-29T21:59:12.560Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-29"
+    }
   }
 ]

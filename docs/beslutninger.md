@@ -207,3 +207,5 @@ Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) leg
 - 2026-11-24: Bonusgodkjenning (dag 11 og 16) kan fortsatt skrives fra barnas økt via utviklerverktøy; Hans lar det stå til etter sesongen (lav risiko, ingen endring i kodeløpet før 1. des).
 - 2026-11-24: Next sin innebygde engelske 500-side byttes med en enkel norsk side uten script. Utsatt til januar: en egen 500-side krever `src/pages/` i Next 16, som gjør `useParams`/`useSearchParams` nullbare i hele guiden.
 - 2026-11-29: Finalen og diplomet sier «24 dager». Sesongen har 23 dager i år. Svar: La «24 dager» stå (adventstiden, ikke antall koder)
+- 2026-11-29: Fargesamleren: hvor mye ny kanon, og hvor skal barna møte den? Svar: Liten: entitet.md (kanon, tester) + 2–3 korte arkivlapper i NisseNet mellom dag 10 og 23, i tidbits.json. Ingen media.
+- 2026-11-29: Julius dag 19 sier «Første gang siden første desember». Linjen åpnet 2. desember. Svar: La begge stå
