@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { hasRole, jsonError, readJsonBody } from "@/lib/auth";
 import { getStore, storageBackend } from "@/lib/db";
 import { getServerDate } from "@/lib/date-utils";
-import { feilForsøk, sjekkKode, ventSek, åpenTilDag } from "@/lib/kode";
+import { dagÅpen, feilForsøk, sjekkKode, ventSek } from "@/lib/kode";
 import { notify } from "@/lib/notify";
 import { eventsForWrite } from "@/lib/notify/events";
 
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     return jsonError("Ugyldig forespørsel", 400);
   const store = getStore();
   const state = await store.getState();
-  if (dag > åpenTilDag(state["day-offset"]))
+  if (!dagÅpen(dag, state["day-offset"]))
     return jsonError("Dagen er ikke åpnet ennå", 403);
 
   // Limit check, code check and count with no await between them, so parallel

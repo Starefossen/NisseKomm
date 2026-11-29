@@ -4,16 +4,19 @@
  */
 import { GameEngine } from "@/lib/game-engine";
 import {
-  getCurrentDate,
+  datoFor,
+  effektivDag,
+  erHoppet,
   getTimeOverride,
   setTimeOverride,
 } from "@/lib/date-utils";
 
 export type FrostSetting = "på" | "av" | "nødstopp";
 
+/** Jumps to the December date advent day `day` plays on. */
 function goTo(day: number, time = "08:00"): void {
   const [hour, minute] = time.split(":").map(Number);
-  setTimeOverride({ day, month: 12, hour, minute });
+  setTimeOverride({ day: datoFor(day), month: 12, hour, minute });
 }
 
 /** The codes live on the server; lan mode records the solves and hands them to a parent or to test mode. */
@@ -49,7 +52,7 @@ async function solveUntil(
 function setFrost(setting: FrostSetting): void {
   GameEngine.setFrostDisabledToday(setting === "av");
   if (setting === "nødstopp") {
-    goTo(Math.min(24, getCurrentDate().getDate()), "20:00");
+    goTo(effektivDag() || 1, "20:00");
   }
 }
 
@@ -64,10 +67,10 @@ async function reset(): Promise<void> {
 
 /** Solves seven days one by one from today and lands on the morning after. */
 async function skipWeek({ bonus = false } = {}) {
-  const now = getCurrentDate();
-  const start = now.getMonth() === 11 ? Math.min(24, now.getDate()) : 1;
+  const start = effektivDag() || 1;
   const end = Math.min(24, start + 6);
   for (let d = start; d <= end; d++) {
+    if (erHoppet(d)) continue;
     goTo(d);
     await solveUntil(d, { bonus });
   }

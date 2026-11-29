@@ -24,8 +24,8 @@ describe("Tidsmaskin date override", () => {
 
   it("takes precedence over NEXT_PUBLIC_MOCK_DAY and falls back when cleared", () => {
     process.env.NEXT_PUBLIC_MOCK_DAY = "10";
-    setTimeOverride({ day: 2, month: 12, hour: 8, minute: 0 });
-    expect(getCurrentDay()).toBe(2);
+    setTimeOverride({ day: 3, month: 12, hour: 8, minute: 0 });
+    expect(getCurrentDay()).toBe(3);
     setTimeOverride(null);
     expect(getCurrentDay()).toBe(10);
   });

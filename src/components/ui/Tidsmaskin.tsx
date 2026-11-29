@@ -7,6 +7,7 @@ import { sim } from "@/lib/simulation";
 import { GameEngine } from "@/lib/game-engine";
 import { StorageManager } from "@/lib/storage";
 import {
+  dagFor,
   getCurrentDate,
   isTimeMachineEnabled,
   setTimeOverride,
@@ -156,8 +157,12 @@ export function Tidsmaskin() {
           {(
             [
               ["Gå til", "Gå til dag", () => apply()],
-              ["Med fremgang", "Gå til dag med fremgang", () => apply(day - 1)],
-              ["Løst", "Gå til dag, løst", () => apply(day)],
+              [
+                "Med fremgang",
+                "Gå til dag med fremgang",
+                () => apply(dagFor(12, day) - 1),
+              ],
+              ["Løst", "Gå til dag, løst", () => apply(dagFor(12, day))],
               ["Ekte tid", "Ekte tid", clear],
             ] as const
           ).map(([kort, full, fn]) => (

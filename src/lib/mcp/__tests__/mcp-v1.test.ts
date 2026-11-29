@@ -324,17 +324,28 @@ describe("get_clips", () => {
     expect(d3.clips[0].intro_hint).toMatch(/pusset tenner/);
     expect(d3.clips[0]).not.toHaveProperty("reaksjon_hint");
     expect(d3).not.toHaveProperty("host_hint");
+    // Forsinket start: 2 Dec plays day 1's clip
     const d2 = JSON.parse(
       await callTool("read", "get_clips", { date: "2026-12-02" }),
     );
-    expect(d2.clips[0].reaksjon_hint).toMatch(/^Lyng: En skål/);
+    expect(d2.clips[0].url).toBe("/media/audio/rampenissen/dag-01.mp3");
+    expect(d2.clips[0].reaksjon_hint).toMatch(
+      /^Lyng: Okei\. Han sov i en garnkurv/,
+    );
     jest.useFakeTimers({ now: at(25, 7, 11) });
     const nov = JSON.parse(await callTool("read", "get_clips"));
     expect(nov.clips).toEqual([]);
     expect(nov.host_hint).toMatch(/^Lyng: Kem har strikket/);
+    // 1 Dec: no clip, the hosts read Rampenissen's excuse
     jest.useFakeTimers({ now: at(1, 7) });
     const des = JSON.parse(await callTool("read", "get_clips"));
-    expect(des).not.toHaveProperty("host_hint");
+    expect(des.clips).toEqual([]);
+    expect(des.host_hint).toMatch(/Æ e forsinka/);
+    jest.useFakeTimers({ now: at(2, 7) });
+    const des2 = JSON.parse(await callTool("read", "get_clips"));
+    expect(des2.clips[0].url).toBe("/media/audio/rampenissen/dag-01.mp3");
+    expect(des2.clips[0].rampestrek).toBeTruthy();
+    expect(des2).not.toHaveProperty("host_hint");
   });
 
   it("dry_run_date gir bare testklippet, aldri ekte innhold", async () => {

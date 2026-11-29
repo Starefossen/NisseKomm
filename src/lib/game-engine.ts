@@ -634,10 +634,10 @@ export class GameEngine {
    */
 
   /**
-   * Check if game is complete (all 24 quests done)
+   * Check if game is complete (every played quest done)
    */
   static isGameComplete(): boolean {
-    return this.getCompletedQuestCount() === 24;
+    return ALL_QUESTS.every((q) => this.isQuestCompleted(q.dag));
   }
 
   /**

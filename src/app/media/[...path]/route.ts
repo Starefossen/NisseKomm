@@ -10,7 +10,7 @@ import {
 } from "@/lib/media-server";
 import { hasRole } from "@/lib/auth";
 import { getStore } from "@/lib/db";
-import { åpenTilDag } from "@/lib/kode";
+import { dagÅpen } from "@/lib/kode";
 import { authenticate } from "@/lib/mcp/auth";
 import { isLanMode } from "@/lib/mode";
 
@@ -65,7 +65,7 @@ export async function GET(
     const dag = fileDay(parts);
     if (dag) {
       const state = await getStore().getState();
-      if (dag > åpenTilDag(state["day-offset"]))
+      if (!dagÅpen(dag, state["day-offset"]))
         return new Response("Ikke ennå", { status: 403 });
     }
   }

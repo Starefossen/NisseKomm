@@ -14,14 +14,6 @@
       "sitat": "`alfabet.txt` er samme strimmel på skjermen"
     },
     {
-      "dag": 5,
-      "type": "transkripsjon",
-      "fra_dag": 2,
-      "sitat": "transkriptet fra dag 2 ligger i arkivet"
-    },
-    { "dag": 5, "type": "epost", "fra_dag": 2, "sitat": "i e-posten dag 2" },
-    { "dag": 5, "type": "ps", "fra_dag": 2, "sitat": "i PS dag 2" },
-    {
       "dag": 6,
       "type": "symbol",
       "id": "heart-red",

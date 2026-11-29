@@ -1,7 +1,7 @@
 /** @jest-environment node */
 import { describe, it, expect } from "@jest/globals";
 import juliusVideoer from "@/data/julius_videoer.json";
-import { getQuestByDay } from "@/lib/data-loader";
+import { getOppdrag as getQuestByDay } from "@/lib/oppdrag";
 import { gaatekart, norm, sesongKart } from "@/lib/guide-sesong";
 
 const dager = Array.from({ length: 24 }, (_, i) => i + 1);

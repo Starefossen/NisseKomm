@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { utskriftHref, utskriftTittel } from "../printout/filer";
 import { GuideAuth } from "@/components/nissemor/GuideAuth";
 import { GuideNavigation } from "@/components/nissemor/GuideNavigation";
-import { getCurrentDate } from "@/lib/date-utils";
+import { effektivDag, getCurrentDate, sesongFase } from "@/lib/date-utils";
 import { StorageManager } from "@/lib/storage";
 import type {
   dagListe,
@@ -35,11 +35,11 @@ export function useSesong(): Sesong | null {
   return s;
 }
 
-/** The day the parents prepare tonight: tomorrow, if it is Dec 1–24. */
+/** The day the parents prepare tonight: the advent day of tomorrow, if it has one. */
 export function morgendagen(): number | null {
   const d = getCurrentDate();
   d.setDate(d.getDate() + 1);
-  return d.getMonth() === 11 && d.getDate() <= 24 ? d.getDate() : null;
+  return sesongFase(d) === "advent" ? effektivDag(d) : null;
 }
 
 /**

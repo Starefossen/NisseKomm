@@ -12,14 +12,14 @@
       "type": "info"
     },
     {
-      "day": 2,
-      "tekst": "IQ: Tre sikringer røk i natt. Kanal 2 er mørk til noen regner riktig.",
-      "type": "info"
-    },
-    {
       "day": 3,
       "tekst": "ORAKELET: Blått glimt på 85,0 MHz klokka 03:12. Noen lytter.",
       "type": "advarsel"
+    },
+    {
+      "day": 3,
+      "tekst": "IQ: Tre sikringer røk i går. Kanal 2 har strøm igjen.",
+      "type": "info"
     },
     {
       "day": 4,

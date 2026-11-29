@@ -266,7 +266,7 @@ export function getNewlyUnlockedContent(day: number): ContentUnlockResult {
 }
 
 export function getProgressionPercentage(): number {
-  return Math.round((getCompletedQuestCount() / 24) * 100);
+  return Math.round((getCompletedQuestCount() / ALL_QUESTS.length) * 100);
 }
 
 export function getProgressionSummary() {
@@ -283,7 +283,7 @@ export function getProgressionSummary() {
   return {
     mainQuests: {
       completed: state.completedQuests.size,
-      total: 24,
+      total: ALL_QUESTS.length,
       percentage: getProgressionPercentage(),
     },
     bonusOppdrag: {
@@ -301,6 +301,6 @@ export function getProgressionSummary() {
       unlocked: state.unlockedModules.size,
       total: 7, // NISSEKRYPTO, SYMBOLSKANNER, NISSESPILL, SLEDEFLUKT, NISSEMUSIKK, BREVFUGLER, NISSESTATS
     },
-    isComplete: getCompletedQuestCount() === 24,
+    isComplete: getCompletedQuestCount() === ALL_QUESTS.length,
   };
 }

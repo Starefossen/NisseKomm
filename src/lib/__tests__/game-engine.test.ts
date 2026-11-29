@@ -13,6 +13,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "@jest/globals";
 import { GameEngine } from "../game-engine";
 import { getAllOppdrag } from "../oppdrag";
+import { SPILLDAGER } from "../date-utils";
 
 // The real codes, from the server module (jest.setup.js answers /api/kode)
 const allQuests = getAllOppdrag();
@@ -282,8 +283,8 @@ describe("GameEngine", () => {
 
   describe("Progression Summary", () => {
     it("should provide comprehensive progression data", async () => {
-      // Complete 10 quests
-      for (let i = 1; i <= 10; i++) {
+      // Complete 10 quests (day 2 is dropped: forsinket start)
+      for (const i of SPILLDAGER.slice(0, 10)) {
         const code = getQuestCode(i);
         await GameEngine.submitCode(code, i);
       }
@@ -291,8 +292,8 @@ describe("GameEngine", () => {
       const summary = GameEngine.getProgressionSummary();
 
       expect(summary.mainQuests.completed).toBe(10);
-      expect(summary.mainQuests.total).toBe(24);
-      expect(summary.mainQuests.percentage).toBe(42); // 10/24 rounded
+      expect(summary.mainQuests.total).toBe(23);
+      expect(summary.mainQuests.percentage).toBe(43); // 10/23 rounded
 
       // No badge is earned in days 1-10 (first is Varmebærer, day 12)
       expect(summary.badges.earned).toBe(0);
@@ -303,8 +304,8 @@ describe("GameEngine", () => {
       expect(summary.isComplete).toBe(false);
     });
 
-    it("should show game complete when all 24 quests done", async () => {
-      for (let i = 1; i <= 24; i++) {
+    it("should show game complete when every played quest is done", async () => {
+      for (const i of SPILLDAGER) {
         const code = getQuestCode(i);
         await GameEngine.submitCode(code, i);
       }

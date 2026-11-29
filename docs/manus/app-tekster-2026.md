@@ -252,7 +252,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: Sikringsboksen til IQ
 - `nissemail_tekst` (73 ord): Det smalt i Snøfall i natt! 💥 IQ koblet kaffetrakteren på forsterkeren, og tre sikringer røk. Kanal 2 er mørk. IQ sier det ikke var kaffetrakteren. Det var kaffetrakteren. Jeg reddet sikringene og gjemte dem lavt. Fant dere alle tre? Takk for at dere krabbet, Håkon og Hanna. Kristian: IQ skriver tall slik gamle klokker gjør, og han har en regel for sikringer. Julius forteller den. Ikke gjett før dere har hørt den. – Rampenissen
 - `julius_ps`: Tre sikringer. Én kaffetrakter. Én IQ. Rampenissen satt i sukkerskålen da jeg ringte, og påsto at det var «for å roe nervene». Kanal 2 har strøm igjen.
-- `daily_alerts`: ⚙️ IQ: Tre sikringer røk i natt. Kanal 2 er mørk til noen regner riktig.
+- Varselet er flyttet til dag 3: dag 2 utgår etter forsinket start (29.11).
 - NisseNet: ingen.
 - `fysisk_hint`: Tre A7-kort teipet under tre spisestoler, hvert med ett regnestykke i romertall: **IX + III**, **XIX − III**, **XIV + VI** (= 12, 16, 20), og et lite iskrystall. Ett lavt nok for Hanna. Løsning: Håkon finner kortene, Kristian regner ut hvert kort (IX = 9, XIX = 19, XIV = 14), Julius sier «legg alle sammen». 48. Etter koden lyser sikringsboksen på kanal 2. Reserve: e-posten sier «slik gamle klokker skriver tall». Lapp fra Rampenissen i sukkerskålen ved Rampenissen (håndskrevet): «Tre sikringer røk. Jeg gjemte dem lavt. Veldig lavt. Krabb! – R»
 - `materialer_nødvendig`: maskeringsteip · `dag02-tallkort.pdf` · sukkerskål og teskje
@@ -264,7 +264,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: Rimfrost på Ruten
 - `nissemail_tekst` (75 ord): Jeg så et blått glimt på stueruten klokka tre i natt. ❄️ Orakelet sier noen lytter på linjen. I kveld kan dere se på Snøfall TV etter noe som trenger gjennom bildet på 85,0. Fikk dere fram det jeg skrev på badespeilet? Håkon, du skrev det av slik det sto. Hanna, hvis du vil: det grønne i vinduskarmen er ditt. Kristian: se godt på det Håkon skrev. Pil fant noe på verkstedet, og Julius forteller. – Rampenissen
 - `julius_ps`: Tannkrem på speilet. Hele tuben. Hjerterud spør om dere har mer. Orakelet så glimtet på 85,0 samtidig som dere; vi er tre som har sett det nå. Pil sier grønt er håpets farge; derfor er hjertet grønt.
-- `daily_alerts`: 🔮 ORAKELET: Blått glimt på 85,0 MHz klokka 03:12. Noen lytter.
+- `daily_alerts`: 🔮 ORAKELET: Blått glimt på 85,0 MHz klokka 03:12. Noen lytter. · ⚙️ IQ: Tre sikringer røk i går. Kanal 2 har strøm igjen.
 - `symbol_clue.description`: Grønt hjerte funnet i vinduskarmen på badet
 - NisseNet: **Slettes:** `SNOFALL-HISTORIER/snowflake-patterns.txt`.
 - Kulde: spøkelsesbilde dag 3 (se A6).

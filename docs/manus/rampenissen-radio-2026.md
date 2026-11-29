@@ -459,3 +459,12 @@ Birk og Lyng, uten gjest. Rampenissen kommer ned linjen natt til 1. desember og 
 **Lyng:** «Kem e han? Kor ringer han fra? Ka e NisseKomm?»
 **Birk:** «Det sto ikkje. Men mottakeren knitret igjen i natt, og eg sov ikkje.»
 **Lyng:** «Og i morgen e det ikkje november lenger.»
+
+### 1. desember (ti) · forsinket start
+
+Lagt til 29. november: Rampenissen er forsinket, så dag 1 går 2. desember og dag 2 utgår. Ingen klipp denne dagen. Lappen er hans egne ord (nordlandsk); vertene kjenner ikke navnet hans før klippet 2. desember.
+
+**Birk:** «Vi lovet dokker en gjest i dag. Han har ikkje ringt. Men det lå en lapp i innboksen i natt, og eg leser den akkurat som den står: Æ e forsinka. Æ kjæm i mårra. Hold linja varm.»
+**Lyng:** «Forsinket? Kem melder seg som gjest og kommer for sent første dagen?»
+**Birk:** «Det sto ikkje ka som holdt han igjen. Bare den samme lille luen nederst.»
+**Lyng:** «Okei. Vi holder linjen varm til i morgen. Men då får han ha en god forklaring.»

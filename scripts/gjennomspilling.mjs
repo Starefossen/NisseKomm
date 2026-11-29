@@ -31,6 +31,8 @@ const missions = [1, 2, 3, 4]
       readFileSync(join(ROOT, `src/data/uke${i}_oppdrag.json`), "utf8"),
     ),
   )
+  // Day 2 is dropped (date-utils HOPPET_DAG): sim.goTo(1) is 2 Dec
+  .filter((m) => m.dag !== 2)
   .sort((a, b) => a.dag - b.dag);
 // Short codes printed under the QR on each symbol card
 const SHORT_CODES = Object.fromEntries(

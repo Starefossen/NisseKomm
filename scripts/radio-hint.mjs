@@ -22,7 +22,11 @@ for (const blokk of dager.split(/^## Dag /m).slice(1)) {
 const host = {};
 for (const blokk of forsesong.split(/^### /m).slice(1)) {
   const d = parseInt(blokk, 10);
-  host[`2026-11-${d}`] = [...blokk.matchAll(/^\*\*(\w+):\*\* (.+)$/gm)]
+  // «1. desember» is the delayed start (date-utils HOPPET_DAG): still pre-season
+  const mnd = /^\d+\. desember/.test(blokk) ? 12 : 11;
+  host[`2026-${mnd}-${String(d).padStart(2, "0")}`] = [
+    ...blokk.matchAll(/^\*\*(\w+):\*\* (.+)$/gm),
+  ]
     .map((m) => `${m[1]}: ${uten(m[2])}`)
     .join(" ");
 }

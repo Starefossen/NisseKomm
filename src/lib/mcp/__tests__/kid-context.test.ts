@@ -6,16 +6,18 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getAllOppdrag } from "@/lib/oppdrag";
 import { memoryStore } from "@/lib/db";
+import { datoFor, erHoppet, SPILLDAGER } from "@/lib/date-utils";
 import { KID_GUIDANCE, MAX_RESPONSE_BYTES, callTool } from "@/lib/mcp/tools";
 import gaatebiter from "@/data/gaatebiter.json";
 import statisk from "@/data/statisk_innhold.json";
 import videoer from "@/data/julius_videoer.json";
 
-const quests = getAllOppdrag();
+// Forsinket start: the dropped day is never played
+const quests = getAllOppdrag().filter((q) => !erHoppet(q.dag));
 const pieces = gaatebiter.biter;
 const at = (day: number, hour: number) =>
   new Date(
-    `2026-12-${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}:00:00+01:00`,
+    `2026-12-${String(datoFor(day)).padStart(2, "0")}T${String(hour).padStart(2, "0")}:00:00+01:00`,
   );
 
 type Node = { navn: string; type: string; innhold?: string; barn?: Node[] };
@@ -138,8 +140,9 @@ describe("gaatebiter.json mot docs/gaater-2026.md", () => {
       for (const m of text.matchAll(/symbol (\d)\/9/g)) {
         expect(has(dag, "symbol", symbols[Number(m[1]) - 1])).toBe(true);
       }
-      const q = quests.find((x) => x.dag === dag)!;
-      if (q.symbol_clue)
+      // The doc still holds the dropped day, which has no quest
+      const q = quests.find((x) => x.dag === dag);
+      if (q?.symbol_clue)
         expect(has(dag, "symbol", q.symbol_clue.symbolId)).toBe(true);
       const list = String.raw`dag (\d+(?:(?:, | og )\d+)*)`;
       for (const [re, type] of [
@@ -168,7 +171,7 @@ describe("gaatebiter.json mot docs/gaater-2026.md", () => {
 
 describe("get_kid_context", () => {
   it("dag 1–24 før løsning: ingen dagens eller senere kode, ingen av dagens biter", async () => {
-    for (let d = 1; d <= 24; d++) {
+    for (const d of SPILLDAGER) {
       await play(d, d - 1);
       const out = await kid();
       const all = strings(out);
@@ -195,7 +198,7 @@ describe("get_kid_context", () => {
   });
 
   it("dag 1–24 etter løsning: dagens biter vises", async () => {
-    for (let d = 1; d <= 24; d++) {
+    for (const d of SPILLDAGER) {
       await play(d, d);
       const out = await kid();
       const today = out.days.find((x: { day: number }) => x.day === d);
@@ -225,12 +228,12 @@ describe("get_kid_context", () => {
     }
   });
 
-  it("eldre biter i dagens gåte er skjult og merket (dag 5: dag 2, dag 21: stjernetegn)", async () => {
+  it("eldre biter i dagens gåte er skjult og merket (dag 21: stjernetegn)", async () => {
+    // The dropped day is never in the kids' context
     await play(5, 4);
-    const day2 = (await kid()).days.find((x: { day: number }) => x.day === 2);
-    expect(day2).toMatchObject({ ps: "[skjult]", recap: "[skjult]" });
-    // piece_for names only solved days; [5] would point at today's clue.
-    expect(day2.piece_for).toBeUndefined();
+    expect(
+      (await kid()).days.find((x: { day: number }) => x.day === 2),
+    ).toBeUndefined();
     memoryStore.reset();
     await play(21, 20);
     const map = (await kid()).files.find((f: { path: string }) =>
@@ -244,7 +247,7 @@ describe("get_kid_context", () => {
   });
 
   it("piece_for peker aldri på en framtidig eller uløst dag", async () => {
-    for (let d = 1; d <= 24; d++) {
+    for (const d of SPILLDAGER) {
       await play(d, d - 1);
       const out = await kid();
       for (const x of [...out.days, ...out.files, ...out.symbols]) {
@@ -298,7 +301,7 @@ describe("get_kid_context", () => {
     expect(Buffer.byteLength(text)).toBeLessThan(10 * 1024);
     const out = JSON.parse(text);
     expect(out.guidance).toBe(KID_GUIDANCE);
-    expect(out.days).toHaveLength(24);
+    expect(out.days).toHaveLength(SPILLDAGER.length);
     expect(out.symbols).toHaveLength(9);
     expect(
       out.files.some((f: { path: string }) => f.path.endsWith(".log")),

@@ -17,7 +17,7 @@ import merker from "@/data/merker.json";
 import videoer from "@/data/julius_videoer.json";
 import gaatebiter from "@/data/gaatebiter.json";
 import { getAllOppdrag } from "@/lib/oppdrag";
-import { dagFor, getServerDate } from "@/lib/date-utils";
+import { dagFor, erHoppet, getServerDate } from "@/lib/date-utils";
 import {
   FROST_UNTIL_HOUR,
   frostLevelFor,
@@ -363,7 +363,7 @@ export function getScreen(state: State, at?: Date) {
       day: i + 1,
       frost_day: isFrostDay(i + 1) && today >= frostFrom(i + 1),
       state:
-        i + 1 > today
+        i + 1 > today || erHoppet(i + 1)
           ? "locked"
           : solved.has(i + 1)
             ? "completed"
@@ -478,6 +478,7 @@ export function getKidContext(state: State, at?: Date) {
   };
   const items: Item[] = [];
   for (let day = 1; day <= today; day++) {
+    if (erHoppet(day)) continue; // a dropped day has nothing the kids saw
     const q = getAllOppdrag().find((x) => x.dag === day)!;
     if (!solved.has(day)) {
       items.push({
@@ -691,7 +692,7 @@ export const TOOLS: Record<string, Tool> = {
   get_clips: {
     level: "read",
     description:
-      "Rampenissens radioklipp for en dato (YYYY-MM-DD), aldri etter i dag, med intro_hint/reaksjon_hint fra manus. rampestrek og utfordring (bare dagens klipp): det Birk og Lyng snakker om etter klippet, uten å gjette eller gi hint. host_hint: Birk og Lyngs førsesonglinjer 24.–30. november (bare dagens dato). dry_run_date (YYYY-MM-DD): prøvekjøring, gir bare et testklipp (pipetone) merket TEST, aldri ekte innhold.",
+      "Rampenissens radioklipp for en dato (YYYY-MM-DD), aldri etter i dag, med intro_hint/reaksjon_hint fra manus. rampestrek og utfordring (bare dagens klipp): det Birk og Lyng snakker om etter klippet, uten å gjette eller gi hint. host_hint: Birk og Lyngs førsesonglinjer 24. november–1. desember (bare dagens dato; 1. desember har ingen klipp, dag 1 går 2. desember). dry_run_date (YYYY-MM-DD): prøvekjøring, gir bare et testklipp (pipetone) merket TEST, aldri ekte innhold.",
     inputSchema: {
       type: "object",
       properties: {
@@ -719,7 +720,8 @@ export const TOOLS: Record<string, Tool> = {
         throw new ArgError("ugyldig argument: date");
       }
       const m = /^2026-12-(\d\d)$/.exec(d);
-      const day = m ? Number(m[1]) : 0;
+      // The clip follows the advent day (date-utils): none on a December date before day 1
+      const day = m && Number(m[1]) <= 24 ? dagFor(12, Number(m[1])) : 0;
       // A later date would be a spoiler; ISO dates compare as strings.
       const {
         rampestrek_hint: rampestrek,

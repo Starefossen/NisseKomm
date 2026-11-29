@@ -186,7 +186,10 @@ export function NisseStats({ onClose, currentDay }: NisseStatsProps) {
             )}
           </div>
 
-          <Tile label="KODER LØST" value={`${questProgress}/24`}>
+          <Tile
+            label="KODER LØST"
+            value={`${questProgress}/${GameEngine.getAllQuests().length}`}
+          >
             <div className="grid grid-cols-12 gap-0.5">
               {Array.from({ length: 24 }, (_, i) => (
                 <div

@@ -38,7 +38,7 @@ import {
   RESET_KEY,
   SERVER_KEYS,
 } from "@/lib/storage-adapter";
-import { getServerDate } from "@/lib/date-utils";
+import { effektivDag, getServerDate } from "@/lib/date-utils";
 import { notify } from "@/lib/notify";
 import { eventsForWrite, frostOnEvent } from "@/lib/notify/events";
 
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
   const now = getServerDate(state["day-offset"]);
   const frost = frostOnEvent(
     state,
-    now.getDate(),
+    effektivDag(now),
     now.getMonth() + 1,
     now.getHours(),
   );

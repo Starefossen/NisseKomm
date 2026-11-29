@@ -160,13 +160,13 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
 ### Dag 5 (lø) – Skriften på vingen · ULRIKEN · jakt
 
 - **Kode:** ULRIKEN (uendret).
-- **Mekanikk:** Cæsar-chiffer med tre skritt, som før. Nytt: Julius sier ikke tallet. Nøkkelen er «like mange skritt som IQ sprengte sikringer onsdag» (dag 2: tre). Første oppslag på tvers av dager; transkriptet fra dag 2 ligger i arkivet. **Standardvalg, kan endres:** alternativet er å la Julius si «tre skritt» som før.
+- **Mekanikk:** Cæsar-chiffer med tre skritt, som før. Nytt: Julius sier ikke tallet. Nøkkelen er «like mange skritt som IQ sprengte sikringer onsdag» (dag 2: tre). Første oppslag på tvers av dager. Dag 2 utgikk (forsinket start 2026), så tallet står i IQs varsel fra dag 3 og i NisseStats-loggen. **Standardvalg, kan endres:** alternativet er å la Julius si «tre skritt» som før.
 - **Brikke H:** papirfugl gjemt høyt i stua med **X O U L N H Q** på vingen, alfabetstrimmel A–Å og «trehopper» (papirbit tre ruter bred) ved fuglen. Ingen tall og ingen piler. (Hopperen er tre ruter bred fordi svaret er tre; den gir ikke tallet bort for den som ikke har tenkt tanken, men er reserve for den som har.) Lapp fra Rampenissen (ved marshmallowfortet, håndskrevet): «Årets første brevfugl landet i natt. Den satte seg et sted høyt oppe i stua. – R»
 - **Brikke S:** Julius: «Winter flyttet hver bokstav så mange skritt fram som IQ sprengte sikringer onsdag. Dere må gå så mange tilbake. Husk at vårt alfabet slutter på Å.»
-- **Slik løses den:** 1) H9 finner fuglen (en voksen hjelper om den henger høyt). 2) K12 husker eller slår opp dag 2: tre sikringer. 3) H9 setter fingeren på bokstaven fra vingen, legger hopperen inntil; bokstaven ved venstre kant er svaret. 4) K12 skriver U L R I K E N. `alfabet.txt` er samme strimmel på skjermen.
-- **Hint:** 1) «Har dere lest lappen ved marshmallowfortet? Brevfuglen satte seg høyt oppe i stua. Se opp!» [Stua: lappen ved fortet] 2) «Hva står på vingen? Og hva lå ved siden av fuglen?» [Alfabetstrimmelen og hopperen. Samme alfabet står i NisseNet: SNOFALL-HISTORIER/alfabet.txt] 3) «Julius sier hvor mange skritt Winter flyttet bokstavene, men ikke med tall. Hva skjedde hos IQ på onsdag?» [Julius-videoen, segment 3. Onsdag var dag 2: NisseMail og Julius-videoen i arkivet] 4) «Winter gikk fram, så dere må gå like mange skritt tilbake. Sett fingeren på bokstaven fra vingen, legg hopperen inntil og les bokstaven ved venstre kant.» Hanna kan legge hopperen inntil fingeren til Håkon. [Julius-videoen, segment 3 og 4]
+- **Slik løses den:** 1) H9 finner fuglen (en voksen hjelper om den henger høyt). 2) K12 slår opp sikringene i IQs varsel fra dag 3 eller i NisseStats-loggen: tre. 3) H9 setter fingeren på bokstaven fra vingen, legger hopperen inntil; bokstaven ved venstre kant er svaret. 4) K12 skriver U L R I K E N. `alfabet.txt` er samme strimmel på skjermen.
+- **Hint:** 1) «Har dere lest lappen ved marshmallowfortet? Brevfuglen satte seg høyt oppe i stua. Se opp!» [Stua: lappen ved fortet] 2) «Hva står på vingen? Og hva lå ved siden av fuglen?» [Alfabetstrimmelen og hopperen. Samme alfabet står i NisseNet: SNOFALL-HISTORIER/alfabet.txt] 3) «Julius sier hvor mange skritt Winter flyttet bokstavene, men ikke med tall. Hva skjedde hos IQ på onsdag?» [Julius-videoen, segment 3. Dag 2 utgikk: tallet står i IQs varsel fra dag 3 og i NisseStats-loggen] 4) «Winter gikk fram, så dere må gå like mange skritt tilbake. Sett fingeren på bokstaven fra vingen, legg hopperen inntil og les bokstaven ved venstre kant.» Hanna kan legge hopperen inntil fingeren til Håkon. [Julius-videoen, segment 3 og 4]
 - **Hanna (hvis hun vil):** legger hopperen inntil fingeren til H9.
-- **Andel per flate:** hus: chiffertekst uten nøkkel. Video: nøkkel som oppslag, uten tekst. Dag 2: tallet, uten at noen vet det trengs igjen.
+- **Andel per flate:** hus: chiffertekst uten nøkkel. Video: nøkkel som oppslag, uten tekst. Varselet dag 3 og NisseStats: tallet, uten at noen vet det trengs igjen.
 - **Vanskelighet:** 4.
 - **Oppsett:** 6 min.
 - **Sjekkliste:**
@@ -177,7 +177,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Rampestrek: marshmallowkrig mellom to putefort på salongbordet, én bamse med plaster
 - **Materialer:** ett ark til fuglen, tusj.
 - **Utskrifter:** `dag05-brevfugl.pdf` (1 side, vanlig papir) og `alfabetstrimmel.pdf` (1 side, tykt papir, med trehopper; brukes igjen dag 22).
-- **Reserve:** Teller de feil vei, får de ÆRØOQKT. Husker de ikke dag 2, står det «tre sikringer» i e-posten dag 2 og i PS dag 2. Hopperen er tre ruter bred.
+- **Reserve:** Teller de feil vei, får de ÆRØOQKT. Finner de ikke tallet, står «Tre sikringer» i IQs varsel fra dag 3 og i NisseStats-loggen. Hopperen er tre ruter bred.
 
 ### Dag 6 (sø) – Skyggene i Gangen · LYKT + rødt hjerte · 2. advent · jakt
 
@@ -573,11 +573,11 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
 ### Dag 23 (on) – Nattevakt · STJERNEKLART + blå måne · sannheten · krypto 3
 
 - **Kode:** STJERNEKLART (uendret).
-- **Mekanikk:** nummererte stjerner i treet, som før. Nytt: tallene på baksiden er romertall (I–XII), tilbakeblikk til dag 2. Fargesamlerens siste side (fil etter krypto 3) får en siste linje i tegn: «KOM NED MED LYS», lesbar for den som har holdt tavla (Å læres aldri; derfor ikke «gå»).
+- **Mekanikk:** nummererte stjerner i treet, som før. Nytt: tallene på baksiden er romertall (I–XII); dag 2 utgikk i 2026, så de er nye her. Fargesamlerens siste side (fil etter krypto 3) får en siste linje i tegn: «KOM NED MED LYS», lesbar for den som har holdt tavla (Å læres aldri; derfor ikke «gå»).
 - **Brikke H:** tolv stjerner i treet, de laveste i Hannas høyde. Forside: nr. 5 **R**, nr. 8 **K**, nr. 10 **A**, resten ❄; alle med tegn. Bakside: I–XII. Rampenissen i treet med det blå måne-kortet.
 - **Brikke S:** Julius: «Orakelet meldte flyværet i ett ord. Ikke en sky, ikke én. Været har et ord for en natt der alt som blinker der oppe er synlig hele veien. Ordet begynner med det som blinker.» (Delt i to setninger 12. november, samme grunn.)
 - **Slik løses den:** 1) H9 plukker stjernene (en voksen løfter til de høye). 2) H9 legger dem etter romertallet og snur dem: `_ _ _ _ R _ _ K _ A _ _`. 3) K12: tolv bokstaver, værordet for en natt uten skyer. STJERNEKLART. 4) NisseKrypto 3 → `hjertets-hemmelighet.txt` og siste side.
-- **Hint:** 1) «Hva henger i treet i dag som ikke hang der i går? Hvor mange er det?» Hanna kan ta de lave. En voksen løfter til de høye. [Juletreet: tolv, med Rampenissen] 2) «Snu dem. Hva står på baksiden? Hvor har dere sett sånne tall før?» [NisseMail i dag: «Tallene er skrevet slik IQ skriver dem.» Kortene fra dag 2] 3) «Legg dem på rekke etter tallet bak, og snu dem med forsiden opp. Hvilke bokstaver står hvor?» 4) «Tolv ruter, R som nummer fem, K som nummer åtte og A som nummer ti. Hva sier værmeldingen om en natt uten en eneste sky? Ordet begynner med det som blinker der oppe.» [Julius-videoen, segment 3 til 5]
+- **Hint:** 1) «Hva henger i treet i dag som ikke hang der i går? Hvor mange er det?» Hanna kan ta de lave. En voksen løfter til de høye. [Juletreet: tolv, med Rampenissen] 2) «Snu dem. Hva står på baksiden? Kjenner dere igjen sånne tall, for eksempel fra en klokke?» [NisseMail i dag: «Tallene er skrevet slik IQ skriver dem.» Romertall, I til XII] 3) «Legg dem på rekke etter tallet bak, og snu dem med forsiden opp. Hvilke bokstaver står hvor?» 4) «Tolv ruter, R som nummer fem, K som nummer åtte og A som nummer ti. Hva sier værmeldingen om en natt uten en eneste sky? Ordet begynner med det som blinker der oppe.» [Julius-videoen, segment 3 til 5]
 - **Hanna (hvis hun vil):** tar de lave stjernene. Skanner måne-kortet (symbol 9/9).
 - **Andel per flate:** hus 3 av 12 (25 %). Video: beskrivelse i to ledd.
 - **Vanskelighet:** 4.

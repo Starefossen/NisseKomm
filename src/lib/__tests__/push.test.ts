@@ -110,8 +110,16 @@ describe("20:00 I kveld", () => {
     expect(kveldMelding(new Date("2026-12-07T19:00:00Z"), ting)?.body).toBe(
       "I kveld: 5 ting å sette opp til dag 8.",
     );
-    expect(kveldMelding(new Date("2026-11-30T19:30:00Z"), ting)?.body).toMatch(
+    // Forsinket start: nothing to set up for 1 Dec, 1 Dec sets up day 1, 2 Dec day 3
+    expect(kveldMelding(new Date("2026-11-30T19:30:00Z"), ting)).toBeNull();
+    expect(kveldMelding(new Date("2026-12-01T19:30:00Z"), ting)?.body).toMatch(
       /dag 1\.$/,
+    );
+    expect(kveldMelding(new Date("2026-12-02T19:30:00Z"), ting)?.body).toMatch(
+      /dag 3\.$/,
+    );
+    expect(kveldMelding(new Date("2026-12-23T19:30:00Z"), ting)?.body).toMatch(
+      /dag 24\.$/,
     );
     expect(kveldMelding(new Date("2026-12-24T19:30:00Z"), ting)).toBeNull();
     expect(kveldMelding(new Date("2026-12-07T19:30:00Z"), () => 0)).toBeNull();

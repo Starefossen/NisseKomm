@@ -39,6 +39,7 @@ import { HamburgerMenu } from "@/components/ui/HamburgerMenu";
 import { GameEngine } from "@/lib/game-engine";
 import { useHourTick } from "@/lib/use-clock";
 import {
+  datoFor,
   getAdventDay,
   getCurrentDay,
   getCurrentMonth,
@@ -384,7 +385,7 @@ export default function Home() {
               SYSTEMET ER STENGT UTENFOR JULESONEN
             </div>
             <div className="text-base opacity-70 pt-4">
-              NisseKomm er åpen fra 1. desember til 6. januar
+              NisseKomm er åpen fra {datoFor(1)}. desember til 6. januar
             </div>
           </div>
         </div>

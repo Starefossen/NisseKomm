@@ -89,7 +89,7 @@ export function eventsForWrite(
           event: "season_complete",
           day,
           title: "Sesongen er fullført",
-          body: "Alle 24 luker er løst.",
+          body: "Alle lukene er løst.",
           audience: "parents",
         });
       }

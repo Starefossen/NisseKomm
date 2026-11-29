@@ -83,7 +83,7 @@ for d in DAYS:
         julius_ps=field(s, "julius_ps"),
         julius_ps_bonus=field(s, "julius_ps_bonus"),
         julius_ps_krypto_mangler=field(s, "julius_ps_krypto_mangler"),
-        alerts=field(s, "daily_alerts").split(" · "),
+        alerts=[a for a in (field(s, "daily_alerts") or "").split(" · ") if a],  # a dropped day has none
         symbol=field(s, "symbol_clue.description"),
         fysisk_hint=field(s, "fysisk_hint"),
         materialer=[x.strip().strip("`") for x in field(s, "materialer_nødvendig").split("·")],

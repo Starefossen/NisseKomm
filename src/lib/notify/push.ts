@@ -4,6 +4,7 @@
  * (endpoint), with the types that device wants. Off without VAPID keys.
  */
 import type { Store } from "@/lib/db";
+import { dagFor, faseFor } from "@/lib/date-utils";
 
 /** Not in STATE_KEYS/SERVER_KEYS: never synced, survives a season reset. */
 export const PUSH_KEY = "nissekomm-push";
@@ -176,7 +177,7 @@ export function osloNå(nå = new Date()) {
 }
 
 /**
- * Tonight's message: the evening of 30 Nov–23 Dec sets up tomorrow's day.
+ * Tonight's message: the evening before an advent day sets up that day.
  * Null outside that window, before 20:00, or when there is nothing to set up.
  */
 export function kveldMelding(
@@ -185,13 +186,10 @@ export function kveldMelding(
 ): PushMelding | null {
   const o = osloNå(nå);
   if (o.time < 20) return null;
-  const dag =
-    o.måned === 11 && o.dag === 30
-      ? 1
-      : o.måned === 12 && o.dag <= 23
-        ? o.dag + 1
-        : null;
-  if (!dag) return null;
+  // Tomorrow's advent day (date-utils mapping): none when tomorrow has no day
+  const m = osloNå(new Date(nå.getTime() + 24 * 3600_000));
+  if (faseFor(m.måned, m.dag) !== "advent") return null;
+  const dag = dagFor(m.måned, m.dag);
   const n = antallTing(dag);
   if (!n) return null;
   return {

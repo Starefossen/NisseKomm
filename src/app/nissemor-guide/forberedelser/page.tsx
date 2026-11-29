@@ -64,7 +64,8 @@ function Forberedelser() {
           {radio.map((r) => (
             <div key={r.dato}>
               <dt className="text-(--gold)">
-                {Number(r.dato.slice(8))}. november
+                {Number(r.dato.slice(8))}.{" "}
+                {r.dato.slice(5, 7) === "12" ? "desember" : "november"}
               </dt>
               <dd>{r.tekst}</dd>
               <Vurder id={`forsesong/${r.dato}`} />

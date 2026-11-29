@@ -132,12 +132,30 @@ function clockDate(): Date {
 export type SesongFase = "før" | "advent" | "romjul" | "stengt";
 
 /**
+ * 2026 (Hans, 29.11): the start slipped a day. 1 Dec is still pre-season,
+ * day 1 plays on 2 Dec and day 2 is dropped; from 3 Dec date = day.
+ * 0 = no day dropped (date = day from 1 Dec).
+ */
+export const HOPPET_DAG: number = 2;
+export const erHoppet = (dag: number) => dag > 0 && dag === HOPPET_DAG;
+/** The advent days that are played, in order. */
+export const SPILLDAGER: readonly number[] = Array.from(
+  { length: 24 },
+  (_, i) => i + 1,
+).filter((d) => !erHoppet(d));
+/** December date an advent day plays on. */
+export const datoFor = (dag: number) => (dag < HOPPET_DAG ? dag + 1 : dag);
+const desemberDag = (date: number) => (date <= HOPPET_DAG ? date - 1 : date);
+
+/**
  * The one definition of the season (Hans: open as day 24 through January,
- * closed from 1 Feb). før = 1–30 Nov, advent = 1–24 Dec, romjul = 25 Dec–31 Jan
- * (rewatch as day 24, no new riddles), stengt = Feb–Oct.
+ * closed from 1 Feb). før = Nov and the December dates before day 1,
+ * advent = day 1–24, romjul = 25 Dec–31 Jan (rewatch as day 24, no new
+ * riddles), stengt = Feb–Oct.
  */
 export function faseFor(month: number, day: number): SesongFase {
-  if (month === 12) return day <= 24 ? "advent" : "romjul";
+  if (month === 12)
+    return day > 24 ? "romjul" : desemberDag(day) ? "advent" : "før";
   if (month === 1) return "romjul";
   return month === 11 ? "før" : "stengt";
 }
@@ -145,7 +163,7 @@ export function faseFor(month: number, day: number): SesongFase {
 /** Advent day whose content is out: 0 before/closed, 1–24 in advent, 24 in romjul. */
 export function dagFor(month: number, day: number): number {
   const f = faseFor(month, day);
-  return f === "advent" ? day : f === "romjul" ? 24 : 0;
+  return f === "advent" ? desemberDag(day) : f === "romjul" ? 24 : 0;
 }
 
 export const sesongFase = (d: Date = getCurrentDate()) =>
@@ -158,21 +176,25 @@ export function isRomjul(d: Date): boolean {
 }
 
 /**
- * Get current calendar day (1-31)
+ * Today's advent day in December (0 before day 1, 24 in romjul), else the
+ * calendar date
  * Respects NEXT_PUBLIC_MOCK_DAY for testing
  */
 export function getCurrentDay(): number {
   const d = getCurrentDate();
-  return isRomjul(d) ? 24 : d.getDate();
+  // December follows the season's mapping (0 on a December date before day 1)
+  return d.getMonth() === 11 || isRomjul(d) ? effektivDag(d) : d.getDate();
 }
 
 /**
- * Get current month (1-12)
+ * Get current month (1-12; 12 in romjul, 11 on a December date before day 1)
  * Respects NEXT_PUBLIC_MOCK_MONTH for testing
  */
 export function getCurrentMonth(): number {
   const d = getCurrentDate();
-  return isRomjul(d) ? 12 : d.getMonth() + 1;
+  const fase = sesongFase(d);
+  // A December date before day 1 is still pre-season: the app sees November
+  return fase === "romjul" ? 12 : fase === "før" ? 11 : d.getMonth() + 1;
 }
 
 /**

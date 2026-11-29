@@ -64,7 +64,9 @@ describe("JuliusVideo autoplay", () => {
 describe("getAdventDay", () => {
   it.each([
     [11, 30, 0],
-    [12, 1, 1],
+    [12, 1, 0], // forsinket start: day 1 plays on 2 Dec
+    [12, 2, 1],
+    [12, 3, 3],
     [12, 24, 24],
     [12, 25, 24],
     [1, 10, 24],

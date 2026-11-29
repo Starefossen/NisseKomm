@@ -6,7 +6,7 @@ import { RetroModal } from "../ui/RetroModal";
 import { TIDBITS, visible } from "@/lib/tidbits";
 import { Icons } from "@/lib/icons";
 import { GameEngine } from "@/lib/game-engine";
-import { getAdventDay, getCurrentDay } from "@/lib/date-utils";
+import { erHoppet, getAdventDay, getCurrentDay } from "@/lib/date-utils";
 import type { Oppdrag, CalendarEvent } from "@/types/innhold";
 
 interface KalenderProps {
@@ -54,6 +54,8 @@ export function Kalender({
   );
 
   const isDayLocked = (day: number) => {
+    // A dropped day has no quest: its tile never opens
+    if (erHoppet(day)) return true;
     // In test mode, allow all days
     if (process.env.NEXT_PUBLIC_TEST_MODE === "true") {
       return false;
@@ -93,7 +95,7 @@ export function Kalender({
                 DESEMBER 2026
               </div>
               <div className="text-lg opacity-70">
-                JULEKALENDER - 24 OPPDRAG
+                JULEKALENDER - {missions.length} OPPDRAG
               </div>
             </div>
           </div>

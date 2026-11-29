@@ -4,7 +4,12 @@ import Link from "next/link";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Icon, symbolFarge, type IconColor } from "@/lib/icons";
 import { GuideSide } from "../_kveld/felles";
-import { getCurrentDate, effektivDag, sesongFase } from "@/lib/date-utils";
+import {
+  getCurrentDate,
+  effektivDag,
+  erHoppet,
+  sesongFase,
+} from "@/lib/date-utils";
 import type {
   Framdrift,
   SesongFramdrift,
@@ -221,7 +226,7 @@ function Panel({
       </>
     );
   } else {
-    tittel = `Morgenrådet ${v.dato.slice(8)}. november`;
+    tittel = `Morgenrådet ${v.dato.slice(8)}. ${v.dato.slice(5, 7) === "12" ? "desember" : "november"}`;
     innhold = <p>{v.tekst}</p>;
   }
   return (
@@ -406,10 +411,13 @@ function Kart() {
   const romjul = fase === "romjul";
   const idag = fase === "advent" ? effektivDag(nå) : 0;
   const iDagNov =
-    nå.getMonth() === 10 ? `-11-${String(nå.getDate()).padStart(2, "0")}` : "";
+    fase === "før"
+      ? `-${nå.getMonth() + 1}-${String(nå.getDate()).padStart(2, "0")}`
+      : "";
   const fd = data.framdrift;
   const dagStatus = (d: Dag): DagStatus =>
-    !fd
+    // The dropped day is never a missed day
+    !fd || erHoppet(d.dag)
       ? null
       : fd.lost.includes(d.dag)
         ? "lost"
@@ -732,7 +740,7 @@ function Kart() {
                   key={r.dato}
                   type="button"
                   onClick={() => setValgt({ t: "radio", ...r })}
-                  title={`Morgenrådet ${r.dato.slice(8)}. november${nå ? " · i dag" : ""}`}
+                  title={`Morgenrådet ${r.dato.slice(8)}. ${r.dato.slice(5, 7) === "12" ? "desember" : "november"}${nå ? " · i dag" : ""}`}
                   className={`${liten} -ml-px first:ml-0 ${nå ? "relative border-(--gold) text-(--gold)" : ""}`}
                 >
                   {r.dato.slice(8)}.{nå && " I DAG"}

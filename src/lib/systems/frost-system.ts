@@ -6,7 +6,7 @@
  */
 
 import { StorageManager } from "../storage";
-import { getCurrentDate } from "../date-utils";
+import { effektivDag, getCurrentDate } from "../date-utils";
 import { frostLevelFor, frostModeFor, type FrostMode } from "../frost";
 import { getAllQuests } from "../data-loader";
 import {
@@ -45,7 +45,7 @@ export function getFrostLevel(day: number): number | null {
 /** Frost mode right now: level 1 on day 10, 2 on day 21, 0 otherwise or once solved. */
 export function getFrostMode(): FrostMode {
   const now = getCurrentDate();
-  const day = now.getDate();
+  const day = effektivDag(now);
   const o = StorageManager.getFrostOverride();
   return frostModeFor({
     day,
