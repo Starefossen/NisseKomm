@@ -152,5 +152,23 @@
       "av": "hans",
       "dato": "2026-11-29"
     }
+  },
+  {
+    "slug": "fargesamleren-fjorarets-kanon",
+    "spørsmål": "Fargesamleren: skal fjorårets historie gjelde i år?",
+    "kontekst": "Ny entitet.md bygger bare på 2026-tekstene. Fjorårets fortelling finnes bare i git: en eldgammel nisse med glemt navn, fant de ni symbolene, lærte Julius, «forsvant inn i nordlyset», mandelen i grøten. Entiteten sier «han» (fra fjorårets fil) og at Fargesamleren «ikke er der lenger». Tre nye arkivlapper (dag 11, 17, 20) i NisseNet MORO legger til smått: hvordan en farge fanges, IQ og Fargesamleren kranglet om hyllenummer.",
+    "lenker": [
+      "dag/11/tekster",
+      "dag/17/tekster",
+      "dag/20/tekster"
+    ],
+    "valg": [
+      "Fjorårets historie gjelder, «han» står (entiteten oppdateres)",
+      "Bare «han», resten av fjoråret holdes utenfor",
+      "Ingen pronomen, ingen fjorårshistorie"
+    ],
+    "anbefalt": 0,
+    "av": "agent:ukjent",
+    "opprettet": "2026-11-29T22:34:22.992Z"
   }
 ]

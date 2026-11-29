@@ -7,12 +7,12 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | Type | ✓ | ⚠ | ? | ✗ | ○ | ◇ | - |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | julius | 6 | 7 | 0 | 10 | 0 | 25 | 30 |
-| rampenissen | 19 | 4 | 6 | 0 | 0 | 15 | 42 |
+| rampenissen | 18 | 5 | 6 | 0 | 0 | 15 | 42 |
 | music | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
 | tv | 20 | 4 | 0 | 0 | 15 | 0 | 18 |
 | port | 4 | 0 | 0 | 0 | 0 | 0 | 9 |
 | feed | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
-| spill | 55 | 6 | 1 | 2 | 0 | 3 | 48 |
+| spill | 56 | 6 | 1 | 2 | 0 | 3 | 48 |
 | strek | 13 | 15 | 0 | 0 | 0 | 2 | 15 |
 
 ## julius
@@ -105,7 +105,7 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/dag-02.mp3 | 1.0 MB | 2026-11-12 | ✓ |
 | audio/rampenissen/dag-03.mp3 | 0.5 MB | 2026-11-29 | ✓ |
 | audio/rampenissen/dag-04.mp3 | 0.8 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 4 |
-| audio/rampenissen/dag-05.mp3 | 0.6 MB | 2026-11-13 | ✓ |
+| audio/rampenissen/dag-05.mp3 | 0.6 MB | 2026-11-13 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 5 |
 | audio/rampenissen/dag-06.mp3 | 0.7 MB | 2026-11-13 | ✓ |
 | audio/rampenissen/dag-07.mp3 | 0.7 MB | 2026-11-11 | ✓ |
 | audio/rampenissen/dag-08.mp3 | 0.6 MB | 2026-11-29 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 8 |
@@ -141,7 +141,7 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/dag-03.old-7.mp3 | 0.6 MB | 2026-11-29 | - ikke i manifestet |
 | audio/rampenissen/dag-04-v2.mp3 | 0.7 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-04-v3.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
-| audio/rampenissen/dag-05.old-1.mp3 | 0.9 MB | 2026-11-11 | - ikke i manifestet |
+| audio/rampenissen/dag-05.old-1.mp3 | 0.9 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 5; ikke i manifestet |
 | audio/rampenissen/dag-06.old-1.mp3 | 0.6 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 6; ikke i manifestet |
 | audio/rampenissen/dag-08-v2.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-08-v3.mp3 | 0.6 MB | 2026-11-29 | ◇ ikke i manifestet |
@@ -337,6 +337,7 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | spill/piksel/figur/peileskive.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/hjerterud.png | 0.0 MB | 2026-11-13 | ⚠ kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt |
 | spill/piksel/figur/julius.png | 0.0 MB | 2026-11-13 | ✓ |
+| spill/piksel/figur/blaafugl.png | 0.0 MB | 2026-11-29 | ✓ |
 | spill/piksel/figur/brevfugl.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/winter.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/slede.png | 0.0 MB | 2026-11-12 | ✓ |
