@@ -206,3 +206,4 @@ Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) leg
 - 2026-11-24: NisseKomm er bare på LAN denne sesongen (nissekomm.no svarer på hjemmenettet, ingen eksponering ut). Følge: guide-PWA og push virker bare hjemme.
 - 2026-11-24: Bonusgodkjenning (dag 11 og 16) kan fortsatt skrives fra barnas økt via utviklerverktøy; Hans lar det stå til etter sesongen (lav risiko, ingen endring i kodeløpet før 1. des).
 - 2026-11-24: Next sin innebygde engelske 500-side byttes med en enkel norsk side uten script. Utsatt til januar: en egen 500-side krever `src/pages/` i Next 16, som gjør `useParams`/`useSearchParams` nullbare i hele guiden.
+- 2026-11-29: Finalen og diplomet sier «24 dager». Sesongen har 23 dager i år. Svar: La «24 dager» stå (adventstiden, ikke antall koder)
