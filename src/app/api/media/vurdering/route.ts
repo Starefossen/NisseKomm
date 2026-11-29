@@ -379,7 +379,12 @@ export async function POST(req: NextRequest) {
     // Hans' G/O on a candidate takes it into use when every check passes; else it says why not.
     const taIBruk =
       av === "hans" && (vurdering === "godkjent" || vurdering === "ok")
-        ? await taIBrukEtterDom(dir, cleanPath).catch(() => undefined)
+        ? await taIBrukEtterDom(dir, cleanPath).catch((err) => ({
+            venter:
+              err instanceof Error && err.message
+                ? err.message
+                : "ukjent feil ved ta i bruk",
+          }))
         : undefined;
     return Response.json(
       taIBruk
