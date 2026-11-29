@@ -118,6 +118,14 @@
 
 Generated from `assets/characters/<id>/entitet.md`, the one source for look, personality, voice, relations and facts. Edit there, then run `mise run entiteter`.
 
+#### Fargesamleren (`assets/characters/fargesamleren/entitet.md`)
+
+- **Navn:** Fargesamleren; **pronomen:** han; **fra dag:** 10
+- **Personlighet:** Tålmodig og nøyaktig, med tørr humor. Bryr seg mer om at fargene blir sett enn om at de blir telt. Tenker på dem som kommer etter.
+- **Stemme:** Bare skrift: notatbok og løse lapper i jeg-form, bokmål. Korte, rolige setninger. Ingen slang, ingen utropstegn.
+- **Forhold:** iq: ba IQ bygge noe som holder grotten kald; IQ kalte det Vintervokteren; kulde: Vintervokteren passer på samlingen; siste side ber dem som kommer etter om ikke å låse det ute; hjerterud: Hjerterud har skrevet en oppskrift i margen på notatboken, fra en annen desember; julius: Julius forteller om Fargesamleren dag 15
+- **Aldri:**
+
 #### Floke (`assets/characters/floke/entitet.md`)
 
 - **Navn:** Floke; **pronomen:** hun; **fra dag:** 4

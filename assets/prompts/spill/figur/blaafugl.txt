@@ -1,0 +1,2 @@
+{{prompts/spill/figur-stil}}
+The sprite: A small origami bird folded from pale blue paper, sitting still on a window bar, seen from the side, head turned slightly towards the viewer's right as if looking out at a distant mountain. Plain paper: no wax seal, no gold glow, no writing. Strong contrast: a clear 1-pixel near-black outline all around, darker blue shadow folds, a faint white frost rim along the wing edges, a small dark eye. Slightly wider than tall, the bird filling the whole sprite.

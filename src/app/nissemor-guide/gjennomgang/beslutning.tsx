@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Beslutning } from "@/lib/beslutninger";
 import type { Sesong } from "../_kveld/felles";
 import { useKo, type Data } from "./celle";
@@ -17,6 +17,7 @@ const knapp =
  * One open choice: 1–4 picks an option, Enter saves with the optional «hvorfor».
  * Reads and updates the page's queue data (`d.server`), so the answered one is
  * gone from «Venter på deg» at once; N (and Enter once answered) opens the next line.
+ * A pick is never left behind: N, «Neste» and «Tilbake til køen» save it before they go.
  */
 export function BeslutningVisning({
   id,
@@ -42,22 +43,46 @@ export function BeslutningVisning({
   // P in the next item comes back here.
   useEffect(() => skrivHistorikk(besøk(lesHistorikk(), id)), [id]);
 
-  const lagre = async () => {
-    if (valgt === null || !b || b === "mangler" || b.svar) return;
-    const r = await fetch("/api/beslutninger", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, valg: valgt, hvorfor }),
-    });
-    if (!r.ok) return setFeil(await r.text());
-    const ny: Beslutning = (await r.json()).beslutning;
-    d.settServer((s) => ({
-      ...s,
-      beslutninger: (s.beslutninger ?? []).map((x) =>
-        x.slug === slug ? ny : x,
-      ),
-    }));
-    setFeil("");
+  const uavklart = valgt !== null && !!b && b !== "mangler" && !b.svar;
+  // A second press while the first save is on its way would be refused as «allerede besvart».
+  const lagrer = useRef(false);
+  const lagre = async (): Promise<boolean> => {
+    if (!uavklart || lagrer.current) return false;
+    lagrer.current = true;
+    try {
+      const r = await fetch("/api/beslutninger", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, valg: valgt, hvorfor }),
+      });
+      if (!r.ok) {
+        setFeil(`Ikke lagret: ${await r.text()}`);
+        return false;
+      }
+      const ny: Beslutning = (await r.json()).beslutning;
+      d.settServer((s) => ({
+        ...s,
+        beslutninger: (s.beslutninger ?? []).map((x) =>
+          x.slug === slug ? ny : x,
+        ),
+      }));
+      setFeil("");
+      return true;
+    } catch {
+      setFeil("Ikke lagret: ingen kontakt med serveren");
+      return false;
+    } finally {
+      lagrer.current = false;
+    }
+  };
+  const gå = async (href: string) => {
+    if (!uavklart || (await lagre())) router.push(href);
+  };
+  // On a link: a failed save keeps Hans here with the message. A new tab leaves this one alone.
+  const lagreFør = (ev: MouseEvent, href: string) => {
+    if (!uavklart || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    void gå(href);
   };
 
   useEffect(() => {
@@ -68,7 +93,7 @@ export function BeslutningVisning({
       const n = Number(ev.key);
       if (!iTekst && n >= 1 && n <= b.valg.length) setValgt(n - 1);
       else if (!iTekst && ev.key.toLowerCase() === "n" && nesteHref)
-        router.push(nesteHref);
+        void gå(nesteHref);
       else if (ev.key === "Enter" && !ev.shiftKey) {
         if (b.svar && nesteHref) router.push(nesteHref);
         else void lagre();
@@ -83,7 +108,11 @@ export function BeslutningVisning({
   if (b === "mangler") return <p>Fant ikke {id}.</p>;
   return (
     <div className="space-y-3" data-testid="beslutning">
-      <Link href={SIDE} className="underline text-(--gold)">
+      <Link
+        href={SIDE}
+        onClick={(ev) => lagreFør(ev, SIDE)}
+        className="underline text-(--gold)"
+      >
         ← Tilbake til køen
       </Link>
       <p className="text-(--cold-blue)">
@@ -151,17 +180,22 @@ export function BeslutningVisning({
           >
             Lagre svar (Enter)
           </button>
-          {feil && <p className="text-(--christmas-red)">{feil}</p>}
         </>
       )}
+      {feil && !b.svar && <p className="text-(--christmas-red)">{feil}</p>}
       {nesteHref ? (
         <Link
           href={nesteHref}
+          onClick={(ev) => lagreFør(ev, nesteHref)}
           data-testid="neste"
           className="inline-block min-h-11 px-4 py-2 border-2 border-(--gold) text-(--gold)"
         >
-          {neste!.type === "beslutning" ? "Neste beslutning" : "Neste i køen"} →
-          (N)
+          {uavklart
+            ? "Lagre og gå til neste"
+            : neste!.type === "beslutning"
+              ? "Neste beslutning"
+              : "Neste i køen"}{" "}
+          → (N)
         </Link>
       ) : (
         b.svar && <p>Ingen flere venter på deg.</p>
