@@ -6,31 +6,30 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 
 | Type | ✓ | ⚠ | ? | ✗ | ○ | ◇ | - |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| julius | 4 | 8 | 0 | 12 | 0 | 39 | 6 |
-| rampenissen | 16 | 8 | 6 | 0 | 0 | 0 | 13 |
+| julius | 2 | 9 | 0 | 12 | 0 | 37 | 12 |
+| rampenissen | 14 | 9 | 6 | 0 | 0 | 9 | 13 |
 | music | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
-| tv | 20 | 4 | 0 | 0 | 15 | 0 | 18 |
-| port | 4 | 0 | 0 | 0 | 0 | 0 | 9 |
+| tv | 20 | 3 | 1 | 0 | 15 | 0 | 18 |
+| port | 0 | 0 | 4 | 0 | 0 | 0 | 9 |
 | feed | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
-| spill | 55 | 6 | 1 | 2 | 0 | 3 | 48 |
-| strek | 15 | 14 | 0 | 0 | 0 | 2 | 14 |
+| spill | 52 | 6 | 4 | 2 | 0 | 3 | 48 |
+| strek | 14 | 14 | 0 | 0 | 0 | 2 | 14 |
 
 ## julius
 
 | Fil | Størrelse | Dato | Status |
 |---|---:|---|---|
-| video/julius/dag-01.mp4 | 12.8 MB | 2026-11-12 | ⚠ referansebildet er endret: assets/characters/julius/ref-v3.jpg |
-| video/julius/dag-02.mp4 | 10.3 MB | 2026-11-12 | ✓ |
-| video/julius/dag-03.mp4 | 4.4 MB | 2026-11-11 | ✓ |
+| video/julius/dag-02.mp4 | 12.8 MB | 2026-11-12 | ⚠ referansebildet er endret: assets/characters/julius/ref-v3.jpg |
+| video/julius/dag-03.mp4 | 10.4 MB | 2026-11-12 | ✓ |
 | video/julius/dag-04.mp4 | 4.4 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/julius-2026.md Dag 4; promptversjonen er endret |
 | video/julius/dag-05.mp4 | 4.3 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/julius-2026.md Dag 5; promptversjonen er endret |
-| video/julius/dag-06.mp4 | 10.3 MB | 2026-11-10 | ⚠ laget før manusrevisjonen (46 % ordlikhet) |
+| video/julius/dag-06.mp4 | 10.3 MB | 2026-11-10 | ⚠ laget før manusrevisjonen (47 % ordlikhet) |
 | video/julius/dag-07.mp4 | 10.5 MB | 2026-11-10 | ⚠ laget før manusrevisjonen (50 % ordlikhet) |
-| video/julius/dag-08.mp4 | 10.6 MB | 2026-11-10 | ⚠ laget før manusrevisjonen (43 % ordlikhet) |
+| video/julius/dag-08.mp4 | 9.7 MB | 2026-11-12 | ⚠ kildeteksten er endret: docs/manus/julius-2026.md Dag 8 |
 | video/julius/dag-09.mp4 | 10.4 MB | 2026-11-10 | ⚠ laget før manusrevisjonen (46 % ordlikhet) |
 | video/julius/dag-10.mp4 | 10.6 MB | 2026-11-10 | ⚠ laget før manusrevisjonen (51 % ordlikhet) |
-| video/julius/dag-11.mp4 | 10.0 MB | 2026-11-12 | ✓ |
-| video/julius/dag-12.mp4 | 8.5 MB | 2026-11-12 | ✓ |
+| video/julius/dag-11.mp4 | 9.2 MB | 2026-11-28 | ✓ |
+| video/julius/dag-12.mp4 | 8.5 MB | 2026-11-12 | ⚠ kildeteksten er endret: docs/manus/julius-2026.md Dag 12 |
 | video/julius/dag-13.mp4 |  |  | ✗ |
 | video/julius/dag-14.mp4 |  |  | ✗ |
 | video/julius/dag-15.mp4 |  |  | ✗ |
@@ -43,14 +42,12 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | video/julius/dag-22.mp4 |  |  | ✗ |
 | video/julius/dag-23.mp4 |  |  | ✗ |
 | video/julius/dag-24.mp4 |  |  | ✗ |
-| video/julius/dag-01.old-1.mp4 | 7.1 MB | 2026-11-11 | - ikke i manifestet |
-| video/julius/dag-01.old-2.mp4 | 5.1 MB | 2026-11-12 | - ikke i manifestet |
-| video/julius/dag-01.old-3.mp4 | 6.6 MB | 2026-11-12 | - ikke i manifestet |
-| video/julius/dag-02-v3.mp4 | 3.9 MB | 2026-11-12 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 2; ikke i manifestet |
-| video/julius/dag-02-v4.mp4 | 10.3 MB | 2026-11-12 | ◇ referansebildet er endret: assets/characters/julius/ref-v3.jpg; ikke i manifestet |
-| video/julius/dag-03-v3.mp4 | 4.2 MB | 2026-11-12 | ◇ ikke i manifestet |
-| video/julius/dag-03-v4.mp4 | 9.9 MB | 2026-11-12 | ◇ referansebildet er endret: assets/characters/julius/ref-v3.jpg; ikke i manifestet |
-| video/julius/dag-03-v5.mp4 | 10.4 MB | 2026-11-12 | ◇ ikke i manifestet |
+| video/julius/dag-02.old-1.mp4 | 7.1 MB | 2026-11-11 | - ikke i manifestet |
+| video/julius/dag-02.old-2.mp4 | 5.1 MB | 2026-11-12 | - ikke i manifestet |
+| video/julius/dag-02.old-3.mp4 | 6.6 MB | 2026-11-12 | - ikke i manifestet |
+| video/julius/dag-03.old-1.mp4 | 4.4 MB | 2026-11-11 | - ikke i manifestet |
+| video/julius/dag-03.old-2.mp4 | 4.2 MB | 2026-11-12 | - ikke i manifestet |
+| video/julius/dag-03.old-3.mp4 | 9.9 MB | 2026-11-12 | - referansebildet er endret: assets/characters/julius/ref-v3.jpg; ikke i manifestet |
 | video/julius/dag-04-v2.mp4 | 10.6 MB | 2026-11-12 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 4; ikke i manifestet |
 | video/julius/dag-05-v2.mp4 | 8.4 MB | 2026-11-12 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 5; ikke i manifestet |
 | video/julius/dag-05-v3.mp4 | 8.6 MB | 2026-11-12 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 5; ikke i manifestet |
@@ -66,36 +63,41 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | video/julius/dag-06-v9.mp4 | 8.6 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 6; ikke i manifestet |
 | video/julius/dag-07-v2.mp4 | 8.6 MB | 2026-11-12 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 7; ikke i manifestet |
 | video/julius/dag-07-v3.mp4 | 8.9 MB | 2026-11-12 | ◇ ikke i manifestet |
-| video/julius/dag-08-v2.mp4 | 9.7 MB | 2026-11-12 | ◇ ikke i manifestet |
+| video/julius/dag-08.old-1.mp4 | 10.6 MB | 2026-11-10 | - laget før manusrevisjonen (44 % ordlikhet); ikke i manifestet |
 | video/julius/dag-09-v2.mp4 | 9.6 MB | 2026-11-12 | ◇ ikke i manifestet |
 | video/julius/dag-10-v2.mp4 | 9.6 MB | 2026-11-12 | ◇ ikke i manifestet |
 | video/julius/dag-11.old-1.mp4 | 10.1 MB | 2026-11-10 | - laget før manusrevisjonen (53 % ordlikhet); ikke i manifestet |
-| video/julius/dag-12-v2.mp4 | 8.5 MB | 2026-11-13 | ◇ ikke i manifestet |
+| video/julius/dag-11.old-2.mp4 | 10.0 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/julius-2026.md Dag 11; ikke i manifestet |
+| video/julius/dag-11.old-3.mp4 | 9.4 MB | 2026-11-28 | - ikke i manifestet |
+| video/julius/dag-12-v2.mp4 | 8.5 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 12; ikke i manifestet |
 | video/julius/dag-12.old-1.mp4 | 10.5 MB | 2026-11-10 | - laget før manusrevisjonen (41 % ordlikhet); ikke i manifestet |
 | video/julius/dag-12.old-2.mp4 | 8.4 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/julius-2026.md Dag 12; ikke i manifestet |
-| video/julius/dag-13-v2.mp4 | 8.7 MB | 2026-11-13 | ◇ ikke i manifestet |
-| video/julius/dag-13-v3.mp4 | 8.3 MB | 2026-11-13 | ◇ ikke i manifestet |
-| video/julius/dag-13-v4.mp4 | 8.3 MB | 2026-11-13 | ◇ ikke i manifestet |
+| video/julius/dag-13-v2.mp4 | 8.7 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 13; ikke i manifestet |
+| video/julius/dag-13-v3.mp4 | 8.3 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 13; ikke i manifestet |
+| video/julius/dag-13-v4.mp4 | 8.3 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 13; ikke i manifestet |
+| video/julius/dag-13-v5.mp4 | 9.3 MB | 2026-11-28 | ◇ ikke i manifestet |
 | video/julius/dag-14-v3.mp4 | 8.6 MB | 2026-11-13 | ◇ ikke i manifestet |
 | video/julius/dag-15-v1.mp4 | 8.9 MB | 2026-11-13 | ◇ ikke i manifestet |
 | video/julius/dag-16-v1.mp4 | 9.9 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 16; ikke i manifestet |
+| video/julius/dag-16-v2.mp4 | 9.7 MB | 2026-11-15 | ◇ ikke i manifestet |
 | video/julius/dag-17-v1.mp4 | 7.8 MB | 2026-11-13 | ◇ ikke i manifestet |
 | video/julius/dag-17-v2.mp4 | 7.6 MB | 2026-11-13 | ◇ ikke i manifestet |
 | video/julius/dag-18-v1.mp4 | 10.0 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 18; ikke i manifestet |
 | video/julius/dag-19-v1.mp4 | 9.2 MB | 2026-11-13 | ◇ ikke i manifestet |
 | video/julius/dag-19-v2.mp4 | 9.3 MB | 2026-11-13 | ◇ ikke i manifestet |
+| video/julius/dag-20-v1.mp4 | 8.9 MB | 2026-11-15 | ◇ ikke i manifestet |
 | video/julius/dag-21-v1.mp4 | 10.9 MB | 2026-11-13 | ◇ ikke i manifestet |
 | video/julius/dag-22-v1.mp4 | 9.8 MB | 2026-11-13 | ◇ ikke i manifestet |
-| video/julius/dag-23-v1.mp4 | 9.4 MB | 2026-11-13 | ◇ ikke i manifestet |
-| video/julius/dag-23-v2.mp4 | 9.8 MB | 2026-11-13 | ◇ ikke i manifestet |
+| video/julius/dag-23-v1.mp4 | 9.4 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 23; ikke i manifestet |
+| video/julius/dag-23-v2.mp4 | 9.8 MB | 2026-11-13 | ◇ kildeteksten er endret: docs/manus/julius-2026.md Dag 23; ikke i manifestet |
+| video/julius/dag-23-v3.mp4 | 9.1 MB | 2026-11-15 | ◇ ikke i manifestet |
 
 ## rampenissen
 
 | Fil | Størrelse | Dato | Status |
 |---|---:|---|---|
-| audio/rampenissen/dag-01.mp3 | 1.0 MB | 2026-11-12 | ✓ |
-| audio/rampenissen/dag-02.mp3 | 0.6 MB | 2026-11-11 | ✓ |
-| audio/rampenissen/dag-03.mp3 | 0.7 MB | 2026-11-11 | ✓ |
+| audio/rampenissen/dag-02.mp3 | 1.0 MB | 2026-11-12 | ✓ |
+| audio/rampenissen/dag-03.mp3 | 0.7 MB | 2026-11-11 | ⚠ kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 3 |
 | audio/rampenissen/dag-04.mp3 | 0.8 MB | 2026-11-11 | ✓ |
 | audio/rampenissen/dag-05.mp3 | 0.6 MB | 2026-11-13 | ✓ |
 | audio/rampenissen/dag-06.mp3 | 0.7 MB | 2026-11-13 | ✓ |
@@ -123,18 +125,27 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | audio/rampenissen/_ab/dag14-B-2.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
 | audio/rampenissen/_ab/dag14-C-1.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
 | audio/rampenissen/_ab/dag14-C-2.mp3 | 0.2 MB | 2026-11-13 | ? ikke i manifestet |
-| audio/rampenissen/dag-01.old-1.mp3 | 0.7 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 1; ikke i manifestet |
+| audio/rampenissen/dag-02.old-1.mp3 | 0.7 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 2; ikke i manifestet |
 | audio/rampenissen/dag-05.old-1.mp3 | 0.9 MB | 2026-11-11 | - ikke i manifestet |
 | audio/rampenissen/dag-06.old-1.mp3 | 0.6 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 6; ikke i manifestet |
+| audio/rampenissen/dag-08-v2.mp3 | 0.5 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-09.old-1.mp3 | 1.0 MB | 2026-11-11 | - ikke i manifestet |
+| audio/rampenissen/dag-10-v2.mp3 | 0.6 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-10.old-1.mp3 | 0.8 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 10; ikke i manifestet |
+| audio/rampenissen/dag-12-v2.mp3 | 0.7 MB | 2026-11-15 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-14-v2.mp3 | 0.8 MB | 2026-11-15 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-14-v3.mp3 | 0.6 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-14.old-1.mp3 | 0.9 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 14; ikke i manifestet |
 | audio/rampenissen/dag-14.old-2.mp3 | 0.8 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 14; ikke i manifestet |
 | audio/rampenissen/dag-14.old-3.mp3 | 0.9 MB | 2026-11-13 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 14; ikke i manifestet |
+| audio/rampenissen/dag-17-v2.mp3 | 0.7 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-17.old-1.mp3 | 0.8 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 17; ikke i manifestet |
 | audio/rampenissen/dag-17.old-2.mp3 | 1.0 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 17; ikke i manifestet |
+| audio/rampenissen/dag-20-v2.mp3 | 0.7 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-21.old-1.mp3 | 0.9 MB | 2026-11-11 | - ikke i manifestet |
 | audio/rampenissen/dag-22.old-1.mp3 | 0.6 MB | 2026-11-11 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 22; ikke i manifestet |
+| audio/rampenissen/dag-23-v2.mp3 | 0.6 MB | 2026-11-15 | ◇ ikke i manifestet |
+| audio/rampenissen/dag-24-v2.mp3 | 0.9 MB | 2026-11-15 | ◇ ikke i manifestet |
 | audio/rampenissen/dag-24.old-1.mp3 | 0.7 MB | 2026-11-12 | - kildeteksten er endret: docs/manus/rampenissen-radio-2026.md Dag 24; ikke i manifestet |
 
 ## music
@@ -162,18 +173,18 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 |---|---:|---|---|
 | video/tv/landsby-rolig.mp4 | 2.6 MB | 2026-11-12 | ✓ |
 | video/tv/landsby-nordlys.mp4 | 0.4 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
-| video/tv/landsby-storm.mp4 | 3.6 MB | 2026-11-12 | ✓ |
+| video/tv/landsby-storm.mp4 | 3.6 MB | 2026-11-12 | ✓ beholdt (laget før sidefiler) |
 | video/tv/landsby-dag24.mp4 | 0.5 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
-| video/tv/landsby-marked.mp4 | 2.8 MB | 2026-11-12 | ⚠ kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-marked.txt |
+| video/tv/landsby-marked.mp4 | 2.8 MB | 2026-11-12 | ⚠ kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-marked.txt; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg |
 | video/tv/landsby-hverdag.mp4 | 2.2 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
 | video/tv/landsby-aking.mp4 | 3.1 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
-| video/tv/landsby-stjerneskudd.mp4 | 2.8 MB | 2026-11-12 | ✓ |
-| video/tv/landsby-winter.mp4 | 2.6 MB | 2026-11-12 | ⚠ kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-winter.txt |
+| video/tv/landsby-stjerneskudd.mp4 | 2.8 MB | 2026-11-12 | ✓ beholdt (laget før sidefiler) |
+| video/tv/landsby-winter.mp4 | 2.6 MB | 2026-11-12 | ⚠ kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-winter.txt; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg |
 | video/tv/verksted-iq-inne.mp4 | 0.5 MB | 2026-11-10 | ✓ |
 | video/tv/verksted-tom.mp4 | 0.4 MB | 2026-11-10 | ✓ |
-| video/tv/kontor-julius.mp4 | 2.8 MB | 2026-11-12 | ✓ |
-| video/tv/kontor-tom.mp4 | 3.4 MB | 2026-11-12 | ✓ |
-| video/tv/kontor-dag14.mp4 | 3.1 MB | 2026-11-13 | ✓ |
+| video/tv/kontor-julius.mp4 | 2.8 MB | 2026-11-12 | ✓ beholdt (laget før sidefiler) |
+| video/tv/kontor-tom.mp4 | 3.4 MB | 2026-11-12 | ✓ beholdt (laget før sidefiler) |
+| video/tv/kontor-dag14.mp4 | 3.1 MB | 2026-11-13 | ✓ beholdt (laget før sidefiler) |
 | video/tv/antenne-rolig.mp4 | 0.3 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
 | video/tv/antenne-dag11.mp4 | 0.3 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
 | video/tv/grotte-rolig.mp4 | 0.4 MB | 2026-11-10 | ✓ beholdt (laget før sidefiler) |
@@ -186,8 +197,8 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | video/tv/landsby-dag.mp4 |  |  | ○ |
 | video/tv/landsby-natt.mp4 |  |  | ○ |
 | video/tv/landsby-brevfugler.mp4 |  |  | ○ |
-| video/tv/landsby-julius.mp4 | 2.2 MB | 2026-11-11 | ⚠ referansebildet er endret: assets/out/forste-landsby-rolig.jpg |
-| video/tv/landsby-iq.mp4 | 2.7 MB | 2026-11-11 | ⚠ kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-iq.txt; referansebildet er endret: assets/out/forste-landsby-rolig.jpg |
+| video/tv/landsby-julius.mp4 | 2.2 MB | 2026-11-11 | ? referansebildet finnes ikke her: assets/out/stills/snofall-landsby/still-julius.jpg; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg |
+| video/tv/landsby-iq.mp4 | 2.7 MB | 2026-11-11 | ⚠ kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-iq.txt; referansebildet finnes ikke her: assets/out/stills/snofall-landsby/still-iq.jpg; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg |
 | video/tv/landsby-reinsdyr.mp4 |  |  | ○ |
 | video/tv/landsby-tarnklokke.mp4 |  |  | ○ |
 | video/tv/landsby-morgen-brevfugler.mp4 |  |  | ○ |
@@ -200,32 +211,32 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | video/tv/landsby-natt-tarnklokke.mp4 |  |  | ○ |
 | video/tv/landsby-natt-reinsdyr.mp4 |  |  | ○ |
 | video/tv/kontor-dag14.old-1.mp4 | 0.3 MB | 2026-11-10 | - ikke i manifestet |
-| video/tv/kontor-dag14.old-2.mp4 | 3.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/dag14.txt; referansebildet er endret: assets/out/stills/julius-kontor/still-dag14.jpg; ikke i manifestet |
-| video/tv/kontor-dag14.old-3.mp4 | 2.5 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/dag14.txt; ikke i manifestet |
+| video/tv/kontor-dag14.old-2.mp4 | 3.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/dag14.txt; referansebildet finnes ikke her: assets/out/stills/julius-kontor/still-dag14.jpg; ikke i manifestet |
+| video/tv/kontor-dag14.old-3.mp4 | 2.5 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/dag14.txt; referansebildet finnes ikke her: assets/out/stills/julius-kontor/still-dag14.jpg; ikke i manifestet |
 | video/tv/kontor-julius.old-1.mp4 | 0.4 MB | 2026-11-10 | - ikke i manifestet |
-| video/tv/kontor-julius.old-2.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-ref.txt; referansebildet er endret: assets/out/stills/julius-kontor/still-julius.jpg; ikke i manifestet |
-| video/tv/kontor-julius.old-3.mp4 | 2.9 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-ref.txt; referansebildet er endret: assets/out/stills/julius-kontor/still-julius.jpg; ikke i manifestet |
+| video/tv/kontor-julius.old-2.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-ref.txt; referansebildet finnes ikke her: assets/out/stills/julius-kontor/still-julius.jpg; ikke i manifestet |
+| video/tv/kontor-julius.old-3.mp4 | 2.9 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-ref.txt; referansebildet finnes ikke her: assets/out/stills/julius-kontor/still-julius.jpg; ikke i manifestet |
 | video/tv/kontor-tom.old-1.mp4 | 0.4 MB | 2026-11-10 | - ikke i manifestet |
-| video/tv/kontor-tom.old-2.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-tom.txt; referansebildet er endret: assets/out/stills/julius-kontor/still-rom.jpg; ikke i manifestet |
-| video/tv/kontor-tom.old-3.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-tom.txt; referansebildet er endret: assets/out/stills/julius-kontor/still-rom.jpg; ikke i manifestet |
+| video/tv/kontor-tom.old-2.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-tom.txt; referansebildet finnes ikke her: assets/out/stills/julius-kontor/still-rom.jpg; ikke i manifestet |
+| video/tv/kontor-tom.old-3.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/julius-kontor/vidvinkel-tom.txt; referansebildet finnes ikke her: assets/out/stills/julius-kontor/still-rom.jpg; ikke i manifestet |
 | video/tv/landsby-marked.old-1.mp4 | 2.4 MB | 2026-11-10 | - ikke i manifestet |
-| video/tv/landsby-marked.old-2.mp4 | 2.8 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-marked.txt; ikke i manifestet |
-| video/tv/landsby-marked.old-4.mp4 | 2.6 MB | 2026-11-12 | - ikke i manifestet |
+| video/tv/landsby-marked.old-2.mp4 | 2.8 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-marked.txt; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg; ikke i manifestet |
+| video/tv/landsby-marked.old-4.mp4 | 2.6 MB | 2026-11-12 | - referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg; ikke i manifestet |
 | video/tv/landsby-rolig.old-1.mp4 | 3.1 MB | 2026-11-10 | - ikke i manifestet |
 | video/tv/landsby-stjerneskudd.old-1.mp4 | 3.0 MB | 2026-11-10 | - ikke i manifestet |
 | video/tv/landsby-storm.old-1.mp4 | 0.6 MB | 2026-11-10 | - ikke i manifestet |
-| video/tv/landsby-winter.old-1.mp4 | 2.3 MB | 2026-11-11 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-winter.txt; referansebildet er endret: assets/out/forste-landsby-rolig.jpg; ikke i manifestet |
-| video/tv/landsby-winter.old-2.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-winter.txt; ikke i manifestet |
-| video/tv/landsby-winter.old-4.mp4 | 2.6 MB | 2026-11-12 | - ikke i manifestet |
+| video/tv/landsby-winter.old-1.mp4 | 2.3 MB | 2026-11-11 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-winter.txt; referansebildet finnes ikke her: assets/out/stills/snofall-landsby/still-winter.jpg; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg; ikke i manifestet |
+| video/tv/landsby-winter.old-2.mp4 | 2.6 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/hendelse-winter.txt; referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg; ikke i manifestet |
+| video/tv/landsby-winter.old-4.mp4 | 2.6 MB | 2026-11-12 | - referansebildet finnes ikke her: assets/out/forste-landsby-rolig.jpg; ikke i manifestet |
 
 ## port
 
 | Fil | Størrelse | Dato | Status |
 |---|---:|---|---|
-| video/tv/port-julius.mp4 | 3.5 MB | 2026-11-12 | ✓ |
-| video/tv/port-hjerterud.mp4 | 3.7 MB | 2026-11-13 | ✓ |
-| video/tv/port-iq.mp4 | 3.6 MB | 2026-11-13 | ✓ |
-| video/tv/port-winter.mp4 | 3.6 MB | 2026-11-12 | ✓ |
+| video/tv/port-julius.mp4 | 3.5 MB | 2026-11-12 | ? referansebildet finnes ikke her: assets/out/stills/porten/still-julius.jpg |
+| video/tv/port-hjerterud.mp4 | 3.7 MB | 2026-11-13 | ? referansebildet finnes ikke her: assets/out/stills/porten/still-hjerterud.jpg |
+| video/tv/port-iq.mp4 | 3.6 MB | 2026-11-13 | ? referansebildet finnes ikke her: assets/out/stills/porten/still-iq.jpg |
+| video/tv/port-winter.mp4 | 3.6 MB | 2026-11-12 | ? referansebildet finnes ikke her: assets/out/stills/porten/still-winter.jpg |
 | video/tv/port-iq.old-1.mp4 | 4.7 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/port-iq.txt; ikke i manifestet |
 | video/tv/port-iq.old-2.mp4 | 4.7 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/port-iq.txt; ikke i manifestet |
 | video/tv/port-julius.old-1.mp4 | 4.3 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/tv/snofall-landsby/port-julius.txt; ikke i manifestet |
@@ -271,20 +282,20 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | spill/piksel/kafe.png | 1.3 MB | 2026-11-12 | ✓ |
 | spill/piksel/pakkesentralen.png | 1.4 MB | 2026-11-11 | ✓ |
 | spill/piksel/klokketarnet.png | 1.4 MB | 2026-11-11 | ✓ |
-| spill/piksel/julebodene.png | 1.5 MB | 2026-11-13 | ✓ |
+| spill/piksel/julebodene.png | 1.5 MB | 2026-11-13 | ? referansebildet finnes ikke her: public/spill/piksel/julebodene.old-2.png |
 | spill/piksel/kart.png | 1.6 MB | 2026-11-12 | ✓ |
 | spill/portrett-winter.png | 0.0 MB | 2026-11-12 | ✓ |
-| spill/portrett-hjerterud.png | 0.0 MB | 2026-11-13 | ⚠ kildeteksten er endret: assets/prompts/portrett/hjerterud.txt |
+| spill/portrett-hjerterud.png | 0.0 MB | 2026-11-13 | ⚠ kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet finnes ikke her: public/spill/piksel/kafe.png |
 | spill/portrett-iq.png | 0.0 MB | 2026-11-12 | ✓ |
-| spill/portrett-julius.png | 0.0 MB | 2026-11-13 | ✓ |
+| spill/portrett-julius.png | 0.0 MB | 2026-11-13 | ? referansebildet finnes ikke her: public/spill/piksel/klokketarnet.png |
 | spill/portrett-floke.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/portrett-rampenissen.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/rudolf.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/rudolf-busk.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/tannhjul.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/peileskive.png | 0.0 MB | 2026-11-12 | ✓ |
-| spill/piksel/figur/hjerterud.png | 0.0 MB | 2026-11-13 | ⚠ kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt |
-| spill/piksel/figur/julius.png | 0.0 MB | 2026-11-13 | ✓ |
+| spill/piksel/figur/hjerterud.png | 0.0 MB | 2026-11-13 | ⚠ kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet finnes ikke her: public/spill/piksel/kafe.png; referansebildet finnes ikke her: public/spill/piksel/julius-kontor.png |
+| spill/piksel/figur/julius.png | 0.0 MB | 2026-11-13 | ? referansebildet finnes ikke her: public/spill/piksel/julius-kontor.png; referansebildet finnes ikke her: public/spill/piksel/kafe.png |
 | spill/piksel/figur/brevfugl.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/winter.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/slede.png | 0.0 MB | 2026-11-12 | ✓ |
@@ -322,12 +333,12 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | spill/piksel/ikon/talgstump.png | 0.0 MB | 2026-11-12 | ✓ |
 | spill/piksel/figur/brevfugl.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/brevfugl.txt; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/julius-kontor.png; ikke i manifestet |
 | spill/piksel/figur/hjerterud.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/julius-kontor.png; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/kafe.png; ikke i manifestet |
-| spill/piksel/figur/hjerterud.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet er endret: public/spill/piksel/julius-kontor.png; referansebildet er endret: public/spill/piksel/kafe.png; ikke i manifestet |
+| spill/piksel/figur/hjerterud.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet finnes ikke her: public/spill/piksel/julius-kontor.png; referansebildet finnes ikke her: public/spill/piksel/kafe.png; ikke i manifestet |
 | spill/piksel/figur/hjerterud.old-3.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/kafe.png; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/portrett-hjerterud.png; ikke i manifestet |
 | spill/piksel/figur/hjerterud.old-4.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet er endret: assets/characters/hjerterud/ref-portrett.jpg; ikke i manifestet |
-| spill/piksel/figur/hjerterud.old-5.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; ikke i manifestet |
+| spill/piksel/figur/hjerterud.old-5.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/spill/figur/hjerterud.txt; referansebildet finnes ikke her: public/spill/piksel/kafe.png; referansebildet finnes ikke her: public/spill/piksel/julius-kontor.png; ikke i manifestet |
 | spill/piksel/figur/julius.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/julius.txt; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/julius-kontor.png; ikke i manifestet |
-| spill/piksel/figur/julius.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/julius.txt; referansebildet er endret: public/spill/piksel/julius-kontor.png; referansebildet er endret: assets/characters/julius/ref-portrett.jpg; ikke i manifestet |
+| spill/piksel/figur/julius.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/julius.txt; referansebildet er endret: assets/characters/julius/ref-portrett.jpg; referansebildet finnes ikke her: public/spill/piksel/julius-kontor.png; ikke i manifestet |
 | spill/piksel/figur/julius.old-3.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/figur/julius.txt; referansebildet er endret: assets/characters/julius/ref-portrett.jpg; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/kafe.png; ikke i manifestet |
 | spill/piksel/ikon/baersaft.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/ikon/baersaft.txt; ikke i manifestet |
 | spill/piksel/ikon/boks_i_vott.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/ikon/boks_i_vott.txt; ikke i manifestet |
@@ -361,16 +372,16 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | spill/piksel/julebodene.old-3.png | 1.4 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/piksel-julebodene.txt; ikke i manifestet |
 | spill/piksel/julius-kontor.old-1.png | 1.1 MB | 2026-11-11 | - kildeteksten er endret: assets/prompts/spill/piksel-julius-kontor.txt; ikke i manifestet |
 | spill/piksel/kafe.old-1.png | 1.5 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/piksel-kafe.txt; ikke i manifestet |
-| spill/piksel/kafe.old-2.png | 1.5 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/piksel-kafe.txt; ikke i manifestet |
+| spill/piksel/kafe.old-2.png | 1.5 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/piksel-kafe.txt; referansebildet finnes ikke her: public/spill/piksel/klokketarnet.png; ikke i manifestet |
 | spill/piksel/kart.old-1.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/spill/piksel-kart.txt; ikke i manifestet |
 | spill/portrett-hjerterud.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/public/spill/piksel/kafe.png; ikke i manifestet |
-| spill/portrett-hjerterud.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet er endret: public/spill/piksel/kafe.png; ikke i manifestet |
+| spill/portrett-hjerterud.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet finnes ikke her: public/spill/piksel/kafe.png; ikke i manifestet |
 | spill/portrett-hjerterud.old-3.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet er endret: assets/characters/hjerterud/ref-portrett.jpg; ikke i manifestet |
-| spill/portrett-hjerterud.old-4.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet er endret: assets/characters/hjerterud/ref-portrett.jpg; ikke i manifestet |
-| spill/portrett-hjerterud.old-5.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; ikke i manifestet |
+| spill/portrett-hjerterud.old-4.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet er endret: assets/characters/hjerterud/ref-portrett.jpg; referansebildet finnes ikke her: public/spill/piksel/kafe.png; ikke i manifestet |
+| spill/portrett-hjerterud.old-5.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/hjerterud.txt; referansebildet finnes ikke her: public/spill/piksel/kafe.png; ikke i manifestet |
 | spill/portrett-julius.old-1.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/portrett/julius.txt; ikke i manifestet |
-| spill/portrett-julius.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/portrett/julius.txt; referansebildet er endret: assets/characters/julius/ref-portrett.jpg; ikke i manifestet |
-| spill/portrett-julius.old-3.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/julius.txt; ikke i manifestet |
+| spill/portrett-julius.old-2.png | 0.0 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/portrett/julius.txt; referansebildet er endret: assets/characters/julius/ref-portrett.jpg; referansebildet finnes ikke her: public/spill/piksel/klokketarnet.png; ikke i manifestet |
+| spill/portrett-julius.old-3.png | 0.0 MB | 2026-11-13 | - kildeteksten er endret: assets/prompts/portrett/julius.txt; referansebildet finnes ikke her: public/spill/piksel/klokketarnet.png; ikke i manifestet |
 
 ## strek
 
@@ -381,8 +392,7 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | strek/oppsett-dag15.png | 1.1 MB | 2026-11-13 | ✓ |
 | strek/oppsett-dag16.png | 1.1 MB | 2026-11-13 | ✓ |
 | strek/oppsett-dag21.png | 1.2 MB | 2026-11-13 | ✓ |
-| strek/dag01.png | 1.2 MB | 2026-11-12 | ✓ |
-| strek/dag02.png | 1.1 MB | 2026-11-12 | ✓ |
+| strek/dag02.png | 1.2 MB | 2026-11-12 | ✓ |
 | strek/dag03.png | 1.1 MB | 2026-11-12 | ✓ |
 | strek/dag04.png | 1.3 MB | 2026-11-12 | ✓ |
 | strek/dag05.png | 1.3 MB | 2026-11-12 | ⚠ kildeteksten er endret: assets/prompts/strek/skisse.txt Dag 5 |
@@ -405,11 +415,11 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | strek/dag22.png | 1.2 MB | 2026-11-12 | ✓ |
 | strek/dag23.png | 1.2 MB | 2026-11-12 | ⚠ kildeteksten er endret: assets/prompts/strek/skisse-dag23.txt Dag 23 |
 | strek/dag24.png | 1.2 MB | 2026-11-12 | ✓ |
-| strek/dag01.old-1.png | 1.3 MB | 2026-11-12 | - ikke i manifestet |
-| strek/dag01.old-2.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/strek/skisse.txt Dag 1; ikke i manifestet |
-| strek/dag01.old-3.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/strek/skisse-dag01.txt Dag 1; ikke i manifestet |
-| strek/dag01.old-4.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/assets/out/prompts/strek/dag01.txt; ikke i manifestet |
-| strek/dag01.old-5.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/assets/out/prompts/strek/dag01.txt; ikke i manifestet |
+| strek/dag02.old-1.png | 1.3 MB | 2026-11-12 | - ikke i manifestet |
+| strek/dag02.old-2.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/strek/skisse.txt Dag 2; ikke i manifestet |
+| strek/dag02.old-3.png | 1.2 MB | 2026-11-12 | - kilden finnes ikke lenger: assets/prompts/strek/skisse-dag01.txt Dag 2; ikke i manifestet |
+| strek/dag02.old-4.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/assets/out/prompts/strek/dag01.txt; ikke i manifestet |
+| strek/dag02.old-5.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: /Users/hans/go/src/github.com/starefossen/NisseKomm/assets/out/prompts/strek/dag01.txt; ikke i manifestet |
 | strek/dag10-v1.png | 1.4 MB | 2026-11-12 | ◇ ikke i manifestet |
 | strek/dag16.old-1.png | 1.3 MB | 2026-11-12 | - ikke i manifestet |
 | strek/dag16.old-2.png | 1.2 MB | 2026-11-12 | - kildeteksten er endret: assets/prompts/strek/skisse-dag16.txt Dag 16; ikke i manifestet |
@@ -439,3 +449,5 @@ Generert av `mise run inventar` (assets/bin/inventar.py). Ikke rediger for hånd
 | public/_arkiv/2026-11-12/take1 | 2 |
 | public/_arkiv/2026-11-12/take2 | 2 |
 | public/_arkiv/2026-11-12/v3-backup | 4 |
+| public/_arkiv/2026-11-29/assets-out-dag02-gammel | 38 |
+| public/_arkiv/2026-11-29/dag-02-gammel | 21 |
