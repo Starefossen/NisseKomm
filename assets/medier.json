@@ -755,6 +755,13 @@
       "public/spill/piksel/kafe.png"
     ]
   },
+  "spill-figur/blaafugl": {
+    "generator": "figur",
+    "ut": "spill/piksel/figur/blaafugl.png",
+    "px": "96x69",
+    "mal": "assets/prompts/spill/figur/blaafugl.txt",
+    "refs": ["public/spill/piksel/julius-kontor.png"]
+  },
   "spill-figur/brevfugl": {
     "generator": "figur",
     "ut": "spill/piksel/figur/brevfugl.png",
