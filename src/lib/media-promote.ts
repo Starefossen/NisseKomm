@@ -208,6 +208,13 @@ async function kandidatFor(dir: string, key: string) {
 // One at a time: each promotion rewrites media-inventar.json (a grid saves many verdicts at once).
 let kø: Promise<unknown> = Promise.resolve();
 
+/** Runs `fn` on the promotion queue so manual «Ta i bruk» and auto-promotion never overlap. */
+export function iPromoteringsKø<T>(fn: () => Promise<T>): Promise<T> {
+  const neste = kø.then(fn);
+  kø = neste.catch(() => {});
+  return neste;
+}
+
 /**
  * Hans' G/O on a candidate is also his «Ta i bruk» (Hans 28 Nov): `id` is the verdict's id,
  * the family's candidate itself or a Julius segment of a day whose candidate already has its
@@ -218,7 +225,7 @@ export function taIBrukEtterDom(
   dir: string,
   id: string,
 ): Promise<{ tatt: string; key: string } | { venter: string } | undefined> {
-  const neste = kø.then(async () => {
+  return iPromoteringsKø(async () => {
     const seg = id.match(/^video\/julius\/dag-(\d\d)#s\d+$/);
     if (!seg && (id.includes("#") || !path.extname(id))) return undefined;
     const key = seg ? `video/julius/dag-${seg[1]}.mp4` : versionKey(id);
@@ -240,8 +247,6 @@ export function taIBrukEtterDom(
       };
     }
   });
-  kø = neste.catch(() => {});
-  return neste;
 }
 
 // Same computation as the inventory (medie.py), for one file; run from the repo root.

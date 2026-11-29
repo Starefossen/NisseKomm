@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { authorizeMedia, mediaDir, resolveMedia } from "@/lib/media-server";
-import { taIBruk } from "@/lib/media-promote";
+import { iPromoteringsKø, taIBruk } from "@/lib/media-promote";
 
 /** Hans' «Ta i bruk vN»: parent only, lan mode only (authorizeMedia). */
 export async function POST(req: NextRequest) {
@@ -13,7 +13,9 @@ export async function POST(req: NextRequest) {
   if (typeof kandidat !== "string" || !resolveMedia(kandidat.split("/")))
     return new Response("Ugyldig forespørsel", { status: 400 });
   try {
-    return Response.json(await taIBruk(mediaDir(), kandidat));
+    return Response.json(
+      await iPromoteringsKø(() => taIBruk(mediaDir(), kandidat)),
+    );
   } catch (err) {
     return new Response(String((err as Error).message), { status: 409 });
   }

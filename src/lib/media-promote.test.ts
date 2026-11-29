@@ -2,7 +2,7 @@ import { describe, it, expect } from "@jest/globals";
 import { mkdtemp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { arvFraHeleVideoen, taIBruk } from "./media-promote";
+import { arvFraHeleVideoen, iPromoteringsKø, taIBruk } from "./media-promote";
 import { flat, lesLager } from "./vurdering-lager";
 
 async function oppsett(vurd: Record<string, unknown>) {
@@ -225,5 +225,28 @@ describe("arvFraHeleVideoen", () => {
     expect(await arvFraHeleVideoen(dir, l)).toEqual([]);
     await writeFile(path.join(dir, "media-vurdering.json"), JSON.stringify(l));
     await taIBruk(dir, "video/julius/dag-01-v4.mp4");
+  });
+
+  it("iPromoteringsKø runs one promotion at a time and recovers after an error", async () => {
+    const logg: string[] = [];
+    let slipp!: () => void;
+    const første = iPromoteringsKø(async () => {
+      logg.push("start-1");
+      await new Promise<void>((r) => {
+        slipp = r;
+      });
+      logg.push("slutt-1");
+      throw new Error("feil");
+    });
+    const andre = iPromoteringsKø(async () => {
+      logg.push("start-2");
+      return "ok";
+    });
+    await Promise.resolve();
+    expect(logg).toEqual(["start-1"]);
+    slipp();
+    await expect(første).rejects.toThrow("feil");
+    await expect(andre).resolves.toBe("ok");
+    expect(logg).toEqual(["start-1", "slutt-1", "start-2"]);
   });
 });
