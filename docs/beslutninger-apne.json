@@ -175,5 +175,155 @@
       "av": "hans",
       "dato": "2026-11-30"
     }
+  },
+  {
+    "slug": "sluttsjekk-kulde-i-huset-dag-9-og-11",
+    "spørsmål": "Dag 9 og 11: skal Kulde ha vært inne i huset før dag 21?",
+    "kontekst": "Mail dag 9 sier «Noe hengte krystaller på kjøleskapet deres i natt», og mail og lapp dag 11 sier «Kulde la ut sine egne» kort i tre rom, ett i Hannas jakkelomme. Dag 20–21 bygger på at Kulde når huset for første gang («I morgen kommer Kulde helt fram til huset deres»), og PS dag 10 sier at Kulde tar fra linjen. Forslag, bare tekst: dag 9 «IQ sendte ned krystallene fra Orakelets radar i natt, og jeg hengte dem på kjøleskapet deres … Kulde legger falske krystaller i radaren». Dag 11 mail «IQ sendte tre lapper ned linjen, og jeg la dem i tre rom. Kulde sendte med sine egne», samme i lappen og hint 2. Radio og Julius kan stå.",
+    "lenker": [
+      "dag/09/tekster",
+      "dag/11/tekster",
+      "dag/11/gaatekart"
+    ],
+    "valg": [
+      "Bytt: Rampenissen la dem ut, Kulde sendte falske med linjen (mail 9, mail 11, lapp og hint 11)",
+      "La stå: Kulde har vært i huset før"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.863Z"
+  },
+  {
+    "slug": "sluttsjekk-dag-5-tallet-tre",
+    "spørsmål": "Dag 5: hvor skal barna finne tallet «tre»?",
+    "kontekst": "Julius sier «så mange skritt som IQ sprengte sikringer onsdag», og mailen sier «Dere har hørt tallet før». Hintet og reserven peker på IQs varsel fra dag 3 og NisseStats-loggen. Lørdag 5. er varselet trolig borte (sidepanelet viser bare de tre nyeste), og NisseStats åpner først dag 16. Gåten kan fortsatt løses med trehopperen (tre ruter bred). Forslag A: ny setning i mail dag 3, «IQ sprengte tre sikringer i går kveld. Det var kaffetrakteren.», og mail dag 5 «Tallet står i en e-post fra meg tidligere i uka.»; hint og reserve peker dit. Forslag B: mailene står, hint og reserve i guiden sier at hopperen er veien.",
+    "lenker": [
+      "dag/03/tekster",
+      "dag/05/tekster",
+      "dag/05/gaatekart"
+    ],
+    "valg": [
+      "A: tallet inn i mail dag 3, mail dag 5 viser dit, hintene rettes",
+      "B: bare hintene i guiden rettes, hopperen er veien",
+      "La stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.869Z"
+  },
+  {
+    "slug": "sluttsjekk-dag-12-bord-eller-gulv",
+    "spørsmål": "Dag 12: står glassene på bordet eller på kjøkkengulvet?",
+    "kontekst": "Mailen sier «Lydbølgen min endte ved fire ting på bordet». Streken (§8.1), radioens rampestrek_hint og den godkjente strekskissen sier kjøkkengulvet og tre glass. Oppsettskissen viser et bord. Billigst: mailen sier bare «Lydbølgen min endte ved fire ting.», da stemmer den uansett. Skal oppsettskissen også vise gulv, må den lages på nytt (ett betalt bilde).",
+    "lenker": [
+      "dag/12/tekster",
+      "dag/12/kveld",
+      "dag/12/rampestrek"
+    ],
+    "valg": [
+      "Mailen uten «på bordet», oppsettskissen står (gratis)",
+      "Mailen uten «på bordet», og ny oppsettskisse på gulvet (ett betalt bilde)",
+      "La stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.874Z"
+  },
+  {
+    "slug": "sluttsjekk-dag-12-prikkene",
+    "spørsmål": "Dag 12: skal prikkene bak lappene bort?",
+    "kontekst": "Utskriften dag12-frostlapp-tredelt trykker 1, 2 og 3 prikker bak de tre ekte bitene og ingen bak krusets bit. Bitene teipes med forsiden inn, så prikkene er det første barna ser. Da trenger de ikke å slå på glassene: prikkene gir rekkefølgen og hvilken bit som er falsk. Gåtedokumentet sier «rekkefølgen bare via lyd». Fasiten står alt i instruksboksen for de voksne. Fjernes prikkene, må arket skrives ut på nytt hvis det er skrevet ut.",
+    "lenker": [
+      "dag/12/utskrifter",
+      "dag/12/gaatekart"
+    ],
+    "valg": [
+      "Fjern prikkene fra utskriften og fra guideteksten",
+      "Behold prikkene som reserve"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.878Z"
+  },
+  {
+    "slug": "sluttsjekk-dag-23-tallene-til-iq",
+    "spørsmål": "Dag 23: mailen sier «Tallene er skrevet slik IQ skriver dem». Bytte?",
+    "kontekst": "Setningen viste til sikringsboksen på den gamle dag 2, som er ute. Ingen barnetekst i år viser at IQ skriver romertall. Forslag: «Tallene bak er skrevet på gamlemåten, som på en gammel klokke.» Det gjør gåten litt lettere (klokka står i dag først i hint 2). Hint 2 siterer setningen og følger med.",
+    "lenker": [
+      "dag/23/tekster",
+      "dag/23/gaatekart"
+    ],
+    "valg": [
+      "Bytt til «på gamlemåten, som på en gammel klokke»",
+      "La stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.882Z"
+  },
+  {
+    "slug": "sluttsjekk-julius-18-segment-2",
+    "spørsmål": "Julius dag 18 segment 2 har gammel tekst. Nytt opptak?",
+    "kontekst": "Manus: «I natt fløy Trixter rundt Ulriken i uvær. Rampenissen holdt seg fast i geviret hans.» Opptaket (v1 og v2) sier ifølge maskinavskriften «over Nordtoppen» og «lua hans». Trixter er rein utenfor hagen og har ingen lue, og teksten under videoen sier noe annet enn lyden. Beslutningen 13.11 sa at 18-2 tas om; det er ikke gjort. Segment 3 (dagens brikke) er hørt som «Når lysten forleder …» for «Når lufta får sleden …»: lytt, og ta det med i samme runde hvis det er utydelig.",
+    "lenker": [
+      "video/julius/dag-18#s2",
+      "video/julius/dag-18#s3",
+      "manus/julius/dag-18#s2"
+    ],
+    "valg": [
+      "Nytt opptak av segment 2 (betalt, ett segment)",
+      "Behold opptaket og la teksten under videoen følge lyden",
+      "La stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.886Z"
+  },
+  {
+    "slug": "sluttsjekk-morgensangen-forste-forsok",
+    "spørsmål": "Julius synger «andre forsøk» dag 9, men første forsøk finnes ikke. Legge det i PS dag 8?",
+    "kontekst": "Morgensangens første forsøk lå på den gamle dag 2. Dag 9 («andre forsøk») og dag 16 («tredje forsøk») er spilt inn. Forslag, bare tekst: PS dag 8 får til slutt «Jeg prøvde meg på en morgensang i dag, før mikrofonen var på. Den skar seg ved koppen. Nytt forsøk i morgen.»",
+    "lenker": [
+      "dag/08/tekster",
+      "video/julius/dag-09#s1"
+    ],
+    "valg": [
+      "Legg setningene til i PS dag 8",
+      "La stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.890Z"
+  },
+  {
+    "slug": "sluttsjekk-radio-dag-21-skolen",
+    "spørsmål": "Radio dag 21 sier «Gå på skolen. Og i barnehagen, Hanna.» Er det skole mandag 21. desember?",
+    "kontekst": "Klippet er spilt inn og godkjent. Er mandag 21. første dag i juleferien, er barna hjemme hele frostdagen, og linjen blir feil. Å kutte setningen krever nytt radioklipp (betalt, lite).",
+    "lenker": [
+      "audio/rampenissen/dag-21.mp3",
+      "manus/radio/dag-21"
+    ],
+    "valg": [
+      "Det er skole og barnehage: la stå",
+      "Det er fri: lag klippet på nytt uten setningen",
+      "Det er fri, men la stå"
+    ],
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.894Z"
+  },
+  {
+    "slug": "sluttsjekk-fargesamleren-hundre-ar",
+    "spørsmål": "Fargesamleren: «for mange hundre år siden», men han ba IQ bygge Vintervokteren. Rette kanon?",
+    "kontekst": "entitet.md sier (fra fjoråret) at Fargesamleren levde i Snøfall for mange hundre år siden. Årets tekster lar ham jobbe sammen med IQ: «Jeg ba IQ bygge noe» (notatboken), «IQ har hengt nummerlapper på alle hyllene». Julius dag 15 sier bare «For lenge siden». Ikke synlig for barna, men arket er kilde for tester og senere tekst.",
+    "lenker": [
+      "assets/characters/fargesamleren/entitet.md"
+    ],
+    "valg": [
+      "Bytt til «for lenge siden, i IQs tid»",
+      "La stå: nisser blir gamle, IQ også"
+    ],
+    "anbefalt": 0,
+    "av": "agent:historie-sluttsjekk",
+    "opprettet": "2026-11-30T12:00:18.897Z"
   }
 ]
