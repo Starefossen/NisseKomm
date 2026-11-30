@@ -219,3 +219,4 @@ Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) leg
 - 2026-11-30: Dag 9 og 11: skal Kulde ha vært inne i huset før dag 21? Svar: Bytt: Rampenissen la dem ut, Kulde sendte falske med linjen (mail 9, mail 11, lapp og hint 11)
 - 2026-11-30: Julius synger «andre forsøk» dag 9, men første forsøk finnes ikke. Legge det i PS dag 8? Svar: Legg setningene til i PS dag 8
 - 2026-11-30: Radio dag 21 sier «Gå på skolen. Og i barnehagen, Hanna.» Er det skole mandag 21. desember? Svar: Det er skole og barnehage: la stå
+- 2026-11-30: Kulde-hakking i Julius dag 21: hvor mye? Svar: Behold som nå

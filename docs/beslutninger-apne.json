@@ -371,5 +371,25 @@
       "av": "hans",
       "dato": "2026-11-30"
     }
+  },
+  {
+    "slug": "kulde-hakking-dag-21",
+    "spørsmål": "Kulde-hakking i Julius dag 21: hvor mye?",
+    "kontekst": "Segment 1–2 hakker med vilje: manus sier «nesten frosset bilde» (Kulde nivå 3), og sammenføyingen viser 4 bilder i sekundet. Du opplevde det som feil to ganger. Ny sammenføying uten nye opptak er gratis.",
+    "lenker": [],
+    "valg": [
+      "Mildere: 8 bilder i sekundet i segment 1–2",
+      "Bare ett kort frys på «vern» i segment 1, ellers flytende",
+      "Ingen hakking; Kulde vises bare med rim og pust",
+      "Behold som nå"
+    ],
+    "anbefalt": 1,
+    "av": "agent:ukjent",
+    "opprettet": "2026-11-30T12:44:45.792Z",
+    "svar": {
+      "valg": 3,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   }
 ]
