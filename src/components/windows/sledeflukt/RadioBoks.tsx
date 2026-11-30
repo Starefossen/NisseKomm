@@ -75,7 +75,7 @@ export function RadioBoks({
         <div className="text-sm text-(--gold) @max-[720px]:hidden">
           RADIO · RAMPENISSEN
         </div>
-        <div className="text-lg @max-[720px]:text-sm text-(--neon-green) line-clamp-3 pb-0.5">
+        <div className="text-lg @max-[720px]:text-sm @max-2xl:text-lg text-(--neon-green) line-clamp-3 pb-0.5">
           «{nå.tekst}»
         </div>
       </div>

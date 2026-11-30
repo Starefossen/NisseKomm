@@ -506,7 +506,7 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
                 >
                   {laast && <Icon name="lock" size={28} color="gray" />}
                   <div className="flex-1 min-w-0">
-                    <div className="text-2xl truncate">
+                    <div className="text-2xl leading-tight sm:truncate">
                       Kapittel {k.n}: {k.tittel}
                     </div>
                     <div
@@ -616,14 +616,19 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
 
   const valgListe = node ? M.valgSomVises(node, save) : [];
   const PANEL =
-    "w-full overflow-y-auto border-t-2 border-(--brass) px-3 py-2 landscape:absolute landscape:inset-x-0 landscape:bottom-0 landscape:max-h-[45%] landscape:bg-black/70 portrait:bg-black portrait:max-h-[35dvh]";
+    "w-full overflow-y-auto border-t-2 border-(--brass) px-3 py-2 landscape:absolute landscape:inset-x-0 landscape:bottom-0 landscape:max-h-[45%] [@media(max-height:500px)]:landscape:max-h-[80%] landscape:bg-black/70 portrait:bg-black portrait:max-h-[35dvh]";
   const LITEN =
     "min-h-11 px-2 rounded border-2 text-lg active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--gold)";
   const MENYPUNKT =
     "min-h-11 px-3 text-left text-lg hover:text-(--gold) focus-visible:text-(--gold) focus-visible:outline-none";
 
   return (
-    <RetroWindow title={`UGLEPOSTEN: KAPITTEL ${kap.n}`} onClose={onClose} stor>
+    <RetroWindow
+      title={`UGLEPOSTEN: KAPITTEL ${kap.n}`}
+      onClose={onClose}
+      stor
+      bunnlinje
+    >
       <div
         className="h-full flex flex-col select-none"
         style={{
@@ -1151,7 +1156,7 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Verb bar, inventory slots, tips and the menu */}
-        <div className="flex items-center gap-2 px-2 py-1 border-t-2 border-(--brass)">
+        <div className="flex items-center gap-2 px-2 py-1 border-t-2 border-(--brass) [@media(max-height:500px)]:gap-1 [@media(max-height:500px)]:px-1">
           {VERBS.map((v) => (
             <button
               key={v.id}
@@ -1162,14 +1167,17 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
                 SoundManager.playSound("click");
                 setVerb(verb === v.id ? null : v.id);
               }}
-              className={`${LITEN} flex items-center gap-1 ${verb === v.id ? "bg-(--neon-green) text-black border-(--neon-green)" : "border-(--neon-green)/60"}`}
+              className={`${LITEN} min-w-11 flex items-center justify-center gap-1 ${verb === v.id ? "bg-(--neon-green) text-black border-(--neon-green)" : "border-(--neon-green)/60"}`}
             >
               <Icon
                 name={v.ikon}
                 size={18}
                 color={verb === v.id ? "gray" : "green"}
               />
-              {v.label}
+              {/* A phone on its side: icons only, so the pockets keep some room */}
+              <span className="[@media(max-height:500px)]:sr-only">
+                {v.label}
+              </span>
             </button>
           ))}
           <div
@@ -1235,7 +1243,7 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
               onChange={(e) =>
                 e.target.value && bruk(M.gaa(save, e.target.value))
               }
-              className={`${LITEN} bg-black border-(--cold-blue) text-(--cold-blue)`}
+              className={`${LITEN} bg-black border-(--cold-blue) text-(--cold-blue) [@media(max-height:500px)]:w-20`}
             >
               <option value="">STEDER</option>
               {scene.utganger.map((u) => (
@@ -1281,7 +1289,9 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
             <span className="w-7 h-7 [&>div]:w-7 [&>div]:h-7 [&>div]:border">
               <Portrett navn="rampenissen" />
             </span>
-            RAMPENISSEN
+            <span className="[@media(max-height:500px)]:sr-only">
+              RAMPENISSEN
+            </span>
             {(M.rampenissenNytt(kap, save).length > 0 ||
               !!M.dyttGrunn(kap, save, nyDag)) && (
               <span

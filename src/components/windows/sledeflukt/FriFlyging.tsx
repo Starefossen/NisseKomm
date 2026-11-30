@@ -959,7 +959,8 @@ export function FriFlyging({
         </div>
       )}
 
-      <div className="absolute inset-0 pointer-events-none">
+      {/* The HUD is laid out for an iPad; a phone-sized window shows it at 60 % */}
+      <div className="absolute inset-0 pointer-events-none @max-2xl:[zoom:0.6]">
         <div className={`absolute top-1 left-1 ${panel}`}>
           <div className="text-(--gold) uppercase">Snøfall-vidda</div>
           <div>FRI FLYGING</div>
@@ -982,7 +983,9 @@ export function FriFlyging({
           style={{ imageRendering: "pixelated" }}
           aria-label="Kurs"
         />
-        <div className={`absolute top-1 right-14 ${panel} text-right`}>
+        <div
+          className={`absolute top-1 right-14 @max-2xl:right-24 ${panel} text-right`}
+        >
           <div className="text-(--gold) tabular-nums text-2xl">
             {b?.poeng ?? 0}
           </div>
@@ -990,7 +993,7 @@ export function FriFlyging({
         {b?.treff && (
           <div className="pointer-events-none absolute inset-0 border-8 border-(--christmas-red)/70" />
         )}
-        <div className="absolute left-1 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+        <div className="absolute left-1 top-1/2 @max-2xl:top-[60%] -translate-y-1/2 flex flex-col items-center gap-1">
           <div className="text-base text-(--neon-green)/80">SLEDE</div>
           <div
             className="relative w-4 h-12 border-2 border-(--brass) bg-black/60"
