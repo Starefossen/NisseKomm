@@ -534,8 +534,8 @@ export function Innhold({ e, sesong }: { e: Element; sesong: Sesong }) {
     return (
       <>
         {s && <Felt k={`${s.navn} (fra dag ${s.dag})`}>{s.intro}</Felt>}
-        {s && <Spiller path={s.horisont.fil} />}
-        <Link href={`/dev/sledeflukt?dag=24`} className={lenke}>
+        {/* The horizon painting is never drawn in the game (the renderer uses only its colours), so no preview. */}
+        <Link href={`/dev/sledeflukt?dag=${s?.dag ?? 24}`} className={lenke}>
           Fly i /dev/sledeflukt
         </Link>
       </>
