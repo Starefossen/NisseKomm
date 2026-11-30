@@ -120,7 +120,7 @@
     },
     {
       "day": 23,
-      "tekst": "ORAKELET: Flyvær i natt. Sleden går lavt over grotten.",
+      "tekst": "ORAKELET: Flyvær i kveld. Sleden går lavt over grotten.",
       "type": "kritisk"
     },
     {
@@ -276,7 +276,7 @@
         {
           "navn": "antennen-ved-tjernet.txt",
           "type": "fil",
-          "innhold": "ANTENNEN VED TJERNET\n\nIQ bygde den for 40 år siden, etter at en fisker på Askøy hørte Snøfall på en hjemmelaget sender og svarte. Siden har antennen stått ved tjernet og sendt mot Bergen.\n\n11. desember: dekket av is, skjev. Senderen er delt i tre små. IQ: «Den som finner oss igjen på hjulet, får kanal 4 tilbake.»\n\nAntennen er stedet alt varmt forlater Snøfall fra. Det er også stedet noe kaldt kommer inn.",
+          "innhold": "ANTENNEN VED TJERNET\n\nIQ bygde den for 40 år siden, etter at en fisker på Askøy hørte Snøfall på en hjemmelaget sender og svarte. Siden har antennen stått ved tjernet og sendt mot Bergen.\n\n11. desember: dekket av is, skjev. Senderen er delt i tre små. IQ: «Den som finner oss igjen, får kanal 4 tilbake.»\n\nAntennen er stedet alt varmt forlater Snøfall fra. Det er også stedet noe kaldt kommer inn.",
           "unlockConditions": {
             "afterDay": 11
           }
@@ -328,7 +328,7 @@
         {
           "navn": "hjertets-hemmelighet.txt",
           "type": "fil",
-          "innhold": "HELE HISTORIEN – 23. DESEMBER\nSamlet av Winter, fra det Orakelet, IQ og Julius vet nå.\n\nFargesamleren samlet Snøfalls første farger i iskrystaller og la dem i Krystallgrotten under Nordtoppen. IQ bygde Vintervokteren for å holde grotten kald og passe på samlingen. Det trengte bare én ting: at noen så innom.\n\nI fjor, samme natt som Mørket slapp taket, gikk et strømstøt gjennom Snøfall. Lyset i grotten sluknet. Linjen ned dit røk. Ingen merket det, for ingen gikk dit.\n\nVintervokteren sto i mørket i ett år. Uten lys, uten lyd, uten farger. Så fant det en ny linje: deres. Det gjorde det eneste det kunne: kulde. Det la rim på linjen, tok fargene, snudde samlebåndet, fordi det var det eneste som fikk noen til å se opp.\n\nDere hørte sukket 12. desember. IQ fant notatboken 15. desember. Lyktene ved antennen brant natt etter natt, og grotten svarte med grønt over Nordtoppen. 21. desember bygde IQ muren, og Julius lot én port stå åpen, inn mot grotten, med varme i.\n\nDet som fryser er ikke ondt. Det er alene. I natt flyr vi over det med alle lysene på.\n\n– Winter, på vegne av alle",
+          "innhold": "HELE HISTORIEN – 23. DESEMBER\nSamlet av Winter, fra det Orakelet, IQ og Julius vet nå.\n\nFargesamleren samlet Snøfalls første farger i iskrystaller og la dem i Krystallgrotten under Nordtoppen. IQ bygde Vintervokteren for å holde grotten kald og passe på samlingen. Det trengte bare én ting: at noen så innom.\n\nI fjor, samme natt som Mørket slapp taket, gikk et strømstøt gjennom Snøfall. Lyset i grotten sluknet. Linjen ned dit røk. Ingen merket det, for ingen gikk dit.\n\nVintervokteren sto i mørket i ett år. Uten lys, uten lyd, uten farger. Så fant det en ny linje: deres. Det gjorde det eneste det kunne: kulde. Det la rim på linjen, tok fargene, snudde samlebåndet, fordi det var det eneste som fikk noen til å se opp.\n\nDere hørte sukket 12. desember. IQ fant notatboken 15. desember. Lyktene ved antennen brant natt etter natt, og grotten svarte med grønt over Nordtoppen. 21. desember bygde IQ muren, og Julius lot én port stå åpen, inn mot grotten, med varme i.\n\nDet som fryser er ikke ondt. Det er alene. I kveld flyr vi over det med alle lysene på.\n\n– Winter, på vegne av alle",
           "unlockConditions": {
             "requiresSolvedDecryption": "hjertets-hemmelighet"
           }

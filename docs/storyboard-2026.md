@@ -325,7 +325,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Flater.** Mail: grønt lys, kidnappet. Snøfall TV: ny landsby-loop med nordlys; K1-klikk på himmelen bekrefter («SIGNAL MOTTATT FRA GROTTEN»). Frost 52 → 42.
 
-**Belønning.** PS: «Grotten svarte. Jeg har ikke hørt fra den på et år.» PS-variant med bonus godkjent: «Grotten svarte. Orakelet mener den svarte på to lys, ett ved tjernet og ett lenger sør.»
+**Belønning.** PS: «Grotten svarte. Det er første gang den svarer på noe vi har gjort.» PS-variant med bonus godkjent: «Grotten svarte. Orakelet mener den svarte på to lys, ett ved tjernet og ett lenger sør.»
 
 **Kontinuitet.** Første toveiskontakt, utløst av antennelyktene fra dag 6, ikke av bonusen. Bonusen gir frost −20 og PS-varianter dag 16–19. Peker mot dag 21 (porten) og 24.
 
@@ -351,7 +351,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Gåte.** H: tre gulrøtter gjemt i tre rom, hver med en lapp som viser en bokstav og en plass: `G·1`, `L·3`, `T·6`; «BEVIS»-gulroten på gulvet har seks tomme ruter. Håkon jakter (H9), Hanna legger gulrøttene i riktig rute etter tallet (H5). Skjelettet blir `G _ L _ _ T`. S: Rudolfs oransje drivstoff. Kristian: GULROT (K12). Kode **GULROT**.
 
-**Flater.** Mail: eksplosjon, «tre rom». K2 sentrifuge som lek. NisseNet: `reinsdyr_GYATT.log` → `foringsautomat.log` (IQs feilrapport, ingen bokstaver). Frost 68 → 56.
+**Flater.** Mail: eksplosjon, «tre rom». K2 sentrifuge som lek. NisseNet: `reinsdyr_GYATT.log` → `foringsautomat.log` (IQs feilrapport, ingen bokstaver). Frost 50 → 42.
 
 **Belønning.** PS: «Rudolf spiste bevismaterialet.»
 
@@ -359,7 +359,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 ### Dag 20 (sø) – Sofa-Sleden · TURBO + grønn måne · 4. advent · varselet
 
-**Morgen.** iMac-ene grå 09:00–12:00 med melding fra Rampenissen: «Kulde er ved døra. I morgen trenger jeg dere.» Strek: fort av alle sofaputene, skilt «KUN FOR SIGMAS. 6-7.», pappas hodetelefoner, popcorn over sofaen. Radio: «Julius sa jeg skulle be dere finne fram bøker. Mange bøker. Til i morgen. Han sier bøker holder på varmen. Jeg har bygd et fort i mellomtiden, for å øve på å holde varmen. Popcornet er proviant.»
+**Morgen.** iMac-ene grå 09:00–12:00 med melding fra Rampenissen: «Kulde er ved døra. I morgen trenger jeg dere.» Strek: fort av teppe over to stoler, fem puter i ulik størrelse hulter til bulter inni, skilt «KUN FOR SIGMAS. 6-7.», pappas hodetelefoner, skål med popcorn. Radio: «Julius sa jeg skulle be dere finne fram bøker. Mange bøker. Til i morgen. Han sier bøker holder på varmen. Jeg har bygd et fort i mellomtiden, for å øve på å holde varmen. Popcornet er proviant.»
 
 **Innlogging.** Tema: de fire adventslysene og hva hvert står for. I natt: Orakelet målte 88 %. I morgen er den mørkeste dagen; Kulde når huset, ikke for å skade, men fordi det er der lyset er. IQ vil bygge en mur av varme rundt linjen så det er varme igjen å dele; Julius har bedt om én port i den. Brikke S: «IQ ga sledemotoren det samme som biler får når de må forbi noen i bakken. IQ elsker ordet. Han roper det hver gang motoren starter.» Avslutning: «I morgen er den mørkeste dagen. Dere trenger ikke være redde. Dere trenger å være hjemme.» Kulde 2 (flimrer oftere).
 
