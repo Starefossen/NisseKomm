@@ -4,18 +4,22 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import { createMemoryStore } from "@/lib/db";
 import { alleKoder, getAllOppdrag } from "@/lib/oppdrag";
-import { antallKveldTing } from "@/lib/guide-sesong";
+import { kveldTing } from "@/lib/guide-sesong";
 import {
   fjernSub,
+  hintMelding,
+  kodeMelding,
+  koMelding,
   kveldMelding,
   lagreSub,
   lekkerTekst,
   lesSubs,
   pushVert,
   renskSub,
+  sendHint,
+  sendKo,
   sendKveld,
 } from "@/lib/notify/push";
-import { eventsForWrite } from "@/lib/notify/events";
 
 const sub = (endpoint: string, typer?: string[]) =>
   renskSub({
@@ -103,26 +107,31 @@ describe("push subscriptions", () => {
 });
 
 describe("20:00 I kveld", () => {
-  const ting = () => 5;
+  const ting = () => ["Sett sju sko i ring", "Lapp: «HEI»", "a", "b", "c"];
   it("only from 20:00 Oslo, 30 Nov–23 Dec, for tomorrow", () => {
     // 19:59 and 20:00 Oslo (UTC+1)
     expect(kveldMelding(new Date("2026-12-07T18:59:00Z"), ting)).toBeNull();
     expect(kveldMelding(new Date("2026-12-07T19:00:00Z"), ting)?.body).toBe(
-      "I kveld: 5 ting å sette opp til dag 8.",
+      "Sett sju sko i ring · a · +3",
     );
     // The season starts 2 Dec: nothing to set up for 1 Dec, 1 Dec sets up day 2
     expect(kveldMelding(new Date("2026-11-30T19:30:00Z"), ting)).toBeNull();
-    expect(kveldMelding(new Date("2026-12-01T19:30:00Z"), ting)?.body).toMatch(
-      /dag 2\.$/,
-    );
-    expect(kveldMelding(new Date("2026-12-02T19:30:00Z"), ting)?.body).toMatch(
-      /dag 3\.$/,
-    );
-    expect(kveldMelding(new Date("2026-12-23T19:30:00Z"), ting)?.body).toMatch(
-      /dag 24\.$/,
-    );
+    for (const [d, dag] of [
+      ["2026-12-01", 2],
+      ["2026-12-02", 3],
+      ["2026-12-23", 24],
+    ] as const) {
+      const m = kveldMelding(new Date(`${d}T19:30:00Z`), ting);
+      expect(m?.title).toBe(`I kveld: dag ${dag}`);
+      expect(m?.url).toBe(`/nissemor-guide/dag/${dag}#kveld`);
+    }
+    // Nothing safe to show: the count alone.
+    expect(
+      kveldMelding(new Date("2026-12-07T19:30:00Z"), () => ["Kortene E og T"])
+        ?.body,
+    ).toBe("1 ting å sette opp til dag 8.");
     expect(kveldMelding(new Date("2026-12-24T19:30:00Z"), ting)).toBeNull();
-    expect(kveldMelding(new Date("2026-12-07T19:30:00Z"), () => 0)).toBeNull();
+    expect(kveldMelding(new Date("2026-12-07T19:30:00Z"), () => [])).toBeNull();
   });
 
   it("does not use up the evening when nothing was delivered", async () => {
@@ -149,7 +158,60 @@ describe("20:00 I kveld", () => {
   });
 
   it("counts every evening's checklist", () => {
-    for (let d = 2; d <= 24; d++) expect(antallKveldTing(d)).toBeGreaterThan(0);
+    for (let d = 2; d <= 24; d++)
+      expect(kveldTing(d).length).toBeGreaterThan(0);
+  });
+});
+
+describe("agent push for the queue", () => {
+  it("tells once about new elements, at most one push an hour", async () => {
+    const store = createMemoryStore();
+    // What waits at the first look is the baseline, not news.
+    expect(await sendKo(store, ["a", "b"])).toBe(0);
+    expect(await sendKo(store, ["a", "b"])).toBe(0);
+    expect(await sendKo(store, ["a", "b", "c"])).toBe(1);
+    expect(koMelding(1).body).toBe("1 ny i Gjennomgang");
+    // Inside the hour: held back, and counted with what comes later.
+    expect(await sendKo(store, ["a", "b", "c", "d"])).toBe(0);
+    await store.clearHits("nissekomm-push-sendt:ko");
+    expect(await sendKo(store, ["a", "b", "c", "d", "e"])).toBe(2);
+    expect(koMelding(2).body).toBe("2 nye i Gjennomgang");
+    // An element that left the queue and comes back (a new version) is new again.
+    await store.clearHits("nissekomm-push-sendt:ko");
+    expect(await sendKo(store, ["a"])).toBe(0);
+    expect(await sendKo(store, ["a", "b"])).toBe(1);
+  });
+});
+
+describe("event pushes", () => {
+  it("a solved day names milestone and waiting bonus, by number only", () => {
+    expect(kodeMelding(3).body).toBe("Dagens kode er løst.");
+    expect(kodeMelding(7).body).toBe(
+      "Dagens kode er løst. Milepæl 2 av 6 er nådd.",
+    );
+    for (const d of [11, 16]) {
+      expect(kodeMelding(d).body).toMatch(
+        /Bonusoppdraget venter på godkjenning\.$/,
+      );
+      expect(kodeMelding(d).url).toBe(`/nissemor-guide/dag/${d}#bonus`);
+    }
+  });
+
+  it("hint nudge from 19:00 Oslo on an unsolved advent day, once per date", async () => {
+    const kl = (t: string) => new Date(`2026-12-07T${t}:00Z`);
+    expect(hintMelding(kl("17:59"), {})).toBeNull();
+    expect(hintMelding(kl("18:00"), {})?.url).toBe(
+      "/nissemor-guide/dag/7#hint",
+    );
+    expect(
+      hintMelding(kl("18:00"), { "nissekomm-codes": [{ kode: "x", day: 7 }] }),
+    ).toBeNull();
+    expect(hintMelding(new Date("2026-12-01T19:00:00Z"), {})).toBeNull();
+    expect(hintMelding(new Date("2026-12-25T19:00:00Z"), {})).toBeNull();
+    const store = createMemoryStore();
+    expect(await sendHint(store, kl("18:00"))).toBe(true);
+    expect(await sendHint(store, kl("18:01"))).toBe(false);
+    expect(await sendHint(store, new Date("2026-12-08T18:00:00Z"))).toBe(true);
   });
 });
 
@@ -163,16 +225,24 @@ describe("push text leaks nothing", () => {
           new Date(
             `2026-12-${String(Math.max(d - 1, 1)).padStart(2, "0")}T19:30:00Z`,
           ),
-          antallKveldTing,
+          kveldTing,
         )?.body ?? "",
       );
-      for (const n of eventsForWrite(
-        "nissekomm-codes",
-        [],
-        [{ kode: q.kode, day: d }],
-      ))
-        if (n.event === "day_solved")
-          texts.push(n.title, "Dagens kode er løst.");
+      const kveld = texts[texts.length - 1];
+      // Puzzle pieces: no quoted text, no number, no capital letter standing alone.
+      expect(kveld.replace(/\+\d+$|^\d+ ting .*/, "")).not.toMatch(
+        /[«»`❄_\d]|(?<!\p{L})\p{Lu}(?!\p{L})/u,
+      );
+      const løst = kodeMelding(d);
+      const hint = hintMelding(
+        new Date(`2026-12-${String(d).padStart(2, "0")}T18:30:00Z`),
+        {},
+      );
+      texts.push(løst.title, løst.body, hint!.title, hint!.body);
+    }
+    for (const n of [1, 2, 24]) {
+      const m = koMelding(n);
+      texts.push(m.title, m.body);
     }
     const all = texts.join("\n").toUpperCase();
     // A one- or two-digit code reads like a day number; those are allowed.

@@ -868,9 +868,9 @@ export const sesongKart = () =>
       };
     });
 
-/** Items on the evening checklist that sets up day n (the 20:00 push). */
-export function antallKveldTing(n: number): number {
-  return kveldDag(n)?.sjekkliste.length ?? 0;
+/** The evening checklist that sets up day n (the 20:00 push). */
+export function kveldTing(n: number): string[] {
+  return kveldDag(n)?.sjekkliste ?? [];
 }
 
 // --- Sesongkart (the season at a glance) -------------------------------

@@ -12,7 +12,13 @@ import type { dagInnhold } from "@/lib/guide-innhold";
 import { Foreldredel, Rampestrek } from "./foreldre";
 import { Gaatekart, skjul } from "./gaatekart";
 import { Lukkbar, StatusFor, useVisVurdering, Vurder } from "../../vurdering";
-import { FØRSTE_DAG, SPILLDAGER } from "@/lib/date-utils";
+import {
+  effektivDag,
+  FØRSTE_DAG,
+  sesongFase,
+  SPILLDAGER,
+} from "@/lib/date-utils";
+import { GJENNOMGANG, hentVenter } from "../../start";
 
 type Dag = Awaited<ReturnType<typeof dagInnhold>>;
 
@@ -57,6 +63,12 @@ function DagInnhold() {
   };
   const media = useMediaData();
   const dd = String(n).padStart(2, "0");
+  // Today's page in advent is the guide's start page: say what waits in Gjennomgang.
+  const [venter, setVenter] = useState(0);
+  useEffect(() => {
+    if (sesongFase() === "advent" && n === effektivDag())
+      void hentVenter().then((v) => setVenter(v ?? 0));
+  }, [n]);
 
   useEffect(() => {
     let aktiv = true;
@@ -92,6 +104,15 @@ function DagInnhold() {
       <div className="min-h-screen bg-(--dark-crt) text-(--neon-green) font-retro p-3 sm:p-4 md:p-8">
         <GuideNavigation />
         <div className="max-w-4xl mx-auto text-lg">
+          {venter > 0 && (
+            <Link
+              href={GJENNOMGANG}
+              data-testid="venter-linje"
+              className="flex items-center min-h-11 mb-2 text-(--cold-blue) underline"
+            >
+              {venter} venter i Gjennomgang →
+            </Link>
+          )}
           {visVurdering && gyldig && (
             <Link
               href={`/nissemor-guide/gjennomgang?dag=${n}`}

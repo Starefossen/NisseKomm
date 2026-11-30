@@ -25,12 +25,22 @@ export async function register() {
     // cron) covers scale-to-zero. sendKveld is once per Oslo date either way.
     // Imported on the first tick, not at boot: guide-sesong pulls in the
     // 900 kB guide bake, and register() runs before the server listens.
+    let tikk = 0;
     setInterval(async () => {
       try {
         const { getStore } = await import("@/lib/db");
-        const { sendKveld } = await import("@/lib/notify/push");
-        const { antallKveldTing } = await import("@/lib/guide-sesong");
-        await sendKveld(getStore(), antallKveldTing);
+        const { sendKveld, sendKo, sendHint } =
+          await import("@/lib/notify/push");
+        const { kveldTing } = await import("@/lib/guide-sesong");
+        await sendKveld(getStore(), kveldTing);
+        await sendHint(getStore());
+        // New in «Venter på deg»: media files land on disk without passing any
+        // route, so only a timer sees every source. Every fifth minute: the
+        // queue reads the whole media folder.
+        if (isLanMode() && ++tikk % 5 === 0) {
+          const { venterIds } = await import("@/lib/ko-server");
+          await sendKo(getStore(), await venterIds());
+        }
       } catch (e) {
         console.error(e);
       }
