@@ -210,22 +210,42 @@ export const medPrioritet = (a: Linje, b: Linje) =>
   (a.prioritet ? RANG[a.prioritet.nivaa] : 2) -
     (b.prioritet ? RANG[b.prioritet.nivaa] : 2) || sorter(a, b);
 
-/** The priority a line answers to: its id, its segment's base id, its family or one of its element's files. */
-export function prioritetFor<T extends { fil: string }>(
+/** Everything in `p` that belongs to the element: its id, a segment of it, its family or one of its files. */
+export function alleFor<T extends { fil: string }>(
   id: string,
   p: Record<string, T>,
   media: string[] = [],
-): T | undefined {
+): T[] {
   // A segment id has no extension (`video/julius/dag-11#s1`): compare without it.
   const stamme = (x: string) =>
     versionKey(x.replace(/#.*/, "")).replace(/\.\w+$/, "");
-  return Object.values(p).find(
+  return Object.values(p).filter(
     (x) =>
       x.fil === id ||
       stamme(x.fil) === stamme(id) ||
       media.some((m) => stamme(m) === stamme(x.fil)),
   );
 }
+
+/** The priority a line answers to: its id, its segment's base id, its family or one of its element's files. */
+export const prioritetFor = <T extends { fil: string }>(
+  id: string,
+  p: Record<string, T>,
+  media: string[] = [],
+): T | undefined => alleFor(id, p, media)[0];
+
+/**
+ * The ids of every unread reply thread on the element, its segments included: a segmented
+ * Julius video has one thread per segment, and all of them are one queue element.
+ */
+export const ulesteSvar = (
+  id: string,
+  svar: Record<string, { fil: string; nytt: boolean }>,
+  media: string[] = [],
+) =>
+  alleFor(id, svar, media)
+    .filter((t) => t.nytt)
+    .map((t) => t.fil);
 
 /** «PRIORITERT · grunn · av agent (frist)» */
 export const prioritetTekst = (p: Prioritet) =>

@@ -41,7 +41,9 @@ import {
   omtak,
   arbeidTekst,
   koElementer,
+  alleFor,
   prioritetFor,
+  ulesteSvar,
   prioritetTekst,
   type KoServer,
 } from "./ko";
@@ -462,35 +464,35 @@ function Sloyfe({
 }) {
   const { status, lagrer, kjør } = useLagring();
   const s = d.server;
-  const tråd = s && prioritetFor(id, s.svar ?? {}, media);
+  const tråder = s ? alleFor(id, s.svar ?? {}, media) : [];
   const spm = s && prioritetFor(id, s.spørsmål ?? {}, media);
   const arb = s && prioritetFor(id, s.arbeid ?? {}, media);
   const nøkkel = (x: { fil: string }) => versionKey(x.fil.replace(/#.*/, ""));
-  // Opening the item is seeing the replies.
-  const nytt = !!tråd?.nytt;
-  const fil = tråd?.fil;
+  const uleste = ulesteSvar(id, s?.svar ?? {}, media);
+  const merkLest = async () => {
+    // One thread per segment: each is its own element in the store.
+    await Promise.all(uleste.map((fil) => sendSvar({ id: fil, sett: true })));
+    d.settServer((x) => ({
+      ...x,
+      svar: Object.fromEntries(
+        Object.entries(x.svar ?? {}).map(([k, t]) => [
+          k,
+          uleste.includes(t.fil) ? { ...t, nytt: false } : t,
+        ]),
+      ),
+    }));
+  };
+  // Opening the item is seeing the replies; «Lest ✓» stays if that save failed.
+  const ulest = uleste.join("|");
   useEffect(() => {
-    if (!nytt || !fil) return;
-    sendSvar({ id: fil, sett: true })
-      .then(() =>
-        d.settServer((x) => ({
-          ...x,
-          svar: Object.fromEntries(
-            Object.entries(x.svar ?? {}).map(([k, t]) => [
-              k,
-              t.fil === fil ? { ...t, nytt: false } : t,
-            ]),
-          ),
-        })),
-      )
-      .catch(() => {});
+    if (ulest) merkLest().catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nytt, fil]);
+  }, [ulest]);
   // Every priority on the item (a Julius video can have one per segment): «lytt: …», «gjennomlesing før generering».
   const pri = Object.values(s?.prioriteter ?? {}).filter((p) =>
     prioritetFor(id, { [p.fil]: p }, media),
   );
-  if (!tråd && !spm && !arb && !pri.length) return null;
+  if (!tråder.length && !spm && !arb && !pri.length) return null;
   return (
     <Kort tittel="Agent og deg" farge="border-(--cold-blue)">
       {pri.map((p) => (
@@ -540,14 +542,17 @@ function Sloyfe({
           <Lagremelding status={status} />
         </div>
       )}
-      {tråd && (
-        <ul data-testid="svar-tråd">
+      {tråder.map((tråd) => (
+        <ul key={tråd.fil} data-testid="svar-tråd">
           {tråd.tråd.map((x) => (
             <li
               key={x.når}
               className="border-l-2 border-(--cold-blue) pl-2 my-1"
             >
               <span className="text-base text-(--cold-blue)">
+                {tråd.fil.includes("#s")
+                  ? `s${tråd.fil.split("#s")[1]} · `
+                  : ""}
                 {x.av.replace(/^agent:/, "")} ·{" "}
                 {new Date(x.når).toLocaleString("nb-NO", {
                   day: "numeric",
@@ -560,7 +565,19 @@ function Sloyfe({
             </li>
           ))}
         </ul>
+      ))}
+      {uleste.length > 0 && (
+        <button
+          type="button"
+          data-testid="lest"
+          disabled={lagrer}
+          className="inline-flex items-center justify-center min-h-11 min-w-11 px-3 border-2 border-(--neon-green) hover:bg-(--neon-green)/20"
+          onClick={() => kjør(merkLest, "✓ Lest")}
+        >
+          Lest ✓
+        </button>
       )}
+      {uleste.length > 0 && !spm && <Lagremelding status={status} />}
     </Kort>
   );
 }

@@ -30,31 +30,38 @@ function Gjennomgang() {
     return <BeslutningVisning key={id} id={id} d={d} sesong={d.sesong} />;
   if (id || forsteIDag)
     return <Vurdering id={(id ?? forsteIDag)!} d={d} sesong={d.sesong} />;
+  const lenker = (
+    <>
+      <Link
+        href={SIDE}
+        aria-current={!oversikt}
+        className={`${knapp} text-xl ${!oversikt ? "border-(--gold) text-(--gold)" : ""}`}
+      >
+        Kø
+      </Link>
+      <Link
+        href={`${SIDE}?vis=oversikt`}
+        aria-current={oversikt}
+        className={`${knapp} text-xl ${oversikt ? "border-(--gold) text-(--gold)" : ""}`}
+      >
+        Oversikt
+      </Link>
+    </>
+  );
   return (
     <>
       <h1 className="text-4xl font-bold text-(--gold) text-center">
         GJENNOMGANG
       </h1>
-      <nav className="flex gap-2">
-        <Link
-          href={SIDE}
-          aria-current={!oversikt}
-          className={`${knapp} text-xl ${!oversikt ? "border-(--gold) text-(--gold)" : ""}`}
-        >
-          Kø
-        </Link>
-        <Link
-          href={`${SIDE}?vis=oversikt`}
-          aria-current={oversikt}
-          className={`${knapp} text-xl ${oversikt ? "border-(--gold) text-(--gold)" : ""}`}
-        >
-          Oversikt
-        </Link>
-      </nav>
       {oversikt ? (
-        <Matrise d={d} sesong={d.sesong} />
+        <>
+          <nav className="flex gap-2">{lenker}</nav>
+          <Matrise d={d} sesong={d.sesong} />
+        </>
       ) : (
-        <Ko d={d} sesong={d.sesong} />
+        <Ko d={d} sesong={d.sesong}>
+          {lenker}
+        </Ko>
       )}
     </>
   );

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { type Sesong } from "../_kveld/felles";
 import { useData, useKo } from "./celle";
 import { taggTelling } from "@/lib/vurdering-tagger";
@@ -18,12 +18,15 @@ import { Fremdriftslinjer } from "./fremdrift";
 import { Forslag, Regler } from "./laerdom";
 import { FANER, Fane, SIDE, knapp, kr } from "./felles";
 
+/** `children`: the page's Kø/Oversikt links, which share a row with «Start» on a phone. */
 export function Ko({
   d,
   sesong,
+  children,
 }: {
   d: ReturnType<typeof useData>;
   sesong: Sesong;
+  children?: ReactNode;
 }) {
   const router = useRouter();
   const { liste, ko, fd } = useKo(d, sesong);
@@ -91,21 +94,34 @@ export function Ko({
       ?.scrollIntoView({ block: "nearest" });
   }, [valgt]);
 
-  if (!ko) return <p>Laster køen …</p>;
+  const nav = <nav className="flex gap-2 shrink-0">{children}</nav>;
+  if (!ko)
+    return (
+      <>
+        {nav}
+        <p>Laster køen …</p>
+      </>
+    );
   const f = d.server!.forbruk;
   const grupper =
     fane === "laerdom" ? [...new Set(linjer.map((l) => l.type))] : [null];
   return (
     <>
-      {ko.venter[0] && (
-        <Link
-          href={linjeHref(ko.venter[0], liste, "&k=venter")}
-          data-testid="start"
-          className={`${knapp} break-all`}
-        >
-          Start: neste i køen ({ko.venter[0].tittel})
-        </Link>
-      )}
+      {/* One row under 640 px (Start truncates); from sm: Start is its own line, as before. */}
+      <div className="flex gap-2 sm:block sm:space-y-6">
+        {nav}
+        {ko.venter[0] && (
+          <Link
+            href={linjeHref(ko.venter[0], liste, "&k=venter")}
+            data-testid="start"
+            className={`${knapp} max-sm:flex-1 max-sm:px-2`}
+          >
+            <span className="min-w-0 max-sm:truncate sm:break-all">
+              Start: neste i køen ({ko.venter[0].tittel})
+            </span>
+          </Link>
+        )}
+      </div>
       <p className="text-lg" data-testid="budsjett">
         Forbruk siden {Number(f.fra.slice(8))}.{Number(f.fra.slice(5, 7))}.:{" "}
         <span className="text-(--gold)">{kr(f.brukt)} kr</span> brukt,{" "}
@@ -142,22 +158,30 @@ export function Ko({
           </Link>
         </p>
       )}
-      <nav className="flex flex-wrap gap-2" role="tablist">
-        {FANER.map(([k, navn]) => (
+      <nav className="flex gap-1 sm:flex-wrap sm:gap-2" role="tablist">
+        {FANER.map(([k, navn, kort]) => (
           <Link
             key={k}
             role="tab"
             aria-selected={!st && fane === k}
             href={`${SIDE}?k=${k}`}
             onClick={() => setValgt(0)}
-            className={`${knapp} text-lg ${!st && fane === k ? "bg-(--gold) text-black border-(--gold)" : ""}`}
+            className={`${knapp} whitespace-nowrap max-sm:flex-auto max-sm:px-0 max-[359px]:text-sm min-[360px]:max-sm:text-base sm:text-lg ${!st && fane === k ? "bg-(--gold) text-black border-(--gold)" : ""}`}
           >
-            {/* Same number as the progress bar: elements, not lines (a video can have several segment lines). */}
-            {navn} (
+            <span className="sm:hidden">{kort}</span>
+            <span className="max-sm:hidden">{navn}</span>
+            {/* Same number as the progress bar: elements, not lines (a video can have several segment lines). */}{" "}
+            (
             {k === "laerdom" || k === "arbeid"
               ? ko[k].length
               : fd!.total.telling[k]}
-            {k === "venter" && beslutninger > 0 && ` + ${beslutninger} spm.`})
+            {k === "venter" && beslutninger > 0 && (
+              <>
+                <span className="sm:hidden">+{beslutninger}</span>
+                <span className="max-sm:hidden"> + {beslutninger} spm.</span>
+              </>
+            )}
+            )
           </Link>
         ))}
       </nav>

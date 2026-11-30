@@ -136,11 +136,12 @@ export const pil =
 export const knapp =
   "inline-flex items-center justify-center min-h-11 min-w-11 px-3 border-2 border-(--neon-green) hover:bg-(--neon-green)/20";
 
+/** [key, label, label under 640 px: the four tabs share one row on a phone] */
 export const FANER = [
-  ["venter", "Venter på deg"],
-  ["agent", "Hos agent"],
-  ["laerdom", "Lærdom"],
-  ["arbeid", "Under arbeid"],
+  ["venter", "Venter på deg", "Venter"],
+  ["agent", "Hos agent", "Agent"],
+  ["laerdom", "Lærdom", "Lærdom"],
+  ["arbeid", "Under arbeid", "Arbeid"],
 ] as const;
 export type Fane = (typeof FANER)[number][0];
 
