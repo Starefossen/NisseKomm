@@ -7,12 +7,14 @@ import { alleKoder, getAllOppdrag } from "@/lib/oppdrag";
 import { antallKveldTing } from "@/lib/guide-sesong";
 import {
   fjernSub,
+  koMelding,
   kveldMelding,
   lagreSub,
   lekkerTekst,
   lesSubs,
   pushVert,
   renskSub,
+  sendKo,
   sendKveld,
 } from "@/lib/notify/push";
 import { eventsForWrite } from "@/lib/notify/events";
@@ -153,6 +155,26 @@ describe("20:00 I kveld", () => {
   });
 });
 
+describe("agent push for the queue", () => {
+  it("tells once about new elements, at most one push an hour", async () => {
+    const store = createMemoryStore();
+    // What waits at the first look is the baseline, not news.
+    expect(await sendKo(store, ["a", "b"])).toBe(0);
+    expect(await sendKo(store, ["a", "b"])).toBe(0);
+    expect(await sendKo(store, ["a", "b", "c"])).toBe(1);
+    expect(koMelding(1).body).toBe("1 ny i Gjennomgang");
+    // Inside the hour: held back, and counted with what comes later.
+    expect(await sendKo(store, ["a", "b", "c", "d"])).toBe(0);
+    await store.clearHits("nissekomm-push-sendt:ko");
+    expect(await sendKo(store, ["a", "b", "c", "d", "e"])).toBe(2);
+    expect(koMelding(2).body).toBe("2 nye i Gjennomgang");
+    // An element that left the queue and comes back (a new version) is new again.
+    await store.clearHits("nissekomm-push-sendt:ko");
+    expect(await sendKo(store, ["a"])).toBe(0);
+    expect(await sendKo(store, ["a", "b"])).toBe(1);
+  });
+});
+
 describe("push text leaks nothing", () => {
   it("no codes or names in any push title or body", async () => {
     const texts: string[] = [];
@@ -173,6 +195,10 @@ describe("push text leaks nothing", () => {
       ))
         if (n.event === "day_solved")
           texts.push(n.title, "Dagens kode er løst.");
+    }
+    for (const n of [1, 2, 24]) {
+      const m = koMelding(n);
+      texts.push(m.title, m.body);
     }
     const all = texts.join("\n").toUpperCase();
     // A one- or two-digit code reads like a day number; those are allowed.

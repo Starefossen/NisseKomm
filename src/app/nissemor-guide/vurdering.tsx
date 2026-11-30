@@ -182,11 +182,7 @@ export function useTattIBruk() {
   );
 }
 
-export const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9æøå§.]+/g, "-")
-    .replace(/^-|-$/g, "");
+export { slug } from "./slug";
 
 /** Gjennomgang renders its own buttons; sections embedded there hide theirs. */
 export const SkjulVurder = createContext(false);

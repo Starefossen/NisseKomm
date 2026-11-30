@@ -9,6 +9,8 @@ import { dagFor, faseFor } from "@/lib/date-utils";
 /** Not in STATE_KEYS/SERVER_KEYS: never synced, survives a season reset. */
 export const PUSH_KEY = "nissekomm-push";
 export const PUSH_SENT_KEY = "nissekomm-push-sendt";
+/** The «Venter på deg» elements the parents were last told about. */
+export const PUSH_KO_KEY = "nissekomm-push-ko";
 
 export const PUSH_TYPER = ["kveld", "kode", "feil", "agent"] as const;
 export type PushType = (typeof PUSH_TYPER)[number];
@@ -221,4 +223,35 @@ export async function sendKveld(
     await store.clearHits(nøkkel);
   else console.warn(`[push] kveld ${dato}: ingen levert, gir opp for i dag`);
   return false;
+}
+
+/** Lock-screen text for new elements in «Venter på deg»: a count, never a title. */
+export const koMelding = (n: number): PushMelding => ({
+  type: "agent",
+  title: "Gjennomgang",
+  body: n === 1 ? "1 ny i Gjennomgang" : `${n} nye i Gjennomgang`,
+  url: "/nissemor-guide/gjennomgang",
+});
+
+/**
+ * One «agent» push when «Venter på deg» in Gjennomgang has elements the parents
+ * have not been told about, at most one an hour: later ones wait and are counted
+ * in the next. `ids` is the queue now (venterIds). Returns how many it announced.
+ */
+export async function sendKo(store: Store, ids: string[]): Promise<number> {
+  const lagre = (v: string[]) =>
+    store.låst((tx) => tx.skriv({ [PUSH_KO_KEY]: v }));
+  const kjent = (await store.getState())[PUSH_KO_KEY];
+  // First run: what already waits is not news.
+  if (!Array.isArray(kjent)) return (await lagre(ids), 0);
+  const n = ids.filter((id) => !kjent.includes(id)).length;
+  if (!n) {
+    // Forget what left the queue, so a new version of it counts as new.
+    if (kjent.length !== ids.length) await lagre(ids);
+    return 0;
+  }
+  if ((await store.hit(`${PUSH_SENT_KEY}:ko`, 3600_000)) > 1) return 0;
+  await lagre(ids);
+  await sendPush(store, koMelding(n));
+  return n;
 }

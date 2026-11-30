@@ -12,7 +12,7 @@ import {
   type StatusKilde,
 } from "@/lib/media-status";
 import type { Sesong } from "../_kveld/felles";
-import { slug } from "../vurdering";
+import { slug } from "../slug";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
 import { ETAPPER } from "@/components/windows/snofall-tv/slede";
 import { SPILLDAGER } from "@/lib/date-utils";
