@@ -27,8 +27,16 @@ export const metadata: Metadata = {
   title: "NisseKomm - Kommandosenter",
   description:
     "Julekalendergåte for barn - Et retro kommandosenter for kritiske Snøfall-operasjoner",
+  // Installable from the home screen; no service worker, so nothing (codes included) is served from a cache.
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/logo.png",
+    apple: "/app/ikon-180.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "NisseKomm",
+    statusBarStyle: "black-translucent",
   },
 };
 
