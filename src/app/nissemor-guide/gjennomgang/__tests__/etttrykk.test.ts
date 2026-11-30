@@ -22,6 +22,7 @@ import { NextRequest } from "next/server";
 import { GET as hentVurderinger, POST } from "@/app/api/media/vurdering/route";
 import { GET as hentKo } from "@/app/api/media/ko/route";
 import { POST as svarPOST } from "@/app/api/media/svar/route";
+import { POST as taIBrukPOST } from "@/app/api/media/ta-i-bruk/route";
 import { memoryStore } from "@/lib/db";
 import { mediaStatus } from "@/lib/media-server";
 import { versionKey } from "@/lib/media-status";
@@ -413,6 +414,77 @@ describe("G eller O på en kandidat tar den i bruk", () => {
     expect(
       k.b.venter.filter((l) => l.id === "video/julius/dag-04.mp4"),
     ).toEqual([]);
+  });
+});
+
+describe("godkjent kandidat som aldri ble tatt i bruk", () => {
+  const agent = { authorization: "Bearer parenttoken1" };
+  const post = (
+    rute: typeof POST,
+    url: string,
+    headers: Record<string, string>,
+    body: unknown,
+  ) =>
+    rute(
+      new NextRequest(`http://lan${url}`, {
+        method: "POST",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    );
+  // An agent's verdict promotes nothing: the state Hans' old verdicts are in.
+  const dom = (path: string, raw?: string) =>
+    post(POST, "/api/media/vurdering", agent, {
+      path,
+      vurdering: "godkjent",
+      ...(raw ? { raw } : {}),
+    });
+  const linjer = async (id: string) =>
+    (await ko()).b.venter.filter((l) => l.id === id).map((l) => l.hva);
+
+  it("«Klar: ta i bruk vN» står i køen til «Ta i bruk» er trykket", async () => {
+    const v = "audio/rampenissen/dag-02-v2.mp3";
+    fil("audio/rampenissen/dag-02.mp3", "gammel");
+    fil(v, "ny");
+    await lagre("manus/radio/dag-02", "godkjent", "");
+    await dom(v);
+    expect(await linjer(v)).toEqual(["Klar: ta i bruk v2"]);
+    expect((await ko()).venter).toContain(v);
+    const svar = await post(taIBrukPOST, "/api/media/ta-i-bruk", auth, {
+      kandidat: v,
+    });
+    expect(svar.status).toBe(200);
+    expect(readFileSync(path.join(dir, versionKey(v)), "utf8")).toBe("ny");
+    expect(
+      (await ko()).b.venter.filter((l) => versionKey(l.id) === versionKey(v)),
+    ).toEqual([]);
+  });
+
+  it("Julius uten fil i bruk: «Ingen versjon i bruk» først i køen, bare når alle segmenter er godkjent", async () => {
+    const v = "video/julius/dag-13-v5.mp4";
+    fil(v, "ny");
+    segmenter(v, [
+      { s: 1, raw: "r1" },
+      { s: 2, raw: "r2" },
+    ]);
+    const sid = (n: number) => `video/julius/dag-13#s${n}`;
+    await dom(sid(1), "r1");
+    await dom(v);
+    // s2 is open: taIBruk would refuse, so no line promises it.
+    expect((await linjer(v)).join()).not.toContain("ta i bruk");
+    await dom(sid(2), "r2");
+    const k = await ko();
+    expect(k.b.venter[0]).toMatchObject({
+      id: v,
+      hva: "Ingen versjon i bruk: ta i bruk v5",
+      feil: true,
+    });
+    const svar = await post(taIBrukPOST, "/api/media/ta-i-bruk", auth, {
+      kandidat: v,
+    });
+    expect(svar.status).toBe(200);
+    expect(existsSync(path.join(dir, "video/julius/dag-13.mp4"))).toBe(true);
+    expect(await linjer("video/julius/dag-13.mp4")).toEqual([]);
   });
 });
 
