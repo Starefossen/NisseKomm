@@ -17,7 +17,7 @@ function desemberdag(offset: number): number | null {
   return sesongFase(d) === "advent" ? effektivDag(d) : null;
 }
 
-/** Shared navigation for the parent guide: one row on a phone. */
+/** Shared navigation for the parent guide. */
 export function GuideNavigation() {
   const sti = usePathname();
   const iKveld = desemberdag(1) ?? FØRSTE_DAG;
@@ -67,9 +67,9 @@ export function GuideNavigation() {
     }`;
   return (
     <nav className="max-w-4xl mx-auto mb-6 print:hidden font-retro">
-      {/* One line on a phone: the tabs scroll sideways, map and gear stay pinned on the right. */}
+      {/* A phone has no room for six tabs on one line: they wrap, map and gear stay on the right. */}
       <div className="flex gap-1 sm:gap-2 text-base sm:text-lg">
-        <ul className="flex flex-1 min-w-0 gap-1 sm:gap-2 overflow-x-auto [scrollbar-width:none]">
+        <ul className="flex flex-1 min-w-0 flex-wrap gap-1 sm:gap-2">
           {faner.map(([href, navn, aktiv]) => (
             <li key={navn}>
               <Link

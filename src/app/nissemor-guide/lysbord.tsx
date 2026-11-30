@@ -351,7 +351,7 @@ export function Lysbord({
       data-skala={s.toFixed(3)}
       data-pan={`${pan.x},${pan.y}`}
       data-vis={visGammel ? "gammel" : "ny"}
-      className="fixed inset-0 z-[1000] flex flex-col bg-black text-(--neon-green)"
+      className="fixed inset-0 z-[1000] flex flex-col bg-black text-(--neon-green) pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="flex flex-wrap items-center gap-2 p-2 text-base">
         {[null, ...NIVÅER].map((n) => (

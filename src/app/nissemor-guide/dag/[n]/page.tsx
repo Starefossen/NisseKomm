@@ -117,7 +117,7 @@ function DagInnhold() {
             <Link
               href={`/nissemor-guide/gjennomgang?dag=${n}`}
               data-testid="vurder-dag"
-              className={`${knapp} float-right`}
+              className={`${knapp} max-sm:w-fit max-sm:mb-2 sm:float-right`}
             >
               Vurder dag {n} →
             </Link>

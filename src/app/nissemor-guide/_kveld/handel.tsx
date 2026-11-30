@@ -141,7 +141,7 @@ export function Handleliste({ varer }: { varer: Vare[] }) {
                 const s = h.status(v.id, v.vare);
                 return (
                   <li key={v.id} className="flex gap-3 items-start">
-                    <label className="flex gap-3 items-start min-h-11 cursor-pointer grow">
+                    <label className="flex gap-3 items-start min-h-11 min-w-0 cursor-pointer grow">
                       <input
                         type="checkbox"
                         className="mt-1 w-6 h-6 shrink-0 accent-(--gold)"

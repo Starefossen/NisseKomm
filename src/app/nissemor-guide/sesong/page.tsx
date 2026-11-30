@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Icon, symbolFarge, type IconColor } from "@/lib/icons";
 import { GuideSide } from "../_kveld/felles";
-import { getCurrentDate, effektivDag, sesongFase } from "@/lib/date-utils";
+import {
+  getCurrentDate,
+  effektivDag,
+  sesongFase,
+  FØRSTE_DAG,
+  SPILLDAGER,
+} from "@/lib/date-utils";
 import type {
   Framdrift,
   SesongFramdrift,
@@ -227,7 +233,7 @@ function Panel({
   return (
     <aside
       aria-live="polite"
-      className="fixed z-40 inset-x-0 bottom-0 max-h-[60vh] overflow-auto border-t-4 md:border-4 border-(--gold) bg-(--dark-crt) p-4 space-y-2 md:inset-x-auto md:right-4 md:bottom-4 md:w-[30rem]"
+      className="fixed z-40 inset-x-0 bottom-0 max-h-[60vh] overflow-auto border-t-4 md:border-4 border-(--gold) bg-(--dark-crt) p-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2 md:inset-x-auto md:right-4 md:bottom-4 md:w-[30rem]"
     >
       <div className="flex justify-between gap-2">
         <h2 className="text-2xl text-(--gold)">{tittel}</h2>
@@ -252,7 +258,10 @@ const VINDU_IKON: Record<string, [ikon: string, navn: string]> = {
 };
 
 const KOL = "7.5rem";
-const pst = (d: number) => `${((d - 0.5) / 24) * 100}%`;
+// One column per play day: the season starts on FØRSTE_DAG, so the grid and the frost axis count from it.
+const N = SPILLDAGER.length;
+const kolX = (d: number) => d - FØRSTE_DAG + 0.5;
+const pst = (d: number) => `${(kolX(d) / N) * 100}%`;
 
 /** Frost through December as one line, milestones and today on the same axis. */
 function FrostKurve({
@@ -269,17 +278,17 @@ function FrostKurve({
   const punkter = (i: 0 | 1) =>
     data.dager
       .filter((d) => d.frost[i] !== null)
-      .map((d) => `${d.dag - 0.5},${100 - (d.frost[i] as number)}`)
+      .map((d) => `${kolX(d.dag)},${100 - (d.frost[i] as number)}`)
       .join(" ");
   return (
     <div className={`relative ${hoy}`}>
-      {/* The box clips: an svg left to its 24:100 ratio would be thousands of px tall */}
+      {/* The box clips: an svg left to its N:100 ratio would be thousands of px tall */}
       <div
         className="absolute inset-x-0 top-6 bottom-5 overflow-hidden"
         aria-hidden
       >
         <svg
-          viewBox="0 0 24 100"
+          viewBox={`0 0 ${N} 100`}
           preserveAspectRatio="none"
           className="block w-full h-full"
         >
@@ -805,7 +814,7 @@ function Kart() {
       <div className="hidden md:block w-[calc(100vw-4rem)] relative left-1/2 -translate-x-1/2 overflow-x-auto overflow-y-hidden pb-2 border-y border-(--neon-green)/30">
         <div
           className="grid"
-          style={{ gridTemplateColumns: `7rem repeat(24, ${KOL}) 10rem` }}
+          style={{ gridTemplateColumns: `7rem repeat(${N}, ${KOL}) 10rem` }}
         >
           <div className={`${etikett} items-end pb-1`}>Dag</div>
           {data.dager.map((d) => (
@@ -819,7 +828,7 @@ function Kart() {
           ))}
           <div
             className="px-2 py-1 text-sm opacity-70 border-l-2 border-dashed border-(--neon-green)/40"
-            style={{ gridColumn: 26, gridRow: `1 / span ${antallRader}` }}
+            style={{ gridColumn: N + 2, gridRow: `1 / span ${antallRader}` }}
           >
             <p className="text-(--gold) text-base">
               Romjul{romjul && " · I DAG"}
@@ -835,7 +844,7 @@ function Kart() {
                 Frost
               </div>
               <div
-                style={{ gridColumn: "2 / span 24" }}
+                style={{ gridColumn: `2 / span ${N}` }}
                 className="border-b border-(--neon-green)/15"
               >
                 <FrostKurve
