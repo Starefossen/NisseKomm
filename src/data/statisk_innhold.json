@@ -146,7 +146,13 @@
     },
     {
       "day": 24,
-      "tekst": "WINTER: Den blå fuglen fløy hjem. Brevet har tint.",
+      "tekst": "WINTER: Brevene kom fram gjennom porten. Den blå fuglen fløy hjem samme vei. Brevet har tint.",
+      "type": "info",
+      "etterKode": true
+    },
+    {
+      "day": 24,
+      "tekst": "IQ: Linjen ned til grotten er lagt på nytt. Jeg ser innom. Hver dag.",
       "type": "info",
       "etterKode": true
     }
