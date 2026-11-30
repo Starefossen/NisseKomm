@@ -4,7 +4,7 @@ import { fyll } from "@/lib/navn";
 import { useState } from "react";
 import { Icons } from "@/lib/icons";
 import { SoundManager } from "@/lib/sounds";
-import { RetroModal } from "./RetroModal";
+import { Festhode, RetroModal, Skille } from "./RetroModal";
 
 interface NameEntryModalProps {
   onComplete: (names: string[]) => void;
@@ -50,25 +50,27 @@ export function NameEntryModal({ onComplete }: NameEntryModalProps) {
     <RetroModal title="SNILL-LISTEN" onClose={handleSkip} gull>
       <div className="space-y-3">
         {/* Header */}
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-3">
+        <Festhode>
+          <div className="flex items-center justify-center gap-3 animate-[flicker-in_0.8s_ease-out]">
             <Icons.Gift size={32} color="gold" />
-            <div className="text-4xl leading-none text-(--gold) tracking-widest [text-shadow:0_0_24px_color-mix(in_oklab,var(--gold)_60%,transparent)]">
+            <div className="text-5xl leading-none text-(--gold) tracking-widest [text-shadow:0_0_24px_color-mix(in_oklab,var(--gold)_60%,transparent)]">
               GRATULERER!
             </div>
             <Icons.Gift size={32} color="gold" />
           </div>
-          <div className="text-lg">Dag 22 er løst!</div>
-        </div>
+          <div className="mt-1 text-xl tracking-wider">Dag 22 er løst!</div>
+        </Festhode>
 
         {/* Instructions */}
-        <div className="text-center px-4 py-2 border-2 border-(--brass) bg-(--crt-bg)">
-          <div className="text-(--cold-blue) text-lg">
+        <div className="text-center">
+          <div className="text-(--cold-blue) text-xl leading-snug">
             Julius vil gjerne legge navnene deres øverst på den snille listen!
           </div>
-          <div className="text-base opacity-80">
-            Sjekk navnene, rett dem hvis noe er feil
-          </div>
+          <Skille>
+            <span className="text-base tracking-normal opacity-80">
+              Sjekk navnene, rett dem hvis noe er feil
+            </span>
+          </Skille>
         </div>
 
         {/* Name entry fields */}
@@ -76,13 +78,15 @@ export function NameEntryModal({ onComplete }: NameEntryModalProps) {
           {names.map((name, index) => (
             <div
               key={index}
-              className={`flex items-center gap-3 px-3 py-2 border-2 transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2 border-2 transition-[border-color,background-color,box-shadow] ${
                 index === currentIndex
-                  ? "border-(--gold) bg-(--gold)/10"
+                  ? "border-(--gold) bg-(--gold)/10 shadow-[0_0_12px_color-mix(in_oklab,var(--gold)_25%,transparent)]"
                   : "border-(--brass)/50"
               }`}
             >
-              <div className="text-2xl text-(--gold) w-7">{index + 1}.</div>
+              <div className="w-7 text-3xl leading-none text-(--gold)">
+                {index + 1}.
+              </div>
               <input
                 type="text"
                 value={name}
@@ -118,14 +122,14 @@ export function NameEntryModal({ onComplete }: NameEntryModalProps) {
         <div className="sticky -bottom-4 md:-bottom-6 -mx-4 md:-mx-6 -mb-4! md:-mb-6! px-4 md:px-6 py-3 flex flex-col-reverse sm:flex-row gap-3 bg-(--dark-crt) border-t-2 border-(--brass)">
           <button
             onClick={handleSkip}
-            className="flex-1 min-h-12 px-6 border-2 border-(--brass) text-xl tracking-wider hover:bg-(--brass)/30 transition-colors"
+            className="flex-1 min-h-12 px-6 border-2 border-(--brass) text-xl tracking-wider hover:bg-(--brass)/30 active:bg-(--brass)/50 active:scale-95 transition-[background-color,transform]"
           >
             HOPP OVER
           </button>
           <button
             onClick={handleSubmit}
             disabled={!names.some((n) => n.trim())}
-            className="flex-1 min-h-12 px-6 border-2 border-(--gold) bg-(--gold) text-black hover:bg-transparent hover:text-(--gold) font-bold text-xl tracking-wider transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 min-h-12 px-6 border-2 border-(--gold) bg-(--gold) text-black hover:bg-transparent hover:text-(--gold) font-bold text-xl tracking-wider active:scale-95 transition-[color,background-color,transform] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             LEGG TIL SNILL-LISTEN
           </button>

@@ -54,3 +54,34 @@ export function RetroModal({
     </div>
   );
 }
+
+/** Head of the gold modals: Snøfall dimmed behind the headline, as on the login door */
+export function Festhode({ children }: { children: ReactNode }) {
+  return (
+    <div
+      className="relative -mx-4 -mt-4 md:-mx-6 md:-mt-6 overflow-hidden border-b-2 border-(--brass) bg-cover bg-center px-4 py-4 text-center"
+      style={{
+        backgroundImage:
+          'linear-gradient(rgba(10,6,4,0.5), rgba(10,6,4,0.92)), url("/village-day.jpg")',
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-linear-to-r from-transparent via-(--aurora)/40 to-transparent opacity-0 animate-[aurora-wash_4s_ease-out_0.3s]"
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+/** Section label between two brass rules */
+export function Skille({ children }: { children: ReactNode }) {
+  const strek = "h-0.5 flex-1 bg-(--brass)/60";
+  return (
+    <div className="flex items-center gap-3 text-xl tracking-widest">
+      <span aria-hidden className={strek} />
+      {children}
+      <span aria-hidden className={strek} />
+    </div>
+  );
+}
