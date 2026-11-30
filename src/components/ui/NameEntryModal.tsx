@@ -64,7 +64,8 @@ export function NameEntryModal({ onComplete }: NameEntryModalProps) {
         {/* Instructions */}
         <div className="text-center">
           <div className="text-(--cold-blue) text-xl leading-snug">
-            Julius vil gjerne legge navnene deres øverst på den snille listen!
+            Julius har skrevet navnene deres på Snill-listen, for hånd. Winter
+            vil ha dem kontrollert.
           </div>
           <Skille>
             <span className="text-base tracking-normal opacity-80">

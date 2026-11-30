@@ -616,8 +616,10 @@ describe("Nissespill: kartplate og koblinger til NisseKomm", () => {
     const el = mount();
     tap(el, "Tavla");
     expect(el.textContent).not.toContain("ᚱ:");
-    // Nothing solved yet, so every letter of «SE OPP» is frost
-    expect(el.querySelector('[role=img][aria-label="** ***"]')).not.toBeNull();
+    // Nothing solved yet, so every letter of «IKKE RIST» is frost
+    expect(
+      el.querySelector('[role=img][aria-label="**** ****"]'),
+    ).not.toBeNull();
   });
 
   it("Winters bakside viser Sledeflukt-rekorder per spiller", () => {

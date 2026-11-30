@@ -126,7 +126,8 @@ export const STEDER: readonly Sted[] = [
     z: -16500,
     r: 2600,
     dag: 20,
-    radio: "Nordtoppen! Høgare enn sleden rekk. Fly rundt, ikkje over.",
+    radio:
+      "Nordtoppen! Simulatoren rekk ikkje over. Det gjør bare den ekte sleden. Fly rundt!",
   },
   {
     id: "muren",

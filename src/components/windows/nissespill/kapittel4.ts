@@ -103,7 +103,7 @@ export const KAPITTEL_4: Kapittel = {
   },
   fjaerBelonning:
     R +
-    "«Siste fjær! Åtte te sammen, heile veien fra postkassa te porten. Floke sei ingenting. Ho ser bare på dokker med dem store brillan. Det e takk, det. På ugle.»",
+    "«Begge fjæran her òg! Heile veien fra postkassa te porten. Floke sei ingenting. Ho ser bare på dokker med dem store brillan. Det e takk, det. På ugle.»",
   puslespill: {
     fiskevei: {
       type: "rute",
@@ -489,7 +489,7 @@ export const KAPITTEL_4: Kapittel = {
             bjelle:
               "Julius lytter. «Rampenissens bjelle. Den skal på sleden, ikke på meg. Jeg har prøvd å fly med bjelle på. Det ble en lang kveld.»",
             fiskesnoere:
-              "Du fisker etter Julius. Magneten setter seg fast i brillekjedet hans. Det er ikke briller i det. Bare kjede. Han har hatt kjedet uten briller i to dager.",
+              "Du fisker etter Julius. Magneten setter seg fast i brillekjedet hans. Det er ikke briller i det. Bare kjede. Han har hatt kjedet uten briller siden i går kveld.",
             talgstump:
               "Du holder talgstumpen fram. Julius snuser. «Sau. Noen har gitt deg talg. Winter? Da er det virkelig snart jul.»",
           },
@@ -874,7 +874,7 @@ export const KAPITTEL_4: Kapittel = {
             },
             {
               tekst:
-                "Snill-listen ligger åpen på skrivebordet. Julius holder hånda over den. «Ikke før brillene. Jeg vil lese den selv.» Han har holdt hånda der i to dager. Den er litt stiv.",
+                "Snill-listen ligger åpen på skrivebordet. Julius holder hånda over den. «Ikke før brillene. Jeg vil lese den selv.» Han har holdt hånda der siden i går kveld. Den er litt stiv.",
             },
           ],
         },
@@ -980,7 +980,7 @@ export const KAPITTEL_4: Kapittel = {
           tekst:
             "«Punkt én: Julius leser Snill-listen. Han finner ikkje brillene sine. Punkt to: lykkebjella henger på sleden. Den er borte fra knaggen. Punkt tre: høyre portfløy smøres. Den hyler. Begynn kor dere vil. Eg sa det. Det gjorde vondt, men eg sa det.»",
           rampenissen:
-            "«Bjella MI? Æ hang ho på knaggen hos Julius! ... Æ trur æ hang ho der. Æ hang NÅKKA der. Og ‘begynn kor dokker vil’? Fra WINTER? Det snør oppover.»",
+            "«Bjella MI? På knaggen hos Julius? Ho låg jo i kurven på loftet! Kem har flytta ho? Og ‘begynn kor dokker vil’? Fra WINTER? Det snør oppover.»",
           valg: [
             { tekst: "Hvorfor ikke i rekkefølge i år?", neste: "rekkefolge" },
             { tekst: "Vi fikser det." },

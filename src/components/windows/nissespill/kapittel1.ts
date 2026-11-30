@@ -446,7 +446,7 @@ export const KAPITTEL_1: Kapittel = {
           navn: "Tavla",
           rect: { x: 14, y: 30, w: 13, h: 30 },
           smart: "se",
-          se: "Formler, piler og en tegning av noe rundt. Nederst står det «IKKE VISK UT», og rett under har noen visket ut noe. Det som er visket ut, var større enn det som står igjen. Oppe i hjørnet henger en lapp med frostruner, IQs håndskrift: ᚱ:SE OPP",
+          se: "Formler, piler og en tegning av noe rundt. Nederst står det «IKKE VISK UT», og rett under har noen visket ut noe. Det som er visket ut, var større enn det som står igjen. Oppe i hjørnet henger en lapp med frostruner, IQs håndskrift: ᚱ:IKKE RIST",
           prat: "Du sier «hallo» til tavla. Krittstøvet svarer med å drysse. Det er hele svaret, og det er et ærlig et.",
         },
         {
@@ -1486,7 +1486,7 @@ export const KAPITTEL_1: Kapittel = {
           tekst:
             "«Legg dem i noe varmt, så smelter de til saft av seg selv. Ikke på ovnen, da brenner de. Ikke i kakaoen, da blir det suppe. I en kopp med noe varmt. Hvem har alltid en varm kopp stående? Han oppe i loftet. Han glemmer dem over alt.»",
           rampenissen:
-            "«IQ. Ho meine IQ. Koppen hans ryk ennå når æ kjem heim te påske.»",
+            "«IQ. Ho meine IQ. Koppen hans ryk ennå når æ kjem heim te jul.»",
           valg: [{ tekst: "Takk, Hjerterud!" }],
         },
         bolle: {

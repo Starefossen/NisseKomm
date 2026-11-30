@@ -828,7 +828,7 @@ export const KAPITTEL_3: Kapittel = {
         },
         lys: {
           tekst:
-            "Det blir stille i trakten. Så: «Da er han klokere enn jeg var i høst. Ja. Gjør det. Men ett lys blir lite i en så stor grotte. Få det bort til hylla, der krystallene står. Lite er ikke ingenting. Lite er der det begynner.»",
+            "Det blir stille i trakten. Så: «Da er han klokere enn jeg var da isen sukket. Ja. Gjør det. Men ett lys blir lite i en så stor grotte. Få det bort til hylla, der krystallene står. Lite er ikke ingenting. Lite er der det begynner.»",
           rampenissen:
             "«Klokere enn Julius! Chat, hørt dokker det? Skriv det ned, nån. Hjerterud, du har penn!»",
           valg: [
