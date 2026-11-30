@@ -454,9 +454,11 @@ export default function Home() {
             <VarselKonsoll alerts={varsler} currentDay={getCurrentDay()} />
           </div>
 
-          {/* Day 10: the colours leak in the workspace only; the sidebar stays readable */}
+          {/* Day 10: the colours leak in the workspace only; the sidebar stays readable.
+              The filter traps fixed windows in this box, so an open window lifts the box
+              over the menu and sound buttons (else they cover the close button). */}
           <div
-            className={`flex-1 min-w-0 relative flex flex-col ${frostMode.level === 1 ? "frost-colors-leak" : ""}`}
+            className={`flex-1 min-w-0 relative flex flex-col ${frostMode.level === 1 ? `frost-colors-leak ${openWindow ? "z-50" : ""}` : ""}`}
           >
             {/* Kulde's line is a band in the flow so it never lands on the icon grid */}
             {frostMode.level === 2 && !openWindow && (
