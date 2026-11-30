@@ -29,9 +29,11 @@ export async function register() {
     setInterval(async () => {
       try {
         const { getStore } = await import("@/lib/db");
-        const { sendKveld, sendKo } = await import("@/lib/notify/push");
-        const { antallKveldTing } = await import("@/lib/guide-sesong");
-        await sendKveld(getStore(), antallKveldTing);
+        const { sendKveld, sendKo, sendHint } =
+          await import("@/lib/notify/push");
+        const { kveldTing } = await import("@/lib/guide-sesong");
+        await sendKveld(getStore(), kveldTing);
+        await sendHint(getStore());
         // New in «Venter på deg»: media files land on disk without passing any
         // route, so only a timer sees every source. Every fifth minute: the
         // queue reads the whole media folder.

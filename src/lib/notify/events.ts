@@ -4,10 +4,10 @@ import { getAllOppdrag } from "@/lib/oppdrag";
 import { FROST_UNTIL_HOUR, isFrostDay } from "@/lib/frost";
 import type { Notification } from "./index";
 
-const MILESTONES: Array<{ dag: number; navn: string; tekst: string }> =
+export const MILESTONES: Array<{ dag: number; navn: string; tekst: string }> =
   eventyrData.eventyr.flatMap((e) => e.milepaeler ?? []);
 
-function solvedDays(codes: unknown): Set<number> {
+export function solvedDays(codes: unknown): Set<number> {
   const days = new Set<number>();
   if (!Array.isArray(codes)) return days;
   for (const c of codes) {

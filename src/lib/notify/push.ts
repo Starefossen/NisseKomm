@@ -5,6 +5,9 @@
  */
 import type { Store } from "@/lib/db";
 import { dagFor, faseFor } from "@/lib/date-utils";
+import { FAMILIE } from "@/lib/familie";
+import { alleKoder, getOppdrag } from "@/lib/oppdrag";
+import { MILESTONES, solvedDays } from "./events";
 
 /** Not in STATE_KEYS/SERVER_KEYS: never synced, survives a season reset. */
 export const PUSH_KEY = "nissekomm-push";
@@ -179,12 +182,26 @@ export function osloNå(nå = new Date()) {
 }
 
 /**
- * Tonight's message: the evening before an advent day sets up that day.
+ * A checklist line that may show on a lock screen: no name, no code, and
+ * nothing that can hold a piece of the puzzle (quoted text, frost and blank
+ * marks, a capital letter standing alone, any number: number days hide their
+ * figures in the house). Print file names carry digits and go the same way.
+ */
+const trygg = (t: string) =>
+  !/[«»`"\u2744_\d]|(?<!\p{L})\p{Lu}(?!\p{L})/u.test(t) &&
+  !lekkerTekst(t, [...FAMILIE.barn, FAMILIE.hjem], alleKoder());
+
+const kort = (t: string, n = 44) =>
+  t.length <= n ? t : `${t.slice(0, n).replace(/\s+\S*$/, "")}…`;
+
+/**
+ * Tonight's message: the evening before an advent day sets up that day. The
+ * first two checklist lines that are safe to show, then «+N» for the rest.
  * Null outside that window, before 20:00, or when there is nothing to set up.
  */
 export function kveldMelding(
   nå: Date,
-  antallTing: (dag: number) => number,
+  ting: (dag: number) => string[],
 ): PushMelding | null {
   const o = osloNå(nå);
   if (o.time < 20) return null;
@@ -192,14 +209,69 @@ export function kveldMelding(
   const m = osloNå(new Date(nå.getTime() + 24 * 3600_000));
   if (faseFor(m.måned, m.dag) !== "advent") return null;
   const dag = dagFor(m.måned, m.dag);
-  const n = antallTing(dag);
-  if (!n) return null;
+  const alle = ting(dag);
+  if (!alle.length) return null;
+  const vis = alle
+    .filter(trygg)
+    .slice(0, 2)
+    .map((t) => kort(t));
+  const rest = alle.length - vis.length;
   return {
     type: "kveld",
-    title: "I kveld",
-    body: `I kveld: ${n} ting å sette opp til dag ${dag}.`,
+    title: `I kveld: dag ${dag}`,
+    body: vis.length
+      ? vis.join(" · ") + (rest ? ` · +${rest}` : "")
+      : `${alle.length} ting å sette opp til dag ${dag}.`,
     url: `/nissemor-guide/dag/${dag}#kveld`,
   };
+}
+
+/**
+ * A solved day on the lock screen: never the code, a milestone by number only,
+ * and on bonus days that the bonus now waits for a parent's approval.
+ */
+export function kodeMelding(dag: number): PushMelding {
+  const m = MILESTONES.findIndex((x) => x.dag === dag);
+  const bonus = !!getOppdrag(dag)?.bonusoppdrag;
+  return {
+    type: "kode",
+    title: `Dag ${dag} er løst`,
+    body: [
+      "Dagens kode er løst.",
+      m >= 0 && `Milepæl ${m + 1} av ${MILESTONES.length} er nådd.`,
+      bonus && "Bonusoppdraget venter på godkjenning.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    url: `/nissemor-guide/dag/${dag}${bonus ? "#bonus" : ""}`,
+  };
+}
+
+/** From 19:00 Oslo on an advent day whose code is not solved: point to the hints. */
+export function hintMelding(
+  nå: Date,
+  state: Record<string, unknown>,
+): PushMelding | null {
+  const o = osloNå(nå);
+  if (o.time < 19 || faseFor(o.måned, o.dag) !== "advent") return null;
+  const dag = dagFor(o.måned, o.dag);
+  if (solvedDays(state["nissekomm-codes"]).has(dag)) return null;
+  return {
+    type: "kode",
+    title: `Dag ${dag} er ikke løst`,
+    body: "Dagens kode er ikke løst ennå. Hintene ligger i guiden.",
+    url: `/nissemor-guide/dag/${dag}#hint`,
+  };
+}
+
+/** The hint nudge, once per Oslo date. Returns whether it claimed today. */
+export async function sendHint(store: Store, nå = new Date()) {
+  const m = hintMelding(nå, await store.getState());
+  if (!m) return false;
+  const nøkkel = `${PUSH_SENT_KEY}:hint:${osloNå(nå).dato}`;
+  if ((await store.hit(nøkkel, 36 * 3600_000)) > 1) return false;
+  await sendPush(store, m);
+  return true;
 }
 
 const KVELD_FORSØK = 3;
@@ -207,10 +279,10 @@ const KVELD_FORSØK = 3;
 /** Sends tonight's message once per Oslo date. Returns whether it sent now. */
 export async function sendKveld(
   store: Store,
-  antallTing: (dag: number) => number,
+  ting: (dag: number) => string[],
   nå = new Date(),
 ): Promise<boolean> {
-  const m = kveldMelding(nå, antallTing);
+  const m = kveldMelding(nå, ting);
   if (!m) return false;
   const dato = osloNå(nå).dato;
   // The hit counter is atomic in Postgres: the first caller of the day wins.

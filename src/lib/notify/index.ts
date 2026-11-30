@@ -41,18 +41,13 @@ export const CHANNELS: Record<string, Channel> = {
   varden: stub("varden"),
   // TODO: Skjerm card, served through MCP get_state rather than pushed.
   skjerm: stub("skjerm"),
-  // Parents' guide PWA; on whenever VAPID keys are set. Title and body only
-  // say which day was solved, never the code.
+  // Parents' guide PWA; on whenever VAPID keys are set. One push per solved
+  // day (kodeMelding: milestone and waiting bonus ride along), never the code.
   push: async (n) => {
     if (n.event !== "day_solved") return;
     const { getStore } = await import("@/lib/db");
-    const { sendPush } = await import("./push");
-    await sendPush(getStore(), {
-      type: "kode",
-      title: n.title,
-      body: "Dagens kode er løst.",
-      url: `/nissemor-guide/dag/${n.day}`,
-    });
+    const { kodeMelding, sendPush } = await import("./push");
+    await sendPush(getStore(), kodeMelding(n.day));
   },
 };
 

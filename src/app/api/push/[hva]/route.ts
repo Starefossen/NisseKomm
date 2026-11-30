@@ -8,7 +8,7 @@ import type { NextRequest } from "next/server";
 import { jsonError, readJsonBody } from "@/lib/auth";
 import { getStore } from "@/lib/db";
 import { authorizeMedia } from "@/lib/media-server";
-import { antallKveldTing } from "@/lib/guide-sesong";
+import { kveldTing } from "@/lib/guide-sesong";
 import { lekkerTekst, sendKveld, sendPush } from "@/lib/notify/push";
 import { FAMILIE } from "@/lib/familie";
 import { alleKoder } from "@/lib/oppdrag";
@@ -49,7 +49,7 @@ export async function POST(
     return Response.json({ sendt: n });
   }
   if (hva === "kveld")
-    return Response.json({ sendt: await sendKveld(store, antallKveldTing) });
+    return Response.json({ sendt: await sendKveld(store, kveldTing) });
   if (hva === "agent") {
     const tekst = kutt(body.tekst, 300);
     const tittel = kutt(body.tittel, 80) || "En agent trenger svar";

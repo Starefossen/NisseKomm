@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 const TYPER = [
-  ["kveld", "I kveld kl. 20: hva som skal settes opp"],
-  ["kode", "Dagens kode er løst"],
+  ["kveld", "I kveld kl. 20: det første på sjekklista"],
+  ["kode", "Dagens kode: løst (med milepæl og bonus), eller uløst kl. 19"],
   ["feil", "Feil fra skjermene og synkroniseringen"],
   ["agent", "En agent trenger svar"],
 ] as const;
