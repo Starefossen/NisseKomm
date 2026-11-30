@@ -193,4 +193,21 @@ describe("Trenger mer (?)", () => {
     act(() => boks.querySelector<HTMLButtonElement>("[data-fjern]")!.click());
     expect(onSave).toHaveBeenLastCalledWith(null, "");
   });
+
+  it("ny vurdering med uendret gammelt notat lagres uten notatet", () => {
+    act(() =>
+      root.render(
+        <Vurderingsknapper
+          onSave={onSave}
+          vurdering={{ vurdering: "lag_paa_nytt", notat: "gammel grunn" }}
+        />,
+      ),
+    );
+    act(() =>
+      boks
+        .querySelector<HTMLButtonElement>('[data-verdikt="godkjent"]')!
+        .click(),
+    );
+    expect(onSave).toHaveBeenLastCalledWith("godkjent", "");
+  });
 });

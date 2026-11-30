@@ -400,14 +400,19 @@ export function Vurderingsknapper({
   const knappTrykk = useRef(false);
 
   const lagre = (v: Verdikt | null, erDom = false) => {
-    if (v === "lag_paa_nytt" && !note.trim()) {
+    // A new verdict with the old note untouched: that note belonged to the old
+    // verdict (it stays in the history), so the new one starts without it.
+    const gammel = v !== currentVerdict && note === (vurdering?.notat ?? "");
+    const n = gammel ? "" : note;
+    if (gammel) setNote("");
+    if (v === "lag_paa_nytt" && !n.trim()) {
       setMal(v);
       felt.current?.focus();
       return;
     }
     setMal(null);
     if (felt.current) delete felt.current.dataset.mal;
-    send(v, note, erDom);
+    send(v, n, erDom);
   };
 
   const plassholder =
