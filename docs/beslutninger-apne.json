@@ -423,6 +423,11 @@
     ],
     "anbefalt": 0,
     "av": "agent:ukjent",
-    "opprettet": "2026-11-30T20:55:40.925Z"
+    "opprettet": "2026-11-30T20:55:40.925Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   }
 ]
