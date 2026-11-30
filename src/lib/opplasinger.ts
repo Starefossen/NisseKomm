@@ -194,7 +194,7 @@ const PUFF: Record<2 | 3 | 4, string[]> = {
 
 // After Julius' video, until today's mail is read (JuliusVideo)
 const MAIL_PUFF = [
-  "RAMPENISSEN: Æ har skrive te dokker! Ligg i NisseMail. Les den før dokker gjør nåkka anna.",
+  "RAMPENISSEN: Æ har skreve te dokker! Ligg i NisseMail. Les den før dokker gjør nåkka anna.",
   "RAMPENISSEN: Ferdig med Julius? Bra. No ligg det et brev fra mæ og vente.",
   "RAMPENISSEN: Psst. Æ har sendt dokker en melding. Den e viktigare enn den ser ut.",
 ];

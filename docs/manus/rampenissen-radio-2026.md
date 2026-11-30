@@ -42,7 +42,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 **intro_hint:** «Birk: Vi har fått et lydklipp i innboksen i natt. Ingen avsender, bare et navn: Rampenissen. Han sier han e tilbake på jobb. Lyng: Tilbake fra kor? Og kem har sendt oss det? Eg stoler ikkje på klipp uten avsender. Birk: Mottakeren min knitret hele forrige uke. Kanskje det henger sammen. Vi spiller det, så får dokker dømme selv.»
 
-**reaksjon_hint:** «Lyng: Okei. Han sov i en garnkurv. I et helt år. Og landet i nokke gult og buet. Eg sier banan. Birk: Han sa ikkje banan. Men hørte du det bak stemmen hans? Det knitret. Det var ikkje vår linje. Lyng: Snøfall. Eg har aldri hørt om et sted som heter Snøfall. Eg skal finne det på kartet før i morgen. Birk: Han sa Snøfall trenger hjelp, og han sa det til tre barn i Bergen. Vi tar ham inn hver morgen i desember, så lenge han ringer.»
+**reaksjon_hint:** «Lyng: Okei. Han sov i en garnkurv. I et helt år. Og landet i nokke gult og buet. Eg sier banan. Birk: Han sa ikkje banan. Men hørte du det bak stemmen hans? Det knitret. Det var ikkje vår linje. Lyng: Snøfall. Eg har aldri hørt om et sted som heter Snøfall. Eg skal finne det på kartet før i morgen. Birk: Han sa Snøfall trenger hjelp, og han sa det til noen på Landås. Vi tar ham inn hver morgen i desember, så lenge han ringer.»
 
 **rampestrek_hint:** «Rampenissen ligger begravd under et skred av klementiner foran TV-benken, med en banan som pute og rød garntråd viklet rundt seg.»
 
@@ -56,7 +56,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 **intro_hint:** «Dagens gjest har sovet dårlig og har pusset tenner. Grundig.»
 
-**rampestrek_hint:** «På badespeilet står det «Rampen var her. No cap.» med tannkrem, og tuben i vasken er tom. Rampenissen ser sur ut.»
+**rampestrek_hint:** «På badespeilet står det «Rampen var her. No cap.» med tannkrem, ved siden av et surt fjes, og tuben i vasken er tom.»
 
 **utfordring_hint:** «Dagens utfordring begynner på badet, der Rampenissen har lagt igjen en lapp. Julius har den andre halvdelen i videoen.»
 
@@ -70,7 +70,7 @@ Klippene («Klipp:») er skrevet på nordlandsk, Bodø/Salten-varianten, fordi s
 
 **rampestrek_hint:** «Rampenissen sitter i pappas sko i gangen med pappas solbriller på, og rundt ham står sko og kosedyr i ring.»
 
-**utfordring_hint:** «Dagens utfordring er en letejakt i gangen: Rampenissen har gjemt noe der, og Julius har en ledetråd i videoen. Det trengs både øyne og tålmodighet.»
+**utfordring_hint:** «Dagens utfordring står i gangen: Rampenissen har satt opp noe som må telles, og Julius har en ledetråd i videoen. Det trengs både øyne og tålmodighet.»
 
 ## Dag 5 (lø) – Skriften på vingen
 
@@ -451,7 +451,7 @@ Birk og Lyng, uten gjest. Rampenissen er forsinket: han kommer ned linjen natt t
 
 Lagt til 29. november: Rampenissen er forsinket, så sesongen starter 2. desember med dag 2 (Direktelinjen); dag 1 finnes ikke. Ingen klipp denne dagen. Lappen er hans egne ord (nordlandsk); vertene kjenner ikke navnet hans før klippet 2. desember.
 
-**Birk:** «Vi lovet dokker en gjest i dag. Han har ikkje ringt. Men det lå en lapp i innboksen i natt, og eg leser den akkurat som den står: Æ e forsinka. Æ kjæm i mårra. Hold linja varm.»
+**Birk:** «Vi lovet dokker en gjest i dag. Han har ikkje ringt. Men det lå en lapp i innboksen i natt, og eg leser den akkurat som den står: Æ e forsinka. Æ kjem i morra. Hold linja varm.»
 **Lyng:** «Forsinket? Kem melder seg som gjest og kommer for sent første dagen?»
 **Birk:** «Det sto ikkje ka som holdt han igjen. Bare den samme lille luen nederst.»
 **Lyng:** «Okei. Vi holder linjen varm til i morgen. Men då får han ha en god forklaring.»

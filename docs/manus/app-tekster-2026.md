@@ -100,7 +100,7 @@ Ikoner velges i steg 3 fra `public/badges/`. De seks gamle merkene slettes (list
 | M6  | 24  | Tøvær           | Sleden fløy over grotten med lys. Noe tinte.               |
 
 - `foreldreveiledning.sammendrag`: Én historie i 24 dager. Kulde er ikke en skurk, men et gammelt program som ble glemt i mørket. Barna skal merke det gradvis (dag 12, 15, 23), ikke få det forklart. Tonen etter dag 15 er omsorg, ikke kamp.
-- `foreldreveiledning.tips`: Se Julius' video sammen hver dag; brikken er i siste setning. · Hanna har én valgfri ting per dag («hvis du vil»); ingenting stopper opp om hun heller vil høre på radioen. · Dag 10 og 21 er skjermene hjemme grå fra morgenen; det er meningen, og det går over når koden er inne.
+- `foreldreveiledning.tips`: Se Julius' video sammen hver dag; brikken kommer mot slutten. · Hanna har én valgfri ting per dag («hvis du vil»); ingenting stopper opp om hun heller vil høre på radioen. · Dag 10 og 21 er skjermene hjemme grå fra morgenen; det er meningen, og det går over når koden er inne.
 
 ### A4. Bonusoppdrag
 
@@ -204,7 +204,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 
 - `tittel`: Direktelinjen (gammel: «Direktelinje Landås»; avgjort, se A0)
 - `nissemail_tekst` (86 ord): Hei Kristian, Håkon og Hanna! 🎄 Jeg er tilbake! I natt sendte IQ meg ned linjen sammen med Hjerteruds niste. Eskene landet først. Dere har sett hvordan det gikk. Linjen går fra Snøfall til stua deres, med Snøfall TV og video fra Julius. Men den hakker. Noe knitrer på den, og det er ikke meg. Håkon, du fulgte den røde tråden min: bare det som hang på linjen, teller. Det som falt av i skredet, teller ikke. Kristian: se Julius, og heng opp tavla fra IQ. – Rampenissen
-- `julius_ps`: Rampenissen kom ned linjen sammen med tre esker C-vitamin, og landet under dem. Med en banan som pute. Jeg har sett ham lande i verre ting. Linjen bærer nå; takk for at dere kom. IQ skal koble kaffetrakteren på forsterkeren i natt. Hva kan vel gå galt.
+- `julius_ps`: Rampenissen kom ned linjen sammen med tre esker C-vitamin, og landet under dem. Med en banan som pute. Jeg har sett ham lande i verre ting. Linjen bærer nå; takk for at dere kom. IQ skal koble kaffetrakteren på forsterkeren i kveld. Hva kan vel gå galt.
 - `daily_alerts`: 🎅 JULIUS: Direktelinjen er åpen. Ny video på kanal 3.
 - NisseNet: `SYSTEM/om-snofall.txt` **skrives om** (åpen fra dag 2):
 
@@ -213,7 +213,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
   > Snøfall ligger nord for alt, under Nordtoppen. Her bor Julius, Hjerterud, IQ, Winter, Pil, Orakelet, Trixter og Rudolf.
   >
   > LANDSBYEN: verkstedet, bakeriet, pakkesentralen og slusen ved tjernet.
-  > ANTENNEN VED TJERNET: direktelinjen til Landås, 90,0 MHz.
+  > ANTENNEN VED TJERNET: Direktelinjen, 90,0 MHz.
   > NORDTOPPEN: fjellet over landsbyen. Under det ligger gamle ganger ingen bruker lenger.
   >
   > IQ bygde linjen i november og åpnet den 2. desember. Hvis den skurrer, er det ikke dere. Det jobber vi med.
@@ -225,10 +225,10 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
   > SLIK VIRKER NISSEKOMM
   >
   > 1. Finn det Rampenissen har lagt igjen i huset.
-  > 2. Se dagens video fra Julius. Siste setning er viktig.
+  > 2. Se dagens video fra Julius. Hør godt etter mot slutten.
   > 3. Les Rampenissens e-post i NisseMail.
   > 4. Bruk det du fant i huset og det Julius sier. Skriv koden i KodeTerminal.
-  > 5. Hvert kort har et tegn i hjørnet. Det er Snøfalls gamle skrift: ett tegn, én bokstav. Fyll inn tavla når dere vet hvilken.
+  > 5. Noen kort har et tegn i hjørnet. Det er Snøfalls gamle skrift: ett tegn, én bokstav. Fyll inn tavla når dere vet hvilken bokstav tegnet står for.
   >
   > Ingen av delene holder alene.
 
@@ -251,12 +251,12 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 
 - `tittel`: Rimfrost på Ruten
 - `nissemail_tekst` (85 ord): Jeg så et blått glimt på stueruten klokka tre i natt. ❄️ Orakelet sier noen lytter på linjen. IQ sprengte tre sikringer i går kveld. Det var kaffetrakteren. I kveld kan dere se på Snøfall TV etter noe som trenger gjennom bildet på 85,0. Fikk dere fram det jeg skrev på badespeilet? Håkon, du skrev det av slik det sto. Hanna, hvis du vil: det grønne i vinduskarmen er ditt. Kristian: se godt på det Håkon skrev. Pil fant noe på verkstedet, og Julius forteller. – Rampenissen
-- `julius_ps`: Tannkrem på speilet. Hele tuben. Hjerterud spør om dere har mer. Orakelet så glimtet på 85,0 samtidig som dere; vi er tre som har sett det nå. Pil sier grønt er håpets farge; derfor er hjertet grønt.
+- `julius_ps`: Tannkrem på speilet. Hele tuben. Hjerterud spør om dere har mer. Orakelet så glimtet på 85,0 samme natt som Rampenissen så det på ruten. Ser dere det også, er vi tre. Pil sier grønt er håpets farge; derfor er hjertet grønt.
 - `daily_alerts`: 🔮 ORAKELET: Blått glimt på 85,0 MHz klokka 03:12. Noen lytter. · ⚙️ IQ: Tre sikringer røk i går. Kanal 2 har strøm igjen.
 - `symbol_clue.description`: Grønt hjerte funnet i vinduskarmen på badet
 - NisseNet: **Slettes:** `SNOFALL-HISTORIER/snowflake-patterns.txt`.
 - Kulde: spøkelsesbilde dag 3 (se A6).
-- `fysisk_hint`: Kvelden før: skriv `_ _ Ƨ _ Я _` på det tørre speilet med q-tips i oppvaskmiddel (speilvendt R og S, baklengs rekkefølge), la tørke. Lapp i hjørnet: «Pust på meg.» Glassperle, grønt hjerte-kort og en liten konvolutt «ETTER KODEN – IQ» med det rettvendte frostkortet (tegn ved R og S, og på ❄-feltene for P og M, som er nye) i vinduskarmen. Løsning: varmt vann i vasken med døra lukket i to minutter, skriften trer fram, Håkon skriver av, Kristian ser at tegnene er speilvendte og snur rekka: `_ R _ S _ _`. Julius: glassbiten som lager regnbue. Kode PRISME. Etter koden åpnes konvolutten og P, R, I, S, M, E føres på tavla (E trengs dag 7). Det speilvendte reservekortet fra samme PDF ligger i tannkremtuben hvis speilet svikter. Legg perlen i konvolutten «24». Hanna, hvis hun vil: puster på speilet, lager regnbue med perlen, skanner kortet.
+- `fysisk_hint`: Kvelden før: skriv `_ _ Ƨ _ Я _` på det tørre speilet med q-tips i oppvaskmiddel (speilvendt R og S, baklengs rekkefølge), la tørke. Lapp i hjørnet: «Pust på meg.» Glassperle, grønt hjerte-kort og en liten konvolutt «ETTER KODEN – IQ» med det rettvendte frostkortet (tegn ved R og S, og på ❄-feltene for P og M, som er nye) i vinduskarmen. Løsning: varmt vann i vasken med døra lukket i to minutter, skriften trer fram, Håkon skriver av, Kristian ser at tegnene er speilvendte og snur rekka: `_ R _ S _ _`. Julius: glassbiten som lager regnbue. Kode PRISME. Etter koden åpnes konvolutten og P, R, I, S, M, E føres på tavla (E trengs dag 7). Det speilvendte reservekortet fra samme PDF ligger i tannkremtuben hvis speilet svikter. Legg perlen i konvolutten «24». Hanna, hvis hun vil: puster på speilet, lager regnbue med perlen, skanner kortet når koden er inne.
 - `materialer_nødvendig`: oppvaskmiddel · q-tips · glassperle · symbolkort grønt hjerte · tannkrem · `dag03-frostlapp.pdf` (reserve)
 - `oppsett_tid`: 4 min
 - frost: ikke synlig

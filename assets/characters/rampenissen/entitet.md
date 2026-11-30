@@ -23,7 +23,7 @@
     },
     {
       "fra_dag": 2,
-      "tekst": "bor i familiens hus hele desember: IQ sendte ham ned direktelinjen fra loftet i Snøfall natt til 1. desember; han sitter i hylla i stua (Ugleposten, puff) og er i Snøfall bare over radio og linjen, aldri i egen person før han reiser"
+      "tekst": "bor i familiens hus hele desember: IQ sendte ham ned direktelinjen fra loftet i Snøfall natt til 2. desember; han sitter i hylla i stua (Ugleposten, puff) og er i Snøfall bare over radio og linjen, aldri i egen person før han reiser"
     },
     {
       "fra_dag": 2,

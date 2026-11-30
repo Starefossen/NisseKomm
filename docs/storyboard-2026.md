@@ -79,7 +79,7 @@ Konsekvens for tonen etter dag 15: Rampenissen rigger ikke til krig. Bokmuren da
 
 **Hvordan lappen hentes.** Historien krever at brikke H «må hentes, telles, sorteres, lyses på eller ses gjennom filter, aldri bare leses av». Dagene under sier hva barna faktisk gjør. På jaktdager ligger den utenfor scenen; ellers i scenen.
 
-**Video (brikke S).** Tre deler i fast rekkefølge: lore → i natt → brikken. Brikken er alltid siste setning, så Kristian vet hvor han skal spole. Transkriptet vises når videoen er ferdig. «PS fra Julius» (2–3 setninger, tidligere dagbokinnlegg) åpner under når koden er inne. Kulde-forstyrrelse i videoen: **0** ren, **1** lett snø/striper, **2** bildet fryser 1–2 s midt i, **3** lyd og bilde hakker, Julius må gjenta brikken.
+**Video (brikke S).** Tre deler i fast rekkefølge: lore → i natt → brikken. Brikken kommer alltid mot slutten, så Kristian vet hvor han skal spole. Transkriptet vises når videoen er ferdig. «PS fra Julius» (2–3 setninger, tidligere dagbokinnlegg) åpner under når koden er inne. Kulde-forstyrrelse i videoen: **0** ren, **1** lett snø/striper, **2** bildet fryser 1–2 s midt i, **3** lyd og bilde hakker, Julius må gjenta brikken.
 
 **Radio.** Rampenissens klipp bærer tre ting: hva som skjedde i natt (fra gulvet på Landås), hvordan han har det, og bekreftelse av gårsdagen. Aldri brikker, bokstaver, tall eller «hvor». Hvis et klipp mangler, mangler barna ingenting.
 
