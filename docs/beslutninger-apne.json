@@ -409,5 +409,20 @@
       "av": "hans",
       "dato": "2026-11-30"
     }
+  },
+  {
+    "slug": "dag24-to-trader",
+    "spørsmål": "Skal dag 24 få to nye varsellinjer som lukker port-tråden og «at noen ser innom»?",
+    "kontekst": "Redaksjonsrunden fant to tråder uten avslutning. 1) Porten: PS dag 21 og 22 og Ugleposten K4 bygger opp at brevene skal gjennom porten i Muren, men dag 24 sier ingenting om den. Forslag: endre Winters varsel dag 24 til «WINTER: Brevene kom fram gjennom porten. Den blå fuglen fløy hjem samme vei. Brevet har tint.» 2) Notatboken dag 15 sier at Vintervokteren trenger «at noen ser innom», og IQ svarer «Det er mitt.» Ingen tekst dag 24 lover det. Forslag: ny linje etter koden: «IQ: Linjen ned til grotten er lagt på nytt. Jeg ser innom. Hver dag.» Bare tekst, ingen nye opptak.",
+    "lenker": [],
+    "valg": [
+      "Ja, begge",
+      "Bare porten",
+      "Bare IQ-linjen",
+      "Nei, la stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:ukjent",
+    "opprettet": "2026-11-30T20:55:40.925Z"
   }
 ]
