@@ -91,4 +91,4 @@ Bare skrift: notatbok og løse lapper i jeg-form, bokmål. Korte, rolige setning
 
 ## Fra i fjor (2025)
 
-Fjorårets NisseNet-fil `SNOFALL-HISTORIER/fargesamleren.txt` (git, før 0528dcb) sa mer: en eldgammel nisse med glemt navn som oppdaget de ni symbolene, lærte Julius om fargesymboler og «forsvant inn i nordlyset». Fila er erstattet av notatboken. Ingenting av dette er gjentatt i 2026, så det er ikke kanon her før Hans sier det.
+Fjorårets NisseNet-fil `SNOFALL-HISTORIER/fargesamleren.txt` (git, før 0528dcb) sa mer: en eldgammel nisse med glemt navn som oppdaget de ni symbolene, lærte Julius om fargesymboler og «forsvant inn i nordlyset». Fila er erstattet av notatboken. Hans bestemte 30.11.2026 at fjorårets historie gjelder i år også; faktaene står i JSON-blokken over, merket «fra fjoråret».

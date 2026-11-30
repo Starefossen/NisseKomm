@@ -227,7 +227,7 @@ Generated from `assets/characters/<id>/entitet.md`, the one source for look, per
 - **Navn:** Trixter; **pronomen:** han; **fra dag:** 2
 - **Personlighet:** Rolig, stolt av sleden sin og glad i dårlig vær. Tar ting på alvor som andre ler av, som vind og kurs.
 - **Stemme:** Korte meldinger i loggen, som en pilot: «Rister, men holder.» Ingen replikker i video eller radio; andre forteller om ham.
-- **Forhold:** julius: Julius' favorittrein; leder sleden; rudolf: flyr foran; Rudolf følger etter og får gjesteroller; rampenissen: Rampenissen sitter bakpå sleden hans, til Landås og hjem igjen; portvokterne: står vakt med dem i nisseform, inne i hagen
+- **Forhold:** julius: Julius' favorittrein; leder sleden; rudolf: flyr foran; Rudolf følger etter og får gjesteroller; rampenissen: Rampenissen hopper bakpå sleden hans hjem natt til 24. desember; ned kom han gjennom direktelinjen; portvokterne: står vakt med dem i nisseform, inne i hagen
 - **Aldri:**
 
 #### Winter (`assets/characters/winter/entitet.md`)
