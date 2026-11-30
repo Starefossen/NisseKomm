@@ -21,6 +21,7 @@ import path from "node:path";
 import { NextRequest } from "next/server";
 import { GET as hentVurderinger, POST } from "@/app/api/media/vurdering/route";
 import { GET as hentKo } from "@/app/api/media/ko/route";
+import { POST as svarPOST } from "@/app/api/media/svar/route";
 import { memoryStore } from "@/lib/db";
 import { mediaStatus } from "@/lib/media-server";
 import { versionKey } from "@/lib/media-status";
@@ -29,7 +30,7 @@ import { prioriter, svarVurdering } from "@/lib/vurdering-lager";
 import type { Sesong } from "../../_kveld/felles";
 import { lagre, settTagning } from "../../vurdering";
 import { alleElementer, egenVurdering } from "../elementer";
-import { byggKo, koElementer, type KoServer } from "../ko";
+import { byggKo, koElementer, ulesteSvar, type KoServer } from "../ko";
 
 /**
  * One press of G on an item in «Venter på deg» takes it out of the queue, for every kind
@@ -288,6 +289,45 @@ describe("ett trykk på G tar elementet ut av «Venter på deg»", () => {
       }),
     );
     await ettTrykk("dag/08/kveld");
+  });
+
+  it("svar på segmentene til en godkjent Julius-video: å åpne videoen (eller «Lest ✓») tar alle ut", async () => {
+    const v = "video/julius/dag-08.mp4";
+    fil(v);
+    segmenter(
+      v,
+      [1, 2, 3, 4].map((s) => ({ s, raw: `r${s}` })),
+    );
+    const sid = (n: number) => `video/julius/dag-08#s${n}`;
+    for (const n of [1, 2, 3, 4]) {
+      settTagning.set(segmentId(v, n), `r${n}`);
+      await lagre(sid(n), "godkjent", "");
+    }
+    await lagre(v, "godkjent", "");
+    for (const n of [2, 3, 4])
+      await svarVurdering(dir, { id: sid(n), tekst: `svar ${n}` }, "agent:t");
+    const før = await ko();
+    expect(
+      før.b.venter.filter((l) => l.id === v).map((l) => [l.hva, l.seg]),
+    ).toEqual([2, 3, 4].map((n) => ["Svar fra agent", n]));
+    // What the «Agent og deg» box marks: every unread thread, not only the first one found.
+    const uleste = ulesteSvar(
+      v,
+      før.s.svar ?? {},
+      før.liste.find((e) => e.id === v)!.media,
+    );
+    expect(uleste).toEqual([2, 3, 4].map(sid));
+    for (const id of uleste)
+      await svarPOST(
+        new NextRequest("http://lan/api/media/svar", {
+          method: "POST",
+          headers: { ...auth, "Content-Type": "application/json" },
+          body: JSON.stringify({ id, sett: true }),
+        }),
+      );
+    const etter = await ko();
+    expect(etter.b.venter.filter((l) => l.id === v)).toEqual([]);
+    expect(etter.venter).not.toContain(v);
   });
 });
 
