@@ -163,7 +163,7 @@ describe("SegmentStripe", () => {
     expect(poster).toHaveLength(antall);
     expect(boks.querySelector('[data-testid="utkast-strek"]')).not.toBeNull();
     expect(boks.querySelector('[data-testid="utkast-bort"]')).not.toBeNull();
-    expect(boks.textContent).toContain("Fjern resten (etter her)");
+    expect(boks.textContent).toContain("Kutt etter");
     expect(boks.textContent).toContain("Lagre kutt");
     await tast("Escape");
     expect(boks.querySelector('[data-testid="utkast-strek"]')).toBeNull();
@@ -180,7 +180,7 @@ describe("SegmentStripe", () => {
     await act(async () => {
       boks.querySelector<HTMLButtonElement>('[data-seg="1"]')!.click();
     });
-    expect(boks.textContent).toContain("Hør segmentet s1");
+    expect(boks.textContent).toContain("Hør klipp s1");
     await tast("Escape");
     await tast("g");
     expect(side).toHaveBeenCalledWith(expect.objectContaining({ key: "g" }));

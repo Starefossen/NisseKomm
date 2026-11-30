@@ -476,9 +476,14 @@ export function SegmentStripe({
             <button
               type="button"
               onClick={() => spill(seg.start, seg.slutt)}
-              className="min-h-11 px-3 border-2 border-(--neon-green)"
+              title={`Hør segmentet s${seg.s} (${tid(seg.start)}–${tid(seg.slutt)})`}
+              className="min-h-11 px-2 sm:px-3 border-2 border-(--neon-green)"
             >
-              Hør segmentet s{seg.s} ({tid(seg.start)}–{tid(seg.slutt)})
+              Hør klipp
+              <span className="hidden sm:inline">
+                {" "}
+                s{seg.s} ({tid(seg.start)}–{tid(seg.slutt)})
+              </span>
             </button>
             {lytt && (
               <button
@@ -497,16 +502,20 @@ export function SegmentStripe({
             <button
               type="button"
               onClick={() => kutt("slutt")}
-              className="min-h-11 px-3 border-2 border-(--cold-blue)/60"
+              title="Fjern resten (etter her) (K)"
+              aria-label="Kutt etter: fjern resten etter her (K)"
+              className="min-h-11 px-2 sm:px-3 border-2 border-(--cold-blue)/60"
             >
-              ✂︎ Fjern resten (etter her) (K)
+              ✂︎ Kutt etter<span className="hidden sm:inline"> (K)</span>
             </button>
             <button
               type="button"
               onClick={() => kutt("start")}
-              className="min-h-11 px-3 border-2 border-(--cold-blue)/60"
+              title="Fjern starten (før her) (⇧K)"
+              aria-label="Kutt før: fjern starten før her (⇧K)"
+              className="min-h-11 px-2 sm:px-3 border-2 border-(--cold-blue)/60"
             >
-              ✂︎ Fjern starten (før her) (⇧K)
+              ✂︎ Kutt før<span className="hidden sm:inline"> (⇧K)</span>
             </button>
             {utkast && (
               <>
