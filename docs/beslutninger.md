@@ -193,6 +193,10 @@ Datert logg over valg Hans har tatt. Sjekk her før du endrer noe som berøres. 
 - 2026-11-14: Verbstammen «sorter-» (sorterer, sortert, sortere) står ikke i barnesynlig tekst før dag 16; `kodelekkasje.test.ts` håndhever det. Hvorfor: den ligger for nær dagens kode.
 - 2026-11-14: På dag 16 står heller ikke «sorter-» i knapper og etiketter før koden er løst: HUD-leken heter «PAKKEROBOT» («Ordne pakkene»), bonuskameraet «CAM 02 // PAKKE-ROBOT». `kodelekkasje.test.ts` leser nå all tekst i barnas komponenter fra dagen vinduet åpner. Hvorfor: etiketten viste stammen i dagens kode.
 
+## Uke 1 er låst (2026-11-30)
+
+- 2026-11-30: Uke 1 (dag 2–7) er låst: tekster, manus, gåter og utskrifter endres ikke uten eksplisitt ja fra Hans. `uke1-laast.test.ts` feiler ved endring; etter et ja oppdateres hashene med `UKE1_LAAS=oppdater pnpm jest uke1-laast`, og grunnen skrives her. Hvorfor: sesongen starter 2. desember, og uke 1 er vurdert, skrevet ut og spilt inn.
+
 ## Besvart i Gjennomgang
 
 Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) legges til her automatisk.
