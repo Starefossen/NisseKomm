@@ -169,7 +169,7 @@ export function Ko({
             className={`${knapp} whitespace-nowrap max-sm:flex-auto max-sm:px-0 max-[359px]:text-sm min-[360px]:max-sm:text-base sm:text-lg ${!st && fane === k ? "bg-(--gold) text-black border-(--gold)" : ""}`}
           >
             <span className="sm:hidden">{kort}</span>
-            <span className="max-sm:hidden">{navn}</span>
+            <span className="hidden sm:inline">{navn}</span>
             {/* Same number as the progress bar: elements, not lines (a video can have several segment lines). */}{" "}
             (
             {k === "laerdom" || k === "arbeid"
@@ -178,7 +178,7 @@ export function Ko({
             {k === "venter" && beslutninger > 0 && (
               <>
                 <span className="sm:hidden">+{beslutninger}</span>
-                <span className="max-sm:hidden"> + {beslutninger} spm.</span>
+                <span className="hidden sm:inline"> + {beslutninger} spm.</span>
               </>
             )}
             )

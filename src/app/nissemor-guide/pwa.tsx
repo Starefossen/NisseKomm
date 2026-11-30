@@ -6,6 +6,15 @@ import { useEffect } from "react";
 export function PwaRegistrering() {
   useEffect(() => {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+    // Dev serves /_next/static without content hashes: a cache-first worker
+    // would keep stale CSS on the phone, so dev drops any worker instead.
+    if (process.env.NODE_ENV !== "production") {
+      void navigator.serviceWorker
+        .getRegistrations()
+        .then((r) => r.forEach((x) => void x.unregister()))
+        .catch(() => {});
+      return;
+    }
     navigator.serviceWorker
       .register("/nissemor-guide/sw.js", { scope: "/nissemor-guide/" })
       .catch(() => {});
