@@ -261,7 +261,7 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
             autoCapitalize="characters"
             spellCheck={false}
             maxLength={16}
-            className="flex-1 min-w-0 min-h-14 px-4 text-2xl tracking-widest font-retro bg-black border-4 border-(--brass) text-(--neon-green) placeholder:text-(--neon-green)/40"
+            className="flex-1 min-w-0 min-h-14 px-4 text-2xl tracking-widest font-retro bg-black border-4 border-(--brass) text-(--neon-green) placeholder:text-(--neon-green)/40 placeholder:tracking-normal max-sm:px-2"
           />
           <button
             type="submit"

@@ -285,8 +285,8 @@ export function Brevfugler({ onClose }: BrevfuglerProps) {
         </div>
 
         {/* The writing desk */}
-        <div className="flex-1 min-h-0 grid grid-cols-[1fr_12rem] gap-3 p-3">
-          <div className="flex flex-col gap-2 min-h-0">
+        <div className="flex-1 min-h-0 grid max-sm:overflow-y-auto sm:grid-cols-[1fr_12rem] gap-3 p-3">
+          <div className="flex flex-col gap-2 sm:min-h-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-base font-bold">HVEM SKRIVER?</span>
               {skrivere.map(({ navn, ikon }) => (
@@ -318,7 +318,7 @@ export function Brevfugler({ onClose }: BrevfuglerProps) {
               value={utkast}
               onChange={(e) => setUtkast(e.target.value)}
               placeholder="Kjære Julius ..."
-              className="flex-1 min-h-16 w-full p-2 bg-black/40 border-2 border-(--neon-green) text-(--neon-green) text-lg font-retro resize-none"
+              className="flex-1 min-h-16 max-sm:min-h-24 w-full p-2 bg-black/40 border-2 border-(--neon-green) text-(--neon-green) text-lg font-retro resize-none"
             />
             <button
               type="button"

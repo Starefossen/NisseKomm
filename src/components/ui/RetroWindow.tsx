@@ -34,7 +34,7 @@ export function RetroWindow({
               SoundManager.playSound("click");
               onClose();
             }}
-            className="w-12 h-12 flex items-center justify-center text-(--neon-green) border-l-2 border-(--brass) hover:bg-(--brass)/30 active:bg-(--brass)/50 transition-colors"
+            className="w-12 h-12 shrink-0 flex items-center justify-center text-(--neon-green) border-l-2 border-(--brass) hover:bg-(--brass)/30 active:bg-(--brass)/50 transition-colors"
             aria-label="Lukk"
           >
             <Icons.Close size={24} color="green" />

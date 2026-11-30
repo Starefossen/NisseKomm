@@ -272,9 +272,9 @@ export function NisseKrypto({ onClose }: NisseKryptoProps) {
     <RetroWindow title="NISSEKRYPTO - SYMBOLDEKRYPTERING" onClose={onClose}>
       <div className="p-6 h-full overflow-y-auto space-y-6">
         {/* Header */}
-        <div className="flex items-center gap-4 pb-4 border-b-4 border-(--neon-green)/30">
+        <div className="flex flex-wrap items-center gap-4 pb-4 border-b-4 border-(--neon-green)/30">
           <Icons.Key size={32} color="gold" />
-          <div className="flex-1">
+          <div className="flex-1 min-w-48">
             <div className="text-2xl font-bold tracking-wider">
               DEKRYPTERINGSSENTER
             </div>
@@ -284,7 +284,7 @@ export function NisseKrypto({ onClose }: NisseKryptoProps) {
           </div>
           <div className="flex items-center gap-2 px-3 py-1 border-2 border-(--gold) bg-(--gold)/20">
             <div className="w-2 h-2 bg-(--gold) rounded-full animate-pulse-led"></div>
-            <span className="text-(--gold) text-base tracking-wider">
+            <span className="text-(--gold) text-base tracking-wider whitespace-nowrap">
               LÅST OPP DAG 9
             </span>
           </div>

@@ -37,7 +37,7 @@ export function RetroModal({
           <span className="text-xl tracking-wider">{title}</span>
           <button
             onClick={onClose}
-            className="w-12 h-12 flex items-center justify-center border-l-2 border-(--brass) hover:bg-(--brass)/30 transition-colors"
+            className="w-12 h-12 shrink-0 flex items-center justify-center border-l-2 border-(--brass) hover:bg-(--brass)/30 transition-colors"
             aria-label="Lukk"
           >
             <Icons.Close size={20} color="green" />
