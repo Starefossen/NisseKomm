@@ -42,12 +42,12 @@ if [ "${1:-}" = selftest ]; then
   rm -rf "$t"; echo ok; exit 0
 fi
 D=$1; V=${2:-$VOICE}; O="$ROOT/public/audio/rampenissen"; T="$ROOT/assets/out/rampenissen"; mkdir -p "$O" "$T"
-M="python3 $ROOT/assets/bin/medie.py"; F="$O/dag-$(printf %02d "$D").mp3"
+M="python3 $ROOT/assets/bin/medie.py"; [ "$D" = synger ] || F="$O/dag-$(printf %02d "$D").mp3"  # «synger» is no number
 # «synger»: the hidden NisseMusikk track, Rampenissen sings a short carol badly (text in characters/rampenissen/synger.txt)
 SRC="$ROOT/docs/manus/rampenissen-radio-2026.md"; SEC="Dag $D"; STIL=$($M stil rampenissen)
 if [ "$D" = synger ]; then
   SRC="$ROOT/assets/characters/rampenissen/synger.txt"; SEC=-; F="$ROOT/public/music/rampenissen-synger.mp3"; mkdir -p "$(dirname "$F")"
-  STIL="Sing this short Christmas song badly and happily, off-key, too fast, with a giggle, in a sweet silly voice with a Northern Norwegian (Tromsø) accent:"
+  STIL="Sing this short Christmas song badly and happily, off-key, too fast, with a giggle, in a sweet silly voice with a clear Northern Norwegian accent from Bodø and Salten (nordlandsk):"
 fi
 [ -z "$FORCE$DRY" ] && $M status "$F" >/dev/null && { echo "$F er oppdatert; --force for å lage den på nytt"; exit 0; }
 if [ "$D" = synger ]; then text=$(cat "$SRC"); else text=$($M tekst rampenissen "$D"); fi
@@ -57,7 +57,8 @@ STIL="$STIL$($M unngaa radio)"  # Hans' rules from Lærdom; the sidecar records 
 [ -n "$DRY" ] && { prompt "$text"; echo; exit 0; }  # --dry-run: the prompt, no call
 # --force on a clip that exists makes a candidate; the plain file stays as it is (even on SIGKILL). A failed run
 # leaves no half-written candidate.
-[ -f "$F" ] && F=$(kandidat "$F")
+# The carol is always a candidate: Hans picks the take with «Ta i bruk».
+{ [ -f "$F" ] || [ "$D" = synger ]; } && F=$(kandidat "$F")
 trap '[ $? = 0 ] || rm -f "$F" "$F.meta.json"' EXIT
 # English read aloud at the start (radio-start.sh): one new try, at most 2 TTS calls.
 for forsok in 1 2; do
