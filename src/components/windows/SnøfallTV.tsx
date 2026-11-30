@@ -128,9 +128,15 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
       <div className="p-3 lg:p-5 h-full overflow-y-auto space-y-3 select-none">
         {/* K3 is the bare player; a transcript inside the 16:9 screen scrolled out of sight */}
         {shownChannel === 3 ? (
-          <JuliusVideo day={day} videoOnly />
+          <div className="mx-auto landscape:max-w-[calc((100dvh-6.75rem)*16/9)]">
+            <JuliusVideo day={day} videoOnly />
+          </div>
         ) : (
-          <div className="relative w-full aspect-video border-4 border-(--neon-green) bg-black overflow-hidden">
+          // A phone on its side: cap the width so the whole picture fits the window.
+          // The HUD toys need room on a narrow phone, so the screen grows while they are open.
+          <div
+            className={`relative mx-auto w-full landscape:max-w-[calc((100dvh-6.75rem)*16/9)] aspect-video border-4 border-(--neon-green) bg-black overflow-hidden ${playing ? "min-h-80" : ""}`}
+          >
             <LiveCam
               key={`${shownChannel}`}
               src={

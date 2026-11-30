@@ -10,6 +10,8 @@ interface RetroWindowProps {
   onClose: () => void;
   /** Near full screen, for scene-driven windows such as Ugleposten */
   stor?: boolean;
+  /** With `stor`: the content has a toolbar under the 16:9 scene, so leave room for it */
+  bunnlinje?: boolean;
 }
 
 export function RetroWindow({
@@ -17,11 +19,19 @@ export function RetroWindow({
   children,
   onClose,
   stor,
+  bunnlinje,
 }: RetroWindowProps) {
+  // Width that keeps title bar, 16:9 scene and toolbar inside the screen height.
+  // A phone on its side (under 500 px high) gives up the outer margin for a bigger scene.
+  const bredde = bunnlinje
+    ? "landscape:w-[min(100%,calc((100dvh-8.75rem)*16/9))] [@media(max-height:500px)]:landscape:w-[min(100%,calc((100dvh-7.5rem)*16/9))]"
+    : "landscape:w-[min(100%,calc((100dvh-5.25rem)*16/9))] [@media(max-height:500px)]:landscape:w-[min(100%,calc((100dvh-4rem)*16/9))]";
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/70 p-4">
+    <div
+      className={`fixed inset-0 flex items-center justify-center z-50 bg-black/70 p-4 ${stor ? "[@media(max-height:500px)]:p-1" : ""}`}
+    >
       <div
-        className={`relative w-full ${stor ? "max-h-full landscape:w-[min(100%,calc((100dvh-8.75rem)*16/9))]" : "md:w-[90%] md:max-w-4xl h-full"} bg-(--dark-crt) border-2 border-(--brass) shadow-[0_8px_40px_rgba(0,0,0,0.6)]`}
+        className={`relative w-full ${stor ? `max-h-full ${bredde}` : "md:w-[90%] md:max-w-4xl h-full"} bg-(--dark-crt) border-2 border-(--brass) shadow-[0_8px_40px_rgba(0,0,0,0.6)]`}
         style={{ animation: "scale-in 0.3s ease-out" }}
       >
         {/* Title bar */}
