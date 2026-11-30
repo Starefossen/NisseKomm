@@ -191,7 +191,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.863Z"
+    "opprettet": "2026-11-30T12:00:18.863Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-dag-5-tallet-tre",
@@ -209,7 +214,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.869Z"
+    "opprettet": "2026-11-30T12:00:18.869Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-dag-12-bord-eller-gulv",
@@ -227,7 +237,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.874Z"
+    "opprettet": "2026-11-30T12:00:18.874Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-dag-12-prikkene",
@@ -243,7 +258,13 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.878Z"
+    "opprettet": "2026-11-30T12:00:18.878Z",
+    "svar": {
+      "valg": 1,
+      "hvorfor": "Gjøre prikkene mindre?",
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-dag-23-tallene-til-iq",
@@ -259,7 +280,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.882Z"
+    "opprettet": "2026-11-30T12:00:18.882Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-julius-18-segment-2",
@@ -277,7 +303,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.886Z"
+    "opprettet": "2026-11-30T12:00:18.886Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-morgensangen-forste-forsok",
@@ -293,7 +324,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.890Z"
+    "opprettet": "2026-11-30T12:00:18.890Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-radio-dag-21-skolen",
@@ -309,7 +345,12 @@
       "Det er fri, men la stå"
     ],
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.894Z"
+    "opprettet": "2026-11-30T12:00:18.894Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   },
   {
     "slug": "sluttsjekk-fargesamleren-hundre-ar",
@@ -324,6 +365,11 @@
     ],
     "anbefalt": 0,
     "av": "agent:historie-sluttsjekk",
-    "opprettet": "2026-11-30T12:00:18.897Z"
+    "opprettet": "2026-11-30T12:00:18.897Z",
+    "svar": {
+      "valg": 1,
+      "av": "hans",
+      "dato": "2026-11-30"
+    }
   }
 ]

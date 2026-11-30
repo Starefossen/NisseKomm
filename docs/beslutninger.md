@@ -210,3 +210,12 @@ Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) leg
 - 2026-11-29: Fargesamleren: hvor mye ny kanon, og hvor skal barna møte den? Svar: Liten: entitet.md (kanon, tester) + 2–3 korte arkivlapper i NisseNet mellom dag 10 og 23, i tidbits.json. Ingen media.
 - 2026-11-29: Julius dag 19 sier «Første gang siden første desember». Linjen åpnet 2. desember. Svar: La begge stå
 - 2026-11-30: Fargesamleren: skal fjorårets historie gjelde i år? Svar: Fjorårets historie gjelder, «han» står (entiteten oppdateres)
+- 2026-11-30: Dag 12: står glassene på bordet eller på kjøkkengulvet? Svar: Mailen uten «på bordet», oppsettskissen står (gratis)
+- 2026-11-30: Dag 12: skal prikkene bak lappene bort? Svar: Behold prikkene som reserve Hvorfor: Gjøre prikkene mindre?
+- 2026-11-30: Dag 23: mailen sier «Tallene er skrevet slik IQ skriver dem». Bytte? Svar: Bytt til «på gamlemåten, som på en gammel klokke»
+- 2026-11-30: Dag 5: hvor skal barna finne tallet «tre»? Svar: A: tallet inn i mail dag 3, mail dag 5 viser dit, hintene rettes
+- 2026-11-30: Fargesamleren: «for mange hundre år siden», men han ba IQ bygge Vintervokteren. Rette kanon? Svar: La stå: nisser blir gamle, IQ også
+- 2026-11-30: Julius dag 18 segment 2 har gammel tekst. Nytt opptak? Svar: Nytt opptak av segment 2 (betalt, ett segment)
+- 2026-11-30: Dag 9 og 11: skal Kulde ha vært inne i huset før dag 21? Svar: Bytt: Rampenissen la dem ut, Kulde sendte falske med linjen (mail 9, mail 11, lapp og hint 11)
+- 2026-11-30: Julius synger «andre forsøk» dag 9, men første forsøk finnes ikke. Legge det i PS dag 8? Svar: Legg setningene til i PS dag 8
+- 2026-11-30: Radio dag 21 sier «Gå på skolen. Og i barnehagen, Hanna.» Er det skole mandag 21. desember? Svar: Det er skole og barnehage: la stå
