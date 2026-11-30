@@ -391,5 +391,18 @@
       "av": "hans",
       "dato": "2026-11-30"
     }
+  },
+  {
+    "slug": "gaater-dag2-4-fakta",
+    "spørsmål": "Skal jeg rette fem faktalinjer i de låste gåtene for dag 2–4?",
+    "kontekst": "Redaksjonsrunden fant foreldretekst i gaater-2026.md som ikke stemmer med appen: «siste setning er viktig» (ledetråden kommer mot slutten), antall kort («åtte kort»), hvilke segmenter på dag 4 («segment 3 og 4»), og at hjerte-kortet skannes når koden er inne. Ingen gåte endres, bare forklaringen til dere foreldre. Barneteksten er alt rettet og ute i prod.",
+    "lenker": [],
+    "valg": [
+      "Ja, rett de fem linjene",
+      "Nei, la gåtene stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:ukjent",
+    "opprettet": "2026-11-30T16:05:55.276Z"
   }
 ]
