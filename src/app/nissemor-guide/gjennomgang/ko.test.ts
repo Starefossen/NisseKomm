@@ -598,8 +598,11 @@ describe("round 3: no loop", () => {
           p.id,
           true,
         ]);
-    // Approved candidate = done; a radio script with an approved clip = done.
-    expect(status["dag/10/rampestrek"]).toBe("godkjent");
+    // An approved candidate not in use waits on «Ta i bruk»; a radio script with an approved clip = done.
+    expect(status["dag/10/rampestrek"]).toBe("venter");
+    expect(ko.venter.find((l) => l.id === "dag/10/rampestrek")?.hva).toMatch(
+      /ta i bruk v1$/,
+    );
     expect(status["manus/radio/dag-07"]).toBe("godkjent");
     expect(status["audio/rampenissen/dag-06.mp3"]).toBe("venter");
   });

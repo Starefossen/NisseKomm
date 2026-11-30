@@ -98,6 +98,8 @@ export interface Linje {
   pris?: number;
   /** Shown in red: something broke. */
   feil?: boolean;
+  /** Sorts as a priority of that level (0 hast, 1 høy) without the «PRIORITERT» mark. */
+  rang?: 0 | 1;
   /** Segment to open in the segment strip (`&s=`). */
   seg?: number;
   /** An agent's «look at this first» (prioriter_vurdering). */
@@ -207,8 +209,8 @@ const sorter = (a: Linje, b: Linje) =>
 const RANG = { hast: 0, høy: 1 } as const;
 /** «Venter på deg» unfiltered: hast, then høy, then the normal order. */
 export const medPrioritet = (a: Linje, b: Linje) =>
-  (a.prioritet ? RANG[a.prioritet.nivaa] : 2) -
-    (b.prioritet ? RANG[b.prioritet.nivaa] : 2) || sorter(a, b);
+  (a.prioritet ? RANG[a.prioritet.nivaa] : (a.rang ?? 2)) -
+    (b.prioritet ? RANG[b.prioritet.nivaa] : (b.rang ?? 2)) || sorter(a, b);
 
 /** Everything in `p` that belongs to the element: its id, a segment of it, its family or one of its files. */
 export function alleFor<T extends { fil: string }>(
@@ -401,6 +403,22 @@ export function byggKo(
             ? `notat uten vurdering (${ny.navn})`
             : `ny (${ny.navn})`,
       });
+    } else if (f.kandidat && brukbar(f.kandidat.celle)) {
+      // An approved candidate nobody took into use (a verdict from before G promoted, or an
+      // agent's): the same guards as taIBruk, so the line is there only when the button works.
+      const segs = type === "julius" && dag ? (s.segtid?.[dag] ?? []) : [];
+      const klar = segs.every((x) => {
+        const d = vurd[`video/julius/dag-${pad(dag!)}#s${x.s}`];
+        return brukbar(celleAv(d)) && !d?.kuttsjekk;
+      });
+      const iBruk = finnes.has(key);
+      if (klar)
+        venter.push({
+          ...linje,
+          hva: `${iBruk ? "Klar" : "Ingen versjon i bruk"}: ta i bruk ${f.kandidat.navn}`,
+          rang: iBruk ? 1 : 0,
+          ...(iBruk ? {} : { feil: true }),
+        });
     }
   }
 
