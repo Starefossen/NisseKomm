@@ -59,34 +59,41 @@ export function GuideNavigation() {
   ] as const;
   const tannhjul = sti === "/nissemor-guide/innstillinger";
   const kart = sti === "/nissemor-guide/sesong";
+  // Phone: icons for the long tabs so all eight fit one row of equal cells.
+  const IKON: Record<string, string> = {
+    "I kveld": "moon-star",
+    Historien: "script-text",
+    Bibliotek: "book",
+    Søk: "search",
+  };
   const fane = (aktiv: boolean) =>
-    `flex items-center justify-center px-2 sm:px-3 min-h-11 min-w-11 border-2 whitespace-nowrap ${
+    `flex items-center justify-center px-0 sm:px-3 min-h-11 sm:min-w-11 border-2 whitespace-nowrap ${
       aktiv
         ? "border-(--gold) bg-(--gold) text-black"
         : "border-(--neon-green) text-(--neon-green) hover:bg-(--neon-green)/20"
     }`;
   return (
     <nav className="max-w-4xl mx-auto mb-6 print:hidden font-retro">
-      {/* A phone has no room for six tabs on one line: they wrap, map and gear stay on the right. */}
-      <div className="flex gap-1 sm:gap-2 text-base sm:text-lg">
-        <ul className="flex flex-1 min-w-0 flex-wrap gap-1 sm:gap-2">
+      <div className="grid grid-cols-8 sm:flex gap-1 sm:gap-2 text-sm sm:text-lg">
+        <ul className="contents sm:flex sm:flex-1 sm:min-w-0 sm:flex-wrap sm:gap-2">
           {faner.map(([href, navn, aktiv]) => (
-            <li key={navn}>
+            <li key={navn} className="min-w-0">
               <Link
                 href={href}
                 aria-current={aktiv ? "page" : undefined}
                 aria-label={navn}
+                title={navn}
                 className={fane(aktiv)}
               >
-                {navn === "Søk" ? (
+                {IKON[navn] ? (
                   <>
                     <Icon
-                      name="search"
+                      name={IKON[navn]}
                       size={20}
                       color={aktiv ? "gray" : "green"}
                       className="sm:hidden"
                     />
-                    <span className="hidden sm:inline">Søk</span>
+                    <span className="hidden sm:inline">{navn}</span>
                   </>
                 ) : (
                   navn
@@ -95,8 +102,8 @@ export function GuideNavigation() {
             </li>
           ))}
         </ul>
-        <ul className="flex shrink-0 gap-1 sm:gap-2">
-          <li>
+        <ul className="contents sm:flex sm:shrink-0 sm:gap-2">
+          <li className="min-w-0">
             <Link
               href="/nissemor-guide/sesong"
               aria-label="Sesongkart"
@@ -107,7 +114,7 @@ export function GuideNavigation() {
               <Icon name="map" size={24} color={kart ? "gray" : "green"} />
             </Link>
           </li>
-          <li>
+          <li className="min-w-0">
             <Link
               href="/nissemor-guide/innstillinger"
               title="Innstillinger"
