@@ -161,3 +161,17 @@ Uten valg, men må gjøres:
 ## Ikke sjekket
 
 Ingen har hørt lyd eller sett video. Utskriftene er lest som kildekode, ikke som papir. Sidepanelets varsler dag 5 er ikke prøvd i appen; påstanden om at varselet fra dag 3 er borte, bygger på at panelet viser de tre nyeste.
+
+## Besvart av Hans
+
+30. november 2026, i Gjennomgang. Dette er gjort (bare tekst og én utskrift, ingen medier):
+
+- **Kulde i huset, dag 9 og 11:** byttet. E-post dag 9: «IQ sendte ned krystallene fra Orakelets radar i natt, og jeg hengte dem på kjøleskapet deres … Kulde legger falske krystaller i radaren». E-post dag 11: «IQ sendte tre lapper ned linjen, og jeg la dem i tre rom. Kulde sendte med sine egne». Lappen på stekebrettet og hint 2 følger med. Lappen er håndskrevet: skriv den nye teksten.
+- **Dag 5, tallet «tre»:** valg A. E-post dag 3 har fått «IQ sprengte tre sikringer i går kveld. Det var kaffetrakteren.», og e-post dag 5 sier «Tallet står i en e-post fra meg tidligere i uka.» Løsning, hint 3 og reserve i gåtedokumentet peker på e-posten dag 3.
+- **Dag 12, bord eller gulv:** e-posten sier «Lydbølgen min endte ved fire ting.» Oppsettskissen står.
+- **Dag 12, prikkene:** beholdt som reserve, men gjort små (1,5 mm, før 5 mm) og flyttet til hjørnet av baksiden. Skriv ut `dag12-frostlapp-tredelt` på nytt hvis arket alt er skrevet ut.
+- **Dag 23:** e-posten sier «Tallene bak er skrevet på gamlemåten, som på en gammel klokke.» Hint 2 siterer den nye setningen.
+- **Morgensangen:** PS dag 8 slutter med «Jeg prøvde meg på en morgensang i dag, før mikrofonen var på. Den skar seg ved koppen. Nytt forsøk i morgen.»
+- **Radio dag 21:** det er skole og barnehage. Står.
+- **Fargesamleren:** står. Nisser blir gamle, IQ også.
+- **Julius dag 18 segment 2:** nytt opptak, tas i egen runde.

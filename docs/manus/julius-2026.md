@@ -576,7 +576,7 @@ Ord = talte ord i alle segmenter. Tale = ord / 2,0 (grovt; målt tempo er 1,79 o
 | 2   | SIGNAL       | 177 | 88     | 120     | 8     | 25      | 0 % (bruk, ingen bokstaver)        | Omskrevet 11. nov (flyt, åtte segm.); 85,0-hale i appen, ikke i filen |
 | 3   | PRISME       | 113 | 56     | 75      | 5     | 25      | 0 %                                | Låst brikke delt over segm. 4–5                                       |
 | 4   | KOMPASS      | 79  | 40     | 57      | 4     | 21      | 0 %                                | Fire segm. 12. nov; brikke delt over segm. 3–4                        |
-| 5   | ULRIKEN      | 75  | 38     | 54      | 4     | 20      | nøkkel som oppslag (varsel dag 3)  | Fire segm. 12. nov; rapporten i åpningen; brikke delt over 3–4        |
+| 5   | ULRIKEN      | 75  | 38     | 54      | 4     | 20      | nøkkel som oppslag (e-post dag 3)  | Fire segm. 12. nov; rapporten i åpningen; brikke delt over 3–4        |
 | 6   | LYKT         | 76  | 38     | 58      | 5     | 21      | 0 % (velger figur)                 | Fire segm. 12. nov; rapporten i åpningen; brikke delt over 3–4        |
 | 7   | KULDE        | 78  | 39     | 55      | 4     | 22      | 0 % + peker til kortet             | Bildet fryser der navnet skulle vært sagt; Frostgraden i halen av 4   |
 | 8   | KRETSKORT    | 78  | 39     | 56      | 4     | 20      | 0 % + regel om strøm               | Fire segm. 12. nov; strømregelen i segm. 2; brikke delt over 3–4      |

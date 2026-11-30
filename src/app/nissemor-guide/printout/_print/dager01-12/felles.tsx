@@ -124,11 +124,17 @@ export function Klipphjorne({
 export const HJORNER = ["tr", "tl", "br", "bl"] as const;
 
 /** n dots, for the order dots on card backs. */
-export function Prikker({ n }: { n: number }) {
+export function Prikker({ n, liten }: { n: number; liten?: boolean }) {
   return (
-    <div className="flex gap-[3mm]" aria-label={`${n} prikker`}>
+    <div
+      className={liten ? "flex gap-[1.5mm]" : "flex gap-[3mm]"}
+      aria-label={`${n} prikker`}
+    >
       {Array.from({ length: n }, (_, i) => (
-        <span key={i} className="w-[5mm] h-[5mm] rounded-full bg-black" />
+        <span
+          key={i}
+          className={`rounded-full bg-black ${liten ? "w-[1.5mm] h-[1.5mm]" : "w-[5mm] h-[5mm]"}`}
+        />
       ))}
     </div>
   );

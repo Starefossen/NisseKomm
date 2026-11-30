@@ -4,7 +4,7 @@ import { Utskrift } from "../Utskrift";
 import { HJORNE as SIDE, Klipphjorne } from "../dager01-12/felles";
 import { Kort } from "./felles";
 
-// Front: 5 R, 8 K, 10 A, the rest ❄; only the new rune J (star 3) shows, on a loose cut-off corner. Back: Roman numeral (look back to day 2).
+// Front: 5 R, 8 K, 10 A, the rest ❄; only the new rune J (star 3) shows, on a loose cut-off corner. Back: Roman numeral, as on an old clock face.
 const FORSIDE: Record<number, string> = { 5: "R", 8: "K", 10: "A" };
 const ORD = ["S", "T", "J", "E", "R", "N", "E", "K", "L", "A", "R", "T"];
 const RUNE = ORD.map((l, i) => FORSIDE[i + 1] ?? skjultRune(23, l));

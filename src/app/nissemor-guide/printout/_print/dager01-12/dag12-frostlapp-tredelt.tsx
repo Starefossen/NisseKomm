@@ -44,14 +44,16 @@ export default function Dag12FrostlappTredelt() {
           ),
           bakside: (i) =>
             BITER[i].prikker > 0 && (
-              <div className="h-full flex items-center justify-center">
-                <Prikker n={BITER[i].prikker} />
+              // Fallback only: small and in a corner, so the sound stays the way to the order.
+              <div className="h-full flex items-end justify-end p-[3mm]">
+                <Prikker n={BITER[i].prikker} liten />
               </div>
             ),
         },
       ]}
       instruks={{
-        klipp: "fire biter. De tre ekte har prikker 1–3 bak; kruset har ingen.",
+        klipp:
+          "fire biter. De tre ekte har små prikker 1–3 i hjørnet bak (reserve); kruset har ingen.",
         hvor: `Kvelden før dag 12: teip bitene nederst på utsiden med forsiden inn. Rad for rad på arket: ${BITER.map((b) => b.hvor).join(", ")}.`,
       }}
     />
