@@ -27,6 +27,10 @@ assets/INVENTAR.md
 src/data/oppdrag-klient.json
 src/data/julius-manus.json
 src/data/radio-manus.json
+# baked by medie.py entiteter / julius-transcripts.py / radio-hint.mjs
+src/data/entiteter.json
+src/data/julius_videoer.json
+src/data/radio-hint.json
 
 # Agent scratch (dev server, media clone)
 .tmp
