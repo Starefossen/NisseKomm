@@ -443,7 +443,12 @@
     ],
     "anbefalt": 0,
     "av": "agent:nissekomm",
-    "opprettet": "2026-12-01T21:53:09.538Z"
+    "opprettet": "2026-12-01T21:53:09.538Z",
+    "svar": {
+      "valg": 0,
+      "av": "hans",
+      "dato": "2026-12-01"
+    }
   },
   {
     "slug": "krystallfoto-dag24",
@@ -459,6 +464,11 @@
     ],
     "anbefalt": 0,
     "av": "agent:nissekomm",
-    "opprettet": "2026-12-01T21:53:09.559Z"
+    "opprettet": "2026-12-01T21:53:09.559Z",
+    "svar": {
+      "valg": 1,
+      "av": "hans",
+      "dato": "2026-12-01"
+    }
   }
 ]

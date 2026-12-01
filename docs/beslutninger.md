@@ -260,3 +260,5 @@ Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) leg
 - 2026-11-30: Kulde-hakking i Julius dag 21: hvor mye? Svar: Behold som nå
 - 2026-11-30: Skal jeg rette fem faktalinjer i de låste gåtene for dag 2–4? Svar: Ja, rett de fem linjene
 - 2026-11-30: Skal dag 24 få to nye varsellinjer som lukker port-tråden og «at noen ser innom»? Svar: Ja, begge
+- 2026-12-01: Julius dag 24: segment 2–5 trenger foto av de tre krystallene. Når tar du bildet? Svar: Neste uke
+- 2026-12-01: Radio dag 9: «kjempeflink med kortet i går» røper halve kodeordet for dag 8 for et barn som ligger etter. Nytt opptak? Svar: Nytt opptak med «arket» (ca. 1 kr)
