@@ -2,7 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { GameEngine } from "@/lib/game-engine";
-import { SoundManager } from "@/lib/sounds";
+import { bærebølgeSlipp, tuneIn, type Lyd } from "./day1-lyd";
+
+// Sound must never break the opener: a failing audio graph just stays silent.
+const trygg = (f: () => Lyd | null) => {
+  try {
+    return f();
+  } catch {
+    return null;
+  }
+};
 
 /**
  * T14: the day-1 opener. Day1Boot runs once after the first login of the
@@ -25,7 +34,7 @@ function Static() {
   );
 }
 
-function useTicks(until: number, onDone: () => void, staticEvery = 0) {
+function useTicks(until: number, onDone: () => void) {
   const [tick, setTick] = useState(0);
   // Parents pass fresh callbacks each render; a ref keeps the timer from restarting.
   const done = useRef(onDone);
@@ -37,12 +46,9 @@ function useTicks(until: number, onDone: () => void, staticEvery = 0) {
       done.current();
       return;
     }
-    // SoundManager is a no-op when sound is switched off.
-    if (staticEvery && tick % staticEvery === 0)
-      SoundManager.playSound("static");
     const id = setTimeout(() => setTick((t) => t + 1), TICK_MS);
     return () => clearTimeout(id);
-  }, [tick, until, staticEvery]);
+  }, [tick, until]);
   return tick;
 }
 
@@ -65,7 +71,12 @@ export function Day1Boot({ onDone }: { onDone: () => void }) {
     GameEngine.markIntroSeen("boot");
     onDone();
   };
-  const tick = useTicks(BOOT_TICKS, finish, 2);
+  const tick = useTicks(BOOT_TICKS, finish);
+  // One scheduled soundscape for the whole tune-in; a skip or unmount fades it out.
+  useEffect(() => {
+    const lyd = trygg(tuneIn);
+    return () => lyd?.stop();
+  }, []);
   const sweepTick = Math.min(Math.max(tick - CONNECT, 0), SWEEP);
   const freq = 85 + sweepTick * 0.5;
   const channels = Math.max(
@@ -117,7 +128,11 @@ export function Day1Tail({ onDone }: { onDone: () => void }) {
     GameEngine.markIntroSeen("tail");
     onDone();
   };
-  const tick = useTicks(TAIL_TICKS, finish, 3);
+  const tick = useTicks(TAIL_TICKS, finish);
+  useEffect(() => {
+    const lyd = trygg(bærebølgeSlipp);
+    return () => lyd?.stop();
+  }, []);
   const slipped = tick >= 6 && tick < 10;
 
   return (

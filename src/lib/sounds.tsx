@@ -149,6 +149,10 @@ export class SoundManager {
     }
   }
 
+  static getSfxVolume() {
+    return this.sfxVolume;
+  }
+
   static setSFXVolume(volume: number) {
     this.sfxVolume = Math.max(0, Math.min(1, volume));
   }
