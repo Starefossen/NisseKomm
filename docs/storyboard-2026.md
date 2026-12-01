@@ -91,8 +91,8 @@ Konsekvens for tonen etter dag 15: Rampenissen rigger ikke til krig. Bokmuren da
 
 | Dag               | 7   | 8   | 9   | 10     | 11  | 12  | 13  | 14  | 15  | 16  | 17  | 18  | 19  | 20     | 21     | 22  | 23  | 24  |
 | ----------------- | --- | --- | --- | ------ | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | ------ | --- | --- | --- |
-| Morgen (før kode) | 30  | 34  | 40  | **71** | 62  | 55  | 44  | 50  | 56  | 63  | 52  | 60  | 68  | **88** | **94** | 40  | 30  | 12  |
-| Etter kode        | 22  | 28  | 32  | 45     | 48  | 32  | 36  | 40  | 46  | 50  | 42  | 48  | 56  | 76     | 32     | 24  | 10  | 0   |
+| Morgen (før kode) | 30  | 34  | 40  | **71** | 62  | 55  | 44  | 50  | 56  | 63  | 52  | 60  | 50  | **88** | **94** | 40  | 30  | 12  |
+| Etter kode        | 22  | 28  | 32  | 45     | 48  | 32  | 36  | 40  | 46  | 50  | 42  | 48  | 42  | 76     | 32     | 24  | 10  | 0   |
 | Etter bonus       |     |     |     |        | 28  |     |     |     |     | 30  |     |     |     |        |        |     |     |     |
 
 Dag 2–6 vises ingen prosent (Orakelet har ikke navnet ennå). Dag 10 og 21 er angrepsdager med hopp. Dag 20 er varselet. Uløste dager står på morgenverdien til de løses.
@@ -237,7 +237,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Innlogging.** Tema: radio og signaler; hvordan Snøfall først hørte Bergen (lore: en fisker på Askøy med hjemmelaget sender). I natt: Kulde splittet senderen i tre, antennen ved tjernet er dekket av is og står skjevt. Brikke S: «Tre sendere, sa IQ. Ikke gang dem. Legg dem sammen. Så finner dere oss igjen.» Kulde 3.
 
-**Gåte.** H: tre lapper i tre rom (stue, kjøkken, gang) med bare et tall: 15, 25, 35; Håkon løper (H9), Hanna finner den i gangen i barnehøyde og bærer alle tre til Kristian (H5). S: legg sammen, ikke gang. Kristian: 75 (K12). Kode **75**. Bekreftelse: still frekvenshjulet på K4 til 75,0 og bildet klarner (lek, ikke brikke).
+**Gåte.** H: tre lapper i tre rom (stue, kjøkken, gang) med bare et tall: 15, 25, 35; Håkon løper (H9), Hanna finner den i gangen i barnehøyde og bærer alle tre til Kristian (H5). S: legg sammen, ikke gang. Kristian: 75 (K12). Kode **75**. Bekreftelsen på K4 er ikke bygd (hjulet går 80–100 MHz, så 75,0 kan ikke stilles inn).
 
 **Flater.** Mail: jamming, «tre rom», bonus: bygg folieantenne (minst 20 cm) og vis en voksen. Snøfall TV: ny loop «antennen i is, skjev» til koden er inne. Bonus: foreldrekode `ANTENNE2026` → Frost −20. Frost 62 → 48 → 28. NisseNet: `tidsanomalier.txt`, `antenna-crisis.txt`, `antenne_tid_system.txt` slås sammen til én lore-fil uten tall.
 
@@ -247,7 +247,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 ### Dag 12 (lø) – Lydbølgene som Smelter Is · MELODI + grønn sol · M3 Sukket i isen · krypto 1
 
-**Morgen.** Strek (helg): 1,5–2 m dorull som «lydbølge» bortover kjøkkenet, ligger utslått ved tre glass. Radio: «Jeg hørte noe sukke i isen i natt. Ikke knurre. Sukke. Julius sier jeg innbilte meg det. Hjerterud sa ingenting, hun bare nynnet. Antennen deres står rett igjen, forresten.»
+**Morgen.** Strek (helg): 1,5–2 m dorull som «lydbølge» bortover kjøkkenet, ligger utslått ved tre glass og et krus. Radio: «Jeg hørte noe sukke i isen i natt. Ikke knurre. Sukke. Julius sier jeg innbilte meg det. Hjerterud sa ingenting, hun bare nynnet. Antennen deres står rett igjen, forresten.»
 
 **Innlogging.** Tema: hvorfor vi synger i mørket (lore: det første julekoret i Snøfall var tre nisser som sang for å holde seg våkne på vakt). I natt: Hjerterud nynnet uten ord ved slusen, og isen sprakk. Noe inni svarte. Brikke S: «Hjerterud nynnet uten ord, og isen sprakk. Ikke en sang med tekst. Bare det som er igjen når ordene er borte.» Kulde 2.
 
@@ -297,7 +297,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Flater.** Mail: IQ er stille, boken. NisseNet: Fargesamlerens arkiv del 2 åpner (`FARGESAMLEREN/02-notatboken.txt`): hvem Kulde var, hvem som bygde det, hvorfor forbindelsen røk. Historie, ikke svar. Snøfall TV: ny grotte-loop, et ensomt blått lys i mørket, rolig. Symbol 5/9. Frost 56 → 46.
 
-**Belønning.** Resten av arkivet (del 2). PS: «IQ sa én setning i kveld: 'Jeg glemte å slå det av.'»
+**Belønning.** Arkivet del 2 åpnet alt om morgenen (margnotatet er dagens brikke). PS: «IQ sa én setning i kveld: 'Jeg glemte å slå det av.'»
 
 **Kontinuitet.** M4. Fra nå vet barna hva Kulde er, og Rampenissen vet det samme fra samme kveld (han sitter i stua når de leser). Fra dag 16 kaller ingen flate Kulde «fiende».
 
@@ -347,7 +347,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Morgen.** Strek (helg): ligger flat på kjøkkengulvet med maskeringsteip-omriss, plaster på pannen, «BEVIS»-pakke i aluminiumsfolie. Radio: «IQ bygde en fôringsautomat. Den skjøt 40 av dem gjennom taket. Tre landet hos dere. Én landet på meg. Jeg er et åsted nå.»
 
-**Innlogging.** Tema: julenek og dyrene ved jul; hvorfor vi gir til dyrene også. I natt: ingenting fra Kulde. Snøfall puster. Julius: «Det har vært grønt over Nordtoppen to netter nå. Orakelet teller lys på Landås-siden og sier det er flere enn i fjor.» (Sant med og uten bonus: husets vanlige julelys teller.) IQ bygde noe dumt for å slippe å tenke. Brikke S: «Det oransje drivstoffet Rudolf vil ha, og som IQ nå har 40 for lite av.» Kulde 0 (ren video, første gang siden dag 1: barna skal merke det).
+**Innlogging.** Tema: julenek og dyrene ved jul; hvorfor vi gir til dyrene også. I natt: ingenting fra Kulde. Snøfall puster. Julius: «Det har vært grønt over Nordtoppen to netter nå. Orakelet teller lys på Landås-siden og sier det er flere enn i fjor.» (Sant med og uten bonus: husets vanlige julelys teller.) IQ bygde noe dumt for å slippe å tenke. Brikke S: «Det oransje drivstoffet Rudolf vil ha, og som IQ nå har 40 for lite av.» Kulde 0 (ren video, første gang siden dag 2: barna skal merke det).
 
 **Gåte.** H: tre gulrøtter gjemt i tre rom, hver med en lapp som viser en bokstav og en plass: `G·1`, `L·3`, `T·6`; «BEVIS»-gulroten på gulvet har seks tomme ruter. Håkon jakter (H9), Hanna legger gulrøttene i riktig rute etter tallet (H5). Skjelettet blir `G _ L _ _ T`. S: Rudolfs oransje drivstoff. Kristian: GULROT (K12). Kode **GULROT**.
 
@@ -377,13 +377,13 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Innlogging** (etter skolen). Frostmodus nivå 2: rimkant over hele appen, Kuldes linje midt på, bare NisseMail, Dagbok (videoen) og KodeTerminal kan åpnes. Resten under rim. Tema: vintersolverv, gamle jól, bålene, og at lyset alltid snur, uansett. I natt: Kulde nådde huset. IQ bygde muren rundt linjen. Julius: «En mur er ikke mot noen. Den holder varmen inne så det er noe igjen å dele. Derfor ba jeg om en port.» Brikke S: «IQ bygde en vegg av varme rundt linjen. Brannfolk bygger det samme i skogen, av det motsatte.» Avslutning: «Jeg lot ham la én port stå åpen. Inn mot grotten. Med varme i.» Kulde 3 i første halvdel, 0 i siste setning (muren holder).
 
-**Gåte.** H: åtte bøker som mur foran skjermen, ryggkort med rutetall; bare R står synlig, `U · 7` ligger inne i bok 5 (porten), og et trykt ❄-kort med teksten «Feil bok. Hvor satte Julius sirkelen?» ligger i bok 3 (den på gløtt). Hanna leser ryggkortene i rekkefølge (H5), Håkon må bære muren fra skjermen til bordet uten at rekkefølgen ryker (H9). S: vegg av varme, brannfolkenes vegg. Kristian: BRANNMUR (K12). Kode **BRANNMUR**.
+**Gåte.** H: åtte bøker som mur foran skjermen, ryggkort med rutetall; bare R står synlig, `U · 7` ligger inne i bok 5 (porten), og et trykt ❄-kort med teksten «Feil bok. Hvor satte Julius sirkelen? – IQ» ligger i bok 3 (den på gløtt). Hanna leser ryggkortene i rekkefølge (H5), Håkon må bære muren fra skjermen til bordet uten at rekkefølgen ryker (H9). S: vegg av varme, brannfolkenes vegg. Kristian: BRANNMUR (K12). Kode **BRANNMUR**.
 
 **Flater.** Ved kode: kanalene tiner én etter én, Frost 94 → 32, sidepanelet tegner en åpen port med varmt lys, Skjerm tiner (3 s, gyllent skjær, «Fargene er tilbake» 30 min). Snøfall TV: ny grotte-loop med varm port. Spøkelsesbildet dag 21 er Kuldes siste linje, rolig: «Det er kaldt her nede. Jeg ville bare se lyset deres.» Så stillhet. K4 Zapper som lek etterpå (ikke før skolen, se hull 12). NisseNet: `nordpolen_hemmelighet.txt` fjernes (sier Kulde er slettet).
 
 **Belønning.** Merke **Portvokter**. Fargene hjemme. PS: «Muren holder. Porten står åpen. Nå venter vi på om noe kommer gjennom.»
 
-**Kontinuitet.** M5. Ikke seier, men valg. Porten er det sleden flyr gjennom dag 24.
+**Kontinuitet.** M5. Ikke seier, men valg. Porten står over grotten, der sleden flyr dag 24.
 
 ### Dag 22 (ti) – Winters Tall · LANDÅS + rød måne · Snill-listen åpner · jakt
 
@@ -417,7 +417,7 @@ Mal per dag: **Morgen** (strek, radio) · **Innlogging** (video) · **Gåte** (H
 
 **Morgen.** Skjerm-kort hele dagen: «God jul fra Snøfall». Strek: ingen dukke; han reiste i natt, bakpå Trixters slede, like brått som han kom. Der han satt i treet henger gullkonvolutten med avskjedsbrevet, og under treet står pappesken med sløyfe som pakket koffert. Radio (Rampenissen, fra loftet i Snøfall, landsbylyd bak): hjemme, rapporten levert og lest, alle tre på listen, hilsener fra IQ, Hjerterud, Winter, Trixter og Julius, «te neste år» (låst tekst i `docs/manus/rampenissen-radio-2026.md`).
 
-**Innlogging.** Tema: julaften; hvorfor vi feirer, fred i huset, hva julemagi faktisk er. I natt: sleden fløy gjennom porten med lys; grotten tiner; den blå fuglen fløy hjem med brevet; Vintervokteren sendte noe med Trixter. Brikke S: «Dere har laget noe hele desember uten å vite det. Ikke koden, den tastet dere. Ikke varmen, den kom fra ovnen. Det tredje: det Hjerterud kaller det når tre søsken holder sammen i mørket, og som trollmenn bruker det samme ordet om, selv om de jukser.» Kulde 0, full farge, Julius smiler.
+**Innlogging.** Tema: julaften; hvorfor vi feirer, fred i huset, hva julemagi faktisk er. I natt: sleden fløy over grotten med lys; grotten tiner; den blå fuglen fløy hjem med brevet; Vintervokteren sendte noe med Trixter. Brikke S: «Dere har laget noe hele desember uten å vite det. Ikke koden, den tastet dere. Ikke varmen, den kom fra ovnen. Det tredje: det Hjerterud kaller det når tre søsken holder sammen i mørket, og som trollmenn bruker det samme ordet om, selv om de jukser.» Kulde 0, full farge, Julius smiler.
 
 **Gåte.** H: frostlapp `J U L E _ _ _ _` i gullkonvolutten (Hanna tar konvolutten ned fra treet, der Rampenissen satt, H5), Håkon åpner den og finner avskjedsbrevet (H9). S: ordet trollmenn jukser med. Kristian: JULEMAGI (K12). Kode **JULEMAGI**. _Brikken er den svakeste i måneden; alternativ: Julius sier «Rampenissen skrev første halvdel på konvolutten. Andre halvdel er det trollmenn later som de har, og dere faktisk har.»_ Avgjørelse 3.
 

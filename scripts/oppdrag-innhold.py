@@ -236,7 +236,7 @@ p = DATA / "statisk_innhold.json"
 s = json.loads(p.read_text(encoding="utf-8"))
 
 # Alerts that give away the day's outcome wait for the code.
-SPOILERS = ("Muren holder", "Frostgrad 0 %", "Brevet har tint", "Jeg ser innom")
+SPOILERS = ("Muren holder", "Frostgrad 0 %", "Brevet har tint", "Jeg ser innom", "ikke kaldt der nede")
 old = s["daily_alerts"]
 alerts = [a for a in old if a["day"] not in days]
 for d in DAYS:

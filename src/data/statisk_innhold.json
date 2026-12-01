@@ -54,7 +54,7 @@
     },
     {
       "day": 10,
-      "tekst": "IQ: Fargene er borte fra alle kanaler. Kromatisk drenering 71 %.",
+      "tekst": "IQ: Plata jeg loddet, holdt ikke. Fargene er borte fra alle kanaler. Kromatisk drenering 71 %.",
       "type": "info"
     },
     {
@@ -126,7 +126,8 @@
     {
       "day": 24,
       "tekst": "JULIUS: God jul, Kristian, Håkon og Hanna. Det er ikke kaldt der nede lenger.",
-      "type": "info"
+      "type": "info",
+      "etterKode": true
     },
     {
       "day": 24,
@@ -348,7 +349,7 @@
         {
           "navn": "01-fargene.txt",
           "type": "fil",
-          "innhold": "FARGESAMLERENS ARKIV – DEL 1: FARGENE\n\nFargesamleren var den første i Snøfall som samlet på farger. Ikke maling. Lys. Rødt fra bålene, grønt fra granene, blått fra isen under Nordtoppen, fanget i iskrystaller så de aldri skulle blekne.\n\nSamlingen ligger i en grotte under fjellet, der det er kaldt nok til at ingenting smelter. Over inngangen står én regel: «Farger må ses. Ellers forsvinner de.»\n\nDel 2 åpner når linjen er varmere.",
+          "innhold": "FARGESAMLERENS ARKIV – DEL 1: FARGENE\n\nFargesamleren var den første i Snøfall som samlet på farger. Ikke maling. Lys. Rødt fra bålene, grønt fra granene, blått fra isen under Nordtoppen, fanget i iskrystaller så de aldri skulle blekne.\n\nSamlingen ligger i en grotte under fjellet, der det er kaldt nok til at ingenting smelter. Over inngangen står én regel: «Farger må ses. Ellers forsvinner de.»\n\nDel 2 er ikke funnet ennå.",
           "unlockConditions": {
             "afterDay": 10
           }
