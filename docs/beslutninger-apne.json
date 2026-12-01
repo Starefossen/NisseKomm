@@ -429,5 +429,36 @@
       "av": "hans",
       "dato": "2026-11-30"
     }
+  },
+  {
+    "slug": "radio-dag09-kortet",
+    "spørsmål": "Radio dag 9: «kjempeflink med kortet i går» røper halve kodeordet for dag 8 for et barn som ligger etter. Nytt opptak?",
+    "kontekst": "Linjen er i det innspilte klippet. Rettingen er «med arket i går» i radiomanus, så nytt TTS-opptak (ca. 1 kr) og godkjenning før 9. desember.",
+    "lenker": [
+      "audio/rampenissen/dag-09.mp3"
+    ],
+    "valg": [
+      "Nytt opptak med «arket» (ca. 1 kr)",
+      "La det stå"
+    ],
+    "anbefalt": 0,
+    "av": "agent:nissekomm",
+    "opprettet": "2026-12-01T21:53:09.538Z"
+  },
+  {
+    "slug": "krystallfoto-dag24",
+    "spørsmål": "Julius dag 24: segment 2–5 trenger foto av de tre krystallene. Når tar du bildet?",
+    "kontekst": "Segment 1 er laget. Legg bildet i assets/objects/krystall/foto.jpg (eller send det), så lager agenten resten. Videoen trengs til 24. desember.",
+    "lenker": [
+      "video/julius/dag-24.mp4"
+    ],
+    "valg": [
+      "Denne uka",
+      "Neste uke",
+      "Lag videoen uten krystallfoto"
+    ],
+    "anbefalt": 0,
+    "av": "agent:nissekomm",
+    "opprettet": "2026-12-01T21:53:09.559Z"
   }
 ]
