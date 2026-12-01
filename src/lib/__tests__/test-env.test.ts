@@ -3,7 +3,7 @@
  */
 import { describe, it, expect, afterEach } from "@jest/globals";
 import { åpenTilDag } from "../kode";
-import { getCurrentDate } from "../date-utils";
+import { FØRSTE_DAG, getCurrentDate } from "../date-utils";
 
 const env = process.env as Record<string, string | undefined>;
 const før = { ...env };
@@ -30,7 +30,9 @@ describe("TEST_MODE/MOCK_* som kjøretids-env på serveren", () => {
     const nå = new Date();
     expect(getCurrentDate().getDate()).toBe(nå.getDate());
     expect(åpenTilDag(0)).toBe(
-      nå.getMonth() === 11 ? Math.min(24, nå.getDate()) : 0,
+      nå.getMonth() === 11 && nå.getDate() >= FØRSTE_DAG
+        ? Math.min(24, nå.getDate())
+        : 0,
     );
   });
 
