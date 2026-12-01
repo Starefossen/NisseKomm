@@ -70,7 +70,7 @@ export interface Gjenstand {
 export interface Bruk extends Vilkaar {
   item: string;
   tekst: string;
-  flagg?: string;
+  flagg?: string | string[];
   gir?: string;
   forbruker?: boolean;
 }
@@ -117,7 +117,7 @@ export interface Valg extends Vilkaar {
   /** Only offered while holding this item. */
   harItem?: string;
   neste?: string;
-  flagg?: string;
+  flagg?: string | string[];
   tar?: string;
   gir?: string;
 }
@@ -402,7 +402,7 @@ export function trykk(
   if (holder) {
     const b = h.bruker?.find((x) => x.item === holder && ok(x, save));
     if (b) {
-      let s = medFlagg(save, b.flagg);
+      let s = medFlagg(save, ...[b.flagg].flat());
       if (b.forbruker) s = utenItem(s, holder);
       s = medItem(medFlagg(s, "hint_bruk"), b.gir);
       return { save: s, tekst: b.tekst, lyd: "success" };
@@ -493,7 +493,7 @@ export function velgSvar(
 ): EventyrSave {
   const s = medFlagg(
     save,
-    v.flagg,
+    ...[v.flagg].flat(),
     dialog && v.neste ? spurtFlagg(dialog, v) : undefined,
   );
   return medItem(utenItem(s, v.tar), v.gir);

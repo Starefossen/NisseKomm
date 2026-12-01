@@ -248,6 +248,10 @@ describe("Nissespill: kapittel 1 spilles gjennom", () => {
       jest.advanceTimersByTime(1000);
     });
     jest.useRealTimers();
+    // The end text is read first; closing it starts the outro
+    expect(el.textContent).toContain("Siste bit glir på plass");
+    expect(el.textContent).not.toContain("TIL KAPITLENE");
+    tap(el, "Lukk tekst");
     expect(el.textContent).toContain("TIL KAPITLENE");
     expect(el.textContent).toContain("KAPITTEL 1 FULLFØRT");
     expect(el.textContent).toContain(`Uglefjær 0/${FJAER_K1} · Ingen tips`);
@@ -664,6 +668,8 @@ describe("Nissespill: softlock-revisjon av kapitteldata", () => {
     else if (o && typeof o === "object")
       for (const [k, v] of Object.entries(o)) {
         if (nokler.includes(k) && typeof v === "string") ut.push(v);
+        else if (nokler.includes(k) && Array.isArray(v))
+          ut.push(...v.filter((x): x is string => typeof x === "string"));
         else samle(v, nokler, ut);
       }
     return ut;

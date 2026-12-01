@@ -374,7 +374,7 @@ export const KAPITTEL_1: Kapittel = {
               item: "skjema_signert",
               alle: [{ hvis: "stempel_vaat" }, { hvis: "skrin_aapent" }],
               uten: "postkasse_opplaast",
-              flagg: "postkasse_opplaast",
+              flagg: ["postkasse_opplaast", "winter_snakket"],
               forbruker: true,
               tekst:
                 "Winter leser felt 3-A, nikker, løfter stempelet ut av skrinet, trykker det i puta og ... SMAKK. Han snuser på avtrykket. «Bærlukt. Brunsvidd hjørne. Men til nød gyldig.» Han låser opp postkassen. " +
@@ -1305,6 +1305,7 @@ export const KAPITTEL_1: Kapittel = {
               hvis: "stempel_vaat",
               uten: "skrin_aapent",
               neste: "skrin_laast",
+              flagg: "winter_snakket",
             },
             {
               tekst: "Vær så god: signert skjema, våt pute og åpent skrin!",
@@ -1312,7 +1313,7 @@ export const KAPITTEL_1: Kapittel = {
               alle: [{ hvis: "stempel_vaat" }, { hvis: "skrin_aapent" }],
               uten: "postkasse_opplaast",
               neste: "stemplet",
-              flagg: "postkasse_opplaast",
+              flagg: ["postkasse_opplaast", "winter_snakket"],
               tar: "skjema_signert",
             },
             {
@@ -1405,7 +1406,7 @@ export const KAPITTEL_1: Kapittel = {
         },
         signert_tort: {
           tekst:
-            "Winter leser felt 3-A. «IQ. Brunsvidd hjørne. Han har signert pizzaesker penere.» Så løfter han stempelet, trykker det i puta og holder det opp. Ingenting. «Tørr. Eg stempler ikkje med luft. Luft er ikkje sporbart.»",
+            "Winter leser felt 3-A. «IQ. Brunsvidd hjørne. Han har signert pizzaesker penere.» Så trykker han en finger i stempelputa og holder den opp. Ingenting. «Tørr. Eg stempler ikkje med luft. Luft er ikkje sporbart.»",
           rampenissen: "«Luft e ikkje sporbart. Æ ska huske den.»",
           valg: [{ tekst: "Vi fikser puta." }],
         },
@@ -1484,7 +1485,7 @@ export const KAPITTEL_1: Kapittel = {
         },
         tine: {
           tekst:
-            "«Legg dem i noe varmt, så smelter de til saft av seg selv. Ikke på ovnen, da brenner de. Ikke i kakaoen, da blir det suppe. I en kopp med noe varmt. Hvem har alltid en varm kopp stående? Han oppe i loftet. Han glemmer dem over alt.»",
+            "«Legg dem i noe varmt, så smelter de til saft av seg selv. Ikke på ovnen, da brenner de. Ikke i kakaoen, da blir det suppe. I en kopp med noe varmt. Hvem har alltid en varm kopp stående? Han oppe på loftet. Han glemmer dem over alt.»",
           rampenissen:
             "«IQ. Ho meine IQ. Koppen hans ryk ennå når æ kjem heim te jul.»",
           valg: [{ tekst: "Takk, Hjerterud!" }],
@@ -1677,7 +1678,7 @@ export const KAPITTEL_1: Kapittel = {
         R +
           "«Trykk på en bit ved sida av det tomme feltet, så glir han dit. Få hjørnan på plass først, så resten.»",
         R +
-          "«Øverste rad først: trapp, hus, urtårn. Så midten. Dem to siste bitan nederst går rundt det tomme feltet te dem sitt. Ta dæ tid, æ har heile dagen. Æ har ikkje nåkka anna.»",
+          "«Øverste rad først: det røde huset med lampa, så urtårnet, så hatten te Winter. Så midten. Dem to siste bitan nederst går rundt det tomme feltet te dem sitt. Ta dæ tid, æ har heile dagen. Æ har ikkje nåkka anna.»",
       ],
     },
     {
