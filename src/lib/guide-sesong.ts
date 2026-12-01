@@ -71,6 +71,8 @@ export const SEKSJONER: readonly [keyof typeof DOK, string][] = [
   ["gaater", "Dag for dag"],
   ["gaater", "(a) Handleliste"],
   ["gaater", "(c) Forberedelseskalender"],
+  ["gaater", "Mengde"],
+  ["gaater", "Rekvisitter"],
   ["gaater", "Byggeplan 28. november–1. desember"],
   ["gaater", "Sjekkliste"],
 ];
@@ -249,6 +251,32 @@ function byggeplan(plan: string) {
             acc),
       [],
     );
+}
+
+/**
+ * How the first day's scene is built, for the day view on the evening itself:
+ * gaater «Dag 2: byggeplan» → Mengde (the slide), Rekvisitter and the last
+ * evening's step table.
+ */
+export function scene() {
+  const avsnitt = (t: string) =>
+    t
+      .split("\n")
+      .slice(1)
+      .map((l) => barnenavn(ren(l)))
+      .filter(Boolean);
+  const rekv = del("gaater", "Rekvisitter");
+  return {
+    skred: avsnitt(del("gaater", "Mengde")),
+    rekvisitter: [...rekv.matchAll(/^- \*\*(.+?)\.?\*\* (.+)$/gm)].map((m) => ({
+      navn: ren(m[1]),
+      tekst: barnenavn(ren(m[2])),
+    })),
+    trygghet: barnenavn(ren(rekv.match(/^Trygghet.+$/m)?.[0] ?? "")),
+    kveld: byggeplan(del("gaater", "Byggeplan 28. november–1. desember")).find(
+      (b) => b.tittel.startsWith("Tirsdag 1. desember"),
+    ) ?? { tittel: "", steg: [] },
+  };
 }
 
 function sjekklisteDag1() {

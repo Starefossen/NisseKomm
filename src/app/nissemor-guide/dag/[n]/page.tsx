@@ -180,7 +180,7 @@ function DagInnhold() {
                 </div>
               </header>
 
-              <Foreldredel n={n} d={dag.kveld} t={t} />
+              <Foreldredel n={n} d={dag.kveld} t={t} scene={dag.scene} />
 
               <Rampestrek n={n} d={dag.kveld} t={t} />
 

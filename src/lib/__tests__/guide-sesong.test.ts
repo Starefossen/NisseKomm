@@ -17,6 +17,7 @@ import {
   historien,
   kveldDag,
   sammendrag,
+  scene,
   seksjon,
   varden,
 } from "@/lib/guide-sesong";
@@ -83,6 +84,25 @@ describe("guide-sesong", () => {
     expect(f.handleliste.sum).toMatch(/kr/);
     expect(f.morgen1).toMatch(/^Morgenen 2\. desember/);
     expect(f.radio.map((r) => r.dato)).toContain("2026-11-30");
+  });
+
+  it("scenen dag 2: skred, rekvisitter og kveldens steg fra byggeplanen", () => {
+    const s = scene();
+    expect(s.skred).toHaveLength(2);
+    expect(s.rekvisitter.map((r) => r.navn)).toEqual([
+      "Fraktesker (4–5)",
+      "Ferdskriveren",
+      "Rampenissen i haugen",
+      "Serviettfallskjermen",
+      "Tråden og kortene (gåten)",
+      "Lakenet",
+    ]);
+    for (const r of s.rekvisitter) expect(r.tekst.length).toBeGreaterThan(50);
+    expect(s.rekvisitter[0].tekst).toContain("dag02-frakt.pdf");
+    expect(s.trygghet).toMatch(/^Trygghet for Hanna/);
+    expect(s.kveld.tittel).toMatch(/^Tirsdag 1\. desember/);
+    expect(s.kveld.steg).toHaveLength(10);
+    expect(s.kveld.steg[6].tekst).toMatch(/^Ferdskriveren: forsegl/);
   });
 
   it("Historien har tekst i hver del", () => {

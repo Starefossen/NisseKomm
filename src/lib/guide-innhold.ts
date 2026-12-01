@@ -19,6 +19,7 @@ import {
   delsystemer,
   gaatekart,
   kveldDag,
+  scene,
   sammendrag,
   varden,
 } from "./guide-sesong";
@@ -196,6 +197,8 @@ export async function dagInnhold(dag: number) {
     dag,
     sammendrag: sammendrag(dag),
     kveld: kveldDag(dag),
+    /** Only the first day has a scene to build. */
+    scene: dag === FØRSTE_DAG ? scene() : null,
     kart: gaatekart(dag),
     delsystemer: delsystemer(dag),
     varden: varden(dag),
