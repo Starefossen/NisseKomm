@@ -165,7 +165,9 @@ for (const [where, list] of Object.entries({
   nissenet: t.nissenet.filer,
   passord: t.nissenet.feilPassord,
 })) {
-  for (const e of list) add(e.fraDag, `tidbits ${where}`, JSON.stringify(e));
+  // They open by date, so a child behind on an earlier day sees them too.
+  for (const e of list)
+    addAlltid(e.fraDag, `tidbits ${where}`, JSON.stringify(e));
 }
 
 // NISSESPILL: every string in a chapter is visible from its unlock day. The whole
