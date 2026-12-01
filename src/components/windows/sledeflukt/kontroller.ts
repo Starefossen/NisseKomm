@@ -78,11 +78,21 @@ export function useKontroller(
     const skjult = () => {
       if (document.hidden) pause();
     };
+    // «SNU SKJERMEN» covers the game on a portrait touch screen, and turning the
+    // iPad fires no blur. Turning back leaves the pause screen up.
+    const stående = window.matchMedia?.(
+      "(orientation: portrait) and (pointer: coarse)",
+    );
+    const snudd = (e: MediaQueryListEvent) => {
+      if (e.matches) pause();
+    };
+    stående?.addEventListener("change", snudd);
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", pause);
     document.addEventListener("visibilitychange", skjult);
     return () => {
+      stående?.removeEventListener("change", snudd);
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", pause);

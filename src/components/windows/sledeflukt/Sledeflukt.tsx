@@ -335,6 +335,10 @@ function Etappeflukt({
     },
     pauser,
   );
+  // FART/BREMS unmount with the phase, so a held one never gets its pointerup
+  useEffect(() => {
+    if (fase !== "spiller") touchRef.current.gass = 0;
+  }, [fase, touchRef]);
 
   useEffect(() => {
     etappeRef.current = etappe;

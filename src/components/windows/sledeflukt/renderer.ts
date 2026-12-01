@@ -599,5 +599,15 @@ export class Renderer {
     gl.deleteBuffer(this.quad);
     for (const p of [this.prog, this.sky, this.snow, this.post])
       gl.deleteProgram(p);
+    // Give the context back now: iOS keeps few alive, and a dropped one must not
+    // reach the screen that replaced this one as «BILDET FORSVANT».
+    this.påTapt = undefined;
+    const canvas = this.canvas;
+    // After the commit, and only for a canvas that is gone: StrictMode runs the
+    // effect again on the same canvas, whose context must stay alive.
+    setTimeout(() => {
+      if (!canvas.isConnected)
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+    });
   }
 }
