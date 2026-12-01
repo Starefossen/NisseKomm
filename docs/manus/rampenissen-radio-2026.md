@@ -136,7 +136,7 @@ _Skjerm-kort fra Orakelet om morgenen._
 
 **Strek:** krøpet inn i grønnsaksskuffen nederst i kjøleskapet, skuffen står litt åpen, bare de to beina stikker ut over skuffekanten.
 
-**Klipp:** «Hei. Det e mæ. Det e kaldt her. Æ ligg i grønnsaksskuffen i kjøleskapet, ved sia av en agurk som ikkje sei nåkka. Koffer? Fordi Kulde har begynt å lag krystalla som ser ekte ut, men ikkje e det. Pil blei lurt to ganga i natt og e heilt flat. Så æ tenkt: ska æ kjenn igjen et ekte iskrystall, må æ bli ett. Det går dårlig. Æ e bare kald og lukte purre. Dokker va kjempeflink med kortet i går, forresten. IQ fikk det ferdig takka være dokker. Kan nån hent mæ? Æ kjem ikkje opp. Agurken hjelpe ikkje.»
+**Klipp:** «Hei. Det e mæ. Det e kaldt her. Æ ligg i grønnsaksskuffen i kjøleskapet, ved sia av en agurk som ikkje sei nåkka. Koffer? Fordi Kulde har begynt å lag krystalla som ser ekte ut, men ikkje e det. Pil blei lurt to ganga i natt og e heilt flat. Så æ tenkt: ska æ kjenn igjen et ekte iskrystall, må æ bli ett. Det går dårlig. Æ e bare kald og lukte purre. Dokker va kjempeflink med arket i går, forresten. IQ fikk det ferdig takka være dokker. Kan nån hent mæ? Æ kjem ikkje opp. Agurken hjelpe ikkje.»
 
 **intro_hint:** «Dagens gjest ringer fra et kjølig sted og ber om å bli hentet.»
 
