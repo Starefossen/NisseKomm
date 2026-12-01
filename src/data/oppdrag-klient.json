@@ -450,8 +450,8 @@
       "dag": 22,
       "tittel": "Winters Tall",
       "skjerm_teaser": "Tirsdag. Tre dager igjen. Julius følger med.",
-      "nissemail_tekst": "Winter har skrevet noe viktig til Julius, og han skrev det i tall. Han skriver tall på sin egen måte. Sokk 3 er min; sokk 1 og 2 ligger et annet sted i huset. Takk for at dere dro meg ut! Håkon: finn sokk 1 og 2. Hanna, hvis du vil: det røde kortet er ditt. Kristian: strimmelen fra brevfuglen, og Winter har to regler. Julius sier begge. Etterpå vil Julius ha navnene deres. – Rampenissen",
-      "julius_ps": "Nå vet vi nøyaktig hvor dere bor. Tre navn. Jeg skrev dem selv. Ingenting har kommet gjennom porten ennå, men Orakelet sier det er varmere der nede. Rampenissen satt fast i en julesokk i to timer før noen dro.",
+      "nissemail_tekst": "Winter har skrevet noe viktig til Julius, og han skrev det i tall. Han skriver tall på sin egen måte. Sokk 3 er min; sokk 1 og 2 ligger et annet sted i huset. Takk for at dere dro meg ut! Håkon: finn sokk 1 og 2. Hanna, hvis du vil: det røde kortet er ditt. Kristian: strimmelen fra brevfuglen, og Winter har to regler. Julius sier begge. Etterpå vil Winter kontrollere navnene deres. – Rampenissen",
+      "julius_ps": "Nå har Winter stedet deres i tall også. Tre navn. Jeg skrev dem selv. Ingenting har kommet gjennom porten ennå, men Orakelet sier det er varmere der nede. Rampenissen satt fast i en julesokk i to timer før noen dro.",
       "eventyr": {
         "id": "spokelseskoden",
         "phase": 22
@@ -475,6 +475,7 @@
       "skjerm_teaser": "Lille julaften. Vær snille mot hverandre i dag.",
       "nissemail_tekst": "I kveld flyr de. Over Nordtoppen, lavt over grotten, med alle lysene på. Jeg gråter ikke. Orakelet så ned i grotten i natt. Det som er der nede har ventet på lys i ett år. Jeg pakket opp et hjørne av en gave, og angrer. Håkon: legg de tolv som henger i treet etter tallet bak, og snu dem. Tallene bak er skrevet på gamlemåten, som på en gammel klokke. Hanna, hvis du vil: det blå kortet var hos meg. Kristian: hør Orakelets værmelding hos Julius. – Rampenissen",
       "julius_ps": "Nå vet dere alt. Rampenissen også; han satt i treet og hørte. Men ingen av dere vet hva Trixter har i sleden til i morgen. Gaven med altfor mye teip på: la den ligge. Han mente det godt.",
+      "julius_ps_krypto_mangler": "Hele historien ligger i NisseKrypto nå, bak ni symboler. Åpne den i kveld. Gaven med altfor mye teip på: la den ligge.",
       "eventyr": {
         "id": "spokelseskoden",
         "phase": 23

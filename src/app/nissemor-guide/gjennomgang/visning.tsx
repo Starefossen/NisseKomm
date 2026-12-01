@@ -552,7 +552,9 @@ export function Innhold({ e, sesong }: { e: Element; sesong: Sesong }) {
         >
           Vis finalen
         </button>
-        {finale && <GrandFinaleModal onClose={() => setFinale(false)} />}
+        {finale && (
+          <GrandFinaleModal forhandsvis onClose={() => setFinale(false)} />
+        )}
         <button
           type="button"
           onClick={() => setSnillListe(true)}

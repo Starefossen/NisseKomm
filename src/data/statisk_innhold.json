@@ -185,7 +185,7 @@
         {
           "navn": "config.sys",
           "type": "fil",
-          "innhold": "[NISSEKJERNE 4.2 - LANDÅS EDITION]\n\nKONFIGURASJON:\n- Operasjon: Spøkelseskode\n- Feltstasjon: Landås, Bergen\n- Agenter: Kristian (Senior-Krypto), Håkon (Felt-Agent), Hanna (Sjefs-Speider)\n- Videolink: Snøfall TV 4-Kanals Billedrør\n- Hjemmebro: skjermen på kjøkkenet\n\nSTATUS: OVERVÅKER IS-TRAFIKK"
+          "innhold": "[NISSEKJERNE 4.2]\n\nKONFIGURASJON:\n- Operasjon: Spøkelseskode\n- Feltstasjon: Landås, Bergen\n- Agenter: Kristian (Senior-Krypto), Håkon (Felt-Agent), Hanna (Sjefs-Speider)\n- Videolink: Snøfall TV 4-Kanals Billedrør\n- Hjemmebro: skjermen på kjøkkenet\n\nSTATUS: OVERVÅKER IS-TRAFIKK"
         },
         {
           "navn": "readme.txt",

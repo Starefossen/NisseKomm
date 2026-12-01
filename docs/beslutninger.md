@@ -216,6 +216,18 @@ Hans sa ja til rettingene i låste dokumenter (gaater, historie, storyboard, app
 
 - 2026-11-30: Uke 1 (dag 2–7) er låst: tekster, manus, gåter og utskrifter endres ikke uten eksplisitt ja fra Hans. `uke1-laast.test.ts` feiler ved endring; etter et ja oppdateres hashene med `UKE1_LAAS=oppdater pnpm jest uke1-laast`, og grunnen skrives her. Hvorfor: sesongen starter 2. desember, og uke 1 er vurdert, skrevet ut og spilt inn.
 - 2026-12-01: Operasjonsbrettet: første milepælsirkel heter 2, ikke 1 (Hans sa ja). Hvorfor: M1 nås dag 2; dag 1 finnes ikke etter renummereringen. Hans skriver ut brettet på nytt. Instruksen sier også «første sirkel (2)».
+- 2026-12-01: NisseNet `config.sys` (synlig fra uke 1): overskriften er «[NISSEKJERNE 4.2]» uten stedsnavnet i store bokstaver (Hans sa ja). Hvorfor: stedsnavnet er koden dag 22 og skal ikke stå som kodeord på skjermen fra første dag.
+
+## Finale og dag 22–23 (2026-12-01)
+
+Hans sa ja til alle seks.
+
+- 2026-12-01: Finalen åpner når dag 24 er løst, også om en tidligere dag står uløst, og én gang per familie (`finale` i de synkede introene): etter omlasting, på en annen skjerm eller ved innlogging i romjula. Merket vises bare når det er tjent. «SE FINALEN IGJEN» ligger bak luke 24 i kalenderen. Hvorfor: finalen hang på «alle dager løst» og en tidsbryter i minnet, så en omlasting eller én uløst dag tok den bort.
+- 2026-12-01: Navnevinduet sier ikke lenger «Dag 22 er løst!». Hvorfor: det åpner også etter dag 23.
+- 2026-12-01: Dag 22, NisseMail: «Etterpå vil Winter kontrollere navnene deres.» Hvorfor: Julius har alt skrevet navnene; Winter kontrollerer dem.
+- 2026-12-01: Dag 23 har `julius_ps_krypto_mangler`. Hvorfor: uten NisseKrypto har barna ikke lest hele historien, og PS-en sa «Nå vet dere alt».
+- 2026-12-01: Stedsnavnet dag 22: `config.sys` har overskriften «[NISSEKJERNE 4.2]», og PS dag 22 åpner med «Nå har Winter stedet deres i tall også.» Hvorfor: koden skal ikke stå i store bokstaver fra uke 1, og PS-en skal ikke late som Snøfall ikke visste hvor barna bor.
+- 2026-12-01: Rampenissen kommer ned linjen natt til 2. desember, ikke natt til 1. Hvorfor: sesongen starter 2. desember. Erstatter datoen i linjen fra 2026-11-11.
 
 ## Besvart i Gjennomgang
 

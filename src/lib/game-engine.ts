@@ -210,13 +210,21 @@ export class GameEngine {
     StorageManager.markJuliusWatched(day);
   }
 
-  /** One-off sequences: day-1 opener (T14) "boot" after the password and "tail" after Julius' video; "brev-tint" is Brevfugler's day-24 thaw; "ugle-k<n>" is Ugleposten's chapter opener. */
+  /** One-off sequences: day-1 opener (T14) "boot" after the password and "tail" after Julius' video; "brev-tint" is Brevfugler's day-24 thaw; "finale" is the day-24 finale (GrandFinaleModal); "ugle-k<n>" is Ugleposten's chapter opener. */
   static isIntroSeen(id: IntroId): boolean {
     return opplasing.isIntroSeen(id);
   }
 
   static markIntroSeen(id: IntroId): void {
     StorageManager.markIntroSeen(id);
+  }
+
+  /**
+   * The day-24 finale is due: day 24 solved (earlier days may be open) and no
+   * screen in the family has closed it yet ("finale" in the synced intros).
+   */
+  static isFinaleDue(): boolean {
+    return this.isQuestCompleted(24) && !this.isIntroSeen("finale");
   }
 
   /** Nudge level for one unlock today (lib/opplasinger.ts). */

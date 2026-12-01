@@ -10,6 +10,8 @@ import { Festhode, RetroModal, Skille } from "./RetroModal";
 
 interface GrandFinaleModalProps {
   onClose: () => void;
+  /** Guide preview: show the badge whether or not it is earned. */
+  forhandsvis?: boolean;
 }
 
 /** Hidden stages keep their place, so the window never jumps as they appear. */
@@ -19,7 +21,10 @@ const trinn = (synlig: boolean) =>
 /**
  * Day 24 finale: thaw (tøvær), four stages. Text from app-tekster-2026.md A9.
  */
-export function GrandFinaleModal({ onClose }: GrandFinaleModalProps) {
+export function GrandFinaleModal({
+  onClose,
+  forhandsvis,
+}: GrandFinaleModalProps) {
   const [stage, setStage] = useState(1);
   const stages = useRef<(HTMLDivElement | null)[]>([]);
   const godJul = useRef<HTMLButtonElement>(null);
@@ -30,7 +35,12 @@ export function GrandFinaleModal({ onClose }: GrandFinaleModalProps) {
     [GameEngine.getSolvedDecryptions().length, "dekrypteringer"],
     [GameEngine.getProgressionSummary().bonusOppdrag.completed, "bonus"],
   ] as const;
-  const badge = GameEngine.getBadge("snofalls-venn");
+  // Day 24 can be solved with an earlier day open: then the badge is not theirs yet
+  const badge =
+    forhandsvis ||
+    GameEngine.getEarnedBadges().some((b) => b.badgeId === "snofalls-venn")
+      ? GameEngine.getBadge("snofalls-venn")
+      : undefined;
 
   useEffect(() => {
     SoundManager.playSound("success");

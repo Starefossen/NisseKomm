@@ -327,6 +327,25 @@ describe("GameEngine", () => {
     });
   });
 
+  describe("Finale", () => {
+    it("is due once day 24 is solved, even with earlier days open, until it is closed", async () => {
+      expect(GameEngine.isFinaleDue()).toBe(false);
+      await GameEngine.submitCode(getQuestCode(23), 23);
+      expect(GameEngine.isFinaleDue()).toBe(false);
+
+      await GameEngine.submitCode(getQuestCode(24), 24);
+      expect(GameEngine.isGameComplete()).toBe(false);
+      expect(GameEngine.isFinaleDue()).toBe(true);
+      // Not every day is solved, so the badge in the finale is not earned
+      expect(
+        GameEngine.getEarnedBadges().some((b) => b.badgeId === "snofalls-venn"),
+      ).toBe(false);
+
+      GameEngine.markIntroSeen("finale");
+      expect(GameEngine.isFinaleDue()).toBe(false);
+    });
+  });
+
   describe("Edge Cases", () => {
     it("should handle whitespace in code submission", async () => {
       const code8 = getQuestCode(8);

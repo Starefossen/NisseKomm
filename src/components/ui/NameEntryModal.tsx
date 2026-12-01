@@ -58,7 +58,6 @@ export function NameEntryModal({ onComplete }: NameEntryModalProps) {
             </div>
             <Icons.Gift size={32} color="gold" />
           </div>
-          <div className="mt-1 text-xl tracking-wider">Dag 22 er løst!</div>
         </Festhode>
 
         {/* Instructions */}

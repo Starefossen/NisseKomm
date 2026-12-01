@@ -196,6 +196,8 @@ export default function Home() {
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [showGrandFinale, setShowGrandFinale] = useState(false);
   const [showNameEntry, setShowNameEntry] = useState(false);
+  // Holds the finale back while the success animation of a fresh day-24 solve plays
+  const [finaleVenter, setFinaleVenter] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [thawing, setThawing] = useState(false);
@@ -238,11 +240,10 @@ export default function Home() {
       setTimeout(() => setShowNameEntry(true), 2000);
     }
 
-    // Check if all 24 quests completed for grand finale
-    // Only on a solved day, so a late bonus approval does not replay it
-    if (solvedDay !== undefined && GameEngine.isGameComplete()) {
-      // Delay to let success animation play
-      setTimeout(() => setShowGrandFinale(true), 2000);
+    // The finale itself opens from isFinaleDue() below; a fresh solve only delays it
+    if (solvedDay === 24 && GameEngine.isFinaleDue()) {
+      setFinaleVenter(true);
+      setTimeout(() => setFinaleVenter(false), 2000);
     }
   };
 
@@ -372,6 +373,21 @@ export default function Home() {
     !day1BootDone &&
     getCurrentDay() === FØRSTE_DAG &&
     !GameEngine.isIntroSeen("boot");
+
+  // Finale: once per family when day 24 is solved, also after a reload, on a
+  // second screen or at a romjul login. Latched in state so it stays open
+  // when another screen closes its own.
+  if (
+    !showGrandFinale &&
+    !finaleVenter &&
+    !showDay1Boot &&
+    bootComplete &&
+    effectiveAuthenticated &&
+    !isInitializing &&
+    GameEngine.isFinaleDue()
+  ) {
+    setShowGrandFinale(true);
+  }
 
   // Show access denied if outside December 1-24 in production mode
   if (isHydrated && !isDateValid()) {
@@ -685,6 +701,7 @@ export default function Home() {
                       customCalendarEvents={familyData.calendarEvents}
                       onClose={handleCloseWindow}
                       onSelectDay={handleSelectDay}
+                      onFinale={() => setShowGrandFinale(true)}
                     />
                   )}
                   {openWindow === "nissemusikk" && (
@@ -782,10 +799,15 @@ export default function Home() {
 
       {/* Grand finale modal */}
       {showGrandFinale && (
-        <GrandFinaleModal onClose={() => setShowGrandFinale(false)} />
+        <GrandFinaleModal
+          onClose={() => {
+            GameEngine.markIntroSeen("finale");
+            setShowGrandFinale(false);
+          }}
+        />
       )}
 
-      {/* Day 23 name entry modal */}
+      {/* Snill-listen: after day 22, once more after day 23 if skipped */}
       {showNameEntry && !showGrandFinale && (
         <NameEntryModal onComplete={handleNameEntryComplete} />
       )}

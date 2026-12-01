@@ -71,7 +71,7 @@ describe("Oppdrag Loader", () => {
           .filter((q) => q[k])
           .map((q) => q.dag);
       expect(days("julius_ps_bonus")).toEqual([11, 16, 17, 18, 19]);
-      expect(days("julius_ps_krypto_mangler")).toEqual([20]);
+      expect(days("julius_ps_krypto_mangler")).toEqual([20, 23]);
     });
 
     it("should have valid oppsett_tid values", () => {

@@ -27,7 +27,7 @@ import statiskInnhold from "@/data/statisk_innhold.json";
 import { isQuestCompleted } from "./quest-system";
 
 export type IntroId =
-  "boot" | "tail" | "brev-tint" | `ny-${string}` | `ugle-k${number}`;
+  "boot" | "tail" | "brev-tint" | "finale" | `ny-${string}` | `ugle-k${number}`;
 
 export function isIntroSeen(id: IntroId): boolean {
   return StorageManager.getIntrosSeen().includes(id);

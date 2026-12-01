@@ -61,7 +61,7 @@ Hver dag et ferdiglaget klipp på 45–60 sekunder med Rampenissens faste stemme
 
 Klippet bærer tre ting: hva som skjedde i natt (sett fra gulvet på Landås; dag 24 fra loftet i Snøfall, dit han reiste i natt), hvordan Rampenissen har det (redd, stolt, flau), og en bekreftelse av gårsdagen («dere fikk fargene tilbake, hele Snøfall så det»). Det bærer aldri brikker, aldri bokstaver eller tall, og aldri hvor noe ligger. Hvis episoden uteblir, mangler barna ingenting de trenger; e-posten og videoen dekker hendelsen.
 
-Andre figurer er ikke på radio. Julius kan ringe inn én gang, julaften, hvis det er praktisk. Ellers er det Rampenissen alle 24 dager, og det er poenget: han er den barna kjenner, og han er fysisk i huset hele desember (ned linjen natt til 1., hjem med Trixter natt til 24.; se `docs/beslutninger.md`).
+Andre figurer er ikke på radio. Julius kan ringe inn én gang, julaften, hvis det er praktisk. Ellers er det Rampenissen alle 24 dager, og det er poenget: han er den barna kjenner, og han er fysisk i huset hele desember (ned linjen natt til 2., hjem med Trixter natt til 24.; se `docs/beslutninger.md`).
 
 Morgenrådets eget ukemysterium kan speile uka (uke 1 «hva lager rim på en datalinje», uke 2 «hvilken farge mangler», uke 3 «hvem bor i grotten», uke 4 «hvor lander sleden»). Det er pynt; løsningen bekrefter det barna allerede fant.
 

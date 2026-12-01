@@ -93,7 +93,7 @@
     "dag": 22,
     "tittel": "Winters Tall",
     "skjerm_teaser": "Tirsdag. Tre dager igjen. Julius følger med.",
-    "nissemail_tekst": "Winter har skrevet noe viktig til Julius, og han skrev det i tall. Han skriver tall på sin egen måte. Sokk 3 er min; sokk 1 og 2 ligger et annet sted i huset. Takk for at dere dro meg ut! Håkon: finn sokk 1 og 2. Hanna, hvis du vil: det røde kortet er ditt. Kristian: strimmelen fra brevfuglen, og Winter har to regler. Julius sier begge. Etterpå vil Julius ha navnene deres. – Rampenissen",
+    "nissemail_tekst": "Winter har skrevet noe viktig til Julius, og han skrev det i tall. Han skriver tall på sin egen måte. Sokk 3 er min; sokk 1 og 2 ligger et annet sted i huset. Takk for at dere dro meg ut! Håkon: finn sokk 1 og 2. Hanna, hvis du vil: det røde kortet er ditt. Kristian: strimmelen fra brevfuglen, og Winter har to regler. Julius sier begge. Etterpå vil Winter kontrollere navnene deres. – Rampenissen",
     "rampenissen_rampestrek": "Har krøpet inn i Hannas julesokk med bare føttene ut, og kommer ikke løs.",
     "fysisk_hint": "Tre julesokker merket 1, 2, 3 med to separate tallkort i hver (`dag22-sokkelapper.pdf`, merket 1a/1b osv., ingen bindestrek og ingen minustegn): sokk 1 (stua) `15` og `4`, sokk 2 (kjøkkenet) `17` og `7`, sokk 3 (Hannas, i gangen, med Rampenissen og rødt måne-kort) `32` og `22`. Ingen bokstaver. Løsning: Julius: A er alltid først, alfabetet slutter på Å, og Winter legger tre til hvert tall; trekk fra. 12 L, 1 A, 14 N, 4 D, 29 Å, 19 S. Kode LANDÅS. Så navneregistrering. Lapp fra Rampenissen i sokk 3, ved Rampenissen (håndskrevet): «Jeg er sokk 3. Sokk 1 og 2 er et annet sted i huset. – R»",
     "materialer_nødvendig": [
@@ -119,7 +119,7 @@
       "symbolColor": "red",
       "description": "Rød måne funnet innerst i Hannas julesokk"
     },
-    "julius_ps": "Nå vet vi nøyaktig hvor dere bor. Tre navn. Jeg skrev dem selv. Ingenting har kommet gjennom porten ennå, men Orakelet sier det er varmere der nede. Rampenissen satt fast i en julesokk i to timer før noen dro."
+    "julius_ps": "Nå har Winter stedet deres i tall også. Tre navn. Jeg skrev dem selv. Ingenting har kommet gjennom porten ennå, men Orakelet sier det er varmere der nede. Rampenissen satt fast i en julesokk i to timer før noen dro."
   },
   {
     "dag": 23,
@@ -169,7 +169,8 @@
       "rewardText": "DEKRYPTERT. Hele historien ligger i DEKRYPTERT/hjertets-hemmelighet.txt. Det er den siste.",
       "unlocksFiles": ["hjertets-hemmelighet.txt"]
     },
-    "julius_ps": "Nå vet dere alt. Rampenissen også; han satt i treet og hørte. Men ingen av dere vet hva Trixter har i sleden til i morgen. Gaven med altfor mye teip på: la den ligge. Han mente det godt."
+    "julius_ps": "Nå vet dere alt. Rampenissen også; han satt i treet og hørte. Men ingen av dere vet hva Trixter har i sleden til i morgen. Gaven med altfor mye teip på: la den ligge. Han mente det godt.",
+    "julius_ps_krypto_mangler": "Hele historien ligger i NisseKrypto nå, bak ni symboler. Åpne den i kveld. Gaven med altfor mye teip på: la den ligge."
   },
   {
     "dag": 24,

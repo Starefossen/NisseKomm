@@ -14,6 +14,8 @@ interface KalenderProps {
   customCalendarEvents?: CalendarEvent[];
   onClose: () => void;
   onSelectDay: (day: number) => void;
+  /** Replay of the day-24 finale, offered behind door 24 once it is solved. */
+  onFinale?: () => void;
 }
 
 const STATUS_LABEL = {
@@ -27,6 +29,7 @@ export function Kalender({
   customCalendarEvents = [],
   onClose,
   onSelectDay,
+  onFinale,
 }: KalenderProps) {
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   // Only one window is open at a time, so a code submitted in KodeTerminal
@@ -265,6 +268,17 @@ export function Kalender({
               >
                 VIS OPPDRAG
               </button>
+              {onFinale && selectedDay === 24 && completedDays.has(24) && (
+                <button
+                  onClick={() => {
+                    setSelectedDay(null);
+                    onFinale();
+                  }}
+                  className="flex-1 px-4 py-3 font-bold border-4 border-(--gold) text-(--gold) hover:bg-(--gold) hover:text-black transition-colors"
+                >
+                  SE FINALEN IGJEN
+                </button>
+              )}
             </div>
           </div>
         </RetroModal>

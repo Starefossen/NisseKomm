@@ -28,4 +28,10 @@ describe("GameEngine.getJuliusPs", () => {
     StorageManager.addSolvedDecryption("stjernetegn");
     expect(GameEngine.getJuliusPs(20)).toBe(q(20).julius_ps);
   });
+
+  it("uses the 'krypto mangler' variant on day 23 until hjertets-hemmelighet is solved", () => {
+    expect(GameEngine.getJuliusPs(23)).toBe(q(23).julius_ps_krypto_mangler);
+    StorageManager.addSolvedDecryption("hjertets-hemmelighet");
+    expect(GameEngine.getJuliusPs(23)).toBe(q(23).julius_ps);
+  });
 });

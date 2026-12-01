@@ -30,7 +30,7 @@ Utkast 10. november 2026. Kilder, alle låst: `docs/historie-2026.md`, `docs/sto
 | `daily_alerts[].tekst`                                                                                            | `statisk_innhold.json`                                                               | 28 varsler.                                                                                                              |
 | `filer`                                                                                                           | `statisk_innhold.json`                                                               | Nye filer har `unlockConditions.afterDay`; slettinger er listet til slutt.                                               |
 | `kulde_spokelsesbilde`                                                                                            | nytt felt i `ukeN_oppdrag.json` (flyttes ut av `KULDE_INTERCEPTS` i `SnøfallTV.tsx`) | `title`, `transcript`, `telemetry`, `transcript_runer` (dag 10, 13, 16, 21; vises i tegnsettet under den norske linjen). |
-| `julius_ps_krypto_mangler`                                                                                        | `uke3_oppdrag.json` dag 20 (nytt felt)                                               | Vises i stedet for `julius_ps` når `stjernetegn` ikke er dekryptert.                                                     |
+| `julius_ps_krypto_mangler`                                                                                        | `uke4_oppdrag.json` dag 20 og 23                                                     | Vises i stedet for `julius_ps` når dagens siste krypto (`stjernetegn`, `hjertets-hemmelighet`) ikke er dekryptert.       |
 | `hint`, `hint_type`, `dagbokinnlegg`                                                                              | `ukeN_oppdrag.json`                                                                  | **Fjernes.** Videoen og `julius_ps` erstatter dem.                                                                       |
 
 ---
@@ -669,8 +669,8 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 ### Dag 22 (ti) – Winters Tall · LANDÅS · rød måne · Snill-listen åpner · jakt
 
 - `tittel`: Winters Tall (ny: den låste «Landingskoordinatene» gir LAND = 4 av 6; se åpne spørsmål)
-- `nissemail_tekst` (75 ord): Winter har skrevet noe viktig til Julius, og han skrev det i tall. 📍 Han skriver tall på sin egen måte. Sokk 3 er min; sokk 1 og 2 ligger et annet sted i huset. Takk for at dere dro meg ut! Håkon: finn sokk 1 og 2. Hanna, hvis du vil: det røde kortet er ditt. Kristian: strimmelen fra brevfuglen, og Winter har to regler. Julius sier begge. Etterpå vil Julius ha navnene deres. – Rampenissen
-- `julius_ps`: Nå vet vi nøyaktig hvor dere bor. Tre navn. Jeg skrev dem selv. Ingenting har kommet gjennom porten ennå, men Orakelet sier det er varmere der nede. Rampenissen satt fast i en julesokk i to timer før noen dro.
+- `nissemail_tekst` (75 ord): Winter har skrevet noe viktig til Julius, og han skrev det i tall. 📍 Han skriver tall på sin egen måte. Sokk 3 er min; sokk 1 og 2 ligger et annet sted i huset. Takk for at dere dro meg ut! Håkon: finn sokk 1 og 2. Hanna, hvis du vil: det røde kortet er ditt. Kristian: strimmelen fra brevfuglen, og Winter har to regler. Julius sier begge. Etterpå vil Winter kontrollere navnene deres. – Rampenissen
+- `julius_ps`: Nå har Winter stedet deres i tall også. Tre navn. Jeg skrev dem selv. Ingenting har kommet gjennom porten ennå, men Orakelet sier det er varmere der nede. Rampenissen satt fast i en julesokk i to timer før noen dro.
 - `daily_alerts`: 📋 WINTER: Jeg venter på seks tall. Snill-listen åpner i kveld.
 - `symbol_clue.description`: Rød måne funnet innerst i Hannas julesokk
 - NisseNet: `JULIUS-ARKIV/snill_slem_liste.txt` **erstattes** av `JULIUS-ARKIV/snill-listen.txt` (`afterDay: 22`):
@@ -694,6 +694,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: Nattevakt (ny: den låste «Stjernevakt» gir STJERNE = 7 av 12; se åpne spørsmål)
 - `nissemail_tekst` (87 ord): I kveld flyr de. 🌙 Over Nordtoppen, lavt over grotten, med alle lysene på. Jeg gråter ikke. Orakelet så ned i grotten i natt. Det som er der nede har ventet på lys i ett år. Jeg pakket opp et hjørne av en gave, og angrer. Håkon: legg de tolv som henger i treet etter tallet bak, og snu dem. Tallene bak er skrevet på gamlemåten, som på en gammel klokke. Hanna, hvis du vil: det blå kortet var hos meg. Kristian: hør Orakelets værmelding hos Julius. – Rampenissen
 - `julius_ps`: Nå vet dere alt. Rampenissen også; han satt i treet og hørte. Men ingen av dere vet hva Trixter har i sleden til i morgen. Gaven med altfor mye teip på: la den ligge. Han mente det godt.
+- `julius_ps_krypto_mangler` (vises når `hjertets-hemmelighet` ikke er dekryptert): Hele historien ligger i NisseKrypto nå, bak ni symboler. Åpne den i kveld. Gaven med altfor mye teip på: la den ligge.
 - `daily_alerts`: 🔮 ORAKELET: Flyvær i kveld. Sleden går lavt over grotten.
 - `symbol_clue.description`: Blå måne funnet hos Rampenissen i juletreet
 - NisseNet: `DEKRYPTERT/hjertets-hemmelighet.txt` **skrives om** (`requiresSolvedDecryption: hjertets-hemmelighet`):
