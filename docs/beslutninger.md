@@ -211,7 +211,7 @@ Hans sa ja til rettingene i låste dokumenter (gaater, historie, storyboard, app
 ## Uke 1 er låst (2026-11-30)
 
 - 2026-11-30: Uke 1 (dag 2–7) er låst: tekster, manus, gåter og utskrifter endres ikke uten eksplisitt ja fra Hans. `uke1-laast.test.ts` feiler ved endring; etter et ja oppdateres hashene med `UKE1_LAAS=oppdater pnpm jest uke1-laast`, og grunnen skrives her. Hvorfor: sesongen starter 2. desember, og uke 1 er vurdert, skrevet ut og spilt inn.
-- 2026-12-01: Operasjonsbrettet: første milepælsirkel heter 2, ikke 1 (Hans sa ja). Hvorfor: M1 nås dag 2; dag 1 finnes ikke etter renummereringen. Hans skriver ut brettet på nytt.
+- 2026-12-01: Operasjonsbrettet: første milepælsirkel heter 2, ikke 1 (Hans sa ja). Hvorfor: M1 nås dag 2; dag 1 finnes ikke etter renummereringen. Hans skriver ut brettet på nytt. Instruksen sier også «første sirkel (2)».
 
 ## Besvart i Gjennomgang
 

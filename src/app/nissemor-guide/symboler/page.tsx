@@ -240,8 +240,8 @@ function SymbolerContent() {
               })}
             </div>
             <p className="text-center mt-4">
-              Tips: Du kan gjemme alle symbolene på dag 2, eller gjemme dem
-              gradvis når hvert oppdrag starter
+              Gjem hvert kort kvelden før dagen sin: skanneren avviser et kort
+              før dagen det hører til
             </p>
           </div>
         </div>
