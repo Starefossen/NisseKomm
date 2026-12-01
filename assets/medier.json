@@ -946,6 +946,15 @@
     "ut": "spill/piksel/ikon/talgstump.png",
     "mal": "assets/prompts/spill/ikon/talgstump.txt"
   },
+  "oppsett/dag02": {
+    "generator": "still",
+    "dag": 2,
+    "format": "1:1",
+    "ut": "strek/oppsett-dag02.png",
+    "bilde": "characters/rampenissen#ekte",
+    "mal": "assets/prompts/strek/oppsett.txt",
+    "notat": "oppsettskisse av klementinskredet (dag 2); Oppsettskisse-linjen i docs/gaater-2026.md"
+  },
   "oppsett/dag04": {
     "generator": "still",
     "dag": 4,
