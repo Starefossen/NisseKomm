@@ -466,7 +466,9 @@ export function Innhold({ e, sesong }: { e: Element; sesong: Sesong }) {
     );
   }
   if (dag && e.gruppe === "oppsett")
-    return <Foreldredel n={n!} d={dag.kveld} t={t} bareKveld />;
+    return (
+      <Foreldredel n={n!} d={dag.kveld} t={t} scene={dag.scene} bareKveld />
+    );
 
   const [del, nr] = e.id.split("/");
   if (del === "ugleposten") {

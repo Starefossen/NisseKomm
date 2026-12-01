@@ -4,8 +4,9 @@ import { LysbordBilde } from "../../lysbord";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { GameEngine } from "@/lib/game-engine";
-import type { kveldDag } from "@/lib/guide-sesong";
-import { Vurder } from "../../vurdering";
+import type { kveldDag, scene } from "@/lib/guide-sesong";
+import { Lukkbar, Vurder } from "../../vurdering";
+import { utskriftHref, utskriftTittel } from "../../printout/filer";
 import {
   Avkrysning,
   medUtskrifter,
@@ -39,6 +40,93 @@ function Seksjon({
   );
 }
 
+// What each print of the first day is for: gaater «Dag 2: byggeplan» and the prints' own `instruks`.
+const SCENE_UTSKRIFTER: [string, string][] = [
+  [
+    "dag02-frakt",
+    "Etiketter til klementineskene: 4 fraktetiketter, 4 SKJØRT-merker og 8 stempler. Limes med limstift på de fulle og de tomme eskene. Nummerer for hånd: «SENDING 1 AV 4» osv. «TRYKKSKADET» skjevt over revnen på den revnede esken, de andre stemplene skjevt der det passer.",
+  ],
+  [
+    "dag02-ferdskriver",
+    "Tre merker til den svarte skoesken: toppmerket på lokket, langsidemerket på esken, kortsidemerket i enden. Én «FORSEGLET – IQ»-strimmel limes på maskeringsteipen over lokkekanten i kveld; den andre er reserve.",
+  ],
+  [
+    "dag02-flylogg",
+    "To strimler. Lim enden av del 1 over limfeltet på del 2, rull strimmelen fra slutten og hold den med en binders. Ligger i ferdskriveren, etter IQs konvolutt.",
+  ],
+  [
+    "dag02-linjekort",
+    "Tykt papir. Barnas passord og adressen er trykt på kortet; skriv passordet med tusj hvis linja er tom. Kortet ligger i C6-konvolutten med påskriften, øverst i ferdskriveren. Lappen «LINJE 90,0» teipes under TV-foten, «RESERVE – IQ» på klementinen i ferdskriveren.",
+  ],
+  [
+    "dag02-tradkort",
+    "Åtte kort, tykt og tosidig. Seks trådkort (prikker bak, 1–6) klypes på det røde garnet i rekkefølge fra TV-enden. De to løse kortene har ingen prikker og ligger i elva mellom klementinene, uten klype.",
+  ],
+  [
+    "runetavle",
+    "Tykt papir, klippes til A5. I ferdskriveren sammen med operasjonsbrettet. Etter koden limes den i feltet «RUNETAVLE HER» på brettet.",
+  ],
+  [
+    "operasjonsbrett",
+    "A3 limt av to ark, brettet i fire så det får plass i ferdskriveren, sammen med et ark med seks runde gullklistremerker. Etter koden henges det opp ved skjermen, og første sirkel får sitt klistremerke.",
+  ],
+];
+
+/** The first day's scene: what the prints are for, the props and tonight's steps. */
+function Scene({
+  s,
+  vis,
+}: {
+  s: ReturnType<typeof scene>;
+  vis: (p: string) => ReactNode;
+}) {
+  const h3 = "text-xl text-(--gold) pt-2";
+  return (
+    <Lukkbar
+      id="scene"
+      tittel="Slik bygger du scenen"
+      className="border border-(--neon-green)/60 p-2 space-y-2"
+    >
+      <h3 className={h3}>Utskriftene og hva de er til</h3>
+      <ul className="space-y-2">
+        {SCENE_UTSKRIFTER.map(([fil, tekst]) => (
+          <li key={fil}>
+            <Link
+              href={utskriftHref(fil)}
+              className="underline text-(--gold) inline-flex items-center min-h-11"
+            >
+              {utskriftTittel(fil).replace(/ \(dag \d+\)$/, "")}
+            </Link>
+            <br />
+            {tekst}
+          </li>
+        ))}
+      </ul>
+      <h3 className={h3}>Skredet</h3>
+      {s.skred.map((p) => (
+        <p key={p}>{vis(p)}</p>
+      ))}
+      <h3 className={h3}>Rekvisitter</h3>
+      {s.rekvisitter.map((r) => (
+        <p key={r.navn}>
+          <b className="text-(--gold)">{r.navn}.</b> {vis(r.tekst)}
+        </p>
+      ))}
+      <p>{vis(s.trygghet)}</p>
+      <h3 className={h3}>{s.kveld.tittel}</h3>
+      <ol className="space-y-2">
+        {s.kveld.steg.map((x, i) => (
+          <li key={x.tekst} className="flex gap-2">
+            <span className="text-(--gold) shrink-0 w-6">{i + 1}</span>
+            <span className="grow">{vis(x.tekst)}</span>
+            <span className="opacity-70 shrink-0">{x.min} min</span>
+          </li>
+        ))}
+      </ol>
+    </Lukkbar>
+  );
+}
+
 const klokka = (iso: string) =>
   new Date(iso).toLocaleString("nb-NO", {
     weekday: "short",
@@ -55,9 +143,12 @@ export function Foreldredel({
   d,
   t,
   bareKveld,
+  scene: sc,
 }: {
   n: number;
   d: ReturnType<typeof kveldDag>;
+  /** The first day only: how the scene is built. */
+  scene?: ReturnType<typeof scene> | null;
   t: (s: string) => string;
   /** Gjennomgang: tonight's checklist only. The answer is in the Gåtekart. */
   bareKveld?: boolean;
@@ -94,14 +185,7 @@ export function Foreldredel({
           veksle={veksle}
           vis={medUtskrifter((s) => merk(f(s)))}
         />
-        {n === 1 && (
-          <p>
-            Byggeplanen 28.–30. november:{" "}
-            <Link href="/nissemor-guide/forberedelser" className={lenke}>
-              se Før sesongen
-            </Link>
-          </p>
-        )}
+        {sc && <Scene s={sc} vis={medUtskrifter((x) => merk(f(x)))} />}
         <h3 className="text-xl text-(--gold)">Trenger ({d.oppsett})</h3>
         <p>
           <b>Materialer:</b> {merk(f(d.materialer))}
