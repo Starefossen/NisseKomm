@@ -18,6 +18,7 @@ export default function Dag02Linjekort() {
                   DIREKTELINJEN
                 </div>
                 <div className="text-[7mm] text-center">90,0 MHz</div>
+                <div className="text-[5.5mm]">ADRESSE: nissekomm.no</div>
                 <div className="text-[5.5mm]">PASSORD TIL NISSEKOMM:</div>
                 <div className="h-[20mm] border-b-[0.5mm] border-black" />
                 <p className="text-[5mm] leading-tight mt-auto">
