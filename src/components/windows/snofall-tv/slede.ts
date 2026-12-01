@@ -1264,7 +1264,7 @@ export const RADIO: Record<string, readonly string[]> = {
   grotte: ["Lyset nådde ned i grotta! Krystallan blinke."],
   julius: [
     "Dokker slo jo Julius sjøl! Ikkje sei det te han.",
-    "Forbi Julius! Han kjem te å telle det to gang.",
+    "Forbi Julius! Han kjem te å tell det to ganga.",
   ],
 };
 

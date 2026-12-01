@@ -408,7 +408,7 @@
       "kilde": "runer"
     },
     {
-      "navn": "KULDE PÅ 85,0",
+      "navn": "SPØKELSE PÅ 85,0",
       "min": 0,
       "maks": 100,
       "unlock_day": 7,
@@ -449,14 +449,14 @@
       "description": "Brevfugler på vei fra Bergen til Snøfall akkurat nå"
     },
     {
-      "navn": "LYKTER VED ANTENNEN",
+      "navn": "LYS VED ANTENNEN",
       "min": 6,
       "maks": 360,
       "unlock_day": 6,
       "display_type": "counter",
-      "unit": "lykter",
+      "unit": "lys",
       "child_progress_multiplier": 0.02,
-      "description": "IQs lykter rundt antennen. Flere for hver natt."
+      "description": "IQs lys rundt antennen. Flere for hver natt."
     },
     {
       "navn": "REINSDYR FLYTIMER",
@@ -496,7 +496,7 @@
       "display_type": "binary",
       "unit": "%",
       "child_progress_multiplier": 0.03,
-      "description": "Innflyging Snøfall → Ulriken → Landås, beregnet av Trixter"
+      "description": "Innflyging Snøfall → byfjellene → Landås, beregnet av Trixter"
     },
     {
       "navn": "RUDOLFS DRIVSTOFF",
@@ -575,11 +575,11 @@
     },
     {
       "fra_dag": 18,
-      "tekst": "TRIXTER: Sleden testet i kastevind rundt Ulriken. Rister, men holder."
+      "tekst": "TRIXTER: Sleden testet i kastevind over byfjellene. Rister, men holder."
     },
     {
       "fra_dag": 20,
-      "tekst": "IQ: Fôringsautomaten reparert. 36 gulrøtter funnet igjen i Snøfall. Resten er bevis."
+      "tekst": "IQ: Fôringsautomaten reparert. Trixter har fått mat igjen. Resten er bevis."
     },
     {
       "fra_dag": 21,

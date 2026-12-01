@@ -908,7 +908,7 @@ export const KAPITTEL_2: Kapittel = {
         },
         antenne: {
           tekst:
-            "«Jeg VET det! Tannhjulet som snur antenna er frosset fast. Det er ikke vanlig is. Det er rimet fra linja, det samme som har krøpet nedover alt mitt siden første desember. Og Rudolf har klødd seg på masta, så peileskiva peker på skogen. Tannhjulet må tines med noe varmt. Ikke en kaffekopp, den er kald før du er ute av døra. Metall. Som holder på varmen.»",
+            "«Jeg VET det! Tannhjulet som snur antenna er frosset fast. Det er ikke vanlig is. Det er rimet fra linja, det samme som har krøpet nedover alt mitt siden linjen åpnet. Og Rudolf har klødd seg på masta, så peileskiva peker på skogen. Tannhjulet må tines med noe varmt. Ikke en kaffekopp, den er kald før du er ute av døra. Metall. Som holder på varmen.»",
           rampenissen:
             "«Nåkka av metall, og varmt. Og nåkka å hold det med, for æ kjenne IQ sine varme ting. Dem e varme på en personlig måte.»",
           valg: [
@@ -921,7 +921,7 @@ export const KAPITTEL_2: Kapittel = {
           tekst:
             "«I antennehytta står en blikkboks med skruer. Varm den på noe her inne som er varmt nok. Det er mye her inne som er varmt nok. Det er problemet. Og hytta har kodelås. Koden står ikke på skiltet, jeg er ikke dum. Men hvordan man finner den, står der. Ikke si det til noen.»",
           rampenissen:
-            "«Det står på skiltet. Han har skrive det på SKILTET. Minus aura, IQ.»",
+            "«Det står på skiltet. Han har skreve det på SKILTET. Minus aura, IQ.»",
           valg: [
             { tekst: "Og hvordan holder vi en glovarm boks?", neste: "vott" },
             { tekst: "Skjønner!" },

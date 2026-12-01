@@ -592,7 +592,7 @@ describe("GameEngine", () => {
         expect(d16.DIREKTELINJEN.verdi).toBe(37);
         expect(d16.FROSTGRADEN.status).toBe("kritisk");
         expect(d16.FROSTRUNER.verdi).toBe(0);
-        expect(d16["KULDE PÅ 85,0"].verdi).toBe(6);
+        expect(d16["SPØKELSE PÅ 85,0"].verdi).toBe(6);
         const code1 = getQuestCode(2);
         await GameEngine.submitCode(code1, 2);
         expect(by(16).FROSTRUNER.verdi).toBe(GameEngine.getLearnedRunes().size);

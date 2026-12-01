@@ -308,13 +308,13 @@ const NISSESTATS_DAG = quests.find((q) =>
   q.reveals?.modules?.includes("NISSESTATS"),
 )!.dag;
 for (const m of statisk.nissestats_global_metrics)
-  add(
+  addAlltid(
     Math.max(NISSESTATS_DAG, m.unlock_day),
     `NisseStats måler ${m.navn}`,
     `${m.navn} ${m.description}`,
   );
 for (const f of statisk.nissestats_feed)
-  add(
+  addAlltid(
     Math.max(NISSESTATS_DAG, f.fra_dag),
     `NisseStats logg dag ${f.fra_dag}`,
     f.tekst,

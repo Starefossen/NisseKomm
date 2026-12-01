@@ -35,7 +35,7 @@ export const KAPITTEL_3: Kapittel = {
   slutt: "k3_ferdig",
   intro: [
     R +
-      "«Dokker. Hør. Æ har tenkt. Det skjer ikkje ofte, så hør godt etter. Heilt sia æ hørte sukket i isen har æ tenkt. Og no veit vi ka det e, det der nede i grotta. IQ bygde det. Og så glømte alle det. Alle. I et heilt år.»",
+      "«Dokker. Hør. Æ har tenkt. Det skjer ikkje ofte, så hør godt etter. Heilt sia æ hørt sukket i isen har æ tenkt. Og no veit vi ka det e, det der nede i grotta. IQ bygd det. Og så glømt alle det. Alle. I et heilt år.»",
     R +
       "«Æ vil ikkje skremme det. Æ vil gi det nåkka. Et lys. Grotta e det mørkaste stedet i heile Snøfall, mørkare enn under senga mi. Floke sitt hos Julius no. Julius e ute, men Hjerterud e der med bolla. Ho veit ting.»",
     R +

@@ -37,7 +37,7 @@ export const KAPITTEL_4: Kapittel = {
   ],
   utro:
     R +
-    "«Briller, bjelle, port. Tre av tre, i den rekkefølgen dokker valgte sjøl. Winter godtok det. WINTER. Lykkebjella heng der ho ska. Og brevan ligg bunde med garnet mitt, klar te porten i Muren. Æ sei ikkje meir om det. Sleden finn fram uansett, sei IQ, Winter har tall og Trixter har kart. Men no finn den fram med LYKKE. Det va dokker som gjord det. Æ må gå og finn ei klementin. Det e nåkka i øyet. Over og ut. Og god jul!»",
+    "«Briller, bjelle, port. Tre av tre, i den rekkefølgen dokker valgt sjøl. Winter godtok det. WINTER. Lykkebjella heng der ho ska. Og brevan ligg bunde med garnet mitt, klar te porten i Muren. Æ sei ikkje meir om det. Sleden finn fram uansett, sei IQ, Winter har tall og Trixter har kart. Men no finn den fram med LYKKE. Det va dokker som gjord det. Æ må gå og finn ei klementin. Det e nåkka i øyet. Over og ut. Og god jul!»",
   gjenstander: {
     fjaerpenn: {
       id: "fjaerpenn",
@@ -990,7 +990,7 @@ export const KAPITTEL_4: Kapittel = {
           tekst:
             "«I fjor sto Julius og ventet på punkt én mens punkt tre hylte, og ingen gjorde noe, for rekkefølgen. Det var ikkje byråkrati. Det var dumt. Eg skrev det opp.» Han viser lappen. Det står «DUMT». Understreket.",
           rampenissen:
-            "«Han har skrive ‘dumt’ på en lapp om sæ sjøl. Pluss tusen aura. Det e det modigaste æ har sett i Snøfall.»",
+            "«Han har skreve ‘dumt’ på en lapp om sæ sjøl. Pluss tusen aura. Det e det modigaste æ har sett i Snøfall.»",
           valg: [{ tekst: "Respekt, Winter." }],
         },
         talg: {
