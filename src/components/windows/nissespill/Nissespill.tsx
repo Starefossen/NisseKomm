@@ -566,7 +566,8 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
   const introFlagg = `k${kap.n}_intro`;
   const utroFlagg = `k${kap.n}_utro`;
   const iIntro = !M.has(save, introFlagg);
-  const iUtro = M.has(save, kap.slutt) && !M.has(save, utroFlagg);
+  // The end text of the last puzzle is read first; closing it starts the outro
+  const iUtro = M.has(save, kap.slutt) && !M.has(save, utroFlagg) && !tekst;
   const node = dialog ? kap.dialoger[dialog.id].noder[dialog.node] : null;
   const taler = dialog ? kap.dialoger[dialog.id] : null;
 
@@ -598,6 +599,8 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
     let s = medNye(save, M.velgSvar(save, v, dialog?.id));
     if (v.neste && dialog) s = M.merkReplikk(kap, s, dialog.id, v.neste);
     setSave(s);
+    // A chapter that ends in a dialog goes straight to the outro, not to an older line
+    if (M.has(s, kap.slutt)) setTekst("");
     setDialog(
       v.neste && dialog
         ? { id: dialog.id, node: v.neste, sagt: v.tekst }
