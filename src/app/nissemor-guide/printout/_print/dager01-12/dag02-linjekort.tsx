@@ -1,9 +1,12 @@
+import "server-only";
 import { Utskrift } from "../Utskrift";
 
 const midt =
   "h-full flex flex-col items-center justify-center font-retro text-center";
 
 export default function Dag02Linjekort() {
+  // Rendered on the server for a parent session only; prod prints the real code.
+  const passord = process.env.KID_CODE?.trim() ?? "";
   return (
     <Utskrift
       navn="dag02-linjekort"
@@ -20,7 +23,9 @@ export default function Dag02Linjekort() {
                 <div className="text-[7mm] text-center">90,0 MHz</div>
                 <div className="text-[5.5mm]">ADRESSE: nissekomm.no</div>
                 <div className="text-[5.5mm]">PASSORD TIL NISSEKOMM:</div>
-                <div className="h-[20mm] border-b-[0.5mm] border-black" />
+                <div className="h-[20mm] border-b-[0.5mm] border-black flex items-end justify-center text-[8mm] tracking-wider uppercase">
+                  {passord}
+                </div>
                 <p className="text-[5mm] leading-tight mt-auto">
                   Skriv det inn når skjermen spør. Hvis linjen skurrer, er det
                   ikke dere. Det jobber vi med.
@@ -52,7 +57,7 @@ export default function Dag02Linjekort() {
       ]}
       instruks={{
         klipp: "linjekortet (A6), konvoluttpåskriften og de to små lappene.",
-        hvor: "Lørdag 28. november: skriv passordet til appen på linja med tusj, legg kortet i C6-konvolutten og lim påskriften på. Konvolutten øverst i ferdskriveren. «LINJE 90,0» teipes under TV-foten tirsdag kveld 1. desember, «RESERVE – IQ» på klementinen i ferdskriveren.",
+        hvor: "Lørdag 28. november: sjekk at passordet står på linja (skriv det med tusj hvis den er tom), legg kortet i C6-konvolutten og lim påskriften på. Konvolutten øverst i ferdskriveren. «LINJE 90,0» teipes under TV-foten tirsdag kveld 1. desember, «RESERVE – IQ» på klementinen i ferdskriveren.",
       }}
     />
   );

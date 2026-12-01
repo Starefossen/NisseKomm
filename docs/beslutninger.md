@@ -216,7 +216,7 @@ Hans sa ja til rettingene i låste dokumenter (gaater, historie, storyboard, app
 
 - 2026-11-30: Uke 1 (dag 2–7) er låst: tekster, manus, gåter og utskrifter endres ikke uten eksplisitt ja fra Hans. `uke1-laast.test.ts` feiler ved endring; etter et ja oppdateres hashene med `UKE1_LAAS=oppdater pnpm jest uke1-laast`, og grunnen skrives her. Hvorfor: sesongen starter 2. desember, og uke 1 er vurdert, skrevet ut og spilt inn.
 - 2026-12-01: Operasjonsbrettet: første milepælsirkel heter 2, ikke 1 (Hans sa ja). Hvorfor: M1 nås dag 2; dag 1 finnes ikke etter renummereringen. Hans skriver ut brettet på nytt. Instruksen sier også «første sirkel (2)».
-- 2026-12-01: Linjekortet dag 2 har «ADRESSE: nissekomm.no» over passordlinja (Hans: utskriften manglet adressen). Passordet skrives fortsatt for hånd.
+- 2026-12-01: Linjekortet dag 2 har «ADRESSE: nissekomm.no» over passordlinja (Hans: utskriften manglet adressen). Samme kveld: barnas passord (KID_CODE) skrives ut på linja fra serveren, så kortet må skrives ut fra prod-guiden (Hans ba om det).
 - 2026-12-01: NisseNet `config.sys` (synlig fra uke 1): overskriften er «[NISSEKJERNE 4.2]» uten stedsnavnet i store bokstaver (Hans sa ja). Hvorfor: stedsnavnet er koden dag 22 og skal ikke stå som kodeord på skjermen fra første dag.
 
 ## Finale og dag 22–23 (2026-12-01)
