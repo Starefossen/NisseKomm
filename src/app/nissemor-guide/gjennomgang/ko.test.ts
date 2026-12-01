@@ -225,6 +225,25 @@ describe("byggKo", () => {
     );
   });
 
+  it("a new take of a segment without flags still waits on Hans", () => {
+    const ko = byggKo(
+      liste,
+      {
+        filer,
+        vurderinger: {
+          "video/julius/dag-03#s1": { vurdering: "ok" },
+          "video/julius/dag-03#s2": {
+            forrige: { vurdering: "lag_paa_nytt" },
+          } as never,
+        },
+      },
+      server(),
+    );
+    const l = ko.venter.find((x) => x.seg === 2);
+    expect(l?.hva).toBe("dag 3 s2: nytt opptak");
+    expect(ko.venter.filter((x) => x.seg === 1)).toEqual([]);
+  });
+
   it("a pending cut check waits on Hans with the time, and is not an agent job", () => {
     const ko = byggKo(
       liste,
