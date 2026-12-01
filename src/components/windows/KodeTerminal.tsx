@@ -205,6 +205,9 @@ export function KodeTerminal({
           <div className="relative">
             <input
               type="text"
+              autoCorrect="off"
+              autoCapitalize="characters"
+              spellCheck={false}
               value={code}
               onChange={(e) => setCode(e.target.value)}
               disabled={processing}

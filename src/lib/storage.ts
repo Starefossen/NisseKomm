@@ -12,7 +12,7 @@
  */
 
 import { InnsendelseLog, DecryptionSymbol } from "@/types/innhold";
-import { getISOString } from "./date-utils";
+import { FØRSTE_DAG, getISOString } from "./date-utils";
 import {
   createStorageAdapter,
   ServerSyncAdapter,
@@ -268,7 +268,9 @@ export class StorageManager {
     const submittedCodes = this.getSubmittedCodes();
     let unreadCount = 0;
 
-    for (let day = 1; day <= Math.min(currentDay, totalMissions); day++) {
+    // Days FØRSTE_DAG..24 (totalMissions is a count, not the last day).
+    const siste = Math.min(currentDay, FØRSTE_DAG + totalMissions - 1);
+    for (let day = FØRSTE_DAG; day <= siste; day++) {
       // Count unread main emails
       if (!viewed.has(day)) {
         unreadCount++;

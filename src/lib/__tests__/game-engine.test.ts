@@ -265,6 +265,14 @@ describe("GameEngine", () => {
       const newUnreadCount = GameEngine.getUnreadEmailCount(5);
       expect(newUnreadCount).toBeLessThan(unreadCount);
     });
+
+    it("counts only days 2–24: no phantom day 1, day 24 included", () => {
+      expect(GameEngine.getUnreadEmailCount(2)).toBe(1);
+      GameEngine.markEmailAsViewed(2, false);
+      expect(GameEngine.getUnreadEmailCount(2)).toBe(0);
+      for (let d = 3; d <= 23; d++) GameEngine.markEmailAsViewed(d, false);
+      expect(GameEngine.getUnreadEmailCount(24)).toBe(1);
+    });
   });
 
   describe("Bonusoppdrag System", () => {

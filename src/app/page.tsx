@@ -353,7 +353,9 @@ export default function Home() {
     autoOpenedDay !== getCurrentDay() &&
     bootComplete &&
     effectiveAuthenticated &&
-    !isInitializing
+    !isInitializing &&
+    // On the first day the tune-in (Day1Boot) plays first; the video opens after it.
+    !(getCurrentDay() === FØRSTE_DAG && !GameEngine.isIntroSeen("boot"))
   ) {
     setAutoOpenedDay(getCurrentDay());
     if (!GameEngine.isJuliusVideoWatched(getCurrentDay())) {
