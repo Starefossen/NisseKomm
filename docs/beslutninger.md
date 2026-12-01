@@ -193,6 +193,21 @@ Datert logg over valg Hans har tatt. Sjekk her før du endrer noe som berøres. 
 - 2026-11-14: Verbstammen «sorter-» (sorterer, sortert, sortere) står ikke i barnesynlig tekst før dag 16; `kodelekkasje.test.ts` håndhever det. Hvorfor: den ligger for nær dagens kode.
 - 2026-11-14: På dag 16 står heller ikke «sorter-» i knapper og etiketter før koden er løst: HUD-leken heter «PAKKEROBOT» («Ordne pakkene»), bonuskameraet «CAM 02 // PAKKE-ROBOT». `kodelekkasje.test.ts` leser nå all tekst i barnas komponenter fra dagen vinduet åpner. Hvorfor: etiketten viste stammen i dagens kode.
 
+## Historiekontinuitet dag 8–24 (2026-12-01)
+
+Hans sa ja til rettingene i låste dokumenter (gaater, historie, storyboard, app-tekster). Hvorfor: kontinuitetsgjennomgang fant motsigelser.
+
+- 2026-12-01: Varsler som beskriver løst tilstand, vises etter koden: dag 21 (Julius) og dag 24 (Julius, Orakelet, Winter, IQ).
+- 2026-12-01: «Tjuefire dager»/«24 dager» står som de er.
+- 2026-12-01: Dag 16: oppsettskissen viser tingene der de ligger feil, og pilene går dit de hører hjemme (som Brikke H).
+- 2026-12-01: Dag 18: bonusvarianten av Julius' PS har også «Les rutekartet; jeg har tegnet en sirkel på det.»
+- 2026-12-01: Dag 19: frost 50 → 42 gjelder (koden og app-tekstene); storyboard-tabellen er rettet. «Siden 1. desember» i loggen står, som i Julius-videoen (avgjort 29.11).
+- 2026-12-01: Dag 17 hint 4: «grønt over Ulriken» er byttet med «Nissene sier det er brev som kommer tilbake.»
+- 2026-12-01: Dag 15: `01-fargene.txt` sier «Del 2 er ikke funnet ennå.»; del 2 åpner om morgenen, ikke som belønning etter koden.
+- 2026-12-01: Dag 10: IQs varsel åpner med «Plata jeg loddet, holdt ikke.» (lukker tråden fra dag 8).
+- 2026-12-01: Dag 21: «Feil bok»-kortet er signert «– IQ» (Rampenissen gjettet bare hvilken bok); NisseKrypto er åpen i frostmodus 2 (slik koden alt gjør); sleden flyr over grotten, ikke gjennom porten (storyboard). Winters varsel dag 24 står (avgjort 30.11).
+- 2026-12-01: Dag 12 strek: «tre glass og et krus». Dag 24 innkjøp: ametystklynger, ikke bergkrystaller. Storyboard dag 11: K4-bekreftelsen er ikke bygd.
+
 ## Uke 1 er låst (2026-11-30)
 
 - 2026-11-30: Uke 1 (dag 2–7) er låst: tekster, manus, gåter og utskrifter endres ikke uten eksplisitt ja fra Hans. `uke1-laast.test.ts` feiler ved endring; etter et ja oppdateres hashene med `UKE1_LAAS=oppdater pnpm jest uke1-laast`, og grunnen skrives her. Hvorfor: sesongen starter 2. desember, og uke 1 er vurdert, skrevet ut og spilt inn.

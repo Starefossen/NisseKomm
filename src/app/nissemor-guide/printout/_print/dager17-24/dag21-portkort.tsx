@@ -43,7 +43,7 @@ export default function Dag21Portkort() {
             <div className="h-full flex flex-col items-center justify-center gap-[3mm] font-retro text-center px-[4mm]">
               <Iskrystall size={90} />
               <p className="text-[6mm] leading-tight">
-                Feil bok. Hvor satte Julius sirkelen?
+                Feil bok. Hvor satte Julius sirkelen? – IQ
               </p>
             </div>
           ),

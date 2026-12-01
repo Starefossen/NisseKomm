@@ -384,7 +384,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: Fargene som Forsvant
 - `nissemail_tekst` (85 ord): Skjermen deres var GRÅ i morges. Jeg så det klokka fire. 😶 Kulde har tatt fargene: fra Snøfall TV, fra linjen og fra skjermen på kjøkkenet. Jeg reddet alle fargene jeg fant og gjemte dem i stua. Fant dere alle kortene? Jeg husker ikke hvor mange det var. Hanna, hvis du vil: du er fargesjef med det røde filteret. Kristian: rekkefølgen kortene skal ligge i, står i NisseNet. Resten sier Julius, hvis bildet holder lenge nok. IQ bruker den korte, gammeldagse formen av ordet sitt. – Rampenissen
 - `julius_ps`: Dere fikk fargene tilbake. Hele Snøfall så det; Pil klappet. Rampenissen sier klementinene var det eneste i stua som holdt på fargen. Kulde tar fra linjen, ikke fra det som alt er framme. Han har selv fire farger i ansiktet og bart på bildet av mamma og pappa. Vaskbart, lover han.
-- `daily_alerts`: 📺 IQ: Fargene er borte fra alle kanaler. Kromatisk drenering 71 %.
+- `daily_alerts`: 📺 IQ: Plata jeg loddet, holdt ikke. Fargene er borte fra alle kanaler. Kromatisk drenering 71 %.
 - NisseNet: `SNOFALL-HISTORIER/farge-koder.txt` **skrives om** (`afterDay: 10`):
 
   > REGNBUENS REKKEFØLGE (fra Fargesamlerens arkiv)
@@ -407,7 +407,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
   >
   > Samlingen ligger i en grotte under fjellet, der det er kaldt nok til at ingenting smelter. Over inngangen står én regel: «Farger må ses. Ellers forsvinner de.»
   >
-  > Del 2 åpner når linjen er varmere.
+  > Del 2 er ikke funnet ennå.
 
   **Slettes:** `SNOFALL-HISTORIER/farge_system_dekoder.txt`.
 
@@ -584,7 +584,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: Kastevind rundt Ulriken
 - `nissemail_tekst` (78 ord): Trixter testet sleden i vestlandsvær i natt. 🛷 Jeg satt bakpå. Rudolf var innom hos dere etterpå og la igjen noe på gulvet. Takk for at dere fikk meg ut av pappas jakkelomme. Håkon: hvor mange rosiner var det i hver haug, og hva lå under? Hanna, hvis du vil: tell med. Kristian: rutekortet lå i lommen hos meg. Trixter har ett ord for det sleden gjorde i vinden. Seks symboler nå: les det kartet gir dere, nøye. – Rampenissen
 - `julius_ps`: Trixter vil fly utenom grotten julenatt. Jeg sa nei. Les rutekartet; jeg har tegnet en sirkel på det. Og sjokoladerosinene: Rudolf benekter alt.
-- `julius_ps_bonus`: Trixter vil fly utenom grotten julenatt. Jeg sa nei. Orakelet sier lyset i vinduet deres fortsatt står på; det er det eneste i Bergen som peker rett mot nord. Og sjokoladerosinene: Rudolf benekter alt.
+- `julius_ps_bonus`: Trixter vil fly utenom grotten julenatt. Jeg sa nei. Les rutekartet; jeg har tegnet en sirkel på det. Orakelet sier lyset i vinduet deres fortsatt står på; det er det eneste i Bergen som peker rett mot nord. Og sjokoladerosinene: Rudolf benekter alt.
 - `daily_alerts`: 🛷 TRIXTER: Testfløy ruten over Nordtoppen. Sleden ristet. Rudolf har det bra.
 - `symbol_clue.description`: Blå sol funnet i pappas jakkelomme
 - NisseNet: `DEKRYPTERT/stjernetegn.txt` **skrives om** (`requiresSolvedDecryption: stjernetegn`):
@@ -658,9 +658,9 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: Vintersolverv (uten «Brannmuren»)
 - `nissemail_tekst` (90 ord): Alt er hvitt. Skjermen hjemme, Snøfall TV, alt. ❄️ Men bokmuren står, og den holder varmen inne. Jeg satte én bok på gløtt, men jeg husker ikke om det var den Julius mente. Kartet vet. IQ bygde en vegg av varme rundt linjen i natt, og Julius lot én port stå åpen, inn mot grotten. Håkon, du har lest ryggene fra venstre. Bare én bokstav står ute; den andre ligger inne i porten. Kristian: Julius sa i går hvor porten står. Jeg holder vakt bak muren til dere er her. – Rampenissen
 - `julius_ps`: Muren holder. Porten står åpen. Nå venter vi på om noe kommer gjennom. Rampenissen sto bak bokmuren med et grytelokk mot trekken. Han holdt en visp han hadde glemt å legge fra seg, og sa den var «for sikkerhets skyld».
-- `daily_alerts`: 🎅 JULIUS: Muren holder. Porten står åpen. Nå venter vi.
+- `daily_alerts` (vises først når dag 21 er løst): 🎅 JULIUS: Muren holder. Porten står åpen. Nå venter vi.
 - NisseNet: **Slettes:** `SNOFALL-HISTORIER/nordpolen_hemmelighet.txt`.
-- Kulde: spøkelsesbilde dag 21 på alle kanaler (A6), `transcript_runer`: LYSET DERES. Frostskjerm `Det er kaldt her nede. Jeg ville bare se lyset deres. 94 %`. Etter koden: stillhet, porten tegnes i sidepanelet. **Frostmodus 2 må la `DEKRYPTERT`-mappen i NisseNet være lesbar** (kartet fra dag 18 er porten; ellers bare NisseMail, Dagbok og KodeTerminal).
+- Kulde: spøkelsesbilde dag 21 på alle kanaler (A6), `transcript_runer`: LYSET DERES. Frostskjerm `Det er kaldt her nede. Jeg ville bare se lyset deres. 94 %`. Etter koden: stillhet, porten tegnes i sidepanelet. **Frostmodus 2 må la `DEKRYPTERT`-mappen i NisseNet være lesbar** (kartet fra dag 18 er porten; ellers bare NisseMail, Dagbok, KodeTerminal og NisseKrypto, så krypto 2 kan løses samme dag).
 - `fysisk_hint`: Åtte bøker som lav mur foran skjermen, ryggkort fra `dag21-portkort.pdf` teipet på hver rygg, fra venstre: ❄, **R**, ❄, ❄, ❄, ❄, ❄, ❄ (rutetall i hjørnet, tegn). Inne i bok 5 (porten, varde 5 på Trixters kart): kortet `U · 7`. Inne i bok 3: et ❄-kort; bok 3 står på gløtt (blindspor). Ingenting digitalt kvelden før. Løsning: Håkon leser ryggene (bare R), Kristian husker dag 20 (porten = sirkelen på kartet) og åpner bok 5: `_ R _ _ _ _ U _`. Julius: IQs vegg av varme; gamle byer med trehus har samme slags vegg mellom husene og kaller den etter det den skal stoppe. Kode BRANNMUR. Merket Portvokter. Er kartet ikke lest: PS dag 20 sa fra; fasit her: bok 5. Nødutgang: «Frost av» i guiden. Hanna, hvis hun vil: sier «bokstav» eller «is».
 - `materialer_nødvendig`: 8 bøker · teip · `dag21-portkort.pdf` · grytelokk og visp
 - `oppsett_tid`: 4 min
@@ -732,7 +732,7 @@ Per dag: felt i rekkefølgen `tittel` · `nissemail_tekst` · `julius_ps` · `da
 - `tittel`: God Jul på Landås
 - `nissemail_tekst` (74 ord): Jeg er hjemme i Snøfall. 🎄 Trixter la tre lilla krystallklynger under treet, fargen er tilbake. Jeg hoppet bakpå da han dro. Jeg vekket ingen. Sånn kom jeg også. Brevet mitt henger der jeg satt. Håkon: les det høyt. Kristian: rutekortet ligger i konvolutten, lappene har tegn, og Julius sier resten. Hanna, hvis du vil: du vet hvilken dag hver ting i esken kommer fra. Takk for lånet av fruktskålen. Og takk for alt. – Rampenissen
 - `julius_ps`: Det er ikke kaldt der nede lenger. Vintervokteren sendte noe med Trixter; det ligger under treet, og det smelter ikke. Ved siden av ligger den siste klementinen fra Hjerteruds niste. Varmt og kaldt, side om side. Rampenissen kom hjem i natt, bakpå sleden, like brått som han dro ned. Han leverte rapporten sin før han la seg i garnkurven, og jeg har lest den. Dere står på listen, alle tre. God jul, Kristian, Håkon og Hanna.
-- `daily_alerts` (seks): 🎅 JULIUS: God jul, Kristian, Håkon og Hanna. Det er ikke kaldt der nede lenger. · ❄️ ORAKELET: Frostgrad 0 %. Tøvær. · 🎄 HJERTERUD: God jul til hele huset på Landås. · 🧝 RAMPENISSEN: Heime på loftet. Brevet heng der æ satt. Te neste år! · 🕊️ WINTER: Brevene kom fram gjennom porten. Den blå fuglen fløy hjem samme vei. Brevet har tint. · ⚙️ IQ: Linjen ned til grotten er lagt på nytt. Jeg ser innom. Hver dag.
+- `daily_alerts` (seks; Julius, Orakelet, Winter og IQ vises først når dag 24 er løst): 🎅 JULIUS: God jul, Kristian, Håkon og Hanna. Det er ikke kaldt der nede lenger. · ❄️ ORAKELET: Frostgrad 0 %. Tøvær. · 🎄 HJERTERUD: God jul til hele huset på Landås. · 🧝 RAMPENISSEN: Heime på loftet. Brevet heng der æ satt. Te neste år! · 🕊️ WINTER: Brevene kom fram gjennom porten. Den blå fuglen fløy hjem samme vei. Brevet har tint. · ⚙️ IQ: Linjen ned til grotten er lagt på nytt. Jeg ser innom. Hver dag.
 - NisseNet: ingen nye. Fargesamlerens arkiv står komplett.
 - Kulde: Brevfugler, brevet tiner (A8). Skjerm-kort «God jul fra Snøfall».
 - Avskjedsbrevet fra Rampenissen (i gullkonvolutten der han satt i treet; skrives av for hånd eller skrives ut fra denne teksten, `dag24-suvenirlapper.pdf` har bare lappene og rutekortet):
