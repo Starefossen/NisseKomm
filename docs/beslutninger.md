@@ -208,6 +208,10 @@ Hans sa ja til rettingene i låste dokumenter (gaater, historie, storyboard, app
 - 2026-12-01: Dag 21: «Feil bok»-kortet er signert «– IQ» (Rampenissen gjettet bare hvilken bok); NisseKrypto er åpen i frostmodus 2 (slik koden alt gjør); sleden flyr over grotten, ikke gjennom porten (storyboard). Winters varsel dag 24 står (avgjort 30.11).
 - 2026-12-01: Dag 12 strek: «tre glass og et krus». Dag 24 innkjøp: ametystklynger, ikke bergkrystaller. Storyboard dag 11: K4-bekreftelsen er ikke bygd.
 
+## Gåter uke 2 (2026-12-01)
+
+- 2026-12-01: gaater uke 2: dag 13 kortplassering, dag 12 kruset, teskje, dag13-gravskilt i utskriftslista (Hans sa ja). Hvorfor: gjennomgang av uke 2.
+
 ## Uke 1 er låst (2026-11-30)
 
 - 2026-11-30: Uke 1 (dag 2–7) er låst: tekster, manus, gåter og utskrifter endres ikke uten eksplisitt ja fra Hans. `uke1-laast.test.ts` feiler ved endring; etter et ja oppdateres hashene med `UKE1_LAAS=oppdater pnpm jest uke1-laast`, og grunnen skrives her. Hvorfor: sesongen starter 2. desember, og uke 1 er vurdert, skrevet ut og spilt inn.
