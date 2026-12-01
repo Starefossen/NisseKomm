@@ -1,7 +1,7 @@
 import { Utskrift } from "../Utskrift";
 
 const SYMBOLDAGER = [3, 6, 9, 12, 15, 18, 20, 22, 23];
-const MILEPAELER = [1, 7, 12, 15, 21, 24];
+const MILEPAELER = [2, 7, 12, 15, 21, 24];
 
 // Boxes, lines and layout are inline styles so the board keeps its shape even
 // if the print loses the stylesheet; only fonts and text sizes use Tailwind.
