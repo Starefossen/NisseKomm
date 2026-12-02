@@ -299,7 +299,7 @@ def lag(cfg, vid):
     tmp = ut.with_name(ut.stem + ".tmp.mp4")
     try:
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inn, "-/filter_complex", f.name, "-map", "[ut]",
-                        "-frames:v", str(d * 24), "-c:v", "libx264", "-preset", "slow", "-crf", "16",
+                        "-frames:v", str(d * 24), "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(tmp)], check=True)
     finally:
         os.unlink(f.name)
