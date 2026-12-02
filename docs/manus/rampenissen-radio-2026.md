@@ -176,7 +176,7 @@ _Skjerm er grå fra 05:30._
 
 ## Dag 12 (lø) – Lydbølgene som Smelter Is · M3
 
-**Strek:** én eneste dorull: rullen ligger ved den ene veggen, og papiret er rullet ut til en lang bølgete stripe («lydbølge») bortover kjøkkengulvet; stripen ender ved Rampenissen, som ligger utslått på ryggen, med tre drikkeglass ved siden av seg.
+**Strek:** én eneste dorull: rullen står på badet, og papiret er rullet ut til en lang bølgete stripe («lydbølge») fra badet til kjøkkenet; stripen ender ved Rampenissen, som ligger utslått på ryggen, med tre drikkeglass ved siden av seg.
 
 **Merk:** Helg, 09-sendingen.
 

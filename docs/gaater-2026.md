@@ -218,6 +218,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Legg arket på toppen av tårnet
   - Lapp på tårnet: «IQs ark ligger på toppen … Ingen klatring! – R»
   - Rampestrek: tårn av frokostpakker, skilt «SIGMA-TÅRN», Rampenissen på toppen med suppeøse
+  - Rekvisitt: flagg «IKKJE DYTT!» på øseskaftet, `rampestrek-rekvisitter.pdf`
 - **Materialer:** arket.
 - **Utskrifter:** `dag08-lamper.pdf` (1 side, vanlig papir, farge anbefalt).
 - **Reserve:** Tar de med E, passer ikke ordet Julius beskriver, og de går tilbake til floken. Følger de en død ledning, får de ❄.
@@ -239,6 +240,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Klipp ut de ni krystallene og heng dem på kjøleskapsdøra
   - Blått hjerte-kort mellom krystallene
   - Rampestrek: Rampenissen i grønnsaksskuffen, bare beina stikker ut
+  - Rekvisitt: agurk med fjes i armene, kålbit på hodet
 - **Materialer:** magneter eller teip, arket, hjerte-kortet.
 - **Utskrifter:** `dag09-krystallark.pdf` (1 side, tykt papir, ni krystaller til utklipp, de falske ikke merket).
 - **Reserve:** Ganger de 9 × 6 = 54, 6 × 6 = 36 eller 5 × 6 = 30, sier terminalen feil, og e-posten minner om at «noen av dem er ikke ekte».
@@ -261,6 +263,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Legg rødfilteret ved tusjene
   - Lapp i Rampenissens hånd: «Kulde tok fargene! … Se gjennom det. – R»
   - Rampestrek: tusjfarger på hender og nese, bart på familiebildet (post-it)
+  - Rekvisitt: tusjprikker på teipstrimmel fra tusjene til Rampenissen
 - **Materialer:** rødt cellofan, papp til ramme, teip, kortene. Krever fargeutskrift.
 - **Utskrifter:** `dag10-testark.pdf`, `dag10-fargekort.pdf` (2 sider, tykt papir, **farge**: åtte kort; side 2 blank variant for håndskrift), `rodfilter-ramme.pdf`.
 - **Reserve:** Virker ikke filteret, hold kortet skrått under en lampe. Tar de med HVIT, har de ett kort for mye og går til filen.
@@ -284,7 +287,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Gangen: 35 i Hannas jakkelomme, 20 i pappas
   - Lapp på stekebrettet: «SKURR! IQ sendte tre sendere ned linjen … – R»
   - Aluminiumsfolie til folieantennen (bonus)
-  - Rampestrek: pakket i aluminiumsfolie som en bakt potet, på stekebrettet
+  - Rampestrek: pakket i folie som bakt potet, på stekebrettet; ovnslapp fra rampestrek-rekvisitter.pdf
 - **Materialer:** kortene. Bonus: aluminiumsfolie.
 - **Utskrifter:** `dag11-tallkort.pdf` (1 side, tykt papir, 5 kort).
 - **Reserve:** Legger de sammen alle fem (135), sier terminalen feil; transkriptet sier «ender på fem». Mangler ett av IQs kort, står det «tre sendere» i videoen.
@@ -309,7 +312,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Biter nederst, forsiden inn: E dypest, O midterst, tom grunnest, A kruset
   - Grønt sol-kort mot det midterste glasset
   - Lapp ved glassene: «Slå forsiktig på hver av dem med skjeen … – R»
-  - Rampestrek: 1,5–2 m dorull bortover kjøkkenet, Rampenissen utslått i enden ved glassene
+  - Rampestrek: dorull fra badet til kjøkkenet, utslått ved glassene; startteip fra rampestrek-rekvisitter.pdf
 - **Materialer:** 3 glass, 1 keramikkrus, teskje, teip, kortet, sol-kortet.
 - **Utskrifter:** `dag12-frostlapp-tredelt.pdf` (1 side, tykt papir, tre biter med klippelinjer pluss én blindsporbit).
 - **Reserve:** Hører de ikke forskjell, gjelder mengden vann (står i Nissemor-guiden). Tar de med `_ A`, får de åtte ruter til et ord Julius beskriver med «tre toner». Små prikker 1–3 i hjørnet på baksiden av de ekte bitene (reserve).
@@ -332,6 +335,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Posene og en lussekatt på servietten ved Rampenissen
   - Gravskiltet med lappen bak Rampenissen
   - Rampestrek: Rampenissens begravelse på servietten, blomst i hendene, kosedyr i sørgerekke
+  - Rekvisitt: lommetørkle til kosedyrene, én bamse snudd vekk
 - **Materialer:** 4 små zip-poser, kanel, gurkemeie, safran, nellik (eller pepper), en lussekatt, serviett, gravskiltet.
 - **Utskrifter:** `dag13-krydderkort.pdf` (1 side, tykt papir, 4 kort), `dag13-gravskilt.pdf` (1 side, tykt papir, skiltet med lappen fra Rampenissen).
 - **Reserve:** Velger de gurkemeie, passer ikke «tråder» og «dyrere enn gull», og de prøver neste. Har huset ikke nellik, brukes pepper.
@@ -354,6 +358,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Rull brettarket sammen og legg det i båten
   - Mobillykt klar ved vasken
   - Rampestrek: skjeve serviettfugler over hele kjøkkenet, Rampenissen i papirbåten
+  - Rekvisitt: teskje som åre i hendene på Rampenissen
 - **Materialer:** arket, et ark til papirbåten, mobillykt.
 - **Utskrifter:** `dag14-brettark.pdf` (1 side, vanlig 80 g papir, to stiplede linjer; test gjennomlys i november) og `dag14-serviettfugl.pdf` (valgfri).
 - **Reserve:** Lyser bokstavene dårlig gjennom, hold arket rett mot lykten. Finner de ikke tallene, gir ordet seg likevel av bokstavene og Julius; tallene bekrefter.
@@ -378,7 +383,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Fotsporstrimler fra skålen til alle fem; de korte mot kjevle og øse
   - Rutekort og rødt sol-kort ved sirupskålen
   - Lapp ved sirupskålen: «Følg fotsporene mine … – R»
-  - Rampestrek: Rampenissen ved en liten skål sirup; rydd bort flasken og sukkeret
+  - Rampestrek: ved sirupskålen med sirupnese og klut; flaske og sukker bort
 - **Materialer:** gryte, sleiv, visp, kjevle, øse (finnes), kortene, sol-kortet, en liten skål med litt sirup.
 - **Utskrifter:** `dag15-redskapskort.pdf` (2 sider: tykt papir med tre bokstavlapper, to ❄-lapper og ett rutekort; vanlig papir med fem fotsporstrimler, to av dem korte).
 - **Reserve:** Flytter noen strimlene, står redskapene på benken uansett; ❄-kortene sier hvilke som ikke teller. Leser de ikke filen, har de A, M, L og åtte ruter uten plass; filen gir plassene.
@@ -403,7 +408,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Tallapper: 2 i TV-benken, 5 på badehyllen, 7 i brødboksen
   - Rutekortet i brødboksen, lapp på lokket: «Jeg har ryddet! … – R»
   - Syltetøyglass og batterilys til lykten i vinduet mot nord (bonus)
-  - Rampestrek: Rampenissen i brødboksen med lokket på hodet
+  - Rampestrek: i brødboksen med lokket på hodet, merket «RYDDESJEF» fra rampestrek-rekvisitter.pdf
 - **Materialer:** teip, lappene, fjernkontroll, tannbørsteglass, brødpose, ostehøvel, brødboks. Bonus: syltetøyglass, batterilys.
 - **Utskrifter:** `dag16-hyllelapper.pdf` (1 side, tykt papir, 4 bokstavlapper, 3 tallapper, 1 rutekort).
 - **Reserve:** Setter de en ting feil, mangler tallappen der, og de prøver neste plass. Presser de K inn, blir det et ord Julius ikke beskriver.
@@ -427,7 +432,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Teip kortene ved merkene: O på 2, L på 5, ❄ på resten
   - Bind Rampenissen til en stol med båndet, én enkel sløyfe
   - Lapp ved løsepengebrevet: «Strekk båndet ut … les fra sløyfen. – R»
-  - Rampestrek: kosedyrene står vakt, løsepengebrev: «GI OSS ALLE PEPPERKAKENE. ELLERS.»
+  - Rampestrek: vaktbamser med pepperkakebit hver, løsepengebrev: «GI OSS ALLE PEPPERKAKENE. ELLERS.»
 - **Materialer:** grønt gavebånd, sølvpenn, teip, kortene.
 - **Utskrifter:** `dag17-baandkort.pdf` (1 side, tykt papir, 7 små kort). Valgfri: `dag17-losepengebrev.pdf`.
 - **Reserve:** Blir båndet klippet, legges bitene etter hverandre med sløyfen først. Mangler tavla O eller L, henger kortene fra dag 4 og 2 på brettet.
@@ -451,7 +456,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Rosiner på hver serviett: like mange som prikkene bak kortet
   - Rutekortet i pappas jakkelomme med Rampenissen, blått sol-kort i den andre
   - Lapp i jakkelommen: «Følg sporet baklengs fra kjøleskapet … – R»
-  - Rampestrek: Rampenissen fast i jakkelommen, peker anklagende på «reinsdyrbæsjen»
+  - Rampestrek: fast i jakkelommen, peker på «reinsdyrbæsjen»; lapp utenpå fra rampestrek-rekvisitter.pdf
 - **Materialer:** én pose sjokoladerosiner, grått papir eller løper til sporet, 4 servietter, pappas jakke, kortene.
 - **Utskrifter:** `dag18-rosinkort.pdf` (1 side, tykt papir, 3 bokstavkort, 1 ❄-kort og 1 rutekort).
 - **Reserve:** Spiser noen av sporet før telling, står tallet som prikker på baksiden av hvert kort.
@@ -475,6 +480,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Teipomriss på kjøkkengulvet, med rutearket og «BEVIS»-pakken i
   - Lapp på rutearket: «Tre bevis landet i tre rom … – R»
   - Rampestrek: Rampenissen flat i teipomrisset med plaster på pannen
+  - Rekvisitt: teip «ÅSTED · IKKJE TRÅKK» i firkant rundt omrisset, `rampestrek-rekvisitter.pdf`
 - **Materialer:** 4 små gulrøtter, aluminiumsfolie, hyssing, maskeringsteip, arket.
 - **Utskrifter:** `dag19-bevislapper.pdf` (1 side, tykt papir).
 - **Reserve:** Pakker noen opp for tidlig, er skjelettet fortsatt bare 2 av 6.
@@ -498,6 +504,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Lapp ved inngangen: «Putene lå etter størrelse … Så veltet jeg. Unnskyld. – R»
   - Finn fram 8 bøker til i morgen
   - Rampestrek: teppefort over to stoler med skilt, hodetelefoner og popcorn
+  - Rekvisitt: popcornsti fra kjøkkenet til inngangen til fortet
 - **Materialer:** 5 puter av hvilket som helst slag i ulik størrelse, kortene, måne-kortet, 8 bøker klare til mandag.
 - **Utskrifter:** `dag20-putekort.pdf` (1 side, tykt papir, 5 kort med prikker 1–5 på baksiden).
 - **Reserve:** Er to puter like store, teller prikkene på baksiden. Er dag 18 hoppet over, mangler tavla B: `runer-fasit.pdf` i Nissemor-guiden, eller si at B er bokstaven under pute 4.
@@ -522,6 +529,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Kortet U · 7 inne i bok 5
   - ❄-kortet «Feil bok» inne i bok 3, som står på gløtt
   - Rampestrek: Rampenissen bak muren med grytelokk og visp
+  - Rekvisitt: skjerf rundt halsen på Rampenissen bak muren
 - **Materialer:** 8 bøker, teip, kortene, grytelokk, visp.
 - **Utskrifter:** `dag21-portkort.pdf` (1 side, tykt papir: 8 ryggkort, kortet `U · 7`, ett ❄-kort). Erstatter post-it og den valgfrie `dag21-bokryggkort.pdf`.
 - **Reserve:** Er krypto 2 ikke løst, sier PS dag 20 fra (betinget variant), og Nissemor-guiden har fasit. Faller muren, har ryggkortene tall i hjørnet. Åpner de alle bøkene, finner de kortet likevel; det koster bare tid.
@@ -545,7 +553,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Sokk 3 (Hannas) i gangen: 3a, 3b og rødt måne-kort
   - Legg fram alfabetstrimmelen fra dag 5
   - Lapp i sokk 3: «Jeg er sokk 3 … – R»
-  - Rampestrek: Rampenissen i sokk 3 med bare føttene ut
+  - Rampestrek: i sokk 3, bare føttene ut; «DRA I BEINA!»-lapp rampestrek-rekvisitter.pdf
 - **Materialer:** 3 julesokker, lappene, strimmelen fra dag 5, måne-kortet.
 - **Utskrifter:** `dag22-sokkelapper.pdf` (1 side, tykt papir, seks tallkort merket 1a, 1b, 2a, 2b, 3a, 3b og tre sokkemerker).
 - **Reserve:** Glemmer de å trekke fra, får de tull og går tilbake til transkriptet.
@@ -567,6 +575,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Heng de tolv stjernene i treet, de laveste i Hannas høyde
   - Rampenissen i treet med blått måne-kort
   - Rampestrek: en gave under treet teipet igjen med altfor mye teip
+  - Rekvisitt: teiprullen henger fast i foten til Rampenissen
 - **Materialer:** hyssing, stjernearket, måne-kortet.
 - **Utskrifter:** `dag23-stjerner.pdf` (1 side, tykt papir, tolv stjerner med romertall bak).
 - **Reserve:** Mangler én stjerne, er krystallstjernene ikke nødvendige for ordet, bare for plasseringen.
@@ -590,6 +599,7 @@ Kostnad: null minutter kveld for kveld. Utskrifter: `runetavle.pdf` (barna) og `
   - Tre ametystklynger, runekortet og en fersk klementin under treet
   - Legg bort Rampenissen (han reiste i natt)
   - Rampestrek: Rampenissen er borte; pappesken står under treet som koffert
+  - Rekvisitt: melisfotspor på gråpapir fra treet til pappesken, sjablong i `rampestrek-rekvisitter.pdf`
 - **Materialer:** liten pappeske (den tomme fraktesken fra dag 2), sløyfe, gullkonvolutt, perlen, filteret og båndbiten, tre små ametystklynger i eske (ca. 3–4 cm), runekortet, og den siste klementinen fra Hjerteruds proviant (kjøp en fersk; reserveklementinen fra dag 2 spises i uke 1) ved siden av klyngene (uten lapp, så den ikke forveksles med merkelappene).
 - **Utskrifter:** `dag24-suvenirlapper.pdf` (1 side, tykt papir, 3 lapper med tegn, rutekort, 3 reservelapper), `dag24-krystallkort.pdf` (1 side, tykt papir) og diplomene «Snøfalls venn» (3 sider).
 - **Reserve:** Reservelappene ligger i konvolutten. Mangler tavla et tegn, står de tre bokstavene i Nissemor-guiden; julaften er ikke dagen for å stå fast.

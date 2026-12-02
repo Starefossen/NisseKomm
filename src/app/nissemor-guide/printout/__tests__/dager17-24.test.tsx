@@ -46,6 +46,7 @@ const SPEC: Record<string, [string, string[]]> = {
   ],
   "dag23-stjerner": ["STJERNEKLART", ["R", "K", "A", "❄", "XII", "IX"]],
   "dag24-suvenirlapper": ["JULEMAGI", ["· 2", "· 4", "· 7", "IQS KOPI"]],
+  "rampestrek-rekvisitter": ["LANDÅS", ["IKKJE DYTT!", "RYDDESJEF", "dag 24"]],
   "dag24-krystallkort": ["JULEMAGI", []],
 };
 

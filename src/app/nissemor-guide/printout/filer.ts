@@ -39,6 +39,7 @@ const INFO = {
   "dag17-losepengebrev": ["Løsepengebrev (valgfritt)", 17],
   "dag13-gravskilt": ["Gravskilt", 13],
   "dag20-fortskilt": ["Fortskilt", 20],
+  "rampestrek-rekvisitter": ["Rampestrekskilt", 0],
   rampestreker: ["Rampestrek-ark til deling (PNG: mise run strekark)", 0],
 } as const satisfies Record<string, readonly [string, number]>;
 

@@ -12,6 +12,7 @@ import Dag22Sokkelapper from "./dager17-24/dag22-sokkelapper";
 import Dag23Stjerner from "./dager17-24/dag23-stjerner";
 import Dag24Krystallkort from "./dager17-24/dag24-krystallkort";
 import Dag24Suvenirlapper from "./dager17-24/dag24-suvenirlapper";
+import RampestrekRekvisitter from "./dager17-24/rampestrek-rekvisitter";
 
 /** Printables for days 17–24 and the prank signs, per docs/gaater-2026.md; served by [fil]/page.tsx. */
 export const SIDER_17_24: Record<string, ComponentType> = {
@@ -28,4 +29,5 @@ export const SIDER_17_24: Record<string, ComponentType> = {
   "dag23-stjerner": Dag23Stjerner,
   "dag24-krystallkort": Dag24Krystallkort,
   "dag24-suvenirlapper": Dag24Suvenirlapper,
+  "rampestrek-rekvisitter": RampestrekRekvisitter,
 };
