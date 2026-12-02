@@ -15,6 +15,7 @@ import {
   FREQ_MAX,
   FREQ_MIN,
   activeLandsbyEvent,
+  aktivtFolkKlipp,
   channelEffects,
   channelFallback,
   channelSource,
@@ -159,6 +160,14 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
                   "landsby-rolig.mp4",
                 )
                   ? () => activeLandsbyEvent(getCurrentDate(), day, solved)
+                  : undefined
+              }
+              klippAt={
+                shownChannel === 1 &&
+                channelSource(1, day, hour, FREQ_HOME, solved)?.endsWith(
+                  "landsby-rolig.mp4",
+                )
+                  ? () => aktivtFolkKlipp(getCurrentDate(), day, solved)
                   : undefined
               }
             />

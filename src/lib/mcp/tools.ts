@@ -30,6 +30,7 @@ import {
   LANDSBY_EVENT_SECONDS,
   landsbyEventAllowed,
   landsbyEvents,
+  folkKlipp,
   phaseAt,
   TV_GRADE_OVERRIDE,
 } from "@/components/windows/snofall-tv/channels";
@@ -318,28 +319,39 @@ export function getScreen(state: State, at?: Date) {
       ? d - 1
       : d;
   const nowS = (o.hour * 60 + o.minute) * 60;
+  const hmsAt = (s: number) =>
+    `${date}T${[s / 3600, (s / 60) % 60, s % 60]
+      .map((n) => pad(Math.floor(n)))
+      .join(":")}+01:00`;
   const events =
     tv === "rolig" && today
-      ? landsbyEvents(today)
-          .filter(
-            (e) =>
-              landsbyEventAllowed(e.kind, today, solvedToday) &&
-              e.minute * 60 + LANDSBY_EVENT_SECONDS[e.kind] > nowS,
-          )
-          // ponytail: next 8 only (~115 a day would crowd 16 KB).
-          .slice(0, 8)
-          .map((e) => {
-            const s = Math.floor(e.minute * 60);
-            const hms = [s / 3600, (s / 60) % 60, s % 60]
-              .map((n) => pad(Math.floor(n)))
-              .join(":");
-            return {
+      ? [
+          ...landsbyEvents(today)
+            .filter(
+              (e) =>
+                landsbyEventAllowed(e.kind, today, solvedToday) &&
+                e.minute * 60 + LANDSBY_EVENT_SECONDS[e.kind] > nowS,
+            )
+            .map((e) => ({
+              t: Math.floor(e.minute * 60),
               id: `${e.kind}-${today}-${Math.floor(e.minute)}`,
               kind: "overlay" as const,
-              url: null,
-              at: `${date}T${hms}+01:00`,
-            };
-          })
+              url: null as string | null,
+            })),
+          ...folkKlipp(today, solvedToday)
+            .filter((k) => k.start + k.sek > nowS)
+            .map((k) => ({
+              t: k.start,
+              id: `${k.fil.replace(/\.mp4$/, "")}-${today}-${k.start}`,
+              kind: "clip" as const,
+              url: media(`video/tv/${k.fil}`) as string | null,
+              seconds: k.sek,
+            })),
+        ]
+          .sort((a, b) => a.t - b.t)
+          // ponytail: next 8 only (~250 a day would crowd 16 KB).
+          .slice(0, 8)
+          .map(({ t, ...e }) => ({ ...e, at: hmsAt(t) }))
       : [];
   return {
     now: `${date}T${pad(o.hour)}:${pad(o.minute)}:00+01:00`,
@@ -684,7 +696,7 @@ export const TOOLS: Record<string, Tool> = {
   get_screen: {
     level: "read",
     description:
-      "Skjerm: dører (frost_day), tittel, today (skjerm_teaser, løst, tidspunkt, milepæl), milestone_latest, countdown_days, Frostgrad, merker, frost, TV (poster_url, events) og neste endring. Tider i Europe/Oslo. Medie-URL-er er absolutte når NISSEKOMM_PUBLIC_BASE er satt, ellers rot-relative.",
+      "Skjerm: dører (frost_day), tittel, today (skjerm_teaser, løst, tidspunkt, milepæl), milestone_latest, countdown_days, Frostgrad, merker, frost, TV (poster_url, events) og neste endring. TV events: de neste 8 hendelsene i landsbyen, «overlay» (tegnet i appen, url null) og «clip» (landsby-folk-video, url og seconds; starter ved rolig-loopens neste omstart etter at). Tider i Europe/Oslo. Medie-URL-er er absolutte når NISSEKOMM_PUBLIC_BASE er satt, ellers rot-relative.",
     inputSchema: { type: "object", properties: {} },
     run: async (_, c) => getScreen(await read(), clockFor(c.sub)),
   },

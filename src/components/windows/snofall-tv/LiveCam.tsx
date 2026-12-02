@@ -38,6 +38,8 @@ export interface LiveCamEffects {
   ghostLine?: string;
   /** Village event to draw over the picture right now (polled each frame). */
   eventAt?: () => { kind: LandsbyEventKind; progress: number } | null;
+  /** Folk clip due now or within seconds (polled each frame); cut in at the loop's next wrap. */
+  klippAt?: () => { url: string; start: number; om: number } | null;
 }
 
 interface LiveCamProps extends LiveCamEffects {
@@ -168,6 +170,53 @@ export function LiveCam({
       source = img;
     }
     const activeVideo = video;
+
+    // Folk clips begin and end on rolig's t=0 frame: preload hidden, cut in
+    // when rolig wraps, cut back when the clip ends. The canvas keeps the
+    // last frame across each cut, so there is no black flash.
+    let klipp: HTMLVideoElement | null = null;
+    let klippStart = -1;
+    let klippSpiller = false;
+    let sistTid = 0;
+    const slippKlipp = () => {
+      if (!klipp) return;
+      klipp.pause();
+      klipp.removeAttribute("src");
+      klipp.load();
+      klipp = null;
+      klippSpiller = false;
+    };
+    const folk = (k: { url: string; start: number; om: number } | null) => {
+      const rolig = video;
+      if (!rolig) return;
+      const wrapped = rolig.currentTime < sistTid;
+      sistTid = rolig.currentTime;
+      if (klippSpiller) return;
+      if (!k) return slippKlipp();
+      if (k.start !== klippStart) {
+        slippKlipp();
+        klippStart = k.start;
+        klipp = document.createElement("video");
+        klipp.src = k.url;
+        klipp.muted = true;
+        klipp.playsInline = true;
+        klipp.preload = "auto";
+        klipp.load();
+        klipp.onerror = slippKlipp;
+      }
+      if (k.om > 0 || !wrapped || !klipp || klipp.readyState < 2) return;
+      const c = klipp;
+      rolig.pause();
+      klippSpiller = true;
+      source = c;
+      c.onended = () => {
+        source = rolig;
+        sistTid = 0;
+        rolig.play().catch(() => {});
+        slippKlipp();
+      };
+      c.play().catch(() => c.onended?.(new Event("ended")));
+    };
     // next/font registers a hashed family name; canvas needs it spelled out
     const font =
       getComputedStyle(document.body).getPropertyValue("--font-vt323") ||
@@ -308,8 +357,10 @@ export function LiveCam({
           frozen: !!p.frozen,
           reduceMotion,
         });
-        if (!play && !video.paused) video.pause();
-        else if (play && video.paused) video.play().catch(() => {});
+        const v = klippSpiller && klipp ? klipp : video;
+        if (!play && !v.paused) v.pause();
+        else if (play && v.paused) v.play().catch(() => {});
+        folk(p.klippAt?.() ?? null);
       }
       if (video && holdLastFrame(video.readyState, hadFrame)) return;
 
@@ -585,6 +636,7 @@ export function LiveCam({
       cancelAnimationFrame(raf);
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      slippKlipp();
       if (activeVideo) {
         activeVideo.pause();
         activeVideo.removeAttribute("src");

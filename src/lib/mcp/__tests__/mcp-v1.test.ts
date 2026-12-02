@@ -97,7 +97,19 @@ describe("get_screen", () => {
       expect(s).not.toHaveProperty("events");
       if (state === "rolig") {
         expect(s.tv.events.length).toBeGreaterThan(0);
-        expect(s.tv.events[0]).toMatchObject({ kind: "overlay", url: null });
+        const ev = s.tv.events as {
+          kind: string;
+          url: string | null;
+          at: string;
+          seconds?: number;
+        }[];
+        expect(ev.some((e) => e.kind === "overlay" && e.url === null)).toBe(
+          true,
+        );
+        const clip = ev.find((e) => e.kind === "clip");
+        expect(clip?.url).toMatch(/^\/media\/video\/tv\/landsby-folk-.+\.mp4$/);
+        expect(clip?.seconds).toBeGreaterThan(0);
+        expect(ev.map((e) => e.at)).toEqual([...ev.map((e) => e.at)].sort());
         expect(Date.parse(s.tv.events[0].at)).toBeGreaterThan(
           at(day, 10).getTime() - 60_000,
         );

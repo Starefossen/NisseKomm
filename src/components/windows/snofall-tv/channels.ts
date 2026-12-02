@@ -479,3 +479,73 @@ export function activeLandsbyEvent(
   }
   return null;
 }
+
+/**
+ * Village people clips (video/tv/landsby-folk-*.mp4). Each starts and ends
+ * on landsby-rolig's t=0 frame, so they cut in only at a rolig loop wrap.
+ */
+export const FOLK_KLIPP = [
+  { fil: "landsby-folk-landsby.mp4", sek: 20, vekt: 3 },
+  { fil: "landsby-folk-landsby-bod.mp4", sek: 10, vekt: 3 },
+  { fil: "landsby-folk-par.mp4", sek: 20, vekt: 2 },
+  { fil: "landsby-folk-winter.mp4", sek: 30, vekt: 1 },
+  { fil: "landsby-folk-pil.mp4", sek: 30, vekt: 1 },
+] as const;
+
+export interface FolkKlipp {
+  fil: string;
+  /** Seconds after midnight, a whole multiple of 10. */
+  start: number;
+  sek: number;
+}
+
+/**
+ * The day's folk clips: seeded per day, 9–12 minutes apart, at least 60 s
+ * clear of every overlay event and 5 minutes clear of story events. None
+ * on frozen days 10 and 21 before the code (same rule as outdoor overlays).
+ */
+export function folkKlipp(
+  day: number,
+  solved: boolean,
+  storyMinutes: number[] = [],
+): FolkKlipp[] {
+  if ((day === 10 || day === 21) && !solved) return [];
+  const rng = seeded(Math.imul(day ^ 0x5f0c, 2654435761));
+  const opptatt = landsbyEvents(day, storyMinutes).map((e) => [
+    e.minute * 60 - 60,
+    e.minute * 60 + LANDSBY_EVENT_SECONDS[e.kind] + 60,
+  ]);
+  for (const s of storyMinutes) opptatt.push([s * 60 - 300, s * 60 + 300]);
+  const total = FOLK_KLIPP.reduce((n, k) => n + k.vekt, 0);
+  const ut: FolkKlipp[] = [];
+  let t = Math.round((rng() * 300) / 10) * 10;
+  while (t < 86400) {
+    let r = rng() * total;
+    const k = FOLK_KLIPP.find((k) => (r -= k.vekt) < 0) ?? FOLK_KLIPP[0];
+    // Slide later in 10 s steps until clear; a clip that cannot fit in 3 min is dropped.
+    let s = t;
+    while (s < t + 180 && opptatt.some(([a, b]) => s < b && s + k.sek > a))
+      s += 10;
+    if (s < t + 180 && s + k.sek <= 86400) {
+      ut.push({ fil: k.fil, start: s, sek: k.sek });
+    }
+    t = s + Math.round((540 + rng() * 180) / 10) * 10;
+  }
+  return ut;
+}
+
+/** The folk clip due at `date` (started at most 12 s ago, or starting within 5 s), or null. */
+export function aktivtFolkKlipp(
+  date: Date,
+  day: number,
+  solved: boolean,
+): (FolkKlipp & { url: string; om: number }) | null {
+  const o = getOsloTime(date);
+  const now = o.hour * 3600 + o.minute * 60 + o.second;
+  const k = folkKlipp(day, solved).find(
+    (k) => now - k.start < 12 && k.start - now <= 5,
+  );
+  return k
+    ? { ...k, url: mediaUrl(`video/tv/${k.fil}`), om: k.start - now }
+    : null;
+}
