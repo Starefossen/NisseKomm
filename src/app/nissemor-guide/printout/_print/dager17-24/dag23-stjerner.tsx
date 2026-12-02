@@ -69,9 +69,9 @@ export default function Dag23Stjerner() {
       ]}
       instruks={{
         klipp:
-          "tolv stjerner langs stjernekanten, stikk hull i ringen og tre hyssing.",
+          "tolv stjerner langs stjernekanten pluss det løse tegnhjørnet, stikk hull i ringen og tre hyssing.",
         hjorne: true,
-        hvor: "I november: klipp og tre. Det løse tegnhjørnet teipes på baksiden av stjerne III. Kvelden 22. des.: heng dem i treet, de laveste i Hannas høyde, Rampenissen med det blå måne-kortet.",
+        hvor: "I november: klipp og tre. Det løse tegnhjørnet teipes på en spiss bak på stjerne III, ikke over romertallet. Kvelden 22. des.: heng dem i treet, de laveste i Hannas høyde, Rampenissen med det blå måne-kortet.",
       }}
     />
   );

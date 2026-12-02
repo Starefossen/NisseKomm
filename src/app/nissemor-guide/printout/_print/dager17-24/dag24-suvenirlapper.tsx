@@ -42,7 +42,7 @@ export default function Dag24Suvenirlapper() {
         { str: { b: 194, h: 40 }, forside: () => <Rutekort n={8} /> },
       ]}
       instruks={{
-        klipp: `tre lapper, tre reservelapper («IQS KOPI») og rutekortet. Lappene festes på ${LAPPER.map((p) => p.ting).join(", ")} i den rekkefølgen.`,
+        klipp: `tre lapper, tre reservelapper («IQS KOPI») og rutekortet. Lappene festes på ${LAPPER.map((p) => p.ting).join(", ")} i den rekkefølgen (${LAPPER.map((p) => `· ${p.n} på ${p.ting}`).join(", ")}).`,
         hvor: "Kvelden 23. des.: de tre tingene med lapp i pappesken med sløyfe ved konvolutten. I gullkonvolutten: avskjedsbrevet, rutekortet og reservelappene.",
         merk: "Mangler tavla et tegn, står bokstavene i dagsvisningen for dag 24.",
       }}

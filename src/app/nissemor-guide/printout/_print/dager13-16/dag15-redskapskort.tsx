@@ -8,9 +8,12 @@ const UNDER = ["gryta", "sleiva", "vispen", "kjevlen", "øsa"];
 // Three trails reach their tool; the two to the decoys stop halfway.
 const STRIMLER = [true, true, true, false, false];
 
-function Fotspor({ n }: { n: number }) {
+function Fotspor({ n, halv }: { n: number; halv?: boolean }) {
+  // A decoy trail stops halfway, so its prints fill only the top half.
   return (
-    <div className="h-full flex flex-col items-center justify-evenly py-[4mm]">
+    <div
+      className={`${halv ? "h-1/2" : "h-full"} flex flex-col items-center justify-evenly py-[4mm]`}
+    >
       {Array.from({ length: n }, (_, i) => (
         <svg
           key={i}
@@ -61,12 +64,14 @@ export default function Dag15Redskapskort() {
         {
           str: { b: 38, h: 280 },
           antall: STRIMLER.length,
-          forside: (i) => <Fotspor n={STRIMLER[i] ? 12 : 5} />,
+          forside: (i) => (
+            <Fotspor n={STRIMLER[i] ? 12 : 5} halv={!STRIMLER[i]} />
+          ),
         },
       ]}
       instruks={{
         klipp:
-          "ark 1: fem lapper og rutekortet. Ark 2: fem fotsporstrimler; klipp de to korte (bare øverste halvdel har spor) av der sporene slutter.",
+          "ark 1: fem lapper og rutekortet. Ark 2: fem fotsporstrimler; de to med spor bare på øverste halvdel klippes av på midten, der sporene slutter.",
         hvor: `Kvelden før dag 15: ${LAPPER.map((l, i) => `${l ?? "iskrystall"} under ${UNDER[i]}`).join(", ")}. Strimlene fra sirupskålen: de tre lange til gryta, sleiva og vispen, de to korte mot kjevlen og øsa. Rutekortet og det røde sol-kortet ved skålen.`,
         merk: "Ark 2 kan skrives ut på vanlig papir. Fotsporene er sukkerbrune, så skriv ut i farge.",
       }}

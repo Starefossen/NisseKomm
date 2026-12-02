@@ -54,7 +54,7 @@ export default function Dag12FrostlappTredelt() {
       instruks={{
         klipp:
           "fire biter. De tre ekte har små prikker 1–3 i hjørnet bak (reserve); kruset har ingen.",
-        hvor: `Kvelden før dag 12: teip bitene nederst på utsiden med forsiden inn. Rad for rad på arket: ${BITER.map((b) => b.hvor).join(", ")}.`,
+        hvor: `Kvelden før dag 12: teip bitene nederst på utsiden med forsiden inn. Prikkene på biten viser hvor: ${BITER.map((b) => `${b.prikker || "ingen"} prikk${b.prikker === 1 ? "" : "er"} på ${b.hvor}`).join(", ")}.`,
       }}
     />
   );

@@ -84,7 +84,7 @@ export default function Dag13Krydderkort() {
       instruks={{
         hjorne: true,
         klipp: "fire kort.",
-        hvor: `Kvelden før dag 13: ett kort i hver zip-pose på servietten ved Rampenissen, lussekatten ved. Rad for rad på arket: ${POSE.join(", ")}.`,
+        hvor: `Kvelden før dag 13: ett kort i hver zip-pose på servietten ved Rampenissen, lussekatten ved. Rad for rad på arket: ${POSE.join(", ")}. Skriv posens navn med blyant bak på hvert kort når dere klipper, så de ikke byttes om.`,
       }}
     />
   );
