@@ -938,7 +938,9 @@ def join(segs, dest: Path, kulde=None, cutaways=(), plakat=None, trim=True, outr
     subprocess.run(
         ["ffmpeg", "-nostdin", "-y", "-v", "error", *sum((["-i", str(p)] for p in segs), []), *extra,
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-         "-c:v", "libx264", "-crf", "28", "-preset", "slow", "-c:a", "aac", "-b:a", "96k",
+         "-c:v", "libx264", "-crf", "28", "-preset", "slow",
+         # Safari/iPad cannot decode High 4:4:4; the outro filters upconvert to yuv444p without this
+         "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "96k",
          "-movflags", "+faststart", str(dest)],
         check=True,
     )
@@ -1003,7 +1005,7 @@ def trim(src: Path, dst: Path, retning: str, t: float):
     else:
         tid, af = ["-ss", f"{t:.3f}"], f"afade=t=in:d={KUTT_FADE}"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", *(tid if retning == "start" else []), "-i", str(src),
-                    *(tid if retning == "slutt" else []), "-af", af, "-c:v", "libx264", "-crf", "18", "-c:a", "aac",
+                    *(tid if retning == "slutt" else []), "-af", af, "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
                     "-b:a", "192k", str(dst)], check=True)
 
 
