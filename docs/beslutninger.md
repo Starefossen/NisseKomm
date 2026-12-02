@@ -263,3 +263,4 @@ Svar Hans gir på beslutninger i Gjennomgang (`docs/beslutninger-apne.json`) leg
 - 2026-12-01: Julius dag 24: segment 2–5 trenger foto av de tre krystallene. Når tar du bildet? Svar: Neste uke
 - 2026-12-01: Radio dag 9: «kjempeflink med kortet i går» røper halve kodeordet for dag 8 for et barn som ligger etter. Nytt opptak? Svar: Nytt opptak med «arket» (ca. 1 kr)
 - 2026-12-02: Rampestrek dag 8–24 får én rekvisitt hver + skiltark rampestrek-rekvisitter (Hans: «Let's go»). Hvorfor: mer rampete for de minste uten å lage media på nytt.
+- 2026-12-02: Uke 1-lås oppdatert for dag03-frostlapp: instruksen sier at «PUST PÅ MEG.» klippes av kort 2 og legges ved speilet, resten skjult i tannkremtuben (Hans: «Yes, update it»). Hvorfor: kort 2 viser det samme som speilet og lå uklart som lapp.

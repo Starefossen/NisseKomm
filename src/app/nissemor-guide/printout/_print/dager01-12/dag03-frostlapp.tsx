@@ -61,7 +61,7 @@ export default function Dag03Frostlapp() {
         hjorne: true,
         klipp:
           "to kort og konvoluttlappen. Kort 1 er rettvendt med tegn, kort 2 speilvendt uten tegn.",
-        hvor: "Kvelden før dag 3: kort 1 i en liten konvolutt med lappen «ETTER KODEN – IQ» limt på, i vinduskarmen ved glassperlen og hjerte-kortet. Kort 2 er reserve hvis speilet svikter: legg det i tannkremtuben.",
+        hvor: "Kvelden før dag 3: kort 1 i en liten konvolutt med lappen «ETTER KODEN – IQ» limt på, i vinduskarmen ved glassperlen og hjerte-kortet. Kort 2 er reserve hvis speilet svikter: klipp av linjen «PUST PÅ MEG.» og legg den ved speilet som lappen, og legg resten av kort 2 skjult i tannkremtuben. Kort 2 skal ikke ligge synlig, for det viser det samme som speilet.",
       }}
     />
   );
