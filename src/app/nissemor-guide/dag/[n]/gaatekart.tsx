@@ -1,6 +1,7 @@
 "use client";
 import { fyll } from "@/lib/navn";
 import { Vurder } from "../../vurdering";
+import { LoggLenke } from "./logg";
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -590,7 +591,10 @@ export function Gaatekart({
 
   return (
     <section id="kart" className={box}>
-      <h2 className="text-2xl text-(--gold) mb-2">Gåtekart</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 mb-2">
+        <h2 className="text-2xl text-(--gold)">Gåtekart</h2>
+        <LoggLenke seksjon="gaatekart" />
+      </div>
       {k.husProsent !== null && (
         <div className="mb-3">
           <div
@@ -696,7 +700,10 @@ export function Gaatekart({
         <summary className="text-xl text-(--gold) cursor-pointer min-h-11">
           Hint ({d.hint.length})
         </summary>
-        <p>Gi ett hint om gangen, og vent litt før neste.</p>
+        <p>
+          Gi ett hint om gangen, og vent litt før neste.{" "}
+          <LoggLenke seksjon="hint" />
+        </p>
         <ol className="list-decimal pl-6 space-y-2">
           {d.hint.map((s) => {
             // «[…]» at the end says where in the house or the app the step points.

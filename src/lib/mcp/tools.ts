@@ -1056,15 +1056,23 @@ export const TOOLS: Record<string, Tool> = {
   list_sesonglogg: {
     level: "parent",
     description:
-      "Hans' sesonglogg: notater om hvordan en dag gikk med barna (ikke en medievurdering). Én linje per notat, nyeste først, merket «LOGG dag N |». dag (valgfri), siden = ISO-tid (valgfri).",
+      "Hans' sesonglogg: notater om hvordan en dag gikk med barna (ikke en medievurdering). Én linje per notat, nyeste først, merket «LOGG dag N [seksjon] |». dag (valgfri), siden = ISO-tid (valgfri), alle = true tar med slettede.",
     inputSchema: {
       type: "object",
-      properties: { dag: { type: "number" }, siden: { type: "string" } },
+      properties: {
+        dag: { type: "number" },
+        siden: { type: "string" },
+        alle: { type: "boolean" },
+      },
     },
-    run: async ({ dag, siden }) => {
+    run: async ({ dag, siden, alle }) => {
       const { lesLogg, loggLinje } = await import("@/lib/sesonglogg");
       const l = (
-        await lesLogg(getStore(), typeof dag === "number" ? dag : undefined)
+        await lesLogg(
+          getStore(),
+          typeof dag === "number" ? dag : undefined,
+          alle === true,
+        )
       ).filter((p) => typeof siden !== "string" || p.tid > siden);
       return l.length ? l.map(loggLinje).join("\n") : "ingen loggnotater";
     },

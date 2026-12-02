@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { NextRequest } from "next/server";
 import { memoryStore, STATE_KEYS } from "@/lib/db";
 import { callTool } from "@/lib/mcp/tools";
-import { GET, POST } from "@/app/api/guide/logg/route";
+import { DELETE, GET, PATCH, POST } from "@/app/api/guide/logg/route";
 import {
   lagrePost,
   lesLogg,
@@ -17,11 +17,15 @@ const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 const parent = { cookie: "__Host-nissekomm-guide=parent" };
 const kid = { cookie: "__Host-nissekomm=kid" };
 const url = "http://lan/api/guide/logg";
-const post = (body: unknown, h: Record<string, string> = parent) => {
+const post = (
+  body: unknown,
+  h: Record<string, string> = parent,
+  method: "POST" | "PATCH" = "POST",
+) => {
   const b = JSON.stringify(body);
-  return POST(
+  return (method === "POST" ? POST : PATCH)(
     new NextRequest(url, {
-      method: "POST",
+      method,
       headers: {
         "content-type": "application/json",
         "content-length": String(Buffer.byteLength(b)),
@@ -104,5 +108,57 @@ describe("sesonglogg", () => {
     const l = await lesLogg(memoryStore);
     expect(l).toHaveLength(500);
     expect(l[0].tekst).toBe("m504");
+  });
+
+  it("keeps both of two saves at the same instant", async () => {
+    const r = await Promise.all(
+      Array.from({ length: 8 }, (_, i) => post({ dag: 5, tekst: `s${i}` })),
+    );
+    expect(r.map((x) => x.status)).toEqual(Array(8).fill(200));
+    expect(await lesLogg(memoryStore, 5)).toHaveLength(8);
+  });
+
+  it("edits, soft-deletes and tags a section", async () => {
+    const p = await (
+      await post({ dag: 6, tekst: "a", seksjon: "hint" })
+    ).json();
+    expect(p.seksjon).toBe("hint");
+    expect((await post({ dag: 6, tekst: "a", seksjon: "x" })).status).toBe(400);
+    const e = await (
+      await post({ id: p.id, tekst: "b", tags: ["elsket"] }, parent, "PATCH")
+    ).json();
+    expect(e).toMatchObject({ tekst: "b", tags: ["elsket"], dag: 6 });
+    expect(e.seksjon).toBeUndefined();
+    expect(e.endret).toBeDefined();
+    expect((await post({ id: p.id, tekst: "c" }, kid, "PATCH")).status).toBe(
+      403,
+    );
+    expect(
+      (await post({ id: "nei", tekst: "c" }, parent, "PATCH")).status,
+    ).toBe(400);
+    const del = (id: string, h: Record<string, string>) =>
+      DELETE(
+        new NextRequest(`${url}?id=${id}`, {
+          method: "DELETE",
+          headers: { origin: "http://lan", host: "lan", ...h },
+        }),
+      );
+    expect((await del(p.id, { ...parent, origin: "http://ond" })).status).toBe(
+      403,
+    );
+    expect((await del(p.id, kid)).status).toBe(403);
+    expect((await del(p.id, parent)).status).toBe(200);
+    expect((await del(p.id, parent)).status).toBe(404);
+    expect(await lesLogg(memoryStore, 6)).toEqual([]);
+    expect(await callTool("parent", "list_sesonglogg", { dag: 6 })).toBe(
+      "ingen loggnotater",
+    );
+    expect(
+      await callTool("parent", "list_sesonglogg", { dag: 6, alle: true }),
+    ).toMatch(/\(slettet\)/);
+    await post({ dag: 6, tekst: "k", seksjon: "kveld" });
+    expect(await callTool("parent", "list_sesonglogg", { dag: 6 })).toMatch(
+      /^LOGG dag 6 \[kveld\] \| /,
+    );
   });
 });

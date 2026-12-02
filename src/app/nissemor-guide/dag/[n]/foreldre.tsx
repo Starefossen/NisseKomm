@@ -1,6 +1,7 @@
 "use client";
 
 import { LysbordBilde } from "../../lysbord";
+import { LoggLenke } from "./logg";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { GameEngine } from "@/lib/game-engine";
@@ -34,7 +35,10 @@ function Seksjon({
 }) {
   return (
     <section id={id} className={`${box} ${farge} space-y-2`}>
-      <h2 className="text-2xl text-(--gold)">{tittel}</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+        <h2 className="text-2xl text-(--gold)">{tittel}</h2>
+        {(id === "kveld" || id === "rampestrek") && <LoggLenke seksjon={id} />}
+      </div>
       {children}
     </section>
   );

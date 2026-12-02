@@ -4,7 +4,7 @@
 #       mise run vurderinger --prioriter ID --grunn "…" [--hast] [--frist ISO] | --prioriter ID --fjern
 #       mise run vurderinger --svar ID "tekst" | --arbeid ID "hva" | --arbeid ID --ferdig | --regler TYPE | --beslutninger [--alle]
 #       mise run vurderinger --klientfeil   (feil fra skjermene, nyeste først)
-#       mise run vurderinger --logg [--dag N] [--siden ISO]   (Hans' sesonglogg, LOGG-linjer)
+#       mise run vurderinger --logg [--dag N] [--siden ISO] [--alle]   (Hans' sesonglogg, LOGG-linjer; --alle tar med slettede)
 # (AGENT_NAVN navngir agenten i historikken)
 set -euo pipefail
 URL=${MCP_URL:-http://localhost:3000/mcp}
@@ -24,6 +24,7 @@ if [[ ${1:-} == --logg ]]; then
     case $1 in
       --dag) args=$(jq -c --argjson v "$2" '.dag=$v' <<<"$args"); shift ;;
       --siden) args=$(jq -c --arg v "$2" '.siden=$v' <<<"$args"); shift ;;
+      --alle) args=$(jq -c '.alle=true' <<<"$args") ;;
       *) echo "ukjent: $1" >&2; exit 2 ;;
     esac
     shift
