@@ -10,7 +10,7 @@ i=0
 # The dummy key keeps _key.sh from asking fnox for the real one; selftests make no calls.
 for c in "python3 $B/medie.py --selvtest" "python3 $B/generer.py --selvtest" \
   "python3 $B/forbruk.py --selvtest" "python3 $B/tall.py --selvtest" \
-  "python3 $B/inventar.py --selvtest" "python3 $B/piksel-sprite.py --selvtest" \
+  "python3 $B/inventar.py --selvtest" "python3 $B/landsby-folk.py --selvtest" "python3 $B/piksel-sprite.py --selvtest" \
   "python3 $B/julius-dag.py selftest" "python3 $B/julius-dag.py test-port" \
   "bash $B/rampenissen-tts.sh selftest"; do
   i=$((i + 1))

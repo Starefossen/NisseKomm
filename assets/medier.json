@@ -1316,5 +1316,95 @@
     "generator": "hånd",
     "ut": "music/christmas-dreams-jingle-bells-268299.mp3",
     "notat": "laget før inventaret og beholdt (medierevisjon 12.11); generer.py legger den aldri i køen"
+  },
+  "still/landsby-folk-villager": {
+    "generator": "mellomstill",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk/plate-villager.jpg",
+    "bilde": "assets/landsby/green.jpg",
+    "mal": "assets/prompts/tv/landsby-folk/plate-villager.txt",
+    "refs": ["assets/landsby/bgref.jpg"]
+  },
+  "tv/landsby-folk-tak-villager": {
+    "generator": "loop",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk-villager.mp4",
+    "bilde": "still/landsby-folk-villager",
+    "mal": "assets/prompts/tv/landsby-folk/walk-in-place.txt",
+    "bare_forste": true,
+    "valgfri": true,
+    "notat": "gå-på-stedet-opptak på grønt for landsby-folk.py (stier.json). Laget med SEAM=0 FORSTE=1 loop.sh <plate> walk-in-place.txt landsby-folk-villager 8; ferdige varianter er video/tv/landsby-folk-<id>.mp4"
+  },
+  "still/landsby-folk-par": {
+    "generator": "mellomstill",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk/plate-par.jpg",
+    "bilde": "assets/landsby/green.jpg",
+    "mal": "assets/prompts/tv/landsby-folk/plate-par.txt",
+    "refs": ["assets/landsby/bgref.jpg"]
+  },
+  "tv/landsby-folk-tak-par": {
+    "generator": "loop",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk-par.mp4",
+    "bilde": "still/landsby-folk-par",
+    "mal": "assets/prompts/tv/landsby-folk/walk-in-place.txt",
+    "bare_forste": true,
+    "valgfri": true,
+    "notat": "gå-på-stedet-opptak på grønt for landsby-folk.py (stier.json). Laget med SEAM=0 FORSTE=1 loop.sh <plate> walk-in-place.txt landsby-folk-par 8; ferdige varianter er video/tv/landsby-folk-<id>.mp4"
+  },
+  "still/landsby-folk-winter": {
+    "generator": "mellomstill",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk/plate-winter.jpg",
+    "bilde": "assets/landsby/green.jpg",
+    "mal": "assets/prompts/tv/landsby-folk/plate-winter.txt",
+    "refs": ["assets/landsby/bgref.jpg", "characters/winter#outside"]
+  },
+  "tv/landsby-folk-tak-winter": {
+    "generator": "loop",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk-winter.mp4",
+    "bilde": "still/landsby-folk-winter",
+    "mal": "assets/prompts/tv/landsby-folk/walk-in-place.txt",
+    "bare_forste": true,
+    "valgfri": true,
+    "notat": "gå-på-stedet-opptak på grønt for landsby-folk.py (stier.json). Laget med SEAM=0 FORSTE=1 loop.sh <plate> walk-in-place.txt landsby-folk-winter 8; ferdige varianter er video/tv/landsby-folk-<id>.mp4"
+  },
+  "still/landsby-folk-pil": {
+    "generator": "mellomstill",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk/plate-pil.jpg",
+    "bilde": "assets/landsby/green.jpg",
+    "mal": "assets/prompts/tv/landsby-folk/plate-pil.txt",
+    "refs": ["assets/landsby/bgref.jpg", "assets/characters/pil/ref.jpg"]
+  },
+  "tv/landsby-folk-tak-pil": {
+    "generator": "loop",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk-pil.mp4",
+    "bilde": "still/landsby-folk-pil",
+    "mal": "assets/prompts/tv/landsby-folk/walk-in-place.txt",
+    "bare_forste": true,
+    "valgfri": true,
+    "notat": "gå-på-stedet-opptak på grønt for landsby-folk.py (stier.json). Laget med SEAM=0 FORSTE=1 loop.sh <plate> walk-in-place.txt landsby-folk-pil 8; ferdige varianter er video/tv/landsby-folk-<id>.mp4"
+  },
+  "still/landsby-folk-rampenissen": {
+    "generator": "mellomstill",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk/plate-rampenissen.jpg",
+    "bilde": "assets/landsby/green.jpg",
+    "mal": "assets/prompts/tv/landsby-folk/plate-rampenissen.txt",
+    "refs": ["assets/landsby/bgref.jpg", "characters/rampenissen#ekte"]
+  },
+  "tv/landsby-folk-tak-rampenissen": {
+    "generator": "loop",
+    "sted": "snofall-landsby",
+    "ut": "assets/out/landsby-folk-rampenissen.mp4",
+    "bilde": "still/landsby-folk-rampenissen",
+    "mal": "assets/prompts/tv/landsby-folk/walk-in-place.txt",
+    "bare_forste": true,
+    "valgfri": true,
+    "notat": "gå-på-stedet-opptak på grønt for landsby-folk.py (stier.json). Laget med SEAM=0 FORSTE=1 loop.sh <plate> walk-in-place.txt landsby-folk-rampenissen 8; ferdige varianter er video/tv/landsby-folk-<id>.mp4"
   }
 }
