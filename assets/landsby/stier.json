@@ -1,0 +1,239 @@
+{
+  "notat": "landsby-folk.py leser denne. Koordinater i px på 1280×720 (bg.png = landsby-rolig uten snø). Føtter = punkt på stien.",
+  "bg": "assets/landsby/bg.png",
+  "snø": "assets/landsby/snow1.png",
+  "snø_fart": 72,
+  "loop": 10,
+  "rolig": "video/tv/landsby-rolig.mp4",
+  "maske": "assets/landsby/okkluder.png",
+  "lys": [700, 455, 40, 12],
+  "mørk": 0.85,
+  "skala": {
+    "notat": "figurhøyde i px etter føttenes y, minste kvadrater; folk er ikke høyere enn bod-disken og omtrent halve postkassen (80 px ved y 480)",
+    "kalibrering": [
+      {
+        "y": 400,
+        "h": 25,
+        "ref": "disken på boden bak midt (x 548–605)"
+      },
+      {
+        "y": 430,
+        "h": 30,
+        "ref": "disken på boden til høyre (x 770–830)"
+      },
+      {
+        "y": 463,
+        "h": 35,
+        "ref": "disken på boden foran til venstre (x 449–501)"
+      }
+    ]
+  },
+  "okkluder": {
+    "tårn": [
+      [624, 230],
+      [666, 230],
+      [667, 368],
+      [670, 372],
+      [670, 392],
+      [690, 400],
+      [690, 420],
+      [686, 437],
+      [600, 437],
+      [600, 420],
+      [612, 399],
+      [620, 391],
+      [620, 372],
+      [624, 368]
+    ],
+    "bod-bak": [
+      [548, 362],
+      [580, 351],
+      [605, 361],
+      [603, 400],
+      [560, 402],
+      [550, 395]
+    ],
+    "bod-midt-venstre": [
+      [469, 390],
+      [470, 378],
+      [510, 372],
+      [529, 378],
+      [524, 415],
+      [500, 427],
+      [478, 416]
+    ],
+    "bod-foran-venstre": [
+      [450, 408],
+      [500, 401],
+      [502, 446],
+      [492, 463],
+      [455, 465],
+      [449, 440]
+    ],
+    "bod-høyre": [
+      [770, 385],
+      [790, 373],
+      [831, 384],
+      [829, 410],
+      [801, 432],
+      [775, 421]
+    ],
+    "postkasse": [
+      [807, 410],
+      [820, 400],
+      [845, 401],
+      [852, 412],
+      [849, 470],
+      [841, 483],
+      [810, 483],
+      [805, 470]
+    ],
+    "porttak": [
+      [628, 420],
+      [662, 420],
+      [668, 440],
+      [735, 520],
+      [735, 720],
+      [550, 720],
+      [550, 520],
+      [612, 450],
+      [624, 432]
+    ],
+    "tak-venstre": [
+      [520, 439],
+      [533, 439],
+      [579, 495],
+      [579, 720],
+      [430, 720],
+      [430, 470],
+      [470, 466],
+      [490, 437],
+      [516, 437]
+    ],
+    "tak-høyre": [
+      [744, 457],
+      [768, 440],
+      [791, 440],
+      [791, 462],
+      [860, 480],
+      [860, 720],
+      [735, 720],
+      [735, 520]
+    ]
+  },
+  "opptak": {
+    "landsby": {
+      "fil": "assets/out/landsby-folk-villager.mp4",
+      "plate": "assets/out/landsby-folk/plate-villager.jpg",
+      "størrelse": 0.9
+    },
+    "par": {
+      "fil": "assets/out/landsby-folk-par.mp4",
+      "plate": "assets/out/landsby-folk/plate-par.jpg",
+      "størrelse": 0.9
+    },
+    "winter": {
+      "fil": "assets/out/landsby-folk-winter.mp4",
+      "plate": "assets/out/landsby-folk/plate-winter.jpg",
+      "størrelse": 1.0
+    },
+    "pil": {
+      "fil": "assets/out/landsby-folk-pil.mp4",
+      "plate": "assets/out/landsby-folk/plate-pil.jpg",
+      "størrelse": 0.85
+    },
+    "rampenissen": {
+      "fil": "assets/out/landsby-folk-rampenissen.mp4",
+      "plate": "assets/out/landsby-folk/plate-rampenissen.jpg",
+      "størrelse": 0.6
+    }
+  },
+  "varianter": {
+    "landsby": {
+      "lengde": 20,
+      "figurer": [
+        {
+          "opptak": "landsby",
+          "start": 1.0,
+          "sti": [
+            [645, 398],
+            [720, 412],
+            [800, 418]
+          ]
+        }
+      ]
+    },
+    "landsby-bod": {
+      "lengde": 10,
+      "figurer": [
+        {
+          "opptak": "landsby",
+          "start": 0.5,
+          "sti": [
+            [576, 393],
+            [540, 402],
+            [500, 414]
+          ]
+        }
+      ]
+    },
+    "par": {
+      "lengde": 20,
+      "figurer": [
+        {
+          "opptak": "par",
+          "start": 0.3,
+          "sti": [
+            [828, 470],
+            [740, 449],
+            [652, 430]
+          ]
+        }
+      ]
+    },
+    "winter": {
+      "lengde": 30,
+      "figurer": [
+        {
+          "opptak": "winter",
+          "start": 1.0,
+          "sti": [
+            [576, 393],
+            [645, 400],
+            [800, 418]
+          ]
+        }
+      ]
+    },
+    "pil": {
+      "lengde": 30,
+      "figurer": [
+        {
+          "opptak": "pil",
+          "start": 0.5,
+          "sti": [
+            [800, 418],
+            [720, 440],
+            [600, 455],
+            [476, 452]
+          ]
+        }
+      ]
+    },
+    "rampenissen": {
+      "lengde": 10,
+      "utsatt": "ikke planlagt ennå: Rampenissen er i Snøfall i egen person først etter dag 24 (entitet.md)",
+      "figurer": [
+        {
+          "opptak": "rampenissen",
+          "start": 0.5,
+          "sti": [
+            [500, 414],
+            [540, 402],
+            [576, 393]
+          ]
+        }
+      ]
+    }
+  }
+}
