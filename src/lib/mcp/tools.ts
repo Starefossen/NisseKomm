@@ -1053,6 +1053,22 @@ export const TOOLS: Record<string, Tool> = {
       }
     },
   },
+  list_sesonglogg: {
+    level: "parent",
+    description:
+      "Hans' sesonglogg: notater om hvordan en dag gikk med barna (ikke en medievurdering). Én linje per notat, nyeste først, merket «LOGG dag N |». dag (valgfri), siden = ISO-tid (valgfri).",
+    inputSchema: {
+      type: "object",
+      properties: { dag: { type: "number" }, siden: { type: "string" } },
+    },
+    run: async ({ dag, siden }) => {
+      const { lesLogg, loggLinje } = await import("@/lib/sesonglogg");
+      const l = (
+        await lesLogg(getStore(), typeof dag === "number" ? dag : undefined)
+      ).filter((p) => typeof siden !== "string" || p.tid > siden);
+      return l.length ? l.map(loggLinje).join("\n") : "ingen loggnotater";
+    },
+  },
   list_beslutninger: {
     level: "parent",
     description:

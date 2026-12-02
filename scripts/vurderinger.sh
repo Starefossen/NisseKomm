@@ -4,6 +4,7 @@
 #       mise run vurderinger --prioriter ID --grunn "…" [--hast] [--frist ISO] | --prioriter ID --fjern
 #       mise run vurderinger --svar ID "tekst" | --arbeid ID "hva" | --arbeid ID --ferdig | --regler TYPE | --beslutninger [--alle]
 #       mise run vurderinger --klientfeil   (feil fra skjermene, nyeste først)
+#       mise run vurderinger --logg [--dag N] [--siden ISO]   (Hans' sesonglogg, LOGG-linjer)
 # (AGENT_NAVN navngir agenten i historikken)
 set -euo pipefail
 URL=${MCP_URL:-http://localhost:3000/mcp}
@@ -17,6 +18,17 @@ SIST=${XDG_CACHE_HOME:-$HOME/.cache}/nissekomm/vurderinger-sist
 args='{}'
 tool=list_vurderinger
 nye=0 filter=0
+if [[ ${1:-} == --logg ]]; then
+  tool=list_sesonglogg; shift
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      --dag) args=$(jq -c --argjson v "$2" '.dag=$v' <<<"$args"); shift ;;
+      --siden) args=$(jq -c --arg v "$2" '.siden=$v' <<<"$args"); shift ;;
+      *) echo "ukjent: $1" >&2; exit 2 ;;
+    esac
+    shift
+  done
+fi
 while [[ $# -gt 0 ]]; do
   case $1 in
     --alle) args=$(jq -c '.status="alle"' <<<"$args") ;;

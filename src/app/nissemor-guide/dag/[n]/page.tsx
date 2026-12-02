@@ -11,6 +11,7 @@ import { juliusFiles } from "../../media/oversikt";
 import type { dagInnhold } from "@/lib/guide-innhold";
 import { Foreldredel, Rampestrek } from "./foreldre";
 import { Gaatekart, skjul } from "./gaatekart";
+import { Sesonglogg } from "./logg";
 import { Lukkbar, StatusFor, useVisVurdering, Vurder } from "../../vurdering";
 import {
   effektivDag,
@@ -181,6 +182,8 @@ function DagInnhold() {
               </header>
 
               <Foreldredel n={n} d={dag.kveld} t={t} scene={dag.scene} />
+
+              <Sesonglogg n={n} />
 
               <Rampestrek n={n} d={dag.kveld} t={t} />
 

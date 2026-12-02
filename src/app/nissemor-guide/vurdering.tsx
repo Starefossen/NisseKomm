@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ButtonHTMLAttributes,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
@@ -301,6 +302,27 @@ function VurderBoks({
 const spillerTid = () =>
   document.querySelector<HTMLMediaElement>("video, audio")?.currentTime;
 
+/** A quick-tag chip (Gjennomgang's «Merker» and the day view's season log). */
+export function TaggKnapp({
+  på,
+  children,
+  ...rest
+}: { på: boolean; children: ReactNode } & Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "className" | "type"
+>) {
+  return (
+    <button
+      type="button"
+      aria-pressed={på}
+      {...rest}
+      className={`min-h-11 px-2 border ${på ? "bg-(--cold-blue) text-black border-(--cold-blue)" : "border-(--neon-green)/50"}`}
+    >
+      {children}
+    </button>
+  );
+}
+
 /** Quick tags (⇧1–9) and a timecode (T) for one verdict, saved at once. */
 function Tagger({
   id,
@@ -325,20 +347,18 @@ function Tagger({
         {liste.map((t, i) => {
           const på = valgt.includes(t);
           return (
-            <button
+            <TaggKnapp
               key={t}
-              type="button"
+              på={på}
               data-tagg={i + 1}
-              aria-pressed={på}
               onClick={() =>
                 send({
                   tagger: på ? valgt.filter((x) => x !== t) : [...valgt, t],
                 })
               }
-              className={`min-h-11 px-2 border ${på ? "bg-(--cold-blue) text-black border-(--cold-blue)" : "border-(--neon-green)/50"}`}
             >
               <span className="text-sm opacity-70">⇧{i + 1}</span> {t}
-            </button>
+            </TaggKnapp>
           );
         })}
         {taggType(id) !== "bilde" && (
