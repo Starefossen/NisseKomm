@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { utskriftHref, utskriftTittel } from "../printout/filer";
 import { GuideAuth } from "@/components/nissemor/GuideAuth";
 import { GuideNavigation } from "@/components/nissemor/GuideNavigation";
@@ -47,7 +47,7 @@ export function morgendagen(): number | null {
  * 30 s, so the guide shows the kids' progress and the other parent's ticks.
  */
 export function useSynk() {
-  const [, setTikk] = useState(0);
+  const [tikk, setTikk] = useState(0);
   useEffect(() => {
     let aktiv = true;
     const hent = () =>
@@ -59,18 +59,25 @@ export function useSynk() {
       clearInterval(id);
     };
   }, []);
+  return tikk;
 }
 
 /** A parent checklist, synced between both parents' phones. */
 export function useAvkrysning(nokkel: string) {
-  useSynk();
-  // Ticks made before sync lived in this browser only; keep them.
-  const krysset =
-    StorageManager.getForeldreAvkrysning()[nokkel] ??
-    (JSON.parse(
-      localStorage.getItem(`nissekomm-foreldre-${nokkel}`) ?? "[]",
-    ) as string[]);
-  const [, setTikk] = useState(0);
+  const synk = useSynk();
+  const [tikk, setTikk] = useState(0);
+  // A bare storage read is cached by the React Compiler, so a tick only showed
+  // after a reload; the memo's deps make it read again on every change.
+  const krysset = useMemo(
+    () =>
+      // Ticks made before sync lived in this browser only; keep them.
+      StorageManager.getForeldreAvkrysning()[nokkel] ??
+      (JSON.parse(
+        localStorage.getItem(`nissekomm-foreldre-${nokkel}`) ?? "[]",
+      ) as string[]),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [nokkel, synk, tikk],
+  );
   const veksle = (id: string) => {
     StorageManager.setForeldreAvkrysning(
       nokkel,
@@ -114,7 +121,7 @@ export function Avkrysning({
           <label className="flex gap-3 items-start min-h-11 cursor-pointer">
             <input
               type="checkbox"
-              className="mt-1 w-6 h-6 shrink-0 accent-(--gold)"
+              className="mt-0.5 w-8 h-8 shrink-0 accent-(--gold)"
               checked={krysset.includes(p)}
               onChange={() => veksle(p)}
             />
