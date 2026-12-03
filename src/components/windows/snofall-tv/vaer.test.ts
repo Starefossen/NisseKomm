@@ -24,8 +24,9 @@ test("a missing variant file falls back to the plain loop", async () => {
   ).toBe("landsby-rolig.mp4");
 });
 
-test("overlays go off when the median frame passes 40 ms", () => {
-  expect(forTregt(Array(59).fill(100))).toBe(false);
-  expect(forTregt(Array(60).fill(33))).toBe(false);
-  expect(forTregt([...Array(31).fill(50), ...Array(29).fill(20)])).toBe(true);
+test("overlays go off when the median frame passes 60 ms over 5 s", () => {
+  expect(forTregt(Array(60).fill(70))).toBe(false); // 4.2 s
+  expect(forTregt(Array(150).fill(40))).toBe(false); // 50 Hz screen
+  expect(forTregt(Array(80).fill(70))).toBe(true);
+  expect(forTregt([...Array(70).fill(80), ...Array(80).fill(30)])).toBe(false);
 });

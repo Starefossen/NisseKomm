@@ -12,6 +12,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const KID_CODE = process.env.KID_CODE ?? "NISSEKRAFT2026";
 const PARENT_CODE = process.env.PARENT_CODE ?? "NORDPOL-DEV2026";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const KIOSK_TOKEN = "csp-sjekk-kiosk-".padEnd(40, "x");
 const env = {
   ...process.env,
   NODE_ENV: "production",
@@ -22,6 +23,7 @@ const env = {
   NEXT_PUBLIC_MOCK_MONTH: "",
   KID_CODE,
   PARENT_CODE,
+  KIOSK_TOKEN,
   // Own in-memory store, never mise dev's Postgres or file store
   DATABASE_URL: "",
   DEV_STORE_FILE: "",
@@ -280,6 +282,13 @@ await steg("SLEDEFLUKT (WebGL)", async () => {
     !(await evaluate(`!!document.createElement("canvas").getContext("webgl")`))
   )
     throw new Error("nettleseren ga ingen WebGL-kontekst");
+});
+
+await steg("stuekiosken /tv/landsby", async () => {
+  await goto(`/tv/landsby?k=${KIOSK_TOKEN}`);
+  await waitFor(() => has("canvas"), 30000, "canvas i kiosken");
+  if (await evaluate("location.search.includes('k=')"))
+    throw new Error("tokenet ble stående i adressen");
 });
 
 await steg("guiden: innlogging og I dag", async () => {

@@ -32,10 +32,29 @@ export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
 
   useEffect(() => {
     const start = getCurrentDay();
+    let lastes = false;
+    let igjen: ReturnType<typeof setTimeout> | undefined;
+    // Reload only once the server answers, never onto the browser's error page.
+    const lastPåNytt = (vent: number) =>
+      fetch("/tv/landsby", { method: "HEAD", cache: "no-store" })
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          location.reload();
+        })
+        .catch(() => {
+          igjen = setTimeout(
+            () => lastPåNytt(Math.min(vent * 2, 300_000)),
+            vent,
+          );
+        });
+    fetch("/api/kiosk", { method: "POST" }).catch(() => {});
     sist.current.ved = performance.now();
     const id = setInterval(() => {
       // A new day reloads everything, so the day's clips and loop come fresh.
-      if (getCurrentDay() !== start) return location.reload();
+      if (getCurrentDay() !== start && !lastes) {
+        lastes = true;
+        lastPåNytt(30_000);
+      }
       setTikk((n) => n + 1);
       const stopp = performance.now() - sist.current.ved > STOPP_MS;
       if (!document.hidden && vakt.current && stopp) {
@@ -50,6 +69,7 @@ export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
     return () => {
       clearInterval(id);
       clearInterval(frisk);
+      clearTimeout(igjen);
       window.removeEventListener("online", online);
     };
   }, [router]);

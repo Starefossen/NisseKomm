@@ -4,6 +4,7 @@ import { getStore } from "@/lib/db";
 import {
   KIOSK_COOKIE,
   KIOSK_MAX_AGE,
+  kioskFraRequest,
   kioskPå,
   kioskVerdi,
   riktigToken,
@@ -32,12 +33,18 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Ikke tilgang", { status: 401 });
   }
   await store.clearHits(`kiosk:${ip}`);
-  const https = isHttps(req);
   // Relative Location: the request's own host may be the proxy's internal one.
   const res = new NextResponse(null, {
     status: 303,
     headers: { Location: "/tv/landsby" },
   });
+  settCookie(req, res);
+  res.headers.set("Referrer-Policy", "no-referrer");
+  return res;
+}
+
+function settCookie(req: NextRequest, res: NextResponse) {
+  const https = isHttps(req);
   res.cookies.set((https ? "__Host-" : "") + KIOSK_COOKIE, kioskVerdi()!, {
     maxAge: KIOSK_MAX_AGE,
     path: "/",
@@ -45,6 +52,14 @@ export async function GET(req: NextRequest) {
     secure: https,
     httpOnly: true,
   });
-  res.headers.set("Referrer-Policy", "no-referrer");
+}
+
+/** The screen renews its cookie on every page load: 365 days sliding, never logged out. */
+export async function POST(req: NextRequest) {
+  if (!kioskPå()) return new NextResponse("Not Found", { status: 404 });
+  if (!kioskFraRequest(req))
+    return new NextResponse("Ikke tilgang", { status: 401 });
+  const res = new NextResponse(null, { status: 204 });
+  settCookie(req, res);
   return res;
 }

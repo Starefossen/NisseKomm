@@ -20,7 +20,7 @@ interface Props {
   label: string;
   fx: LiveCamEffects;
   vær?: Vær | null;
-  onTid?: (t: number) => void;
+  onTid?: (t: number, klipp: boolean) => void;
 }
 
 const finnes = async (navn: string) =>
@@ -49,7 +49,7 @@ export function LandsbySpiller({
   const [klar, setKlar] = useState(false);
   const ønsket = useRef(ROLIG);
   const sist = useRef(0);
-  const perf = useRef({ t: 0, d: [] as number[], av: false });
+  const perf = useRef({ t: 0, d: [] as number[], treg: 0, av: false });
 
   useEffect(() => {
     if (!rolig) return;
@@ -92,20 +92,28 @@ export function LandsbySpiller({
     p.t = nå;
     if (d < 500) {
       p.d.push(d);
-      if (p.d.length > 90) p.d.shift();
-      if (!p.av && forTregt(p.d)) p.av = true;
+      // Keep about 6 s of frames.
+      while (p.d.reduce((a, b) => a + b, 0) > 6000) p.d.shift();
+      // Only a slowness that lasts 10 s turns them off.
+      if (!forTregt(p.d)) p.treg = 0;
+      else if (!p.treg) p.treg = nå;
+      else if (nå - p.treg > 10_000) p.av = true;
     }
     return p.av ? null : activeLandsbyEvent(getCurrentDate(), day, solved);
   };
   const klippAt = () => aktivtFolkKlipp(getCurrentDate(), day, solved);
-  const påAktiv = (t: number) => {
-    onTid?.(t);
+  const påAktiv = (t: number, klipp: boolean) => {
+    onTid?.(t, klipp);
+    // A folk clip starting is no rolig wrap: swap only between rolig loops.
+    if (klipp) return;
     const wrapped = t < sist.current;
     sist.current = t;
-    if (wrapped && !neste && ønsket.current !== aktiv) setNeste(ønsket.current);
+    // A clip cuts in at this same wrap: wait for the next one.
+    if (!wrapped || neste || ønsket.current === aktiv || klippAt()) return;
+    setNeste(ønsket.current);
   };
 
-  const felles = { fallback, label, ...fx, eventAt, klippAt };
+  const felles = { fallback, label, ...fx };
 
   return (
     <div className="relative w-full h-full">
@@ -113,6 +121,8 @@ export function LandsbySpiller({
         <LiveCam
           src={mediaUrl(`video/tv/${aktiv}`)}
           {...felles}
+          eventAt={eventAt}
+          klippAt={klippAt}
           onTid={påAktiv}
         />
       </div>

@@ -28,9 +28,13 @@ export async function velgVariant(
   return (await finnes(navn).catch(() => false)) ? navn : ROLIG;
 }
 
-/** Median frame interval over the last frames is too slow for overlays (> 40 ms). */
+/**
+ * Median frame interval over at least 5 s of frames is too slow for
+ * overlays (> 60 ms). LiveCam draws every ~33 ms, so 50/75 Hz screens
+ * sit near 40 ms and must stay well under the line.
+ */
 export function forTregt(intervaller: number[]): boolean {
-  if (intervaller.length < 60) return false;
+  if (intervaller.reduce((a, b) => a + b, 0) < 5000) return false;
   const s = [...intervaller].sort((a, b) => a - b);
-  return s[s.length >> 1] > 40;
+  return s[s.length >> 1] > 60;
 }

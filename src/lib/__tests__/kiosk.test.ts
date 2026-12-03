@@ -7,7 +7,7 @@ import { NextRequest } from "next/server";
 import { memoryStore } from "../db";
 import { hasRole } from "../auth";
 import { kioskVerdi } from "../kiosk";
-import { GET as kiosk } from "../../app/api/kiosk/route";
+import { GET as kiosk, POST as forny } from "../../app/api/kiosk/route";
 import { GET as media } from "../../app/media/[...path]/route";
 
 const TOKEN = "k".repeat(40);
@@ -114,4 +114,18 @@ test("the kiosk cookie is no session: /api/state and the guide stay closed", asy
   });
   expect(await hasRole(req, "kid")).toBe(false);
   expect(await hasRole(req, "parent")).toBe(false);
+});
+
+test("a valid kiosk cookie is renewed; none is refused", async () => {
+  const med = (c: string) =>
+    forny(
+      new NextRequest("http://lan/api/kiosk", {
+        method: "POST",
+        headers: { cookie: c },
+      }),
+    );
+  const ok = await med(`__Host-nissekomm-kiosk=${kioskVerdi()}`);
+  expect(ok.status).toBe(204);
+  expect(ok.headers.get("set-cookie")).toContain(`${kioskVerdi()}`);
+  expect((await med("__Host-nissekomm-kiosk=feil")).status).toBe(401);
 });
