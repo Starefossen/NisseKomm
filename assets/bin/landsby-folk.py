@@ -216,12 +216,30 @@ def lys(cfg) -> tuple:
     return tuple(c / 255 for c in b[:3])
 
 
+def bakgrunn(cfg, vid) -> Path:
+    """The loop a variant is cut into: rolig, or a weather loop (`rolig` per variant)."""
+    return media_dir() / cfg["varianter"][vid].get("rolig", cfg["rolig"])
+
+
+def per(cfg, vid) -> int:
+    """Frames in one background loop: rolig is 10 s, a weather loop is whatever its cut gave (storm 205)."""
+    if "rolig" not in cfg["varianter"][vid]:
+        return round(cfg["loop"] * 24)
+    return int(json.loads(run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=nb_read_frames",
+                               "-of", "json", str(bakgrunn(cfg, vid))]).stdout)["streams"][0]["nb_read_frames"])
+
+
+def lengde(cfg, vid) -> float:
+    v = cfg["varianter"][vid]
+    return v["løkker"] * per(cfg, vid) / 24 if "løkker" in v else v["lengde"]
+
+
 def graf(cfg, vid, tak) -> tuple:
     v = cfg["varianter"][vid]
-    d = v["lengde"]
+    d = lengde(cfg, vid)
     h = skala(cfg)
     lr, lg, lb = lys(cfg)
-    mørk = cfg.get("mørk", 0.85)
+    mørk = v.get("mørk", cfg.get("mørk", 0.85))
     inn, deler, skygger, folk = [], [], [], []
     tider = []
     for i, f in enumerate(v["figurer"]):
@@ -230,15 +248,25 @@ def graf(cfg, vid, tak) -> tuple:
         x0, y0, x1, y1 = o["bbox"]
         bw, bh = x1 - x0, y1 - y0
         faktor = o.get("størrelse", 1.0) * bh / o["høyde"]  # bbox is taller than the figure (lantern, hood swing)
-        tl = tidslinje(f["sti"], f.get("start", 0.0), o["fart"] * f.get("fart", 1.0), lambda y: h(y) * o.get("størrelse", 1.0))
+        tempo = f.get("tempo", 1.0)  # the take plays faster and the path speeds up with it, so feet keep pace
+        tl = tidslinje(f["sti"], f.get("start", 0.0), o["fart"] * f.get("fart", 1.0) * tempo, lambda y: h(y) * o.get("størrelse", 1.0))
         if tl[-1][0] > d:
             raise SystemExit(f"{vid}: figur {i} er ikke ute før {d} s (slutter {tl[-1][0]:.1f} s); kortere sti eller senere lengde")
         tider.append((tl[0][0], tl[-1][0]))
         venstre = f["sti"][-1][0] < f["sti"][0][0]
+        lean = f.get("lean", 0.0)  # degrees forward, into the wind
+        rot = ""
+        if lean:
+            import math
+            a = math.radians(lean if not venstre else -lean)
+            nw, nh = round(bw * math.cos(a) + bh * abs(math.sin(a))), round(bh * math.cos(a) + bw * abs(math.sin(a)))
+            rot = f",rotate={a:.4f}:ow={nw}:oh={nh}:c=black@0"
+            faktor *= nh / bh
+            bw, bh = nw, nh
         vinduer = trinn(tl, h, faktor)
-        deler.append(f"[{4 + i}:v]fps=24,trim=0:{d},{nøkkel(o)},crop={bw}:{bh}:{x0}:{y0},"
+        deler.append(f"[{4 + i}:v]setpts=PTS/{tempo},fps=24,trim=0:{d},{nøkkel(o)},crop={x1 - x0}:{y1 - y0}:{x0}:{y0},"
                      f"colorchannelmixer=rr={lr * mørk:.3f}:gg={lg * mørk:.3f}:bb={lb * mørk:.3f}"
-                     f"{',hflip' if venstre != bool(o.get('mot_venstre')) else ''},split={len(vinduer)}"
+                     f"{',hflip' if venstre != bool(o.get('mot_venstre')) else ''}{rot},split={len(vinduer)}"
                      + "".join(f"[f{i}_{k}]" for k in range(len(vinduer))))
         X, Y = uttrykk(tl, 1), uttrykk(tl, 2)
         for k, (t0, t1, hh) in enumerate(vinduer):
@@ -256,26 +284,30 @@ def graf(cfg, vid, tak) -> tuple:
         deler.append(f"[l{n}][{lag}]overlay=x={x}:y={y}:eval=frame:eof_action=pass:format=auto[l{n + 1}]")
         n += 1
     snø = cfg["snø_fart"]
+    # a weather loop brings its own snow: its flakes are where it is brighter than the plate
+    snølag = ("[3:v]fps=24,trim=0:%s,format=gbrp,split[rs][rol];[rs][bgq]blend=all_mode=subtract[fl];"
+              "[under][fl]blend=all_mode=addition,format=gbrap[min]" % d if "rolig" in v else
+              f"[1:v]split[s1][s2];[s1][s2]vstack,crop={W}:{H}:0:'{H}-mod(t*{snø},{H})',format=gbrp[snø];"
+              "[under][snø]blend=all_mode=screen:all_opacity=0.8,format=gbrap[min];"
+              "[3:v]fps=24,trim=0:%s,format=gbrp[rol];[bgq]nullsink" % d)
     deler += [
         f"[l{n}]split[la][lb]",
         "[la]alphaextract[aa]",
         "[2:v]format=gray,negate[inv]",
         "[aa][inv]blend=all_mode=multiply,split[am][am2]",
         "[lb][am]alphamerge[lo]",
-        "[0:v]format=gbrp[bgp]",
+        "[0:v]format=gbrp,split[bgp][bgq]",
         "[bgp][lo]overlay=format=gbrp[under]",
-        f"[1:v]split[s1][s2];[s1][s2]vstack,crop={W}:{H}:0:'{H}-mod(t*{snø},{H})',format=gbrp[snø]",
-        "[under][snø]blend=all_mode=screen:all_opacity=0.8,format=gbrap[min]",
+        snølag,
         # outside the people the frame is rolig's own, so its seam carries over unchanged
         "[am2]lut=y='min(255,val*4)'[mm]",
         "[min][mm]alphamerge[min2]",
-        "[3:v]fps=24,trim=0:%s,format=gbrp[rol]" % d,
         "[rol][min2]overlay=format=gbrp,format=yuv420p[ut]",
     ]
     hode = ["-loop", "1", "-framerate", "24", "-t", str(d), "-i", str(ROOT / cfg["bg"]),
             "-loop", "1", "-framerate", "24", "-t", str(d), "-i", str(ROOT / cfg["snø"]),
             "-loop", "1", "-framerate", "24", "-t", str(d), "-i", str(ROOT / cfg["maske"]),
-            "-stream_loop", "-1", "-i", str(media_dir() / cfg["rolig"])]
+            "-stream_loop", "-1", "-i", str(bakgrunn(cfg, vid))]
     return hode + inn, ";\n".join(deler), tider
 
 
@@ -288,9 +320,9 @@ def tak_for(cfg, vid) -> dict:
 
 
 def lag(cfg, vid):
-    d = cfg["varianter"][vid]["lengde"]
-    if d % cfg["loop"]:
-        raise SystemExit(f"{vid}: lengde {d} s er ikke et multiplum av {cfg['loop']} s")
+    d = lengde(cfg, vid)
+    if round(d * 24) % per(cfg, vid):
+        raise SystemExit(f"{vid}: lengde {d} s er ikke et multiplum av løkka ({per(cfg, vid)} bilder)")
     tak = tak_for(cfg, vid)
     inn, g, tider = graf(cfg, vid, tak)
     ut = ut_fil(cfg, vid)
@@ -299,7 +331,7 @@ def lag(cfg, vid):
     tmp = ut.with_name(ut.stem + ".tmp.mp4")
     try:
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inn, "-/filter_complex", f.name, "-map", "[ut]",
-                        "-frames:v", str(d * 24), "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k",
+                        "-frames:v", str(round(d * 24)), "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(tmp)], check=True)
     finally:
         os.unlink(f.name)
@@ -340,26 +372,26 @@ def grønnandel(cfg, o) -> float:
 
 
 def sjekk(cfg, vid, tak=None, tider=None) -> bool:
-    ut, rolig = ut_fil(cfg, vid), media_dir() / cfg["rolig"]
+    ut, rolig = ut_fil(cfg, vid), bakgrunn(cfg, vid)
     tak = tak or tak_for(cfg, vid)
     if tider is None:
         tider = graf(cfg, vid, tak)[2]
     p = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
                         "stream=width,height,pix_fmt,r_frame_rate,nb_read_frames", "-of", "json", str(ut)]).stdout)["streams"][0]
     n = int(p["nb_read_frames"])
-    per = cfg["loop"] * 24
+    per_ = per(cfg, vid)
     feil = []
     if p["pix_fmt"] != "yuv420p":
         feil.append(f"pix_fmt {p['pix_fmt']}")
     if (p["width"], p["height"], p["r_frame_rate"]) != (W, H, "24/1"):
         feil.append(f"format {p['width']}x{p['height']} {p['r_frame_rate']}")
-    if n % per:
-        feil.append(f"{n} bilder er ikke et multiplum av {per}")
+    if n % per_:
+        feil.append(f"{n} bilder er ikke et multiplum av {per_}")
     punkter = [("første bilde", 0), ("siste bilde", n - 1)]
     for i, (t0, t1) in enumerate(tider):
         punkter += [(f"figur {i} inn", round(t0 * 24)), (f"figur {i} ut", min(n - 1, round(t1 * 24) - 1))]
     for navn, k in punkter:
-        av = avvik(ut, k, rolig, k % per)
+        av = avvik(ut, k, rolig, k % per_)
         print(f"  {navn} (bilde {k}): avvik {av} mot rolig")
         if av > AVVIK_MAKS:
             feil.append(f"{navn} skiller seg fra rolig (avvik {av} > {AVVIK_MAKS})")
@@ -377,9 +409,9 @@ def sjekk(cfg, vid, tak=None, tider=None) -> bool:
 def ark(cfg, vid):
     ut = ROOT / f"assets/out/landsby-folk/ark-{vid}.jpg"
     ut.parent.mkdir(parents=True, exist_ok=True)
-    d = cfg["varianter"][vid]["lengde"]
+    d = lengde(cfg, vid)
     run(["ffmpeg", "-v", "error", "-y", "-i", str(ut_fil(cfg, vid)), "-vf",
-         f"select='not(mod(n\\,{d * 24 // 12}))',crop=560:220:400:290,scale=560:220,tile=3x4", "-frames:v", "1", str(ut)])
+         f"select='not(mod(n\\,{round(d * 24) // 12}))',crop=560:220:400:290,scale=560:220,tile=3x4", "-frames:v", "1", str(ut)])
     print(ut)
 
 
