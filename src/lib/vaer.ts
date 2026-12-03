@@ -3,6 +3,9 @@ import type { Vær } from "@/components/windows/snofall-tv/vaer";
 
 const URL_BASE = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 const CACHE_MS = 30 * 60 * 1000;
+const FEIL_MS = 5 * 60 * 1000;
+// A far Expires must not pin stale weather for hours.
+const MAKS_MS = 2 * 60 * 60 * 1000;
 
 interface MetData {
   instant?: {
@@ -37,14 +40,15 @@ export function tilVær(d: MetData): Vær {
 }
 
 // shortcut: per process; one replica in production.
-let cache: { vær: Vær; til: number; endret: string | null } | null = null;
+let cache: { vær: Vær | null; til: number; endret: string | null } | null =
+  null;
 export const _nullstillVær = () => {
   cache = null;
 };
 
 /**
  * Weather over the house (VAER_LAT/VAER_LON) from MET locationforecast,
- * cached 30 min or until Expires. Failures give the last good value or
+ * cached 30 min or until Expires (at most 2 h). Failures (retried after 5 min) give the last good value or
  * null (plain loop); never throws.
  */
 export async function hentVær(nå = Date.now()): Promise<Vær | null> {
@@ -61,8 +65,11 @@ export async function hentVær(nå = Date.now()): Promise<Vær | null> {
       { headers, signal: AbortSignal.timeout(5000), cache: "no-store" },
     );
     const exp = Date.parse(r.headers.get("expires") ?? "");
-    const til = Math.max(nå + CACHE_MS, Number.isFinite(exp) ? exp : 0);
-    if (r.status === 304 && cache) {
+    const til = Math.min(
+      nå + MAKS_MS,
+      Math.max(nå + CACHE_MS, Number.isFinite(exp) ? exp : 0),
+    );
+    if (r.status === 304 && cache?.vær) {
       cache.til = til;
       return cache.vær;
     }
@@ -73,6 +80,12 @@ export async function hentVær(nå = Date.now()): Promise<Vær | null> {
     return vær;
   } catch (e) {
     console.warn(`[vær] ${e instanceof Error ? e.message : e}`);
-    return cache?.vær ?? null;
+    // Wait 5 min before asking MET again, keeping the last good value.
+    cache = {
+      vær: cache?.vær ?? null,
+      til: nå + FEIL_MS,
+      endret: cache?.endret ?? null,
+    };
+    return cache.vær;
   }
 }
