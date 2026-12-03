@@ -30,6 +30,8 @@ export interface LiveCamEffects {
   warm?: boolean;
   /** Day 7: Kulde's signature burns in for a moment. */
   signature?: boolean;
+  /** Living-room skjerm: the dashboard draws its own label and clock, so skip the camera OSD. */
+  utenOsd?: boolean;
   /** Apply time-of-day colour grade on K1 when state is 'rolig'. */
   timeOfDay?: boolean;
   /** Explicit hour for time-of-day phase (defaults to app clock). */
@@ -580,30 +582,32 @@ export function LiveCam({
       ctx.shadowColor = "rgba(0,0,0,0.9)";
       ctx.shadowBlur = 3;
       ctx.fillStyle = hjAmount > 0.5 ? "rgb(150,200,255)" : "rgb(230,230,210)";
-      ctx.textAlign = "left";
-      ctx.fillText(
-        hjAmount > 0.5 && Math.random() < 0.3 ? "CAM ?" : p.label,
-        pad,
-        pad,
-      );
-      const d = getCurrentDate();
-      const two = (n: number) => String(n).padStart(2, "0");
-      ctx.textAlign = "right";
-      ctx.fillText(
-        `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`,
-        W - pad,
-        pad,
-      );
-      ctx.fillText(
-        `${two(d.getDate())}.${two(d.getMonth() + 1)}`,
-        W - pad,
-        pad + fs,
-      );
-      ctx.textAlign = "left";
-      ctx.fillText(`TEMP ${Math.round(-2 - f * 28)}°C`, pad, H - pad - fs);
-      if (!motion || Math.floor(t * 2) % 2 === 0) {
-        ctx.fillStyle = "rgb(255,60,60)";
-        ctx.fillText("● REC", pad, pad + fs);
+      if (!p.utenOsd) {
+        ctx.textAlign = "left";
+        ctx.fillText(
+          hjAmount > 0.5 && Math.random() < 0.3 ? "CAM ?" : p.label,
+          pad,
+          pad,
+        );
+        const d = getCurrentDate();
+        const two = (n: number) => String(n).padStart(2, "0");
+        ctx.textAlign = "right";
+        ctx.fillText(
+          `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`,
+          W - pad,
+          pad,
+        );
+        ctx.fillText(
+          `${two(d.getDate())}.${two(d.getMonth() + 1)}`,
+          W - pad,
+          pad + fs,
+        );
+        ctx.textAlign = "left";
+        ctx.fillText(`TEMP ${Math.round(-2 - f * 28)}°C`, pad, H - pad - fs);
+        if (!motion || Math.floor(t * 2) % 2 === 0) {
+          ctx.fillStyle = "rgb(255,60,60)";
+          ctx.fillText("● REC", pad, pad + fs);
+        }
       }
       ctx.textAlign = "center";
       if (noSignal && !dropout) {

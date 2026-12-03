@@ -134,7 +134,7 @@ export function KioskLandsby({
             solved={solved}
             hour={hour}
             label={`K1 ${CHANNELS[0].name}`}
-            fx={fx}
+            fx={{ ...fx, utenOsd: true }}
             vær={vær}
             onTid={(t) => {
               if (t !== sist.current.t) sist.current.ved = performance.now();
