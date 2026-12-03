@@ -55,7 +55,7 @@ export default async function Rampestreker({
                         <div className="relative">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={`/media/strek/${bilder[n - 1]!.fil}`}
+                            src={`/media/strek/${bilder[n - 1]!.liten ?? bilder[n - 1]!.fil}`}
                             alt=""
                             className="w-[52mm] h-[52mm] object-cover border border-gray-400"
                           />
