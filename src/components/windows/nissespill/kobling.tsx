@@ -32,7 +32,7 @@ export function brevTekst(brev: SantaLetter[]): string {
   const liste =
     deler.length === 1
       ? deler[0]
-      : `${deler.slice(0, -1).join(", ")} og ${deler.at(-1)}`;
+      : `${deler.slice(0, -1).join(", ")} og ${deler[deler.length - 1]}`;
   return `Øverst, løst fra tråden, ligger brevene fra huset til Rampenissen: ${liste}. Julius har lest dem. Hjørnene er myke av tomler.`;
 }
 

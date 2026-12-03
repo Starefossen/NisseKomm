@@ -123,7 +123,8 @@ function bygg(): Opplasing[] {
     const dagens = alle.filter((o) => o.dag === dag);
     if (dagens.length < 3) continue;
     const navn = dagens.map((o) => o.navn);
-    const liste = `${navn.slice(0, -1).join(", ")} og ${navn.at(-1)}`;
+    // No .at(): this runs at module load in the kiosk bundle, and iOS 15.0 lacks it (15.4).
+    const liste = `${navn.slice(0, -1).join(", ")} og ${navn[navn.length - 1]}`;
     dagens.forEach((o) => delete o.varsel);
     const baerer = dagens.find((o) => o.etterKode) ?? dagens[dagens.length - 1];
     baerer.varsel = `RAMPENISSEN: ${tall[dagens.length - 2] ?? dagens.length} ting på én dag: ${liste}. IQ sei det e tilfeldig. Æ trur han har drukke for mykje kaffe.`;

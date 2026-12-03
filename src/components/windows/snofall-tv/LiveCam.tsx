@@ -658,6 +658,8 @@ export function LiveCam({
       data-testid="livecam"
       data-src={src ?? ""}
       className={`block w-full h-full bg-black ${className ?? ""}`}
+      // Also inline: iOS 15.0 drops @layer utilities, and a canvas then falls back to 300×150.
+      style={{ display: "block", width: "100%", height: "100%" }}
       aria-label={`${label}, direktesending`}
       role="img"
     />
