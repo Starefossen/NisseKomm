@@ -76,6 +76,7 @@ test("the kiosk cookie opens today's TV loops only", async () => {
     "video/julius/dag-03.mp4",
     "audio/a.mp3",
     "feed/snøfall-day.png",
+    "feed/snøfall-storm.png",
     "feed/annet.png",
   ]) {
     mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
@@ -97,6 +98,7 @@ test("the kiosk cookie opens today's TV loops only", async () => {
   expect(await get("video/julius/dag-03.mp4")).toBe(401);
   expect(await get("audio/a.mp3")).toBe(401);
   expect(await get("feed/snøfall-day.png")).toBe(200);
+  expect(await get("feed/snøfall-storm.png")).toBe(200);
   expect(await get("feed/annet.png")).toBe(401);
   expect(
     await get("video/tv/landsby-rolig.mp4", "__Host-nissekomm-kiosk=feil"),

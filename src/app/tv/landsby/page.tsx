@@ -71,7 +71,10 @@ function signaturer(day: number, solved: boolean): Record<string, string> {
     u && stier.add(decodeURIComponent(u.replace(/^\/media\//, "")));
   for (let h = 0; h < 24; h++) rå(channelSource(1, day, h, FREQ_HOME, solved));
   rå(channelFallback(1, FREQ_HOME, day));
-  for (const k of folkKlipp(day, solved)) stier.add(`video/tv/${k.fil}`);
+  // Every weather variant's clips: the HEAD check, not this list, decides what exists.
+  for (const vær of [null, "lett", "tung", "storm", "overskyet"])
+    for (const k of folkKlipp(day, solved, [], { vær, finnes: () => true }))
+      stier.add(`video/tv/${k.fil}`);
   for (const nedbør of ["ingen", "lett", "tung", "storm"] as const)
     for (const skydekke of [0, 1])
       stier.add(`video/tv/${variantNavn({ nedbør, skydekke, vind: 0 })}`);

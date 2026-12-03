@@ -491,12 +491,26 @@ export function activeLandsbyEvent(
  * on landsby-rolig's t=0 frame, so they cut in only at a rolig loop wrap.
  */
 export const FOLK_KLIPP = [
-  { fil: "landsby-folk-landsby.mp4", sek: 20, vekt: 3 },
-  { fil: "landsby-folk-landsby-bod.mp4", sek: 10, vekt: 3 },
-  { fil: "landsby-folk-par.mp4", sek: 20, vekt: 2 },
-  { fil: "landsby-folk-winter.mp4", sek: 30, vekt: 1 },
-  { fil: "landsby-folk-pil.mp4", sek: 30, vekt: 1 },
+  { id: "landsby", sek: 20, vekt: 3, fra: 2, til: 24 },
+  { id: "landsby-bod", sek: 10, vekt: 3, fra: 2, til: 24 },
+  { id: "par", sek: 20, vekt: 2, fra: 2, til: 24 },
+  { id: "winter", sek: 30, vekt: 1, fra: 8, til: 24 },
+  { id: "pil", sek: 30, vekt: 1, fra: 8, til: 24 },
+  { id: "rampenissen", sek: 30, vekt: 2, fra: 24, til: 24 },
 ] as const;
+
+/** Clip file for the active loop's weather (`storm`, `tung`, …) or the plain loop. */
+export const folkFil = (id: string, vær?: string | null) =>
+  `landsby-folk-${id}${vær ? `-${vær}` : ""}.mp4`;
+
+/** Weather suffix of a calm-loop file: landsby-rolig-storm.mp4 → "storm". */
+export const loopVær = (loop: string) =>
+  /^landsby-rolig-(.+)\.mp4$/.exec(loop)?.[1] ?? null;
+
+// Plain clips that ship with the season; anything else must be checked on disk.
+const LEVERT = new Set(
+  FOLK_KLIPP.filter((k) => k.id !== "rampenissen").map((k) => folkFil(k.id)),
+);
 
 export interface FolkKlipp {
   fil: string;
@@ -505,37 +519,64 @@ export interface FolkKlipp {
   sek: number;
 }
 
+export interface FolkValg {
+  /** Weather suffix of the active loop (`loopVær`); null = plain loop. */
+  vær?: string | null;
+  /** Which clip files exist; default = the shipped plain clips. */
+  finnes?: (fil: string) => boolean;
+}
+
+/** Folk clips run 06:00–23:00 Oslo time. */
+export const FOLK_FRA = 6 * 3600;
+export const FOLK_TIL = 23 * 3600;
+/** Day 13's Lucia procession (luciatog overlays, minutes 360–540 above). */
+const LUCIA: [number, number] = [6 * 3600, 9 * 3600];
+
+/** Minimum gap in seconds; a random 0–180 s comes on top. */
+const folkGap = (day: number) => (day <= 7 ? 540 : day <= 16 ? 420 : 300);
+
 /**
- * The day's folk clips: seeded per day, 9–12 minutes apart, at least 60 s
- * clear of every overlay event and 5 minutes clear of story events. None
- * on frozen days 10 and 21 before the code (same rule as outdoor overlays).
+ * The day's folk clips: seeded per day, 06:00–23:00, 9–12 min apart on days
+ * 2–7, 7–10 on 8–16, 5–8 on 17–24, at least 60 s clear of every overlay
+ * event and 5 minutes clear of story events. Winter and Pil from day 8,
+ * Rampenissen on day 24. None on frozen days 10 and 21 before the code
+ * (same rule as outdoor overlays) or during day 13's Lucia procession. A
+ * weather loop only takes `-<vær>` clips (each frame carries the loop's own
+ * background), storm and tung at half the frequency; none exist = no clips.
  */
 export function folkKlipp(
   day: number,
   solved: boolean,
   storyMinutes: number[] = [],
+  { vær = null, finnes = (f) => LEVERT.has(f) }: FolkValg = {},
 ): FolkKlipp[] {
   if ((day === 10 || day === 21) && !solved) return [];
+  const pool = FOLK_KLIPP.filter((k) => day >= k.fra && day <= k.til)
+    .map((k) => ({ ...k, fil: folkFil(k.id, vær) }))
+    .filter((k) => finnes(k.fil));
+  if (!pool.length) return [];
   const rng = seeded(Math.imul(day ^ 0x5f0c, 2654435761));
   const opptatt = landsbyEvents(day, storyMinutes).map((e) => [
     e.minute * 60 - 60,
     e.minute * 60 + LANDSBY_EVENT_SECONDS[e.kind] + 60,
   ]);
   for (const s of storyMinutes) opptatt.push([s * 60 - 300, s * 60 + 300]);
-  const total = FOLK_KLIPP.reduce((n, k) => n + k.vekt, 0);
+  if (day === 13) opptatt.push(LUCIA);
+  const gap = folkGap(day) * (vær === "storm" || vær === "tung" ? 2 : 1);
+  const total = pool.reduce((n, k) => n + k.vekt, 0);
   const ut: FolkKlipp[] = [];
-  let t = Math.round((rng() * 300) / 10) * 10;
-  while (t < 86400) {
+  let t = FOLK_FRA + Math.round((rng() * 300) / 10) * 10;
+  while (t < FOLK_TIL) {
     let r = rng() * total;
-    const k = FOLK_KLIPP.find((k) => (r -= k.vekt) < 0) ?? FOLK_KLIPP[0];
+    const k = pool.find((k) => (r -= k.vekt) < 0) ?? pool[0];
     // Slide later in 10 s steps until clear; a clip that cannot fit in 3 min is dropped.
     let s = t;
     while (s < t + 180 && opptatt.some(([a, b]) => s < b && s + k.sek > a))
       s += 10;
-    if (s < t + 180 && s + k.sek <= 86400) {
+    if (s < t + 180 && s + k.sek <= FOLK_TIL) {
       ut.push({ fil: k.fil, start: s, sek: k.sek });
     }
-    t = s + Math.round((540 + rng() * 180) / 10) * 10;
+    t = s + Math.round((gap + rng() * 180) / 10) * 10;
   }
   return ut;
 }
@@ -545,10 +586,11 @@ export function aktivtFolkKlipp(
   date: Date,
   day: number,
   solved: boolean,
+  valg?: FolkValg,
 ): (FolkKlipp & { url: string; om: number }) | null {
   const o = getOsloTime(date);
   const now = o.hour * 3600 + o.minute * 60 + o.second;
-  const k = folkKlipp(day, solved).find(
+  const k = folkKlipp(day, solved, [], valg).find(
     (k) => now - k.start < 12 && k.start - now <= 5,
   );
   return k

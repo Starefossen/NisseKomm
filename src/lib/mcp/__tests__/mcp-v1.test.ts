@@ -85,6 +85,13 @@ describe("get_screen", () => {
   });
 
   it("TV-tilstand og events", async () => {
+    // Clips are listed only when their file is on disk (folkValg).
+    const dir = mkdtempSync(path.join(tmpdir(), "folk-"));
+    mkdirSync(path.join(dir, "video/tv"), { recursive: true });
+    for (const id of ["landsby", "landsby-bod", "par", "winter", "pil"])
+      writeFileSync(path.join(dir, `video/tv/landsby-folk-${id}.mp4`), "x");
+    const før = process.env.MEDIA_DIR;
+    process.env.MEDIA_DIR = dir;
     for (const [day, state] of [
       [3, "rolig"],
       [17, "rolig"],
@@ -129,6 +136,8 @@ describe("get_screen", () => {
     await solvedUpTo(24);
     jest.useFakeTimers({ now: at(24, 10) });
     expect((await screen()).tv.state).toBe("dag24");
+    if (før === undefined) delete process.env.MEDIA_DIR;
+    else process.env.MEDIA_DIR = før;
   });
 
   it("tv.grade mangler uten overstyring, none med", async () => {

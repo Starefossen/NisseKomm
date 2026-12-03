@@ -220,6 +220,43 @@
         }
       ]
     },
+    "landsby-storm": {
+      "notat": "storm: én person, raskere, lener seg inn i vinden",
+      "rolig": "video/tv/landsby-rolig-storm.mp4",
+      "løkker": 2,
+      "mørk": 0.75,
+      "figurer": [
+        {
+          "opptak": "landsby",
+          "start": 0.5,
+          "tempo": 1.35,
+          "lean": 7,
+          "sti": [
+            [645, 398],
+            [720, 412],
+            [800, 418]
+          ]
+        }
+      ]
+    },
+    "par-storm": {
+      "rolig": "video/tv/landsby-rolig-storm.mp4",
+      "løkker": 2,
+      "mørk": 0.75,
+      "figurer": [
+        {
+          "opptak": "par",
+          "start": 0.3,
+          "tempo": 1.3,
+          "lean": 6,
+          "sti": [
+            [828, 470],
+            [740, 449],
+            [652, 430]
+          ]
+        }
+      ]
+    },
     "rampenissen": {
       "lengde": 10,
       "utsatt": "ikke planlagt ennå: Rampenissen er i Snøfall i egen person først etter dag 24 (entitet.md)",
