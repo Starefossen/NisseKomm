@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import { RetroWindow } from "../ui/RetroWindow";
-import { Icon, symbolFarge } from "@/lib/icons";
+import { Icon, symbolFarge, symbolNavn } from "@/lib/icons";
 import { SoundManager } from "@/lib/sounds";
 import { GameEngine } from "@/lib/game-engine";
 
@@ -20,7 +20,14 @@ type Result = {
   text: string;
   icon?: string;
   color?: string;
+  name?: string;
 };
+
+// Haptics where the device has them (Android); iPad Safari has no vibrate
+function buzz(pattern: number | number[]) {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator)
+    navigator.vibrate(pattern);
+}
 
 const CAMERA_TEXT: Record<CameraState, string> = {
   starter: "Starter kameraet …",
@@ -68,11 +75,13 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
   );
   const hostRef = useRef<HTMLDivElement>(null);
   const lastScan = useRef({ text: "", at: 0 });
+  const [lockOn, setLockOn] = useState(0);
 
   const submit = (raw: string) => {
     const r = GameEngine.collectSymbolByCode(raw);
     setCount(GameEngine.getCollectedSymbols().length);
     if (r.status === "ny" && r.symbol) {
+      buzz([60, 40, 120]);
       SoundManager.playSound("success");
       setTimeout(() => SoundManager.playSound("open"), 160);
       setResult({
@@ -82,8 +91,10 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
         text: r.symbol.description,
         icon: r.symbol.symbolIcon,
         color: symbolFarge(r.symbol.symbolColor),
+        name: symbolNavn[r.symbol.symbolColor],
       });
     } else if (r.status === "allerede" && r.symbol) {
+      buzz(40);
       SoundManager.playSound("click");
       setResult({
         n: Date.now(),
@@ -94,6 +105,7 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
         color: symbolFarge(r.symbol.symbolColor),
       });
     } else {
+      buzz([30, 60, 30]);
       SoundManager.playSound("error");
       setResult({
         n: Date.now(),
@@ -140,6 +152,7 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
           )
             return;
           lastScan.current = { text, at: now };
+          setLockOn(now);
           submitRef.current(text);
         },
         () => {},
@@ -179,9 +192,9 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
 
   const resultStyle =
     result?.tone === "ny"
-      ? "border-(--gold) bg-(--gold)/20 text-(--gold) animate-[gold-flash_1s_ease-in-out]"
+      ? "border-(--gold) bg-(--gold)/20 text-(--gold) animate-[scale-in_0.4s_ease-out,gold-glow_1.2s_ease-in-out_2] motion-reduce:animate-none shadow-[0_0_24px_4px_rgba(255,215,0,0.6)]"
       : result?.tone === "info"
-        ? "border-(--cold-blue) bg-(--cold-blue)/10 text-(--cold-blue)"
+        ? "border-(--varm-aksent) bg-(--varm-aksent)/15 text-(--varm-aksent) animate-[lock-shake_0.4s_ease-in-out] motion-reduce:animate-none"
         : "border-(--christmas-red) bg-(--christmas-red)/20 text-(--christmas-red) animate-[red-shake_0.5s_ease-in-out]";
 
   return (
@@ -215,27 +228,45 @@ export function SymbolScanner({ onClose }: SymbolScannerProps) {
         </div>
 
         {wantCamera && (
-          <div
-            ref={hostRef}
-            className="relative flex-1 min-h-64 border-4 border-(--brass) overflow-hidden bg-black"
-          />
+          <div className="relative flex-1 min-h-64 border-4 border-(--brass) overflow-hidden bg-black">
+            <div ref={hostRef} className="absolute inset-0" />
+            {/* Sibling of the reader host: React never touches the scanner's own DOM */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-[15%] border-4 border-dashed border-(--neon-green)/50"
+            />
+            {lockOn > 0 && (
+              <div
+                key={lockOn}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 border-8 border-(--gold) bg-(--gold)/25 opacity-0 animate-[gold-flash_0.6s_ease-out,fadeIn_0.6s_ease-out_reverse] motion-reduce:animate-[fadeIn_0.6s_reverse]"
+              />
+            )}
+          </div>
         )}
 
         {result && (
           <div
             key={result.n}
             role="alert"
-            className={`border-4 p-4 flex items-center gap-4 ${resultStyle}`}
+            className={`border-4 p-4 flex items-center gap-4 ${result.tone === "ny" ? "flex-col text-center py-6" : ""} ${resultStyle}`}
           >
             {result.icon && (
               <Icon
                 name={result.icon}
-                size={56}
+                size={result.tone === "ny" ? 112 : 56}
                 color={result.color as "green" | "red" | "blue"}
               />
             )}
             <div>
-              <div className="text-2xl font-bold">{result.title}</div>
+              <div
+                className={`font-bold ${result.tone === "ny" ? "text-4xl" : "text-2xl"}`}
+              >
+                {result.title}
+              </div>
+              {result.tone === "ny" && result.name && (
+                <div className="text-3xl tracking-widest">{result.name}</div>
+              )}
               <div className="text-lg">{result.text}</div>
             </div>
           </div>
