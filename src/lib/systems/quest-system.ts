@@ -186,9 +186,10 @@ export function getJuliusPs(day: number): string | undefined {
   if (!quest) return undefined;
   if (quest.julius_ps_krypto_mangler) {
     // The most recent decryption before this day (day 20: stjernetegn)
-    const latest = ALL_QUESTS.filter(
+    const tidligere = ALL_QUESTS.filter(
       (q) => q.dag <= day && q.decryption_challenge,
-    ).at(-1)?.decryption_challenge;
+    );
+    const latest = tidligere[tidligere.length - 1]?.decryption_challenge;
     if (latest && !StorageManager.isDecryptionSolved(latest.challengeId)) {
       return quest.julius_ps_krypto_mangler;
     }

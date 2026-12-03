@@ -140,8 +140,12 @@ export function LandsbySpiller({
   const felles = { fallback, label, ...fx };
 
   return (
-    <div className="relative w-full h-full">
-      <div key={aktiv} className="absolute inset-0">
+    // Inline layout too: the living-room iPad (iOS 15.0) ignores Tailwind v4's @layer rules.
+    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+      <div
+        key={aktiv}
+        style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
+      >
         <LiveCam
           src={mediaUrl(`video/tv/${aktiv}`)}
           {...felles}
@@ -153,7 +157,11 @@ export function LandsbySpiller({
       {neste && (
         <div
           key={neste}
-          className={`absolute inset-0 transition-opacity duration-1000 ${klar ? "opacity-100" : "opacity-0"}`}
+          style={{
+            ...{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+            transition: "opacity 1s",
+            opacity: klar ? 1 : 0,
+          }}
         >
           <LiveCam
             src={mediaUrl(`video/tv/${neste}`)}
