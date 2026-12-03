@@ -5,6 +5,8 @@ export interface Vær {
   skydekke: number;
   /** m/s */
   vind: number;
+  /** °C, the real reading; unused so far. */
+  temperatur?: number;
 }
 
 export const ROLIG = "landsby-rolig.mp4";

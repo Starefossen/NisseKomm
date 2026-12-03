@@ -19,6 +19,8 @@ import { kioskFraRequest } from "@/lib/kiosk";
 // promo, _arkiv, ...) needs a parent in lan mode. An exact match also closes
 // APFS case and Unicode folding (STREK, ſtrek, ﬆrek all open «strek»).
 const KID_DIRS = ["video", "audio", "music", "feed", "spill"];
+// LandsbySpiller's fallback still, so a failed loop on the kiosk is not black.
+const KIOSK_STILL = "feed/snøfall-day.png";
 // The login screen's backdrop, shown before any session exists.
 const PUBLIC_FILES = ["feed/julius-kontor.jpg"];
 
@@ -63,7 +65,9 @@ export async function GET(
     // The living-room kiosk sees only the TV loops, same day rule as the kids.
     const n =
       (await nivå(req)) ??
-      (parts[0] === "video" && parts[1] === "tv" && kioskFraRequest(req)
+      (((parts[0] === "video" && parts[1] === "tv") ||
+        parts.join("/") === KIOSK_STILL) &&
+      kioskFraRequest(req)
         ? "kid"
         : null);
     if (!n) return new Response("Ikke innlogget", { status: 401 });
