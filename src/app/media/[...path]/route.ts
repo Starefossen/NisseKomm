@@ -13,7 +13,7 @@ import { getStore } from "@/lib/db";
 import { dagÅpen } from "@/lib/kode";
 import { authenticate } from "@/lib/mcp/auth";
 import { isLanMode } from "@/lib/mode";
-import { kioskFraRequest } from "@/lib/kiosk";
+import { kioskMedia } from "@/lib/kiosk";
 
 // Default deny: only the kid app's folders are open. Everything else (strek,
 // promo, _arkiv, ...) needs a parent in lan mode. An exact match also closes
@@ -67,7 +67,7 @@ export async function GET(
       (await nivå(req)) ??
       (((parts[0] === "video" && parts[1] === "tv") ||
         parts.join("/") === KIOSK_STILL) &&
-      kioskFraRequest(req)
+      kioskMedia(req, parts)
         ? "kid"
         : null);
     if (!n) return new Response("Ikke innlogget", { status: 401 });
@@ -82,10 +82,15 @@ export async function GET(
   return serve(parts, req);
 }
 
-const serve = (parts: string[], req: NextRequest) =>
-  serveMedia(
+async function serve(parts: string[], req: NextRequest) {
+  const r = await serveMedia(
     parts,
     req.headers.get("range"),
     undefined,
     req.headers.get("if-none-match"),
   );
+  // A signed kiosk URL must not travel on in a Referer.
+  if (req.nextUrl.searchParams.has("kt"))
+    r.headers.set("Referrer-Policy", "no-referrer");
+  return r;
+}

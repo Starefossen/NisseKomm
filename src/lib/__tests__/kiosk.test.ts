@@ -129,3 +129,75 @@ test("a valid kiosk cookie is renewed; none is refused", async () => {
   expect(ok.headers.get("set-cookie")).toContain(`${kioskVerdi()}`);
   expect((await med("__Host-nissekomm-kiosk=feil")).status).toBe(401);
 });
+
+test("signed media URLs (iframe, no cookie)", async () => {
+  jest.useFakeTimers({
+    now: Date.UTC(2026, 11, 3, 11),
+    doNotFake: ["nextTick", "setImmediate", "setTimeout", "setInterval", "queueMicrotask"],
+  });
+  const { signer, gyldigSignatur } = await import("../kiosk");
+  const dir = mkdtempSync(path.join(tmpdir(), "kiosk-kt-"));
+  for (const f of ["video/tv/landsby-rolig.mp4", "video/tv/landsby-dag24.mp4", "video/julius/dag-03.mp4", "feed/snøfall-day.png"]) {
+    mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+    writeFileSync(path.join(dir, f), "x");
+  }
+  process.env.MEDIA_DIR = dir;
+  const get = async (p: string, kt: string | null) => {
+    const r = await media(
+      new NextRequest(`http://lan/media/${encodeURI(p)}${kt === null ? "" : `?kt=${kt}`}`),
+      { params: Promise.resolve({ path: p.split("/") }) },
+    );
+    return { s: r.status, ref: r.headers.get("referrer-policy") };
+  };
+  const R = "video/tv/landsby-rolig.mp4";
+  const ok = await get(R, signer(R));
+  expect(ok).toEqual({ s: 200, ref: "no-referrer" });
+  expect((await get("feed/snøfall-day.png", signer("feed/snøfall-day.png"))).s).toBe(200);
+  // Signed for another path, tampered, missing
+  expect((await get("video/tv/landsby-dag24.mp4", signer(R))).s).toBe(401);
+  const t = signer(R)!;
+  expect((await get(R, t.slice(0, -1) + (t.endsWith("A") ? "B" : "A"))).s).toBe(401);
+  expect((await get(R, null)).s).toBe(401);
+  // Future day: signature fine, the day rule still says no
+  expect((await get("video/tv/landsby-dag24.mp4", signer("video/tv/landsby-dag24.mp4"))).s).toBe(403);
+  // Only TV files and the still, whatever is signed
+  expect((await get("video/julius/dag-03.mp4", signer("video/julius/dag-03.mp4"))).s).toBe(401);
+  // Expired, and too far ahead
+  const gammel = signer(R, Date.now() - 25 * 3600_000)!;
+  expect(gyldigSignatur(R, gammel)).toBe(false);
+  expect(gyldigSignatur(R, signer(R, Date.now() + 3600_000)!)).toBe(false);
+  // Rotation invalidates
+  process.env.KIOSK_TOKEN = "z".repeat(40);
+  expect(gyldigSignatur(R, t)).toBe(false);
+});
+
+test("prøvToken: right token, wrong token, limit", async () => {
+  const { prøvToken } = await import("../kiosk");
+  expect(await prøvToken(TOKEN, "1.2.3.4")).toBe("ok");
+  expect(await prøvToken("feil", "1.2.3.4")).toBe("feil");
+  for (let i = 0; i < 11; i++) await prøvToken("feil", "1.2.3.5");
+  expect(await prøvToken("feil", "1.2.3.5")).toHaveProperty("retryAfter");
+  expect(await prøvToken(TOKEN, "1.2.3.5")).toBe("ok");
+});
+
+test("only /tv/landsby may be framed by the skjerm dashboard", async () => {
+  const { buildCsp, KIOSK_RAMME } = await import("../../proxy");
+  expect(buildCsp("n")).toContain("frame-ancestors 'self';");
+  expect(buildCsp("n")).not.toContain("skjerm");
+  expect(buildCsp("n", false, KIOSK_RAMME)).toContain(
+    "frame-ancestors 'self' https://skjerm.skjerm.fn.flaatten.org;",
+  );
+  const { default: cfg } = await import("../../../next.config");
+  const regler = await cfg.headers!();
+  const treff = (sti: string) =>
+    regler.filter((r) => new RegExp(`^${r.source}$`).test(sti));
+  const kiosk = treff("/tv/landsby").flatMap((r) => r.headers);
+  expect(kiosk.find((h) => h.key === "X-Frame-Options")).toBeUndefined();
+  expect(kiosk.find((h) => h.key === "Content-Security-Policy")).toBeUndefined();
+  expect(kiosk.find((h) => h.key === "Referrer-Policy")?.value).toBe("no-referrer");
+  for (const sti of ["/", "/nissemor-guide/i-dag", "/tv/landsby2", "/tv/landsby/x"]) {
+    const h = treff(sti).flatMap((r) => r.headers);
+    expect(h.find((x) => x.key === "X-Frame-Options")?.value).toBe("SAMEORIGIN");
+    expect(h.find((x) => x.key === "Content-Security-Policy")?.value).toBe("frame-ancestors 'self'");
+  }
+});

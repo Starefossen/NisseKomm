@@ -37,23 +37,32 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const felles = [
+      // Symbol scanner needs getUserMedia; default policy would deny camera
+      { key: "Permissions-Policy", value: "camera=(self)" },
+      {
+        key: "Strict-Transport-Security",
+        value: "max-age=15552000; includeSubDomains",
+      },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+    ];
     return [
       {
-        source: "/(.*)",
+        // Everything but the kiosk page, which the skjerm dashboard frames.
+        source: "/((?!tv/landsby$).*)",
         headers: [
-          // Symbol scanner needs getUserMedia; default policy would deny camera
-          { key: "Permissions-Policy", value: "camera=(self)" },
-          {
-            key: "Strict-Transport-Security",
-            value: "max-age=15552000; includeSubDomains",
-          },
+          ...felles,
           // 'self': the guide frames its own printout pages (thumbnails, 1:1 dialog)
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           // The full CSP (with a per-request script nonce) is set in src/proxy.ts
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
+      },
+      {
+        // No X-Frame-Options: CSP frame-ancestors (src/proxy.ts) names the dashboard.
+        source: "/tv/landsby",
+        headers: [...felles, { key: "Referrer-Policy", value: "no-referrer" }],
       },
     ];
   },

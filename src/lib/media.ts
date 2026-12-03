@@ -1,6 +1,21 @@
+// Kiosk in an iframe has no cookies: /tv/landsby hands over signed `kt` values.
+const signaturer = new Map<string, string>();
+/** Adds signatures; one already set is kept, so a URL never changes mid-page. */
+export function settMediaSignaturer(s: Record<string, string>): void {
+  // Server renders share this module across requests: browser only.
+  if (typeof window === "undefined") return;
+  for (const [k, v] of Object.entries(s))
+    if (!signaturer.has(k)) signaturer.set(k, v);
+}
+
 /** URL for a media file served from MEDIA_DIR by /media/[...path]. */
 export function mediaUrl(path: string): string {
-  return "/media/" + path.split("/").map(encodeURIComponent).join("/");
+  const kt = signaturer.get(path);
+  return (
+    "/media/" +
+    path.split("/").map(encodeURIComponent).join("/") +
+    (kt ? `?kt=${kt}` : "")
+  );
 }
 
 import { SPILLDAGER } from "./date-utils";

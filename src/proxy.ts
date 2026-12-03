@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isLanMode, isLanOnlyPath } from "@/lib/mode";
 
-export function buildCsp(nonce: string, dev = false): string {
+// Kept here, not imported from lib/kiosk (node:crypto), so the proxy stays light.
+export const KIOSK_STI = "/tv/landsby";
+export const KIOSK_RAMME = "https://skjerm.skjerm.fn.flaatten.org";
+
+export function buildCsp(nonce: string, dev = false, ramme = ""): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'` +
@@ -16,7 +20,7 @@ export function buildCsp(nonce: string, dev = false): string {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'self'",
+    `frame-ancestors 'self'${ramme ? " " + ramme : ""}`,
   ].join("; ");
 }
 
@@ -46,11 +50,18 @@ export function proxy(request: NextRequest) {
   }
   // Next reads the nonce from the request's CSP header and stamps its inline scripts
   const nonce = btoa(crypto.randomUUID());
-  const csp = buildCsp(nonce, process.env.NODE_ENV === "development");
+  // Only the kiosk page may sit in the skjerm dashboard's iframe.
+  const kiosk = request.nextUrl.pathname === KIOSK_STI;
+  const csp = buildCsp(
+    nonce,
+    process.env.NODE_ENV === "development",
+    kiosk ? KIOSK_RAMME : "",
+  );
   const headers = new Headers(request.headers);
   headers.set("Content-Security-Policy", csp);
   const res = NextResponse.next({ request: { headers } });
   res.headers.set("Content-Security-Policy", csp);
+  if (kiosk) res.headers.set("Referrer-Policy", "no-referrer");
   return res;
 }
 

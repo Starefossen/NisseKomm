@@ -11,6 +11,7 @@ import {
   channelEffects,
 } from "@/components/windows/snofall-tv/channels";
 import type { Vær } from "@/components/windows/snofall-tv/vaer";
+import { settMediaSignaturer } from "@/lib/media";
 
 interface Props {
   day: number;
@@ -18,12 +19,25 @@ interface Props {
   frost: number;
   mode: FrostModeLevel;
   vær: Vær | null;
+  signaturer: Record<string, string>;
+  cover: boolean;
 }
 
 // A picture that has not moved for this long while it should play is remounted.
 const STOPP_MS = 60_000;
 
-export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
+export function KioskLandsby({
+  day,
+  solved,
+  frost,
+  mode,
+  vær,
+  signaturer,
+  cover,
+}: Props) {
+  // Before any mediaUrl() below; kept across refreshes so URLs stay stable.
+  settMediaSignaturer(signaturer);
+
   const [nøkkel, setNøkkel] = useState(0);
   const [, setTikk] = useState(0);
   const sist = useRef({ t: -1, ved: 0 });
@@ -36,7 +50,11 @@ export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
     let igjen: ReturnType<typeof setTimeout> | undefined;
     // Reload only once the server answers, never onto the browser's error page.
     const lastPåNytt = (vent: number) =>
-      fetch("/tv/landsby", { method: "HEAD", cache: "no-store" })
+      // Own URL: in the iframe ?k= is the only key (no cookie).
+      fetch(location.pathname + location.search, {
+        method: "HEAD",
+        cache: "no-store",
+      })
         .then((r) => {
           if (!r.ok) throw new Error(String(r.status));
           location.reload();
@@ -51,7 +69,9 @@ export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
     sist.current.ved = performance.now();
     const id = setInterval(() => {
       // A new day reloads everything, so the day's clips and loop come fresh.
-      if (getCurrentDay() !== start && !lastes) {
+      // Also before the signed media URLs (24 h) run out.
+      const gammel = performance.now() > 23 * 3600_000;
+      if ((getCurrentDay() !== start || gammel) && !lastes) {
         lastes = true;
         lastPåNytt(30_000);
       }
@@ -91,7 +111,14 @@ export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
 
   return (
     <div className="fixed inset-0 z-[100] bg-black cursor-none flex items-center justify-center">
-      <div className="aspect-video w-full max-h-full max-w-[calc(100dvh*16/9)]">
+      <div
+        className={
+          // cover: fill the panel; LiveCam cover-fits the video and its overlays alike.
+          cover
+            ? "w-full h-full"
+            : "aspect-video w-full max-h-full max-w-[calc(100dvh*16/9)]"
+        }
+      >
         <LandsbySpiller
           key={nøkkel}
           day={day}

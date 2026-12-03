@@ -284,11 +284,22 @@ await steg("SLEDEFLUKT (WebGL)", async () => {
     throw new Error("nettleseren ga ingen WebGL-kontekst");
 });
 
-await steg("stuekiosken /tv/landsby", async () => {
-  await goto(`/tv/landsby?k=${KIOSK_TOKEN}`);
+await steg("stuekiosken /tv/landsby (iframe: ?k= direkte, uten cookie)", async () => {
+  await send("Network.enable");
+  await send("Network.clearBrowserCookies");
+  const feil = await evaluate(
+    `fetch("/tv/landsby?k=feil").then((r) => r.status)`,
+  );
+  if (feil !== 404) throw new Error(`feil token ga ${feil}, ikke 404`);
+  await goto(`/tv/landsby?k=${KIOSK_TOKEN}&fit=cover`);
   await waitFor(() => has("canvas"), 30000, "canvas i kiosken");
-  if (await evaluate("location.search.includes('k=')"))
-    throw new Error("tokenet ble stående i adressen");
+  if (!(await evaluate("location.search.includes('k=')")))
+    throw new Error("?k= ble omdirigert, skulle vises direkte");
+  const kt = await evaluate(
+    `fetch("/tv/landsby?k=${KIOSK_TOKEN}").then((r) => [r.headers.get("content-security-policy"), r.headers.get("x-frame-options"), r.headers.get("referrer-policy")])`,
+  );
+  if (!/frame-ancestors 'self' https:\/\/skjerm\.skjerm\.fn\.flaatten\.org/.test(kt[0]) || kt[1] || kt[2] !== "no-referrer")
+    throw new Error(`uventede kioskheadere: ${JSON.stringify(kt)}`);
 });
 
 await steg("guiden: innlogging og I dag", async () => {
