@@ -7,6 +7,7 @@ import { SoundManager } from "@/lib/sounds";
 import { GameEngine } from "@/lib/game-engine";
 import { FØRSTE_DAG, getCurrentDay, getCurrentDate } from "@/lib/date-utils";
 import { LiveCam } from "./snofall-tv/LiveCam";
+import { LandsbySpiller } from "./snofall-tv/LandsbySpiller";
 import { MiniGames, gamesFor } from "./snofall-tv/MiniGames";
 import {
   CHANNELS,
@@ -14,8 +15,6 @@ import {
   FREQ_KULDE,
   FREQ_MAX,
   FREQ_MIN,
-  activeLandsbyEvent,
-  aktivtFolkKlipp,
   channelEffects,
   channelFallback,
   channelSource,
@@ -138,39 +137,39 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
           <div
             className={`relative mx-auto w-full landscape:max-w-[calc((100dvh-6.75rem)*16/9)] aspect-video border-4 border-(--neon-green) bg-black overflow-hidden ${playing ? "min-h-80" : ""}`}
           >
-            <LiveCam
-              key={`${shownChannel}`}
-              src={
-                // First day: a channel shows snow until its carrier comes in.
-                shownChannel > tunedChannels && !sweeping
-                  ? null
-                  : odd
-                    ? odd.bilde
-                      ? mediaUrl(odd.bilde)
-                      : null
-                    : channelSource(shownChannel, day, hour, shownFreq, solved)
-              }
-              fallback={channelFallback(shownChannel, shownFreq, day)}
-              label={label}
-              {...fx}
-              eventAt={
-                // Overlays are placed on the calm loop's framing only.
-                shownChannel === 1 &&
-                channelSource(1, day, hour, FREQ_HOME, solved)?.endsWith(
-                  "landsby-rolig.mp4",
-                )
-                  ? () => activeLandsbyEvent(getCurrentDate(), day, solved)
-                  : undefined
-              }
-              klippAt={
-                shownChannel === 1 &&
-                channelSource(1, day, hour, FREQ_HOME, solved)?.endsWith(
-                  "landsby-rolig.mp4",
-                )
-                  ? () => aktivtFolkKlipp(getCurrentDate(), day, solved)
-                  : undefined
-              }
-            />
+            {shownChannel === 1 && tunedChannels >= 1 ? (
+              <LandsbySpiller
+                key="1"
+                day={day}
+                solved={solved}
+                hour={hour}
+                label={label}
+                fx={fx}
+              />
+            ) : (
+              <LiveCam
+                key={`${shownChannel}`}
+                src={
+                  // First day: a channel shows snow until its carrier comes in.
+                  shownChannel > tunedChannels && !sweeping
+                    ? null
+                    : odd
+                      ? odd.bilde
+                        ? mediaUrl(odd.bilde)
+                        : null
+                      : channelSource(
+                          shownChannel,
+                          day,
+                          hour,
+                          shownFreq,
+                          solved,
+                        )
+                }
+                fallback={channelFallback(shownChannel, shownFreq, day)}
+                label={label}
+                {...fx}
+              />
+            )}
             {shownChannel === 2 && day === 20 && <PressureGauge />}
             {day >= 7 && day < 24 && (
               <div className="absolute top-2 left-1/2 -translate-x-1/2 px-2 bg-black/70 border border-(--cold-blue) text-(--cold-blue) text-base pointer-events-none">

@@ -13,11 +13,14 @@ import { getStore } from "@/lib/db";
 import { dagÅpen } from "@/lib/kode";
 import { authenticate } from "@/lib/mcp/auth";
 import { isLanMode } from "@/lib/mode";
+import { kioskFraRequest } from "@/lib/kiosk";
 
 // Default deny: only the kid app's folders are open. Everything else (strek,
 // promo, _arkiv, ...) needs a parent in lan mode. An exact match also closes
 // APFS case and Unicode folding (STREK, ſtrek, ﬆrek all open «strek»).
 const KID_DIRS = ["video", "audio", "music", "feed", "spill"];
+// LandsbySpiller's fallback stills (day 18 storm), so a failed loop on the kiosk is not black.
+const KIOSK_STILLS = ["feed/snøfall-day.png", "feed/snøfall-storm.png"];
 // The login screen's backdrop, shown before any session exists.
 const PUBLIC_FILES = ["feed/julius-kontor.jpg"];
 
@@ -59,7 +62,14 @@ export async function GET(
     const nei = await authorizeMedia(req);
     if (nei) return nei;
   } else if (!PUBLIC_FILES.includes(parts.join("/"))) {
-    const n = await nivå(req);
+    // The living-room kiosk sees only the TV loops, same day rule as the kids.
+    const n =
+      (await nivå(req)) ??
+      (((parts[0] === "video" && parts[1] === "tv") ||
+        KIOSK_STILLS.includes(parts.join("/"))) &&
+      kioskFraRequest(req)
+        ? "kid"
+        : null);
     if (!n) return new Response("Ikke innlogget", { status: 401 });
     if (n === "parent") return serve(parts, req);
     const dag = fileDay(parts);

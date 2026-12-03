@@ -40,6 +40,8 @@ export interface LiveCamEffects {
   eventAt?: () => { kind: LandsbyEventKind; progress: number } | null;
   /** Folk clip due now or within seconds (polled each frame); cut in at the loop's next wrap. */
   klippAt?: () => { url: string; start: number; om: number } | null;
+  /** Playback time of the video on screen, each frame it is meant to play (loop wraps, stall watchdog). */
+  onTid?: (t: number, klipp: boolean) => void;
 }
 
 interface LiveCamProps extends LiveCamEffects {
@@ -361,6 +363,7 @@ export function LiveCam({
         if (!play && !v.paused) v.pause();
         else if (play && v.paused) v.play().catch(() => {});
         folk(p.klippAt?.() ?? null);
+        if (play) p.onTid?.(v.currentTime, v !== video);
       }
       if (video && holdLastFrame(video.readyState, hadFrame)) return;
 

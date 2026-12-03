@@ -1,0 +1,169 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { getCurrentDate } from "@/lib/date-utils";
+import { mediaUrl } from "@/lib/media";
+import { LiveCam, type LiveCamEffects } from "./LiveCam";
+import {
+  FREQ_HOME,
+  activeLandsbyEvent,
+  aktivtFolkKlipp,
+  channelFallback,
+  channelSource,
+  FOLK_KLIPP,
+  folkFil,
+  loopVær,
+} from "./channels";
+import { ROLIG, forTregt, velgVariant, type Vær } from "./vaer";
+
+interface Props {
+  day: number;
+  solved: boolean;
+  hour: number;
+  label: string;
+  fx: LiveCamEffects;
+  vær?: Vær | null;
+  onTid?: (t: number, klipp: boolean) => void;
+}
+
+const finnes = async (navn: string) =>
+  (await fetch(mediaUrl(`video/tv/${navn}`), { method: "HEAD" })).ok;
+
+/**
+ * Snøfall TV K1 and the living-room screen (/tv/landsby): the day's village
+ * loop with folk clips and canvas overlays on the calm loop. A weather
+ * variant of the calm loop swaps in at a loop wrap with a 1 s crossfade.
+ */
+export function LandsbySpiller({
+  day,
+  solved,
+  hour,
+  label,
+  fx,
+  vær,
+  onTid,
+}: Props) {
+  const src = channelSource(1, day, hour, FREQ_HOME, solved);
+  const fallback = channelFallback(1, FREQ_HOME, day);
+  const rolig = !!src?.endsWith(ROLIG);
+
+  const [aktiv, setAktiv] = useState(ROLIG);
+  const [neste, setNeste] = useState<string | null>(null);
+  const [klar, setKlar] = useState(false);
+  const ønsket = useRef(ROLIG);
+  const sist = useRef(0);
+  const perf = useRef({ t: 0, d: [] as number[], treg: 0, av: false });
+
+  useEffect(() => {
+    if (!rolig) return;
+    let død = false;
+    velgVariant(vær, finnes).then((n) => {
+      if (!død) ønsket.current = n;
+    });
+    return () => {
+      død = true;
+    };
+  }, [rolig, vær]);
+
+  // Clip files for the loop on screen; the weather and Rampenissen ones may be missing.
+  const [filer, setFiler] = useState<Set<string> | null>(null);
+  const aktivVær = loopVær(aktiv);
+  useEffect(() => {
+    if (!rolig) return;
+    let død = false;
+    const navn = FOLK_KLIPP.map((k) => folkFil(k.id, aktivVær));
+    Promise.all(navn.map((n) => finnes(n).catch(() => false))).then((ok) => {
+      if (!død) setFiler(new Set(navn.filter((_, i) => ok[i])));
+    });
+    return () => {
+      død = true;
+    };
+  }, [rolig, aktivVær]);
+
+  useEffect(() => {
+    if (!klar || !neste) return;
+    const id = setTimeout(() => {
+      setAktiv(neste);
+      setNeste(null);
+      setKlar(false);
+    }, 1000);
+    return () => clearTimeout(id);
+  }, [klar, neste]);
+
+  if (!rolig) {
+    return (
+      <LiveCam
+        src={src}
+        fallback={fallback}
+        label={label}
+        {...fx}
+        onTid={onTid}
+      />
+    );
+  }
+
+  const eventAt = () => {
+    // Slow device: drop the overlays for good (median frame > 40 ms).
+    const p = perf.current;
+    const nå = performance.now();
+    const d = nå - p.t;
+    p.t = nå;
+    if (d < 500) {
+      p.d.push(d);
+      // Keep about 6 s of frames.
+      while (p.d.reduce((a, b) => a + b, 0) > 6000) p.d.shift();
+      // Only a slowness that lasts 10 s turns them off.
+      if (!forTregt(p.d)) p.treg = 0;
+      else if (!p.treg) p.treg = nå;
+      else if (nå - p.treg > 10_000) p.av = true;
+    }
+    return p.av ? null : activeLandsbyEvent(getCurrentDate(), day, solved);
+  };
+  const klippAt = () =>
+    filer
+      ? aktivtFolkKlipp(getCurrentDate(), day, solved, {
+          vær: aktivVær,
+          finnes: (f) => filer.has(f),
+        })
+      : null;
+  const påAktiv = (t: number, klipp: boolean) => {
+    onTid?.(t, klipp);
+    // A folk clip starting is no rolig wrap: swap only between rolig loops.
+    if (klipp) return;
+    const wrapped = t < sist.current;
+    sist.current = t;
+    // A clip cuts in at this same wrap: wait for the next one.
+    if (!wrapped || neste || ønsket.current === aktiv || klippAt()) return;
+    setNeste(ønsket.current);
+  };
+
+  const felles = { fallback, label, ...fx };
+
+  return (
+    <div className="relative w-full h-full">
+      <div key={aktiv} className="absolute inset-0">
+        <LiveCam
+          src={mediaUrl(`video/tv/${aktiv}`)}
+          {...felles}
+          eventAt={eventAt}
+          klippAt={klippAt}
+          onTid={påAktiv}
+        />
+      </div>
+      {neste && (
+        <div
+          key={neste}
+          className={`absolute inset-0 transition-opacity duration-1000 ${klar ? "opacity-100" : "opacity-0"}`}
+        >
+          <LiveCam
+            src={mediaUrl(`video/tv/${neste}`)}
+            {...felles}
+            onTid={(t) => {
+              if (t > 0 && !klar) setKlar(true);
+            }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
