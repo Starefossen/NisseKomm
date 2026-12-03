@@ -405,9 +405,6 @@ export function LiveCam({
       const grade = applyGrade
         ? phaseGradeAt(typeof p.hour === "number" ? p.hour : getCurrentDate())
         : null;
-      if (video) {
-        video.style.filter = grade?.filter ?? "";
-      }
       canvas.dataset.phase = grade?.phase ?? "";
       canvas.dataset.grade = grade?.filter ?? "";
 
@@ -422,7 +419,8 @@ export function LiveCam({
         if (grade && grade.filter !== "none") {
           ctx.filter = grade.filter;
         }
-        ctx.drawImage(source, ix, iy, iw, ih);
+        // Explicit source rect: iOS 15 WebKit misdraws a video frame without one.
+        ctx.drawImage(source, 0, 0, sw, sh, ix, iy, iw, ih);
         if (grade && grade.filter !== "none") {
           ctx.filter = "none";
         }
