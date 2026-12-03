@@ -20,7 +20,7 @@ const COOKIE_BASE: Record<Role, string> = {
 // only counts with TRUST_PROXY=1 (set it behind a TLS-terminating proxy).
 // The public production app is always https: a client-sent "http" there must
 // not downgrade the cookie or the Origin check.
-function isHttps(request: NextRequest): boolean {
+export function isHttps(request: NextRequest): boolean {
   if (process.env.NODE_ENV === "production" && !isLanMode()) return true;
   const proto =
     process.env.TRUST_PROXY === "1"

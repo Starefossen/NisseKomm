@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { getCurrentDate, getCurrentDay } from "@/lib/date-utils";
+import type { FrostModeLevel } from "@/lib/frost";
+import { LandsbySpiller } from "@/components/windows/snofall-tv/LandsbySpiller";
+import {
+  CHANNELS,
+  FREQ_HOME,
+  channelEffects,
+} from "@/components/windows/snofall-tv/channels";
+import type { Vær } from "@/components/windows/snofall-tv/vaer";
+
+interface Props {
+  day: number;
+  solved: boolean;
+  frost: number;
+  mode: FrostModeLevel;
+  vær: Vær | null;
+}
+
+// A picture that has not moved for this long while it should play is remounted.
+const STOPP_MS = 60_000;
+
+export function KioskLandsby({ day, solved, frost, mode, vær }: Props) {
+  const [nøkkel, setNøkkel] = useState(0);
+  const [, setTikk] = useState(0);
+  const sist = useRef({ t: -1, ved: 0 });
+  const vakt = useRef(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    const start = getCurrentDay();
+    sist.current.ved = performance.now();
+    const id = setInterval(() => {
+      // A new day reloads everything, so the day's clips and loop come fresh.
+      if (getCurrentDay() !== start) return location.reload();
+      setTikk((n) => n + 1);
+      const stopp = performance.now() - sist.current.ved > STOPP_MS;
+      if (!document.hidden && vakt.current && stopp) {
+        sist.current.ved = performance.now();
+        setNøkkel((n) => n + 1);
+      }
+    }, 10_000);
+    // Solve, frost mode and weather come from the server: re-render, no remount.
+    const frisk = setInterval(() => router.refresh(), 5 * 60_000);
+    const online = () => setNøkkel((n) => n + 1);
+    window.addEventListener("online", online);
+    return () => {
+      clearInterval(id);
+      clearInterval(frisk);
+      window.removeEventListener("online", online);
+    };
+  }, [router]);
+
+  const hour = getCurrentDate().getHours();
+  const fx = channelEffects(1, FREQ_HOME, {
+    day,
+    solved,
+    frost,
+    mode,
+    thawed: 4,
+    hour,
+  });
+  // Frozen (day 21) and reduced motion stop the video on purpose: no watchdog then.
+  useEffect(() => {
+    vakt.current =
+      !fx.frozen && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  return (
+    <div className="fixed inset-0 z-[100] bg-black cursor-none flex items-center justify-center">
+      <div className="aspect-video w-full max-h-full max-w-[calc(100dvh*16/9)]">
+        <LandsbySpiller
+          key={nøkkel}
+          day={day}
+          solved={solved}
+          hour={hour}
+          label={`K1 ${CHANNELS[0].name}`}
+          fx={fx}
+          vær={vær}
+          onTid={(t) => {
+            if (t !== sist.current.t) sist.current.ved = performance.now();
+            sist.current.t = t;
+          }}
+        />
+      </div>
+    </div>
+  );
+}

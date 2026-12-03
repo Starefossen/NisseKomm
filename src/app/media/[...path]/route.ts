@@ -13,6 +13,7 @@ import { getStore } from "@/lib/db";
 import { dagÅpen } from "@/lib/kode";
 import { authenticate } from "@/lib/mcp/auth";
 import { isLanMode } from "@/lib/mode";
+import { kioskFraRequest } from "@/lib/kiosk";
 
 // Default deny: only the kid app's folders are open. Everything else (strek,
 // promo, _arkiv, ...) needs a parent in lan mode. An exact match also closes
@@ -59,7 +60,12 @@ export async function GET(
     const nei = await authorizeMedia(req);
     if (nei) return nei;
   } else if (!PUBLIC_FILES.includes(parts.join("/"))) {
-    const n = await nivå(req);
+    // The living-room kiosk sees only the TV loops, same day rule as the kids.
+    const n =
+      (await nivå(req)) ??
+      (parts[0] === "video" && parts[1] === "tv" && kioskFraRequest(req)
+        ? "kid"
+        : null);
     if (!n) return new Response("Ikke innlogget", { status: 401 });
     if (n === "parent") return serve(parts, req);
     const dag = fileDay(parts);

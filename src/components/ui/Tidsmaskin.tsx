@@ -47,7 +47,9 @@ export function Tidsmaskin() {
   }, [open]);
 
   // The guide is the parents' tool: no time machine and no Next dev badge there (iframes included).
-  const guide = usePathname()?.startsWith("/nissemor-guide");
+  // The living-room kiosk (/tv/) shows only the village.
+  const sti = usePathname() ?? "";
+  const guide = sti.startsWith("/nissemor-guide") || sti.startsWith("/tv/");
   if (guide) return <style>{"nextjs-portal{display:none!important}"}</style>;
   if (!isTimeMachineEnabled()) return null;
 
