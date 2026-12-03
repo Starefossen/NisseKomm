@@ -19,8 +19,8 @@ import { kioskMedia } from "@/lib/kiosk";
 // promo, _arkiv, ...) needs a parent in lan mode. An exact match also closes
 // APFS case and Unicode folding (STREK, ſtrek, ﬆrek all open «strek»).
 const KID_DIRS = ["video", "audio", "music", "feed", "spill"];
-// LandsbySpiller's fallback still, so a failed loop on the kiosk is not black.
-const KIOSK_STILL = "feed/snøfall-day.png";
+// LandsbySpiller's fallback stills, so a failed loop on the kiosk is not black.
+const KIOSK_STILLS = ["feed/snøfall-day.png", "feed/snøfall-storm.png"];
 // The login screen's backdrop, shown before any session exists.
 const PUBLIC_FILES = ["feed/julius-kontor.jpg"];
 
@@ -66,7 +66,7 @@ export async function GET(
     const n =
       (await nivå(req)) ??
       (((parts[0] === "video" && parts[1] === "tv") ||
-        parts.join("/") === KIOSK_STILL) &&
+        KIOSK_STILLS.includes(parts.join("/"))) &&
       kioskMedia(req, parts)
         ? "kid"
         : null);
