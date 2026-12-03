@@ -1,0 +1,28 @@
+# Ideer til sesongen 2027
+
+Notater fra Hans under sesongen 2026. Ingenting her bygges før 2026-sesongen er ferdig.
+
+## Fysisk spillbrett og belønninger
+
+Mer arbeid på det fysiske spillbrettet og belønningene, som runebrettet og andre utskrifter, så adventen kjennes mer fysisk. Planlegges tidlig, ikke til slutt. (3.12.2026)
+
+## Kameravinkler for Julius
+
+Julius-segmentene filmes fra 2–3 vinkler som veksler, så klippene ser naturlige ut.
+
+## Fortryllelser og prestasjoner
+
+Fortryllelser og prestasjoner inspirert av Minecraft, for eksempel en tittel som «Landsbyens helt». Kan samles og bygger videre på dagens merker. (3.12.2026)
+
+## IQs «smutthull»
+
+IQ prøver å lage ormehull for å teleportere seg, og kaller dem «smutthull». Kan bli både en historietråd og en spillmekanikk, for eksempel hopp mellom steder i Snøfall. (3.12.2026)
+
+## Hele Snøfall i 3D
+
+Hele Snøfall kartlegges i 3D, så barna får bedre oversikt og et kart å orientere seg etter. Kan bygge på fri flyging i Sledeflukt (`vidda.ts`, `sledeflukt/snofall.ts`) og den todimensjonale Kartplate. (3.12.2026)
+
+## Teknisk
+
+- Stuekiosken (`/tv/landsby`) kjører på en eldre iPad med iOS 15. Test alt som vises på skjermen mot iOS 15 Safari. (3.12.2026)
+- Webkit-jobben i CI tester dag 1, som ikke finnes i 2026 (`ci.yml`, `DAYS=1,8,22`). Bytt til første spilldag.
