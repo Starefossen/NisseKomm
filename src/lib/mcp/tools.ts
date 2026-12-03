@@ -31,12 +31,17 @@ import {
   landsbyEventAllowed,
   landsbyEvents,
   folkKlipp,
+  loopVær,
   phaseAt,
+  type FolkValg,
   TV_GRADE_OVERRIDE,
 } from "@/components/windows/snofall-tv/channels";
 
 export { TV_GRADE_OVERRIDE };
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { hentVær } from "@/lib/vaer";
+import { velgVariant } from "@/components/windows/snofall-tv/vaer";
 import path from "node:path";
 import { createUploadTicket, mediaDir, mediaStatus } from "@/lib/media-server";
 import type { Caller, Level } from "./auth";
@@ -277,7 +282,15 @@ function tvState(day: number | null, solved: boolean) {
  * phase included: title (06), Rampenissen (09/10), phase, grayscale (12),
  * frost stop (20), midnight, or a set_frost end. It may be a no-op.
  */
-export function getScreen(state: State, at?: Date) {
+/** The folk clip choice LandsbySpiller makes: the weather loop on disk and the clips beside it. */
+export async function folkValg(): Promise<FolkValg> {
+  const dir = path.join(mediaDir(), "video", "tv");
+  const finnes = (f: string) => existsSync(path.join(dir, f));
+  const loop = await velgVariant(await hentVær(), async (f) => finnes(f));
+  return { vær: loopVær(loop), finnes };
+}
+
+export function getScreen(state: State, at?: Date, valg?: FolkValg) {
   const d = now(state, at);
   const o = oslo(d);
   const date = isoDate(d);
@@ -338,7 +351,7 @@ export function getScreen(state: State, at?: Date) {
               kind: "overlay" as const,
               url: null as string | null,
             })),
-          ...folkKlipp(today, solvedToday)
+          ...folkKlipp(today, solvedToday, [], valg)
             .filter((k) => k.start + k.sek > nowS)
             .map((k) => ({
               t: k.start,
@@ -698,7 +711,8 @@ export const TOOLS: Record<string, Tool> = {
     description:
       "Skjerm: dører (frost_day), tittel, today (skjerm_teaser, løst, tidspunkt, milepæl), milestone_latest, countdown_days, Frostgrad, merker, frost, TV (poster_url, events) og neste endring. TV events: de neste 8 hendelsene i landsbyen, «overlay» (tegnet i appen, url null) og «clip» (landsby-folk-video, url og seconds; starter ved rolig-loopens neste omstart etter at). Tider i Europe/Oslo. Medie-URL-er er absolutte når NISSEKOMM_PUBLIC_BASE er satt, ellers rot-relative.",
     inputSchema: { type: "object", properties: {} },
-    run: async (_, c) => getScreen(await read(), clockFor(c.sub)),
+    run: async (_, c) =>
+      getScreen(await read(), clockFor(c.sub), await folkValg()),
   },
   get_clips: {
     level: "read",
@@ -814,7 +828,10 @@ export const TOOLS: Record<string, Tool> = {
       // Same guard as a read caller gets.
       return JSON.parse(
         redact(
-          JSON.stringify({ ...getScreen(state), schema_version: 1 }),
+          JSON.stringify({
+            ...getScreen(state, undefined, await folkValg()),
+            schema_version: 1,
+          }),
           earnedCodes(state),
         ),
       );

@@ -10,6 +10,9 @@ import {
   aktivtFolkKlipp,
   channelFallback,
   channelSource,
+  FOLK_KLIPP,
+  folkFil,
+  loopVær,
 } from "./channels";
 import { ROLIG, forTregt, velgVariant, type Vær } from "./vaer";
 
@@ -62,6 +65,21 @@ export function LandsbySpiller({
     };
   }, [rolig, vær]);
 
+  // Clip files for the loop on screen; the weather and Rampenissen ones may be missing.
+  const [filer, setFiler] = useState<Set<string> | null>(null);
+  const aktivVær = loopVær(aktiv);
+  useEffect(() => {
+    if (!rolig) return;
+    let død = false;
+    const navn = FOLK_KLIPP.map((k) => folkFil(k.id, aktivVær));
+    Promise.all(navn.map((n) => finnes(n).catch(() => false))).then((ok) => {
+      if (!død) setFiler(new Set(navn.filter((_, i) => ok[i])));
+    });
+    return () => {
+      død = true;
+    };
+  }, [rolig, aktivVær]);
+
   useEffect(() => {
     if (!klar || !neste) return;
     const id = setTimeout(() => {
@@ -101,7 +119,13 @@ export function LandsbySpiller({
     }
     return p.av ? null : activeLandsbyEvent(getCurrentDate(), day, solved);
   };
-  const klippAt = () => aktivtFolkKlipp(getCurrentDate(), day, solved);
+  const klippAt = () =>
+    filer
+      ? aktivtFolkKlipp(getCurrentDate(), day, solved, {
+          vær: aktivVær,
+          finnes: (f) => filer.has(f),
+        })
+      : null;
   const påAktiv = (t: number, klipp: boolean) => {
     onTid?.(t, klipp);
     // A folk clip starting is no rolig wrap: swap only between rolig loops.

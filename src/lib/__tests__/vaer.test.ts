@@ -38,6 +38,22 @@ test("mapping", () => {
   expect(tilVær(data(0)).temperatur).toBe(-15);
 });
 
+test("Expires is capped at 2 h", async () => {
+  const f = jest.fn<typeof fetch>();
+  global.fetch = f;
+  const t0 = Date.UTC(2026, 11, 3, 10);
+  f.mockResolvedValue(
+    svar(met(data(1)), 200, {
+      expires: new Date(t0 + 10 * 3600_000).toUTCString(),
+    }),
+  );
+  await hentVær(t0);
+  await hentVær(t0 + 119 * 60_000);
+  expect(f).toHaveBeenCalledTimes(1);
+  await hentVær(t0 + 121 * 60_000);
+  expect(f).toHaveBeenCalledTimes(2);
+});
+
 test("cache, If-Modified-Since, failures and missing env", async () => {
   const f = jest.fn<typeof fetch>();
   global.fetch = f;
@@ -62,6 +78,12 @@ test("cache, If-Modified-Since, failures and missing env", async () => {
   _nullstillVær();
   f.mockResolvedValueOnce(svar({}, 500));
   expect(await hentVær(t0)).toBeNull();
+  // A failure is cached 5 min: no new call until then.
+  expect(await hentVær(t0 + 4 * 60_000)).toBeNull();
+  expect(f).toHaveBeenCalledTimes(4);
+  f.mockResolvedValueOnce(svar(met(data(0)), 200));
+  expect((await hentVær(t0 + 6 * 60_000))?.nedbør).toBe("ingen");
+  expect(f).toHaveBeenCalledTimes(5);
   delete process.env.VAER_LAT;
   expect(await hentVær(t0)).toBeNull();
 });
