@@ -260,12 +260,12 @@ describe("Snøfall TV channel video source mappings", () => {
 
   describe("channelFallback (stills)", () => {
     it("provides fallback still images for all channels", () => {
-      expect(channelFallback(1, FREQ_HOME, 1)).toBe(STILL.landsby);
-      expect(channelFallback(1, FREQ_HOME, 18)).toBe(STILL.storm);
-      expect(channelFallback(2, FREQ_HOME, 1)).toBe(STILL.verksted);
-      expect(channelFallback(3, FREQ_HOME, 1)).toBe(STILL.kontor);
-      expect(channelFallback(4, FREQ_HOME, 1)).toBe(STILL.antenne);
-      expect(channelFallback(4, FREQ_KULDE, 1)).toBe(STILL.grotte);
+      expect(channelFallback(1, FREQ_HOME, 1)).toBe(mediaUrl(STILL.landsby));
+      expect(channelFallback(1, FREQ_HOME, 18)).toBe(mediaUrl(STILL.storm));
+      expect(channelFallback(2, FREQ_HOME, 1)).toBe(mediaUrl(STILL.verksted));
+      expect(channelFallback(3, FREQ_HOME, 1)).toBe(mediaUrl(STILL.kontor));
+      expect(channelFallback(4, FREQ_HOME, 1)).toBe(mediaUrl(STILL.antenne));
+      expect(channelFallback(4, FREQ_KULDE, 1)).toBe(mediaUrl(STILL.grotte));
       expect(channelFallback(4, 95, 1)).toBeNull();
     });
   });
@@ -288,4 +288,10 @@ describe("day gates", () => {
     expect(ids(19)).toContain("sentrifuge");
     expect(ids(21)).toContain("porten");
   });
+});
+
+it("fallback stills carry the kiosk signature set after module load", async () => {
+  const { settMediaSignaturer } = await import("@/lib/media");
+  settMediaSignaturer({ "feed/snøfall-storm.png": "1.sig" });
+  expect(channelFallback(1, FREQ_HOME, 18)).toMatch(/\?kt=1\.sig$/);
 });

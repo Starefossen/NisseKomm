@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { getCurrentDate, getCurrentDay } from "@/lib/date-utils";
 import type { FrostModeLevel } from "@/lib/frost";
@@ -23,6 +23,8 @@ interface Props {
   cover: boolean;
 }
 
+const ingen = () => () => {};
+
 // A picture that has not moved for this long while it should play is remounted.
 const STOPP_MS = 60_000;
 
@@ -37,6 +39,12 @@ export function KioskLandsby({
 }: Props) {
   // Before any mediaUrl() below; kept across refreshes so URLs stay stable.
   settMediaSignaturer(signaturer);
+  // Signed URLs exist only in the browser: render the player there, never on the server.
+  const klient = useSyncExternalStore(
+    ingen,
+    () => true,
+    () => false,
+  );
 
   const [nøkkel, setNøkkel] = useState(0);
   const [, setTikk] = useState(0);
@@ -119,19 +127,21 @@ export function KioskLandsby({
             : "aspect-video w-full max-h-full max-w-[calc(100dvh*16/9)]"
         }
       >
-        <LandsbySpiller
-          key={nøkkel}
-          day={day}
-          solved={solved}
-          hour={hour}
-          label={`K1 ${CHANNELS[0].name}`}
-          fx={fx}
-          vær={vær}
-          onTid={(t) => {
-            if (t !== sist.current.t) sist.current.ved = performance.now();
-            sist.current.t = t;
-          }}
-        />
+        {klient && (
+          <LandsbySpiller
+            key={nøkkel}
+            day={day}
+            solved={solved}
+            hour={hour}
+            label={`K1 ${CHANNELS[0].name}`}
+            fx={fx}
+            vær={vær}
+            onTid={(t) => {
+              if (t !== sist.current.t) sist.current.ved = performance.now();
+              sist.current.t = t;
+            }}
+          />
+        )}
       </div>
     </div>
   );

@@ -22,13 +22,14 @@ export const FREQ_KULDE = 85;
 export const FREQ_MIN = 80;
 export const FREQ_MAX = 100;
 
+// Paths, not URLs: mediaUrl() must run after the kiosk's signatures are set.
 export const STILL = {
-  antenne: mediaUrl("feed/antenne-tarn.png"),
-  grotte: mediaUrl("feed/kulde-grotte.png"),
-  storm: mediaUrl("feed/snøfall-storm.png"),
-  landsby: mediaUrl("feed/snøfall-day.png"),
-  verksted: mediaUrl("feed/iq-verksted.png"),
-  kontor: mediaUrl("feed/julius-kontor.jpg"),
+  antenne: "feed/antenne-tarn.png",
+  grotte: "feed/kulde-grotte.png",
+  storm: "feed/snøfall-storm.png",
+  landsby: "feed/snøfall-day.png",
+  verksted: "feed/iq-verksted.png",
+  kontor: "feed/julius-kontor.jpg",
 };
 
 export type Phase = "morgen" | "dag" | "skumring" | "natt";
@@ -210,6 +211,11 @@ export function channelFallback(
   freq: number = FREQ_HOME,
   day?: number,
 ): string | null {
+  const p = stillSti(channel, freq, day);
+  return p ? mediaUrl(p) : null;
+}
+
+function stillSti(channel: ChannelId, freq: number, day?: number) {
   switch (channel) {
     case 1:
       return day === 18 ? STILL.storm : STILL.landsby;

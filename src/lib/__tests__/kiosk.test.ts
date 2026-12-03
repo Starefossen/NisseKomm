@@ -1,6 +1,6 @@
 /** @jest-environment node */
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
@@ -246,4 +246,25 @@ test("only /tv/landsby may be framed by the skjerm dashboard", async () => {
       "frame-ancestors 'self'",
     );
   }
+});
+
+test("proxy: only /tv/landsby gets the skjerm frame-ancestors", async () => {
+  const { proxy, KIOSK_RAMME } = await import("../../proxy");
+  const csp = (sti: string) =>
+    proxy(new NextRequest(`http://lan${sti}`)).headers.get(
+      "content-security-policy",
+    ) ?? "";
+  expect(csp("/tv/landsby")).toContain(`frame-ancestors 'self' ${KIOSK_RAMME}`);
+  for (const sti of ["/tv/landsby2", "/tv/landsby/x", "/TV/landsby", "/"])
+    expect(csp(sti)).toMatch(/frame-ancestors 'self'$/);
+});
+
+test("the page checks ?k= through the rate limit, not riktigToken", () => {
+  // shortcut: source check, since rendering the page needs next/headers mocks.
+  const src = readFileSync(
+    path.join(__dirname, "../../app/tv/landsby/page.tsx"),
+    "utf8",
+  );
+  expect(src).toMatch(/prøvToken\(k,/);
+  expect(src).not.toMatch(/riktigToken/);
 });
