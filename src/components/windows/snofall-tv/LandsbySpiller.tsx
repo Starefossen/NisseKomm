@@ -24,6 +24,8 @@ interface Props {
   fx: LiveCamEffects;
   vær?: Vær | null;
   onTid?: (t: number, klipp: boolean) => void;
+  /** Old WebKit (kiosk): a plain <video>, no clips, overlays or effects. */
+  enkel?: boolean;
 }
 
 const finnes = async (navn: string) =>
@@ -42,6 +44,7 @@ export function LandsbySpiller({
   fx,
   vær,
   onTid,
+  enkel,
 }: Props) {
   const src = channelSource(1, day, hour, FREQ_HOME, solved);
   const fallback = channelFallback(1, FREQ_HOME, day);
@@ -51,6 +54,8 @@ export function LandsbySpiller({
   const [neste, setNeste] = useState<string | null>(null);
   const [klar, setKlar] = useState(false);
   const ønsket = useRef(ROLIG);
+  const [variant, setVariant] = useState<string | null>(null);
+  const [feil, setFeil] = useState(false);
   const sist = useRef(0);
   const perf = useRef({ t: 0, d: [] as number[], treg: 0, av: false });
 
@@ -58,7 +63,9 @@ export function LandsbySpiller({
     if (!rolig) return;
     let død = false;
     velgVariant(vær, finnes).then((n) => {
-      if (!død) ønsket.current = n;
+      if (død) return;
+      ønsket.current = n;
+      setVariant(n);
     });
     return () => {
       død = true;
@@ -89,6 +96,28 @@ export function LandsbySpiller({
     }, 1000);
     return () => clearTimeout(id);
   }, [klar, neste]);
+
+  if (enkel) {
+    const fyll = { width: "100%", height: "100%", objectFit: "cover" } as const;
+    // Wait for the weather pick so the loop does not start twice.
+    const kilde = rolig ? variant && mediaUrl(`video/tv/${variant}`) : src;
+    if (feil || !src)
+      return fallback ? <img src={fallback} alt="" style={fyll} /> : null;
+    if (!kilde) return null;
+    return (
+      <video
+        key={kilde}
+        src={kilde}
+        muted
+        playsInline
+        autoPlay
+        loop
+        style={{ ...fyll, display: "block" }}
+        onError={() => setFeil(true)}
+        onTimeUpdate={(e) => onTid?.(e.currentTarget.currentTime, false)}
+      />
+    );
+  }
 
   if (!rolig) {
     return (

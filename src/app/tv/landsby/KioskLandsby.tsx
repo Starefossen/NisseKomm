@@ -12,6 +12,7 @@ import {
 } from "@/components/windows/snofall-tv/channels";
 import type { Vær } from "@/components/windows/snofall-tv/vaer";
 import { settMediaSignaturer } from "@/lib/media";
+import { gammelWebKit } from "@/lib/gammel-webkit";
 
 interface Props {
   day: number;
@@ -152,6 +153,7 @@ export function KioskLandsby({
             label={`K1 ${CHANNELS[0].name}`}
             fx={{ ...fx, utenOsd: true }}
             vær={vær}
+            enkel={gammelWebKit(navigator.userAgent)}
             onTid={(t) => {
               if (t !== sist.current.t) sist.current.ved = performance.now();
               sist.current.t = t;
