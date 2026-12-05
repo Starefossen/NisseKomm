@@ -29,12 +29,12 @@ Hver kveld skal guiden svare på fire spørsmål:
 
 ## 2. Brukere
 
-| Bruker | Hva de trenger | Tilgang |
-| --- | --- | --- |
-| Hans og Nissemor | Kveldsbilde i dagvisningen, sesongbilde i Sesongkart, én linje i kveldspushen | Guide-økt (forelder, lan) |
-| Agenter (guide, generering) | Rå hendelser og ferdig lesemodell | MCP med foreldre-Bearer: `get_framdrift`, `list_hendelser` |
-| Varden | Kort sammendrag av dagen | Bare sammendrag i eksisterende kontekst, aldri rå hendelser |
-| Barna (Kristian 12, Håkon 9, Hanna 5) | Ingenting nytt. De skriver hendelser uten å vite det | Barneøkt skriver, leser aldri |
+| Bruker                                | Hva de trenger                                                                | Tilgang                                                     |
+| ------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Hans og Nissemor                      | Kveldsbilde i dagvisningen, sesongbilde i Sesongkart, én linje i kveldspushen | Guide-økt (forelder, lan)                                   |
+| Agenter (guide, generering)           | Rå hendelser og ferdig lesemodell                                             | MCP med foreldre-Bearer: `get_framdrift`, `list_hendelser`  |
+| Varden                                | Kort sammendrag av dagen                                                      | Bare sammendrag i eksisterende kontekst, aldri rå hendelser |
+| Barna (Kristian 12, Håkon 9, Hanna 5) | Ingenting nytt. De skriver hendelser uten å vite det                          | Barneøkt skriver, leser aldri                               |
 
 ## 3. Hendelseskatalog
 
@@ -42,20 +42,20 @@ Regel: logg bare det synket tilstand ikke alt har. Løste dager, symboler, brev,
 
 Felles felt på alle hendelser: `id` (server), `t` (servertid), `dag` (spilldag fra `effektivDag()` på serveren), `type`, `skjerm` (`GameEngine.getSkjermId()`), `spiller` (navn eller tomt). Kolonnen «Spiller kjent?» sier om appen alt vet hvem som spiller der.
 
-| Hendelse (`type`) | Utløses i | Ekstra felt | Spiller kjent? |
-| --- | --- | --- | --- |
-| `innlogging` | barnas innlogging (auth-ruten, serverside) | ingen | Nei |
-| `vindu` | når et vindu lukkes eller siden skjules | `vindu` (id fra `opplasinger.ts`), `sek` (avrundet, maks 3600) | Bare SLEDEFLUKT og Ugleposten |
-| `video_ferdig` | `GameEngine.markJuliusVideoWatched` | `video` (`dag-NN`) | Nei |
-| `epost_lest` | første gang en e-post åpnes | `epost` (dag) | Nei |
-| `nissenet_fil` | NisseNet, når en fil åpnes | `fil` (sti fra data, ikke fritekst) | Nei |
-| `ugle_scene` | `motor.ts`, scenebytte | `kap`, `scene` | Ja (`EventyrSave.skjerm`) |
-| `ugle_gaate` | `motor.ts`, gåte løst eller feil | `kap`, `gaate`, `utfall` (`løst`/`feil`) | Ja |
-| `slede_tur` | `GameEngine.recordSledeResultat` | `etappe`, `poeng`, `fullført` | Ja (`getSledeSpiller`) |
-| `fri_sted` | fri flyging, «oppdaget» | `sted` (id fra `STEDER`) | Ja |
-| `tv_kanal` | Snøfall TV, kanalbytte | `kanal` (K1–K4) | Nei |
-| `kode` | serveren i `POST /api/kode` (`lib/kode.ts`) | `utfall` (`løst`/`feil`/`bonus`) | Nei |
-| `hint` | guidens Hint-fold («gitt») og 19:00-hintpushen | `kilde` (`forelder`/`push`) | Nei |
+| Hendelse (`type`) | Utløses i                                      | Ekstra felt                                                    | Spiller kjent?                |
+| ----------------- | ---------------------------------------------- | -------------------------------------------------------------- | ----------------------------- |
+| `innlogging`      | barnas innlogging (auth-ruten, serverside)     | ingen                                                          | Nei                           |
+| `vindu`           | når et vindu lukkes eller siden skjules        | `vindu` (id fra `opplasinger.ts`), `sek` (avrundet, maks 3600) | Bare SLEDEFLUKT og Ugleposten |
+| `video_ferdig`    | `GameEngine.markJuliusVideoWatched`            | `video` (`dag-NN`)                                             | Nei                           |
+| `epost_lest`      | første gang en e-post åpnes                    | `epost` (dag)                                                  | Nei                           |
+| `nissenet_fil`    | NisseNet, når en fil åpnes                     | `fil` (sti fra data, ikke fritekst)                            | Nei                           |
+| `ugle_scene`      | `motor.ts`, scenebytte                         | `kap`, `scene`                                                 | Ja (`EventyrSave.skjerm`)     |
+| `ugle_gaate`      | `motor.ts`, gåte løst eller feil               | `kap`, `gaate`, `utfall` (`løst`/`feil`)                       | Ja                            |
+| `slede_tur`       | `GameEngine.recordSledeResultat`               | `etappe`, `poeng`, `fullført`                                  | Ja (`getSledeSpiller`)        |
+| `fri_sted`        | fri flyging, «oppdaget»                        | `sted` (id fra `STEDER`)                                       | Ja                            |
+| `tv_kanal`        | Snøfall TV, kanalbytte                         | `kanal` (K1–K4)                                                | Nei                           |
+| `kode`            | serveren i `POST /api/kode` (`lib/kode.ts`)    | `utfall` (`løst`/`feil`/`bonus`)                               | Nei                           |
+| `hint`            | guidens Hint-fold («gitt») og 19:00-hintpushen | `kilde` (`forelder`/`push`)                                    | Nei                           |
 
 `kode` og `innlogging` skrives av serveren selv, så de er til å stole på. Resten kommer fra barnas nettleser og er bare et hint om hva som skjedde (se 4.4).
 
@@ -96,16 +96,16 @@ Den eneste kilden for guiden, Sesongkart, push og agenter. Den leser synket tils
 
 Barneøkten skriver hendelser. Alt den sender er utrygt:
 
-| Inndata | Hvem styrer den | Regel |
-| --- | --- | --- |
-| `type` | barnas nettleser | Bare typene i katalogen. Ukjent type: avvis hele bunten (400) |
-| `dag` | ingen; serveren setter den | Klientens `dag` ignoreres |
-| `t` | ingen; serveren setter den | Klientens tid ignoreres |
-| `vindu`, `fil`, `scene`, `sted`, `etappe`, `kanal` | nettleseren | Må finnes i listen fra data (`opplasinger.ts`, kapitler, `STEDER`, `ETAPPER`, kanaler). Ellers avvis |
-| `sek`, `poeng` | nettleseren | Heltall i fast område, ellers avvis |
-| `spiller` | nettleseren | Bare navn fra `SPILLERE`, ellers tomt |
-| fritekst | ingen | Finnes ikke. Ingen felt tar fri tekst |
-| koder | ingen | `kode`-hendelsen skrives bare av `/api/kode` på serveren og har aldri kodetekst. Klientens `kode`- og `hint`-typer avvises |
+| Inndata                                            | Hvem styrer den            | Regel                                                                                                                      |
+| -------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `type`                                             | barnas nettleser           | Bare typene i katalogen. Ukjent type: avvis hele bunten (400)                                                              |
+| `dag`                                              | ingen; serveren setter den | Klientens `dag` ignoreres                                                                                                  |
+| `t`                                                | ingen; serveren setter den | Klientens tid ignoreres                                                                                                    |
+| `vindu`, `fil`, `scene`, `sted`, `etappe`, `kanal` | nettleseren                | Må finnes i listen fra data (`opplasinger.ts`, kapitler, `STEDER`, `ETAPPER`, kanaler). Ellers avvis                       |
+| `sek`, `poeng`                                     | nettleseren                | Heltall i fast område, ellers avvis                                                                                        |
+| `spiller`                                          | nettleseren                | Bare navn fra `SPILLERE`, ellers tomt                                                                                      |
+| fritekst                                           | ingen                      | Finnes ikke. Ingen felt tar fri tekst                                                                                      |
+| koder                                              | ingen                      | `kode`-hendelsen skrives bare av `/api/kode` på serveren og har aldri kodetekst. Klientens `kode`- og `hint`-typer avvises |
 
 Feiler lageret (Postgres nede), svarer ruten 204 og logger en advarsel. Spillet stopper aldri for en hendelse.
 
@@ -139,12 +139,12 @@ Varden (`get_kid_context`) får bare `sammendrag(dag)`, maks 300 tegn, og aldri 
 
 ## 9. Akseptansekriterier
 
-| Kveldsspørsmål | Godkjent når |
-| --- | --- |
+| Kveldsspørsmål      | Godkjent når                                                                                                                      |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Hva åpnet de i dag? | Etter at et barn har åpnet NisseMail og Ugleposten på dag N, viser «I dag»-kortet og `get_framdrift {dag: N}` begge, med minutter |
-| Hva hoppet de over? | Et vindu låst opp på dag N uten `vindu`-hendelse står under «hoppet over»; åpnes det, forsvinner det ved neste henting |
-| Hvor står de fast? | Tre feil koder, ett hint gitt og en uløst Ugleposten-gåte med to feil vises alle, uten kodetekst |
-| Hvem spilte? | En sledetur valgt av Kristian vises som «Kristian»; en NisseNet-fil vises som «familien» |
+| Hva hoppet de over? | Et vindu låst opp på dag N uten `vindu`-hendelse står under «hoppet over»; åpnes det, forsvinner det ved neste henting            |
+| Hvor står de fast?  | Tre feil koder, ett hint gitt og en uløst Ugleposten-gåte med to feil vises alle, uten kodetekst                                  |
+| Hvem spilte?        | En sledetur valgt av Kristian vises som «Kristian»; en NisseNet-fil vises som «familien»                                          |
 
 ## 10. Testplan
 
@@ -158,20 +158,20 @@ Enhetstester i `src/lib/__tests__/framdrift.test.ts` og `hendelser.test.ts`:
 
 Én mutasjonstest per vakt. Hver test skal feile når vakten fjernes:
 
-| Vakt | Test som skal feile |
-| --- | --- |
-| ukjent `type` avvises | POST med `type: "x"` gir 400 |
-| klientens `kode`-type avvises | POST med `type: "kode"` gir 400 |
-| `dag` og `t` settes av serveren | POST med `dag: 24` på dag 5 lagres som dag 5 |
-| id-er sjekkes mot data | `vindu: "finnesikke"` gir 400 |
-| `spiller` mot `SPILLERE` | `spiller: "Ola"` lagres tomt |
-| størrelsestak | 51 hendelser eller 17 KB gir 413 |
-| hastighetsgrense | kall nummer 31 i samme minutt gir 429 |
-| tak per sesong | 20 001 hendelser: eldste `vindu` borte, `kode` intakt |
-| skriving under `store.låst` | to samtidige bunter: alle hendelser lagres |
-| bare foreldre leser | `list_hendelser` og `GET` med barneøkt gir 401/403 |
-| ukjent ≠ 0 | dag uten hendelser før loggstart gir «–», ikke 0 |
-| `trygg` på pushlinjen | linje med navn sløyfes |
+| Vakt                            | Test som skal feile                                   |
+| ------------------------------- | ----------------------------------------------------- |
+| ukjent `type` avvises           | POST med `type: "x"` gir 400                          |
+| klientens `kode`-type avvises   | POST med `type: "kode"` gir 400                       |
+| `dag` og `t` settes av serveren | POST med `dag: 24` på dag 5 lagres som dag 5          |
+| id-er sjekkes mot data          | `vindu: "finnesikke"` gir 400                         |
+| `spiller` mot `SPILLERE`        | `spiller: "Ola"` lagres tomt                          |
+| størrelsestak                   | 51 hendelser eller 17 KB gir 413                      |
+| hastighetsgrense                | kall nummer 31 i samme minutt gir 429                 |
+| tak per sesong                  | 20 001 hendelser: eldste `vindu` borte, `kode` intakt |
+| skriving under `store.låst`     | to samtidige bunter: alle hendelser lagres            |
+| bare foreldre leser             | `list_hendelser` og `GET` med barneøkt gir 401/403    |
+| ukjent ≠ 0                      | dag uten hendelser før loggstart gir «–», ikke 0      |
+| `trygg` på pushlinjen           | linje med navn sløyfes                                |
 
 Ende-til-ende: gjennomspillingen (`gjennomspilling`) får et steg som åpner et vindu og sjekker at «I dag»-kortet viser det.
 
