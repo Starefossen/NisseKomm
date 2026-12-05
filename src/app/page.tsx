@@ -1,6 +1,6 @@
 "use client";
 
-import { useVinduTid } from "@/lib/hendelser-klient";
+import { useVinduTid } from "@/lib/hendelser-hook";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CRTFrame } from "@/components/ui/CRTFrame";
 import { BootSequence } from "@/components/ui/BootSequence";

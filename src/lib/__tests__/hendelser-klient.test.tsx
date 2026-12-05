@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { useVinduTid } from "@/lib/hendelser-klient";
+import { useVinduTid } from "@/lib/hendelser-hook";
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }

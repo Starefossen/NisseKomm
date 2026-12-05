@@ -4,7 +4,6 @@
  * a lost batch is acceptable, and the game never waits on one. The server
  * checks every field, sets day and time, and refuses codes.
  */
-import { useEffect } from "react";
 import { StorageManager } from "./storage";
 import { fyll } from "./navn";
 import { kapittel } from "@/components/windows/nissespill/kapitler";
@@ -21,7 +20,7 @@ let tidtaker: ReturnType<typeof setTimeout> | undefined;
 
 const ren = ({ _slutt, ...h }: IKø) => (void _slutt, h);
 
-function send(beacon = false) {
+export function send(beacon = false) {
   clearTimeout(tidtaker);
   tidtaker = undefined;
   if (!kø.length) return;
@@ -93,53 +92,6 @@ export function meldVindu(vindu: string, sek: number, spiller?: string | null) {
   meldHendelse({ type: "vindu", vindu, sek: Math.min(3600, s), spiller });
   const ny = kø.at(-1);
   if (ny) ny._slutt = nå;
-}
-
-/**
- * Measures how long `vindu` is open while the page is visible, and sends it
- * when the window closes or the page hides (visibilitychange, pagehide and
- * sendBeacon, so iPad Safari sends it too).
- */
-export function useVinduTid(
-  vindu: string | null,
-  spiller?: (vindu: string) => string | null | undefined,
-) {
-  useEffect(() => {
-    if (!vindu) return;
-    let fra: number | null =
-      document.visibilityState === "visible" ? Date.now() : null;
-    const stopp = () => {
-      if (fra === null) return;
-      meldVindu(vindu, (Date.now() - fra) / 1000, spiller?.(vindu));
-      fra = null;
-    };
-    const synlig = () => {
-      if (document.visibilityState === "hidden") {
-        stopp();
-        send(true);
-      } else fra ??= Date.now();
-    };
-    // A window left open still counts: book the time so far every minute.
-    const minutt = setInterval(() => {
-      if (fra === null) return;
-      stopp();
-      fra = Date.now();
-    }, 60_000);
-    const skjul = () => {
-      stopp();
-      send(true);
-    };
-    document.addEventListener("visibilitychange", synlig);
-    window.addEventListener("pagehide", skjul);
-    return () => {
-      document.removeEventListener("visibilitychange", synlig);
-      window.removeEventListener("pagehide", skjul);
-      clearInterval(minutt);
-      stopp();
-    };
-    // spiller is read at close time; a new function each render must not restart the clock.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vindu]);
 }
 
 /** Ugleposten: scene changes, solved goals and wrong tries, from two saves. */
