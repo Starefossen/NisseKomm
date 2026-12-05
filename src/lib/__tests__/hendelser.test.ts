@@ -191,6 +191,31 @@ describe("POST /api/hendelser", () => {
     warn.mockRestore();
   });
 
+  it("a parent session alone sends no kid types; a kid no hint", async () => {
+    const kunForelder = { cookie: "__Host-nissekomm-guide=parent" };
+    expect((await post({ hendelser: [vindu()] }, kunForelder)).status).toBe(
+      400,
+    );
+    const begge = {
+      cookie: "__Host-nissekomm-guide=parent; __Host-nissekomm=kid",
+    };
+    expect(
+      (await post({ hendelser: [vindu(), { type: "hint", dag: 4 }] }, begge))
+        .status,
+    ).toBe(204);
+  });
+
+  it("video ids start at the first day", async () => {
+    expect(
+      (await post({ hendelser: [{ type: "video_ferdig", video: "dag-01" }] }))
+        .status,
+    ).toBe(400);
+    expect(
+      (await post({ hendelser: [{ type: "video_ferdig", video: "dag-02" }] }))
+        .status,
+    ).toBe(204);
+  });
+
   it("lets a parent note a hint for a chosen day", async () => {
     expect(
       (await post({ hendelser: [{ type: "hint", dag: 4 }] }, parent)).status,
@@ -262,6 +287,21 @@ describe("store", () => {
     expect(l.filter((h) => h.type === "slede_tur")).toHaveLength(1);
     expect(l.some((h) => h.type === "vindu" && h.data.i === 0)).toBe(false);
     expect(l.some((h) => h.type === "tv_kanal")).toBe(true);
+  });
+
+  it("a kid-writable type can never fill the cap untrimmed", async () => {
+    const s = createMemoryStore();
+    await s.leggTilHendelser([ny("kode")]);
+    for (let i = 0; i < 20; i++)
+      await s.leggTilHendelser(
+        Array.from({ length: 1000 }, () => ny("slede_tur")),
+      );
+    await s.leggTilHendelser([ny("slede_tur", 1)]);
+    const l = await s.lesHendelser({ sesong: SEASON });
+    expect(l).toHaveLength(20_000);
+    expect(l.filter((h) => h.type === "slede_tur")).toHaveLength(19_999);
+    expect(l.some((h) => h.data.i === 1)).toBe(true);
+    expect(l.some((h) => h.type === "kode")).toBe(true);
   });
 
   it("two batches at once both land (dev file store)", async () => {

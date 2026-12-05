@@ -354,6 +354,7 @@ export function Innhold({ e, sesong }: { e: Element; sesong: Sesong }) {
         vis
         kode={q?.kode}
         t={(s) => s}
+        hintKnapp={false}
       />
     );
   if (dag && e.gruppe === "julius")

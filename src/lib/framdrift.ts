@@ -19,6 +19,7 @@ import { FØRSTE_DAG } from "./date-utils";
 import { FAMILIE } from "./familie";
 import { SEASON } from "./storage-adapter";
 import { HENDELSE_TAK, type Hendelse, type Store } from "./db";
+import { serverDag } from "./hendelser";
 
 export type Framdrift = "ferdig" | "paagaar" | "ikke";
 type BaneStatus = Record<string, { status: Framdrift; detalj: string }>;
@@ -167,14 +168,19 @@ const feilKoder = (state: Record<string, unknown>, dag: number) =>
     ] ?? 0,
   ) || 0;
 
+/** Known for a day: the log had begun, and the day is not ahead of today. */
+type Ramme = { start?: number | null; idag?: number };
+
 /** The four evening questions for one day (PRD §1). */
 export function dagBilde(
   state: Record<string, unknown>,
   hendelser: Hendelse[],
   dag: number,
+  r: Ramme = {},
 ) {
-  const start = loggStart(hendelser);
-  const kjent = start !== null && dag >= start;
+  const start = r.start === undefined ? loggStart(hendelser) : r.start;
+  const kjent =
+    start !== null && dag >= start && dag <= (r.idag ?? serverDag(state));
   const idag = hendelser.filter((h) => h.dag === dag);
 
   const tid = new Map<string, { sek: number; spillere: Set<string> }>();
@@ -239,7 +245,9 @@ export function dagBilde(
     hoppetOver,
     fast: {
       feilKoder: feilKoder(state, dag),
-      hint: idag.filter((h) => h.type === "hint").length,
+      // Only hints a parent gave; the 19:00 push is a reminder, not a hint.
+      hint: idag.filter((h) => h.type === "hint" && h.data.kilde === "forelder")
+        .length,
       ugle: [...ugleFeil].map(([k, feil]) => {
         const [kap, gaate] = k.split(":");
         return { kap: Number(kap), gaate, feil };
@@ -254,13 +262,15 @@ export type DagBilde = ReturnType<typeof dagBilde>;
 export function sesongBilde(
   state: Record<string, unknown>,
   hendelser: Hendelse[],
+  idag = serverDag(state),
 ) {
+  const start = loggStart(hendelser);
   const engasjement: Record<
     number,
     { vinduer: number; min: number; feil: number; hint: number } | null
   > = {};
   for (let d = FØRSTE_DAG; d <= 24; d++) {
-    const b = dagBilde(state, hendelser, d);
+    const b = dagBilde(state, hendelser, d, { start, idag });
     engasjement[d] = b.kjent
       ? {
           vinduer: b.aapnet.length,
@@ -273,7 +283,7 @@ export function sesongBilde(
   return {
     ...sesongFramdrift(state),
     engasjement,
-    loggetFra: loggStart(hendelser),
+    loggetFra: start,
   };
 }
 export type SesongBilde = ReturnType<typeof sesongBilde>;
@@ -302,8 +312,9 @@ export function kveldLinje(
   state: Record<string, unknown>,
   hendelser: Hendelse[],
   dag: number,
+  r: Ramme = {},
 ) {
-  const b = dagBilde(state, hendelser, dag);
+  const b = dagBilde(state, hendelser, dag, r);
   if (!b.kjent) return "";
   const n = b.aapnet.length;
   const deler = [
@@ -324,8 +335,9 @@ export function sammendrag(
   state: Record<string, unknown>,
   hendelser: Hendelse[],
   dag: number,
+  r: Ramme = {},
 ) {
-  const b = dagBilde(state, hendelser, dag);
+  const b = dagBilde(state, hendelser, dag, r);
   if (!b.kjent) return "";
   const t = [
     b.aapnet.length
@@ -341,16 +353,56 @@ export function sammendrag(
   return t.length <= 300 ? t : `${t.slice(0, 299)}…`;
 }
 
-/** State and this season's events, for the functions above. */
+// A failing event store reads as «unknown», never as an empty day.
+const ellerTom = <T>(p: Promise<T[]>) =>
+  p.catch(
+    (e) => (console.warn("[framdrift] hendelser utilgjengelig", e), [] as T[]),
+  );
+
+/** State and this season's events (Sesongkart reads the whole season). */
 export async function hentGrunnlag(store: Store) {
   const [state, hendelser] = await Promise.all([
     store.getState(),
-    // A failing event store reads as «unknown», never as an empty day.
-    store
-      .lesHendelser({ sesong: SEASON, grense: HENDELSE_TAK })
-      .catch(
-        (e) => (console.warn("[framdrift] hendelser utilgjengelig", e), []),
-      ),
+    ellerTom(store.lesHendelser({ sesong: SEASON, grense: HENDELSE_TAK })),
   ]);
   return { state, hendelser };
+}
+
+/**
+ * One day's events only, plus solved Ugleposten goals (any day) and where the
+ * log began: what dagBilde, kveldLinje and sammendrag need, without the season.
+ */
+export async function hentDag(store: Store, dag: number) {
+  const [state, idag, ugle, først] = await Promise.all([
+    store.getState(),
+    ellerTom(
+      store.lesHendelser({
+        sesong: SEASON,
+        fraDag: dag,
+        tilDag: dag,
+        grense: HENDELSE_TAK,
+      }),
+    ),
+    ellerTom(
+      store.lesHendelser({
+        sesong: SEASON,
+        type: "ugle_gaate",
+        grense: HENDELSE_TAK,
+      }),
+    ),
+    ellerTom(
+      store.lesHendelser({
+        sesong: SEASON,
+        fraDag: FØRSTE_DAG,
+        grense: 1,
+        eldste: true,
+      }),
+    ),
+  ]);
+  const sett = new Set(idag.map((h) => h.id));
+  return {
+    state,
+    hendelser: [...idag, ...ugle.filter((h) => !sett.has(h.id))],
+    ramme: { start: først[0]?.dag ?? null } as Ramme,
+  };
 }

@@ -21,13 +21,12 @@ import { SEASON } from "@/lib/storage-adapter";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  // Parent first: a guide device may hold both cookies, and only a parent may note a hint.
-  const rolle = (await hasRole(request, "parent"))
-    ? "parent"
-    : (await hasRole(request, "kid"))
-      ? "kid"
-      : null;
-  if (!rolle) return jsonError("Ikke innlogget", 401);
+  // A device may hold both cookies: kid types need the kid session, a hint the parent's.
+  const rolle = {
+    kid: await hasRole(request, "kid"),
+    parent: await hasRole(request, "parent"),
+  };
+  if (!rolle.kid && !rolle.parent) return jsonError("Ikke innlogget", 401);
   const body = await readJsonBody(request);
   if (body instanceof Response) return body;
   const store = getStore();

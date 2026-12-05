@@ -62,10 +62,13 @@ const FELT: Record<
       ? { vindu: b.vindu, sek: b.sek }
       : null,
   video_ferdig: (b) =>
-    typeof b.video === "string" && /^dag-(0[1-9]|1\d|2[0-4])$/.test(b.video)
+    typeof b.video === "string" &&
+    /^dag-\d\d$/.test(b.video) &&
+    heltall(Number(b.video.slice(4)), FØRSTE_DAG, 24)
       ? { video: b.video }
       : null,
-  epost_lest: (b) => (heltall(b.epost, 1, 24) ? { epost: b.epost } : null),
+  epost_lest: (b) =>
+    heltall(b.epost, FØRSTE_DAG, 24) ? { epost: b.epost } : null,
   nissenet_fil: (b) =>
     typeof b.fil === "string" && FILER.has(b.fil) ? { fil: b.fil } : null,
   ugle_scene: (b) =>
@@ -95,12 +98,13 @@ export const serverDag = (state: Record<string, unknown>) =>
 /**
  * A batch from a screen, cleaned, or a status for the whole batch. The kid
  * session may send only FELT's types; `kode`, `innlogging` and `hint` from a
- * kid are refused. A parent session may also send `hint` (the guide's
- * one-tap), for a day of its choosing. Client `dag` and `t` are ignored.
+ * kid are refused. Only a parent session may send `hint` (the guide's
+ * one-tap), for a day of its choosing, and a parent session alone may send
+ * nothing else. Client `dag` and `t` are ignored.
  */
 export function renskBunt(
   body: Record<string, unknown>,
-  rolle: "kid" | "parent",
+  rolle: { kid: boolean; parent: boolean },
   dag: number,
 ): NyHendelse[] | 400 | 413 {
   const liste = body.hendelser;
@@ -119,7 +123,7 @@ export function renskBunt(
           : "",
       spiller: en(FAMILIE.barn, h.spiller) ? (h.spiller as string) : "",
     };
-    if (h.type === "hint" && rolle === "parent") {
+    if (h.type === "hint" && rolle.parent) {
       ut.push({
         ...felles,
         dag: heltall(h.dag, FØRSTE_DAG, 24) ? h.dag : dag,
@@ -128,9 +132,10 @@ export function renskBunt(
       });
       continue;
     }
-    const data = Object.hasOwn(FELT, String(h.type))
-      ? FELT[String(h.type)](h)
-      : null;
+    const data =
+      rolle.kid && Object.hasOwn(FELT, String(h.type))
+        ? FELT[String(h.type)](h)
+        : null;
     if (!data) return 400;
     ut.push({ ...felles, data });
   }

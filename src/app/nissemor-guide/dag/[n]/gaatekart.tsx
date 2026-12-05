@@ -528,9 +528,12 @@ export function Gaatekart({
   vis,
   t,
   kode,
+  hintKnapp = true,
 }: {
   /** The day's code, from the parent-only API; shown in «Fasit» when `vis`. */
   kode?: string;
+  /** «Jeg ga et hint»: the evening guide only, never Gjennomgang. */
+  hintKnapp?: boolean;
   vid: string;
   k: ReturnType<typeof gaatekart>;
   d: NonNullable<ReturnType<typeof kveldDag>>;
@@ -705,7 +708,7 @@ export function Gaatekart({
           Gi ett hint om gangen, og vent litt før neste.{" "}
           <LoggLenke seksjon="hint" />
         </p>
-        <HintGitt n={Number(vid.split("/")[1])} />
+        {hintKnapp && <HintGitt n={Number(vid.split("/")[1])} />}
         <ol className="list-decimal pl-6 space-y-2">
           {d.hint.map((s) => {
             // «[…]» at the end says where in the house or the app the step points.

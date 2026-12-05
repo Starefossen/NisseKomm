@@ -9,7 +9,7 @@ import { FAMILIE } from "@/lib/familie";
 import { alleKoder, getOppdrag } from "@/lib/oppdrag";
 import { MILESTONES, solvedDays } from "./events";
 import { loggServer } from "@/lib/hendelser";
-import { hentGrunnlag, kveldLinje } from "@/lib/framdrift";
+import { hentDag, kveldLinje } from "@/lib/framdrift";
 
 /** Not in STATE_KEYS/SERVER_KEYS: never synced, survives a season reset. */
 export const PUSH_KEY = "nissekomm-push";
@@ -290,8 +290,9 @@ async function idagLinje(store: Store, nå: Date) {
   const o = osloNå(nå);
   if (faseFor(o.måned, o.dag) !== "advent") return "";
   try {
-    const { state, hendelser } = await hentGrunnlag(store);
-    return kveldLinje(state, hendelser, dagFor(o.måned, o.dag));
+    const dag = dagFor(o.måned, o.dag);
+    const { state, hendelser, ramme } = await hentDag(store, dag);
+    return kveldLinje(state, hendelser, dag, { ...ramme, idag: dag });
   } catch (e) {
     console.warn("[push] kveldlinje feilet", e);
     return "";

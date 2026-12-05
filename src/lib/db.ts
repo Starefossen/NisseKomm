@@ -74,11 +74,19 @@ export type HendelseSøk = {
   siden?: string;
   /** Newest first, at most this many. */
   grense?: number;
+  /** Oldest first instead (where the log began). */
+  eldste?: boolean;
 };
 /** Per season (PRD engasjement §4.2, Hans 5.12): the oldest go first, `vindu` before the rest. */
 export const HENDELSE_TAK = 20_000;
-/** Never dropped by the cap; only an archive clears them. */
-export const VERNEDE_HENDELSER = ["kode", "innlogging", "slede_tur"];
+/**
+ * Never dropped by the cap; only an archive clears them. Server-written only:
+ * a kid-writable type must always be trimmable, or a loop could fill the cap.
+ */
+export const VERNEDE_HENDELSER = ["kode", "innlogging"];
+/** Trim order: `vindu` first, `slede_tur` last (it carries the sled history). */
+const trimRang = (type: string) =>
+  type === "vindu" ? 0 : type === "slede_tur" ? 2 : 1;
 
 /** Which events to drop so a season holds at most `tak` (memory store; Postgres does the same in SQL). */
 export function overTak(liste: Hendelse[], sesong: number, tak = HENDELSE_TAK) {
@@ -87,10 +95,7 @@ export function overTak(liste: Hendelse[], sesong: number, tak = HENDELSE_TAK) {
   if (n <= 0) return new Set<number>();
   const kan = egne
     .filter((h) => !VERNEDE_HENDELSER.includes(h.type))
-    .sort(
-      (a, b) =>
-        Number(b.type === "vindu") - Number(a.type === "vindu") || a.id - b.id,
-    );
+    .sort((a, b) => trimRang(a.type) - trimRang(b.type) || a.id - b.id);
   return new Set(kan.slice(0, n).map((h) => h.id));
 }
 
@@ -438,7 +443,7 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
         structuredClone(
           hendelser
             .filter((h) => søkTreff(h, q))
-            .reverse()
+            .sort((a, b) => (q.eldste ? a.id - b.id : b.id - a.id))
             .slice(0, q.grense ?? Infinity),
         ),
       ),
@@ -719,7 +724,7 @@ export function createPgStore(pool: Pool): Store {
             `DELETE FROM hendelser WHERE id IN (
                SELECT id FROM hendelser
                 WHERE sesong = $1 AND NOT (type = ANY($3))
-                ORDER BY (type = 'vindu') DESC, id
+                ORDER BY CASE type WHEN 'vindu' THEN 0 WHEN 'slede_tur' THEN 2 ELSE 1 END, id
                 LIMIT GREATEST(0, (SELECT count(*) FROM hendelser WHERE sesong = $1) - $2))`,
             [s, HENDELSE_TAK, VERNEDE_HENDELSER],
           );
@@ -739,7 +744,7 @@ export function createPgStore(pool: Pool): Store {
             AND ($3::int IS NULL OR dag <= $3)
             AND ($4::text IS NULL OR type = $4)
             AND ($5::timestamptz IS NULL OR t > $5)
-          ORDER BY id DESC LIMIT $6`,
+          ORDER BY id ${q.eldste ? "ASC" : "DESC"} LIMIT $6`,
         [
           q.sesong,
           q.fraDag ?? null,

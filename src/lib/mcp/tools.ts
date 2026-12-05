@@ -849,13 +849,17 @@ export const TOOLS: Record<string, Tool> = {
       "Alt barna har låst opp (fremdrift, e-post, transkripsjon og PS for løste dager, NisseNet-filer, symboler) med fast `guidance` som skal følges ordrett. Dagens gåtebiter er «[skjult]» til koden er løst.",
     inputSchema: { type: "object", properties: {} },
     run: async (_, c) => {
-      const { hentGrunnlag, sammendrag } = await import("@/lib/framdrift");
-      const { state, hendelser } = await hentGrunnlag(getStore());
+      const { hentDag, sammendrag } = await import("@/lib/framdrift");
       const at = clockFor(c.sub);
+      const state = await read();
       const ctx = getKidContext(state, at);
       // Summary only (PRD engasjement §6): window names and counts, never raw events.
       const dag = adventDay(now(state, at));
-      const s = dag ? sammendrag(state, hendelser, dag) : "";
+      let s = "";
+      if (dag) {
+        const g = await hentDag(getStore(), dag);
+        s = sammendrag(g.state, g.hendelser, dag, { ...g.ramme, idag: dag });
+      }
       return s ? { ...ctx, dagen_hittil: s } : ctx;
     },
   },
@@ -1124,16 +1128,16 @@ export const TOOLS: Record<string, Tool> = {
       properties: { dag: { type: "integer", minimum: 2, maximum: 24 } },
     },
     run: async ({ dag }, c) => {
-      const { dagBilde, hentGrunnlag, sesongBilde } =
+      const { dagBilde, hentDag, hentGrunnlag, sesongBilde } =
         await import("@/lib/framdrift");
       const { state, hendelser } = await hentGrunnlag(getStore());
+      const idag = adventDay(now(state, clockFor(c.sub))) ?? 0;
       const d =
-        dag === undefined
-          ? (adventDay(now(state, clockFor(c.sub))) ?? FØRSTE_DAG)
-          : intArg(dag, FØRSTE_DAG, 24);
+        dag === undefined ? idag || FØRSTE_DAG : intArg(dag, FØRSTE_DAG, 24);
+      const g = await hentDag(getStore(), d);
       return {
-        dagBilde: dagBilde(state, hendelser, d),
-        sesongBilde: sesongBilde(state, hendelser),
+        dagBilde: dagBilde(g.state, g.hendelser, d, { ...g.ramme, idag }),
+        sesongBilde: sesongBilde(state, hendelser, idag),
       };
     },
   },

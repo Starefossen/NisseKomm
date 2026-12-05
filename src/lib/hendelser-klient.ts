@@ -62,7 +62,9 @@ function planlegg() {
 
 /** Queues one event; the server refuses unknown types and ids. */
 export function meldHendelse(h: Ut) {
-  if (typeof window === "undefined") return;
+  // Dev pages (/dev/sledeflukt and the like) play the games without being play.
+  if (typeof window === "undefined" || location.pathname.startsWith("/dev"))
+    return;
   const { spiller, ...rest } = h;
   kø.push({
     ...rest,
@@ -117,6 +119,12 @@ export function useVinduTid(
         send(true);
       } else fra ??= Date.now();
     };
+    // A window left open still counts: book the time so far every minute.
+    const minutt = setInterval(() => {
+      if (fra === null) return;
+      stopp();
+      fra = Date.now();
+    }, 60_000);
     const skjul = () => {
       stopp();
       send(true);
@@ -126,6 +134,7 @@ export function useVinduTid(
     return () => {
       document.removeEventListener("visibilitychange", synlig);
       window.removeEventListener("pagehide", skjul);
+      clearInterval(minutt);
       stopp();
     };
     // spiller is read at close time; a new function each render must not restart the clock.
