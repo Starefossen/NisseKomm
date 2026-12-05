@@ -553,9 +553,9 @@ CREATE TABLE IF NOT EXISTS hendelser (
   data    jsonb NOT NULL DEFAULT '{}'
 );
 CREATE INDEX IF NOT EXISTS hendelser_sesong_dag ON hendelser (sesong, dag);
-CREATE UNIQUE INDEX IF NOT EXISTS hendelser_vindu_okt
-  ON hendelser (sesong, dag, (data->>'okt'))
-  WHERE type = 'vindu' AND data ? 'okt';
+-- One row per open window (vindu with a session id); NULLs (older rows) never collide.
+ALTER TABLE hendelser ADD COLUMN IF NOT EXISTS okt text;
+CREATE UNIQUE INDEX IF NOT EXISTS hendelser_okt ON hendelser (sesong, dag, okt);
 CREATE TABLE IF NOT EXISTS auth_hits (
   key   text PRIMARY KEY,
   n     int NOT NULL,
@@ -756,11 +756,12 @@ export function createPgStore(pool: Pool): Store {
         // Exclusive among event writers: the cap counts a settled table.
         await c.query("SELECT pg_advisory_xact_lock($1)", [LOCK_ID + 1]);
         await c.query(
-          `INSERT INTO hendelser (sesong, dag, type, skjerm, spiller, data)
-           SELECT sesong, dag, type, skjerm, spiller, data
+          `INSERT INTO hendelser (sesong, dag, type, skjerm, spiller, data, okt)
+           SELECT sesong, dag, type, skjerm, spiller, data,
+                  CASE WHEN type = 'vindu' THEN data->>'okt' END
              FROM jsonb_to_recordset($1::jsonb)
                AS x(sesong int, dag smallint, type text, skjerm text, spiller text, data jsonb)
-           ON CONFLICT (sesong, dag, (data->>'okt')) WHERE type = 'vindu' AND data ? 'okt'
+           ON CONFLICT (sesong, dag, okt)
            DO UPDATE SET t = now(), data = jsonb_set(hendelser.data, '{sek}',
              to_jsonb(LEAST($2::int, (hendelser.data->>'sek')::int + (EXCLUDED.data->>'sek')::int)))`,
           [JSON.stringify(samleØkter(liste)), ØKT_MAKS_SEK],

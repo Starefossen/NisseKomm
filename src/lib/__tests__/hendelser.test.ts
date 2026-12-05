@@ -20,6 +20,7 @@ import {
   arkiverOgNullstill,
   createMemoryStore,
   memoryStore,
+  samleØkter,
   ØKT_MAKS_SEK,
   type NyHendelse,
 } from "@/lib/db";
@@ -350,7 +351,6 @@ describe("vindu sessions (one row per open window)", () => {
     ...vindu("nissemail", sek),
     okt,
   });
-  beforeEach(() => memoryStore.tømHendelser?.(SEASON));
 
   it("grows one row per session id instead of one a minute", async () => {
     for (let i = 0; i < 5; i++)
@@ -363,6 +363,18 @@ describe("vindu sessions (one row per open window)", () => {
   it("merges duplicates inside one batch", async () => {
     await post({ hendelser: [økt(100), økt(100)] });
     expect((await alle()).map((h) => h.data.sek)).toEqual([200]);
+  });
+
+  it("collapses a batch before Postgres sees it (ON CONFLICT hits a row once)", () => {
+    const h = {
+      sesong: SEASON,
+      dag: 5,
+      type: "vindu",
+      skjerm: "",
+      spiller: "",
+      data: { vindu: "nissemail", sek: 100, okt: "abcdef0123456789" },
+    };
+    expect(samleØkter([h, h]).map((x) => x.data.sek)).toEqual([200]);
   });
 
   it("caps one row at ØKT_MAKS_SEK", async () => {
