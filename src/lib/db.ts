@@ -74,7 +74,7 @@ export type HendelseSøk = {
   siden?: string;
   /** Newest first, at most this many. */
   grense?: number;
-  /** Oldest first instead (where the log began). */
+  /** Lowest day first instead (where the log began; same rule as framdrift's loggStart). */
   eldste?: boolean;
 };
 /** Per season (PRD engasjement §4.2, Hans 5.12): the oldest go first, `vindu` before the rest. */
@@ -84,6 +84,36 @@ export const HENDELSE_TAK = 20_000;
  * a kid-writable type must always be trimmable, or a loop could fill the cap.
  */
 export const VERNEDE_HENDELSER = ["kode", "innlogging"];
+/** Most seconds one `vindu` session row may hold (one open window, PRD §4.2). */
+export const ØKT_MAKS_SEK = 4 * 3600;
+const øktNøkkel = (h: NyHendelse) =>
+  h.type === "vindu" && typeof h.data.okt === "string"
+    ? `${h.sesong}:${h.dag}:${h.data.okt}`
+    : null;
+/**
+ * `vindu` rows with the same session id on the same day collapse to one, so a
+ * window left open grows one row instead of writing one a minute.
+ */
+export function samleØkter(liste: NyHendelse[]): NyHendelse[] {
+  const ut: NyHendelse[] = [];
+  const sett = new Map<string, NyHendelse>();
+  for (const h of liste) {
+    const k = øktNøkkel(h);
+    const f = k ? sett.get(k) : undefined;
+    if (f)
+      f.data.sek = Math.min(
+        ØKT_MAKS_SEK,
+        Number(f.data.sek) + Number(h.data.sek),
+      );
+    else {
+      const c = structuredClone(h);
+      if (k) sett.set(k, c);
+      ut.push(c);
+    }
+  }
+  return ut;
+}
+
 /** Trim order: `vindu` first, `slede_tur` last (it carries the sled history). */
 const trimRang = (type: string) =>
   type === "vindu" ? 0 : type === "slede_tur" ? 2 : 1;
@@ -429,9 +459,17 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
       serie(() => {
         let id = Math.max(0, ...hendelser.map((h) => h.id));
         const t = new Date().toISOString();
-        hendelser.push(
-          ...liste.map((h) => ({ ...structuredClone(h), id: ++id, t })),
-        );
+        for (const h of samleØkter(liste)) {
+          const k = øktNøkkel(h);
+          const f = k ? hendelser.find((x) => øktNøkkel(x) === k) : undefined;
+          if (f) {
+            f.data.sek = Math.min(
+              ØKT_MAKS_SEK,
+              Number(f.data.sek) + Number(h.data.sek),
+            );
+            f.t = t;
+          } else hendelser.push({ ...h, id: ++id, t });
+        }
         for (const s of new Set(liste.map((h) => h.sesong))) {
           const ut = overTak(hendelser, s);
           if (ut.size) hendelser = hendelser.filter((h) => !ut.has(h.id));
@@ -443,7 +481,9 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
         structuredClone(
           hendelser
             .filter((h) => søkTreff(h, q))
-            .sort((a, b) => (q.eldste ? a.id - b.id : b.id - a.id))
+            .sort((a, b) =>
+              q.eldste ? a.dag - b.dag || a.id - b.id : b.id - a.id,
+            )
             .slice(0, q.grense ?? Infinity),
         ),
       ),
@@ -513,6 +553,9 @@ CREATE TABLE IF NOT EXISTS hendelser (
   data    jsonb NOT NULL DEFAULT '{}'
 );
 CREATE INDEX IF NOT EXISTS hendelser_sesong_dag ON hendelser (sesong, dag);
+CREATE UNIQUE INDEX IF NOT EXISTS hendelser_vindu_okt
+  ON hendelser (sesong, dag, (data->>'okt'))
+  WHERE type = 'vindu' AND data ? 'okt';
 CREATE TABLE IF NOT EXISTS auth_hits (
   key   text PRIMARY KEY,
   n     int NOT NULL,
@@ -716,8 +759,11 @@ export function createPgStore(pool: Pool): Store {
           `INSERT INTO hendelser (sesong, dag, type, skjerm, spiller, data)
            SELECT sesong, dag, type, skjerm, spiller, data
              FROM jsonb_to_recordset($1::jsonb)
-               AS x(sesong int, dag smallint, type text, skjerm text, spiller text, data jsonb)`,
-          [JSON.stringify(liste)],
+               AS x(sesong int, dag smallint, type text, skjerm text, spiller text, data jsonb)
+           ON CONFLICT (sesong, dag, (data->>'okt')) WHERE type = 'vindu' AND data ? 'okt'
+           DO UPDATE SET t = now(), data = jsonb_set(hendelser.data, '{sek}',
+             to_jsonb(LEAST($2::int, (hendelser.data->>'sek')::int + (EXCLUDED.data->>'sek')::int)))`,
+          [JSON.stringify(samleØkter(liste)), ØKT_MAKS_SEK],
         );
         for (const s of new Set(liste.map((h) => h.sesong)))
           await c.query(
@@ -744,7 +790,7 @@ export function createPgStore(pool: Pool): Store {
             AND ($3::int IS NULL OR dag <= $3)
             AND ($4::text IS NULL OR type = $4)
             AND ($5::timestamptz IS NULL OR t > $5)
-          ORDER BY id ${q.eldste ? "ASC" : "DESC"} LIMIT $6`,
+          ORDER BY ${q.eldste ? "dag ASC, id ASC" : "id DESC"} LIMIT $6`,
         [
           q.sesong,
           q.fraDag ?? null,

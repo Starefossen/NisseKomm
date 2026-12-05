@@ -14,11 +14,15 @@ export function useVinduTid(
 ) {
   useEffect(() => {
     if (!vindu) return;
+    // One id per open window: the server grows one row instead of one a minute.
+    const okt = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
     let fra: number | null =
       document.visibilityState === "visible" ? Date.now() : null;
     const stopp = () => {
       if (fra === null) return;
-      meldVindu(vindu, (Date.now() - fra) / 1000, spiller?.(vindu));
+      meldVindu(vindu, (Date.now() - fra) / 1000, spiller?.(vindu), okt);
       fra = null;
     };
     const synlig = () => {

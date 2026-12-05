@@ -18,7 +18,12 @@ import { FJAER_MAAL, opplasingerPaaDag } from "./opplasinger";
 import { FØRSTE_DAG } from "./date-utils";
 import { FAMILIE } from "./familie";
 import { SEASON } from "./storage-adapter";
-import { HENDELSE_TAK, type Hendelse, type Store } from "./db";
+import {
+  HENDELSE_TAK,
+  type Hendelse,
+  type HendelseSøk,
+  type Store,
+} from "./db";
 import { serverDag } from "./hendelser";
 
 export type Framdrift = "ferdig" | "paagaar" | "ikke";
@@ -370,35 +375,23 @@ export async function hentGrunnlag(store: Store) {
 
 /**
  * One day's events only, plus solved Ugleposten goals (any day) and where the
- * log began: what dagBilde, kveldLinje and sammendrag need, without the season.
+ * log began (lowest day, as loggStart): what dagBilde, kveldLinje and
+ * sammendrag need, without the season. Any failed read makes the day unknown.
  */
 export async function hentDag(store: Store, dag: number) {
+  const les = (q: Omit<HendelseSøk, "sesong">) =>
+    store.lesHendelser({ sesong: SEASON, ...q }).catch((e) => {
+      console.warn("[framdrift] hendelser utilgjengelig", e);
+      return null;
+    });
   const [state, idag, ugle, først] = await Promise.all([
     store.getState(),
-    ellerTom(
-      store.lesHendelser({
-        sesong: SEASON,
-        fraDag: dag,
-        tilDag: dag,
-        grense: HENDELSE_TAK,
-      }),
-    ),
-    ellerTom(
-      store.lesHendelser({
-        sesong: SEASON,
-        type: "ugle_gaate",
-        grense: HENDELSE_TAK,
-      }),
-    ),
-    ellerTom(
-      store.lesHendelser({
-        sesong: SEASON,
-        fraDag: FØRSTE_DAG,
-        grense: 1,
-        eldste: true,
-      }),
-    ),
+    les({ fraDag: dag, tilDag: dag, grense: HENDELSE_TAK }),
+    les({ type: "ugle_gaate", grense: HENDELSE_TAK }),
+    les({ fraDag: FØRSTE_DAG, grense: 1, eldste: true }),
   ]);
+  if (!idag || !ugle || !først)
+    return { state, hendelser: [], ramme: { start: null } as Ramme };
   const sett = new Set(idag.map((h) => h.id));
   return {
     state,

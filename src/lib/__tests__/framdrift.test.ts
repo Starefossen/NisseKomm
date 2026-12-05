@@ -181,6 +181,51 @@ describe("review fixes", () => {
     warn.mockRestore();
   });
 
+  it("a failed day read alone makes the day unknown, not empty", async () => {
+    const s = createMemoryStore();
+    await s.leggTilHendelser([
+      {
+        sesong: 2026,
+        dag: 3,
+        type: "vindu",
+        skjerm: "",
+        spiller: "",
+        data: { vindu: "nissemail", sek: 30 },
+      },
+    ]);
+    const ekte = s.lesHendelser.bind(s);
+    jest
+      .spyOn(s, "lesHendelser")
+      .mockImplementation((q) =>
+        q.tilDag === DAG ? Promise.reject(new Error("nede")) : ekte(q),
+      );
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const d = await hentDag(s, DAG);
+    expect(
+      dagBilde(d.state, d.hendelser, DAG, { ...d.ramme, idag: DAG }).kjent,
+    ).toBe(false);
+    warn.mockRestore();
+  });
+
+  it("hentDag and Sesongkart take the log start from the lowest day", async () => {
+    const s = createMemoryStore();
+    const ny = (dag: number) => ({
+      sesong: 2026,
+      dag,
+      type: "hint",
+      skjerm: "",
+      spiller: "",
+      data: {},
+    });
+    // A parent hint for an earlier day, written after a later day's row.
+    await s.leggTilHendelser([ny(4)]);
+    await s.leggTilHendelser([ny(3)]);
+    const d = await hentDag(s, DAG);
+    const alle = await s.lesHendelser({ sesong: 2026 });
+    expect(d.ramme.start).toBe(3);
+    expect(sesongBilde(state, alle, DAG).engasjement[3]).not.toBeNull();
+  });
+
   it("hentDag reads one day, solved Ugleposten goals and the log start", async () => {
     const s = createMemoryStore();
     const ny = (dag: number, type: string, data = {}) => ({

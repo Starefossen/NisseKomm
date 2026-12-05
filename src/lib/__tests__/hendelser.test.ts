@@ -20,6 +20,7 @@ import {
   arkiverOgNullstill,
   createMemoryStore,
   memoryStore,
+  ØKT_MAKS_SEK,
   type NyHendelse,
 } from "@/lib/db";
 import { GET, POST } from "@/app/api/hendelser/route";
@@ -342,4 +343,45 @@ it("VINDUER lists every window page.tsx opens", () => {
   expect(
     [...ids].filter((i) => !(VINDUER as readonly string[]).includes(i)),
   ).toEqual([]);
+});
+
+describe("vindu sessions (one row per open window)", () => {
+  const økt = (sek: number, okt = "abcdef0123456789") => ({
+    ...vindu("nissemail", sek),
+    okt,
+  });
+  beforeEach(() => memoryStore.tømHendelser?.(SEASON));
+
+  it("grows one row per session id instead of one a minute", async () => {
+    for (let i = 0; i < 5; i++)
+      expect((await post({ hendelser: [økt(60)] })).status).toBe(204);
+    await post({ hendelser: [økt(60, "0000000000000000")] });
+    const l = (await alle()).filter((h) => h.type === "vindu");
+    expect(l.map((h) => h.data.sek).sort()).toEqual([300, 60]);
+  });
+
+  it("merges duplicates inside one batch", async () => {
+    await post({ hendelser: [økt(100), økt(100)] });
+    expect((await alle()).map((h) => h.data.sek)).toEqual([200]);
+  });
+
+  it("caps one row at ØKT_MAKS_SEK", async () => {
+    for (let i = 0; i < 25; i++)
+      await post({ hendelser: Array.from({ length: 2 }, () => økt(300)) });
+    expect((await alle())[0].data.sek).toBe(ØKT_MAKS_SEK);
+  });
+
+  it("checks the id format and the per-update cap", async () => {
+    expect((await post({ hendelser: [økt(30, "ABC")] })).status).toBe(400);
+    expect((await post({ hendelser: [økt(30, "a".repeat(17))] })).status).toBe(
+      400,
+    );
+    expect((await post({ hendelser: [økt(301)] })).status).toBe(400);
+    expect((await post({ hendelser: [økt(300)] })).status).toBe(204);
+  });
+
+  it("old rows without a session id still read and stay separate", async () => {
+    await post({ hendelser: [vindu(), vindu()] });
+    expect((await alle()).length).toBe(2);
+  });
 });

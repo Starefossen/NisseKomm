@@ -37,6 +37,8 @@ export const VINDUER = [
 /** Batch limits (PRD §4.2). The body itself is capped at 16 KB by readJsonBody. */
 export const MAKS_PER_BUNT = 50;
 export const MAKS_KALL_PER_MIN = 30;
+/** Seconds one `vindu` update with a session id may add. */
+export const MAKS_ØKT_SEK = 300;
 
 type FilNode = { navn: string; type: string; barn?: FilNode[] };
 const FILER = new Set<string>([
@@ -57,10 +59,20 @@ const FELT: Record<
   string,
   (b: Record<string, unknown>) => Record<string, unknown> | null
 > = {
+  // With a session id (one open window) one update is at most 5 min; the
+  // store adds it to that session's row. Without one: an older client.
   vindu: (b) =>
-    en(VINDUER, b.vindu) && heltall(b.sek, 0, 3600)
-      ? { vindu: b.vindu, sek: b.sek }
-      : null,
+    !en(VINDUER, b.vindu)
+      ? null
+      : b.okt === undefined
+        ? heltall(b.sek, 0, 3600)
+          ? { vindu: b.vindu, sek: b.sek }
+          : null
+        : typeof b.okt === "string" &&
+            /^[a-z0-9]{16}$/.test(b.okt) &&
+            heltall(b.sek, 0, MAKS_ØKT_SEK)
+          ? { vindu: b.vindu, sek: b.sek, okt: b.okt }
+          : null,
   video_ferdig: (b) =>
     typeof b.video === "string" &&
     /^dag-\d\d$/.test(b.video) &&

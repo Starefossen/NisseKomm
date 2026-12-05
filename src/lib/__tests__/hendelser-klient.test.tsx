@@ -40,6 +40,13 @@ it("books an open window's time every minute", async () => {
   expect(sendt).toEqual([
     expect.objectContaining({ type: "vindu", vindu: "nissespill", sek: 60 }),
   ]);
+  await act(async () => {
+    jest.advanceTimersByTime(70_000);
+  });
+  // Same session id each minute, so the server grows one row.
+  const okt = (sendt as { okt?: string }[]).map((h) => h.okt);
+  expect(okt[0]).toMatch(/^[a-z0-9]{16}$/);
+  expect(okt[1]).toBe(okt[0]);
   act(() => root.unmount());
   await act(async () => {
     jest.advanceTimersByTime(10_000); // flush what unmount booked

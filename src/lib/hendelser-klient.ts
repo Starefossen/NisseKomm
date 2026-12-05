@@ -75,21 +75,40 @@ export function meldHendelse(h: Ut) {
   else planlegg();
 }
 
-/** Time in one window; the same window again within 5 s adds to the last one. */
-export function meldVindu(vindu: string, sek: number, spiller?: string | null) {
+/**
+ * Time in one window. With `okt` (one id per open window) updates to the same
+ * session merge here and on the server into one row; each update stays under
+ * the server's 300 s cap. Without it, the same window within 5 s adds on.
+ */
+export function meldVindu(
+  vindu: string,
+  sek: number,
+  spiller?: string | null,
+  okt?: string,
+) {
   const nå = Date.now();
   const s = Math.round(sek);
-  const sist = kø.at(-1);
+  const sist = okt
+    ? kø.findLast((h) => h.type === "vindu" && h.okt === okt)
+    : kø.at(-1);
+  const maks = okt ? 300 : 3600;
   if (
     sist?.type === "vindu" &&
     sist.vindu === vindu &&
-    nå - (sist._slutt ?? 0) - sek * 1000 < 5000
+    Number(sist.sek) + s <= maks &&
+    (okt || nå - (sist._slutt ?? 0) - sek * 1000 < 5000)
   ) {
-    sist.sek = Math.min(3600, Number(sist.sek) + s);
+    sist.sek = Number(sist.sek) + s;
     sist._slutt = nå;
     return;
   }
-  meldHendelse({ type: "vindu", vindu, sek: Math.min(3600, s), spiller });
+  meldHendelse({
+    type: "vindu",
+    vindu,
+    sek: Math.min(maks, s),
+    spiller,
+    ...(okt ? { okt } : {}),
+  });
   const ny = kø.at(-1);
   if (ny) ny._slutt = nå;
 }
