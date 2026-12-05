@@ -1,5 +1,6 @@
 "use client";
 
+import { meldHendelse } from "@/lib/hendelser-klient";
 import { fyll } from "@/lib/navn";
 import { useEffect, useRef, useState } from "react";
 import { GameEngine } from "@/lib/game-engine";
@@ -316,6 +317,12 @@ export function FriFlyging({
               sim.s.oppdaget.has(x.id) && stedsnavn(x, o) === sim.s.sisteSted,
           );
           radioen(st?.radio ?? null, now - 6);
+          if (st)
+            meldHendelse({
+              type: "fri_sted",
+              sted: st.id,
+              spiller: GameEngine.getSledeSpiller(),
+            });
           return;
         }
         case "låst":

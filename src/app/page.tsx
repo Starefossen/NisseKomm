@@ -1,5 +1,6 @@
 "use client";
 
+import { useVinduTid } from "@/lib/hendelser-klient";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CRTFrame } from "@/components/ui/CRTFrame";
 import { BootSequence } from "@/components/ui/BootSequence";
@@ -192,6 +193,17 @@ export default function Home() {
   // Local UI state
   const [bootFinished, setBootFinished] = useState(false);
   const [openWindow, setOpenWindow] = useState<string | null>(null);
+  // Who plays is known only in SLEDEFLUKT (chosen pilot) and Ugleposten (this screen's player)
+  useVinduTid(openWindow, (v) =>
+    v === "sledeflukt"
+      ? GameEngine.getSledeSpiller()
+      : v === "nissespill"
+        ? (() => {
+            const s = GameEngine.getEventyrSave()?.skjerm;
+            return s?.id === GameEngine.getSkjermId() ? s.navn : null;
+          })()
+        : null,
+  );
   const [musicAutoPlay, setMusicAutoPlay] = useState(false);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [showGrandFinale, setShowGrandFinale] = useState(false);

@@ -1,5 +1,6 @@
 "use client";
 
+import { meldHendelse } from "@/lib/hendelser-klient";
 import { Iskrystall } from "@/components/ui/Iskrystall";
 import { useState, useMemo, useEffect } from "react";
 import { RetroWindow } from "../ui/RetroWindow";
@@ -44,6 +45,7 @@ export function NisseNetUtforsker({
   const openMoro = (f: NisseNetTidbit) => {
     setSelectedFile(null);
     setMoro(f);
+    meldHendelse({ type: "nissenet_fil", fil: f.navn });
     if (f.fjaer) GameEngine.markIntroSeen("ny-nissenet-fjaer");
     setPassword("");
     setWrongLine(null);
@@ -253,6 +255,7 @@ export function NisseNetUtforsker({
             onClick={() => {
               setMoro(null);
               setSelectedFile(node);
+              meldHendelse({ type: "nissenet_fil", fil: node.navn });
               // Mark Nice List as viewed when opened
               if (node.navn === "snill-listen.txt") {
                 GameEngine.setNiceListViewed();

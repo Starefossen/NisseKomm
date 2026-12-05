@@ -12,6 +12,7 @@ import type { dagInnhold } from "@/lib/guide-innhold";
 import { Foreldredel, Rampestrek } from "./foreldre";
 import { Gaatekart, skjul } from "./gaatekart";
 import { Sesonglogg } from "./logg";
+import { IDagKort } from "./idag";
 import { Lukkbar, StatusFor, useVisVurdering, Vurder } from "../../vurdering";
 import {
   effektivDag,
@@ -182,6 +183,8 @@ function DagInnhold() {
               </header>
 
               <Foreldredel n={n} d={dag.kveld} t={t} scene={dag.scene} />
+
+              <IDagKort n={n} />
 
               <Sesonglogg n={n} />
 

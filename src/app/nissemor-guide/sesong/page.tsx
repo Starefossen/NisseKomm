@@ -11,11 +11,8 @@ import {
   FØRSTE_DAG,
   SPILLDAGER,
 } from "@/lib/date-utils";
-import type {
-  Framdrift,
-  SesongFramdrift,
-  SesongLinje,
-} from "@/lib/guide-sesong";
+import type { SesongLinje } from "@/lib/guide-sesong";
+import type { Framdrift, SesongBilde as SesongFramdrift } from "@/lib/framdrift";
 
 type Dag = SesongLinje["dager"][number];
 type Element = {
@@ -581,6 +578,35 @@ function Kart() {
       </button>
     ) : null;
 
+  // Event log per day: windows opened, minutes, ✗ wrong codes, ◇ hints; «–» before the log began
+  const Engasjement = ({ d }: { d: Dag }) => {
+    const e = fd?.engasjement?.[d.dag];
+    if (e === undefined) return null;
+    if (!e)
+      return (
+        <span
+          className="text-sm opacity-50"
+          title={
+            fd?.loggetFra
+              ? `Ukjent: logget fra dag ${fd.loggetFra}`
+              : "Ukjent: ingenting logget ennå"
+          }
+        >
+          –
+        </span>
+      );
+    return (
+      <span
+        data-engasjement
+        className="text-sm whitespace-nowrap"
+        title={`${e.vinduer} vinduer åpnet, ${e.min} min, ${e.feil} feil koder, ${e.hint} hint`}
+      >
+        {e.vinduer}▣ {e.min}m{e.feil > 0 && ` ✗${e.feil}`}
+        {e.hint > 0 && ` ◇${e.hint}`}
+      </span>
+    );
+  };
+
   const BaneTing = ({
     b,
     e,
@@ -626,6 +652,15 @@ function Kart() {
       : []),
     ...(vis(["side", "fysisk"])
       ? [{ navn: "Bonus", hoy: "h-12", celle: (d: Dag) => <Bonus d={d} /> }]
+      : []),
+    ...(fd?.engasjement
+      ? [
+          {
+            navn: "Engasjement",
+            hoy: "h-8",
+            celle: (d: Dag) => <Engasjement d={d} />,
+          },
+        ]
       : []),
     ...BANER.filter((b) => vis(b.filtre)).map((b) => ({
       navn: b.navn,
@@ -776,6 +811,10 @@ function Kart() {
               over for liste)
             </li>
             <li>★ Bonus: bonusoppdrag · KODE: dagens kode (bare med fasit)</li>
+            <li>
+              Engasjement: N▣ vinduer åpnet (minst ti sekunder) · Nm minutter
+              · ✗N feil koder · ◇N hint gitt · – ukjent (før loggen begynte)
+            </li>
             <li>Jakt / Helg / Bonus: dagtype · I DAG: dagens kolonne</li>
             <li>
               Barnas framdrift, ved dagnummeret:{" "}

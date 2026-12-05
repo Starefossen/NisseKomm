@@ -5,7 +5,6 @@ import { getAllOppdrag } from "@/lib/oppdrag";
 import { nyeRuner } from "@/lib/runeorden";
 import {
   sesongLinje,
-  sesongFramdrift,
   DOK,
   RESERVESETT,
   SEKSJONER,
@@ -21,6 +20,7 @@ import {
   seksjon,
   varden,
 } from "@/lib/guide-sesong";
+import { sesongFramdrift } from "@/lib/framdrift";
 import { UTSKRIFTER } from "@/app/nissemor-guide/printout/filer";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
 import { SPILLDAGER } from "@/lib/date-utils";

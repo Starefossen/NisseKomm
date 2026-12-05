@@ -10,6 +10,8 @@ import {
   readJsonBody,
   startSession,
 } from "@/lib/auth";
+import { getStore } from "@/lib/db";
+import { loggServer } from "@/lib/hendelser";
 
 export async function POST(request: NextRequest) {
   try {
@@ -38,6 +40,7 @@ export async function POST(request: NextRequest) {
         : { role },
     );
     await startSession(request, response, role);
+    if (role === "kid") void loggServer(getStore(), "innlogging");
     return response;
   } catch {
     return jsonError("Noe gikk galt", 500);

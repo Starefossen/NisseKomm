@@ -68,6 +68,7 @@ import {
 import statiskInnhold from "@/data/statisk_innhold.json";
 vedNavn(() => fyllDyp(statiskInnhold));
 import type { Nivaa, Opplasing } from "./opplasinger";
+import { meldEventyr, meldHendelse } from "./hendelser-klient";
 
 const ALL_QUESTS = getAllQuests();
 
@@ -207,6 +208,11 @@ export class GameEngine {
   }
 
   static markJuliusVideoWatched(day: number): void {
+    if (!this.isJuliusVideoWatched(day))
+      meldHendelse({
+        type: "video_ferdig",
+        video: `dag-${String(day).padStart(2, "0")}`,
+      });
     StorageManager.markJuliusWatched(day);
   }
 
@@ -253,6 +259,7 @@ export class GameEngine {
   }
 
   static saveEventyr(save: EventyrSave): void {
+    meldEventyr(StorageManager.getEventyrSave(), save);
     StorageManager.setEventyrSave(save);
   }
 
@@ -422,6 +429,8 @@ export class GameEngine {
   }
 
   static markEmailAsViewed(day: number, isBonusOppdrag: boolean = false): void {
+    if (!isBonusOppdrag && !StorageManager.isEmailViewed(day))
+      meldHendelse({ type: "epost_lest", epost: day });
     if (isBonusOppdrag) {
       StorageManager.markBonusOppdragEmailAsViewed(day);
     } else {

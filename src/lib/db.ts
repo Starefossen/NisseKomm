@@ -52,6 +52,52 @@ export function arkivData(state: Record<string, unknown>) {
   );
 }
 
+/** One engagement event (lib/hendelser.ts checks them; the store only keeps). */
+export type Hendelse = {
+  id: number;
+  /** Server time, ISO. */
+  t: string;
+  sesong: number;
+  dag: number;
+  type: string;
+  skjerm: string;
+  spiller: string;
+  data: Record<string, unknown>;
+};
+export type NyHendelse = Omit<Hendelse, "id" | "t">;
+export type HendelseSøk = {
+  sesong: number;
+  fraDag?: number;
+  tilDag?: number;
+  type?: string;
+  /** ISO time; only events after it. */
+  siden?: string;
+  /** Newest first, at most this many. */
+  grense?: number;
+};
+/** Per season (PRD engasjement §4.2, Hans 5.12): the oldest go first, `vindu` before the rest. */
+export const HENDELSE_TAK = 20_000;
+/** Never dropped by the cap; only an archive clears them. */
+export const VERNEDE_HENDELSER = ["kode", "innlogging", "slede_tur"];
+
+/** Which events to drop so a season holds at most `tak` (memory store; Postgres does the same in SQL). */
+export function overTak(liste: Hendelse[], sesong: number, tak = HENDELSE_TAK) {
+  const egne = liste.filter((h) => h.sesong === sesong);
+  const n = egne.length - tak;
+  if (n <= 0) return new Set<number>();
+  const kan = egne
+    .filter((h) => !VERNEDE_HENDELSER.includes(h.type))
+    .sort((a, b) => Number(b.type === "vindu") - Number(a.type === "vindu") || a.id - b.id);
+  return new Set(kan.slice(0, n).map((h) => h.id));
+}
+
+const søkTreff = (h: Hendelse, q: HendelseSøk) =>
+  h.sesong === q.sesong &&
+  (q.fraDag === undefined || h.dag >= q.fraDag) &&
+  (q.tilDag === undefined || h.dag <= q.tilDag) &&
+  (q.type === undefined || h.type === q.type) &&
+  (q.siden === undefined || h.t > q.siden);
+
 /** Exclusive access to kv and the archive (see Store.låst). */
 export type Tx = {
   /** All of kv, read under the lock. */
@@ -64,6 +110,9 @@ export type Tx = {
   ): Promise<Arkiv>;
   /** Plain overwrites, no merge, no version bump. */
   skriv(verdier: Record<string, unknown>): Promise<void>;
+  /** A season's events, oldest first (for the archive). */
+  hendelser(sesong: number): Promise<Hendelse[]>;
+  tømHendelser(sesong: number): Promise<void>;
 };
 
 export interface Store {
@@ -113,6 +162,12 @@ export interface Store {
   låst<T>(fn: (tx: Tx) => Promise<T>): Promise<T>;
   /** Every snapshot of a season (all seasons without one), oldest first. */
   arkiv(sesong?: number): Promise<Arkiv[]>;
+  /**
+   * Appends events with server time, all or none, and enforces HENDELSE_TAK in
+   * the same step. Excluded from låst(), so an archive never misses one.
+   */
+  leggTilHendelser(liste: NyHendelse[]): Promise<void>;
+  lesHendelser(q: HendelseSøk): Promise<Hendelse[]>;
 }
 
 const ticketOk = (t: unknown, path: string) => {
@@ -122,7 +177,11 @@ const ticketOk = (t: unknown, path: string) => {
   );
 };
 
-type Dump = { kv: [string, unknown][]; sessions: [string, Session][] };
+type Dump = {
+  kv: [string, unknown][];
+  sessions: [string, Session][];
+  hendelser?: Hendelse[];
+};
 
 const vent = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -221,6 +280,7 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
   let kv = new Map<string, unknown>();
   let sessions = new Map<string, Session>();
   let arkiver: Arkiv[] = [];
+  let hendelser: Hendelse[] = [];
   let hits = new Map<string, { n: number; until: number }>();
   const dir = file && path.dirname(file);
   const arkivFil = (s: number) => path.join(dir!, `arkiv-${s}.json`);
@@ -240,12 +300,13 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
     }
     kv = new Map(d?.kv);
     sessions = new Map(d?.sessions);
+    hendelser = d?.hendelser ?? [];
   };
   const save = () => {
     if (file)
       skrivAtomisk(
         file,
-        JSON.stringify({ kv: [...kv], sessions: [...sessions] }),
+        JSON.stringify({ kv: [...kv], sessions: [...sessions], hendelser }),
       );
   };
   const alleArkiv = (sesong?: number): Arkiv[] => {
@@ -281,6 +342,7 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
     reset() {
       kv = new Map();
       arkiver = [];
+      hendelser = [];
       sessions = new Map();
       hits = new Map();
       save();
@@ -346,9 +408,35 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
             for (const [k, v] of Object.entries(verdier)) kv.set(k, v);
             save();
           },
+          hendelser: async (sesong) =>
+            structuredClone(hendelser.filter((h) => h.sesong === sesong)),
+          async tømHendelser(sesong) {
+            hendelser = hendelser.filter((h) => h.sesong !== sesong);
+            save();
+          },
         }),
       ),
     arkiv: (sesong) => serie(() => structuredClone(alleArkiv(sesong))),
+    leggTilHendelser: (liste) =>
+      serie(() => {
+        let id = Math.max(0, ...hendelser.map((h) => h.id));
+        const t = new Date().toISOString();
+        hendelser.push(...liste.map((h) => ({ ...structuredClone(h), id: ++id, t })));
+        for (const s of new Set(liste.map((h) => h.sesong))) {
+          const ut = overTak(hendelser, s);
+          if (ut.size) hendelser = hendelser.filter((h) => !ut.has(h.id));
+        }
+        save();
+      }),
+    lesHendelser: (q) =>
+      serie(() =>
+        structuredClone(
+          hendelser
+            .filter((h) => søkTreff(h, q))
+            .reverse()
+            .slice(0, q.grense ?? Infinity),
+        ),
+      ),
     async hit(key, w) {
       return (await this.hits(key, w)).n;
     },
@@ -404,6 +492,17 @@ CREATE TABLE IF NOT EXISTS kv_arkiv (
   data     jsonb NOT NULL
 );
 CREATE INDEX IF NOT EXISTS kv_arkiv_sesong ON kv_arkiv (sesong);
+CREATE TABLE IF NOT EXISTS hendelser (
+  id      bigserial PRIMARY KEY,
+  t       timestamptz NOT NULL DEFAULT now(),
+  sesong  int NOT NULL,
+  dag     smallint NOT NULL,
+  type    text NOT NULL,
+  skjerm  text NOT NULL DEFAULT '',
+  spiller text NOT NULL DEFAULT '',
+  data    jsonb NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS hendelser_sesong_dag ON hendelser (sesong, dag);
 CREATE TABLE IF NOT EXISTS auth_hits (
   key   text PRIMARY KEY,
   n     int NOT NULL,
@@ -425,6 +524,12 @@ export async function migrate(pool: Pool): Promise<void> {
 }
 
 const ARKIV_KOL = "id, sesong, grunn, arkivert, data";
+const HENDELSE_KOL = "id, t, sesong, dag, type, skjerm, spiller, data";
+const hendelseRad = (r: Hendelse & { id: string | number; t: Date | string }): Hendelse => ({
+  ...r,
+  id: Number(r.id),
+  t: new Date(r.t).toISOString(),
+});
 const arkivRad = (r: Arkiv & { arkivert: Date | string }): Arkiv => ({
   ...r,
   id: Number(r.id),
@@ -564,6 +669,16 @@ export function createPgStore(pool: Pool): Store {
                 [k, JSON.stringify(v ?? null)],
               );
           },
+          hendelser: async (sesong) =>
+            (
+              await c.query(
+                `SELECT ${HENDELSE_KOL} FROM hendelser WHERE sesong = $1 ORDER BY id`,
+                [sesong],
+              )
+            ).rows.map(hendelseRad),
+          async tømHendelser(sesong) {
+            await c.query("DELETE FROM hendelser WHERE sesong = $1", [sesong]);
+          },
         });
         await c.query("COMMIT");
         return svar;
@@ -575,6 +690,60 @@ export function createPgStore(pool: Pool): Store {
       }
     },
     arkiv: (sesong) => lesArkiv(pool, sesong),
+    async leggTilHendelser(liste) {
+      if (!liste.length) return;
+      const c = await pool.connect();
+      try {
+        await c.query("BEGIN");
+        await c.query("SET LOCAL lock_timeout = '5s'");
+        // Shared: låst() (archive and clear) waits for us and we for it.
+        await c.query("SELECT pg_advisory_xact_lock_shared($1)", [LOCK_ID]);
+        // Exclusive among event writers: the cap counts a settled table.
+        await c.query("SELECT pg_advisory_xact_lock($1)", [LOCK_ID + 1]);
+        await c.query(
+          `INSERT INTO hendelser (sesong, dag, type, skjerm, spiller, data)
+           SELECT sesong, dag, type, skjerm, spiller, data
+             FROM jsonb_to_recordset($1::jsonb)
+               AS x(sesong int, dag smallint, type text, skjerm text, spiller text, data jsonb)`,
+          [JSON.stringify(liste)],
+        );
+        for (const s of new Set(liste.map((h) => h.sesong)))
+          await c.query(
+            `DELETE FROM hendelser WHERE id IN (
+               SELECT id FROM hendelser
+                WHERE sesong = $1 AND NOT (type = ANY($3))
+                ORDER BY (type = 'vindu') DESC, id
+                LIMIT GREATEST(0, (SELECT count(*) FROM hendelser WHERE sesong = $1) - $2))`,
+            [s, HENDELSE_TAK, VERNEDE_HENDELSER],
+          );
+        await c.query("COMMIT");
+      } catch (e) {
+        await c.query("ROLLBACK").catch(() => {});
+        throw e;
+      } finally {
+        c.release();
+      }
+    },
+    async lesHendelser(q) {
+      const r = await pool.query(
+        `SELECT ${HENDELSE_KOL} FROM hendelser
+          WHERE sesong = $1
+            AND ($2::int IS NULL OR dag >= $2)
+            AND ($3::int IS NULL OR dag <= $3)
+            AND ($4::text IS NULL OR type = $4)
+            AND ($5::timestamptz IS NULL OR t > $5)
+          ORDER BY id DESC LIMIT $6`,
+        [
+          q.sesong,
+          q.fraDag ?? null,
+          q.tilDag ?? null,
+          q.type ?? null,
+          q.siden ?? null,
+          q.grense ?? null,
+        ],
+      );
+      return r.rows.map(hendelseRad);
+    },
     // One UPSERT takes the row lock, so a parallel burst counts every hit.
     async hit(key, w) {
       return (await this.hits(key, w)).n;
@@ -628,8 +797,11 @@ const nøkkelSortert = (d: Record<string, unknown>) =>
  * season's newest one (then that one). Null when there is nothing to keep.
  */
 async function øyeblikk(tx: Tx, sesong: number, grunn: string) {
-  const data = arkivData(tx.state);
+  const data: Record<string, unknown> = arkivData(tx.state);
   if (!Object.keys(data).length) return null;
+  // Not a kv key, so a restore (arkivData) leaves it out.
+  const hendelser = await tx.hendelser(sesong);
+  if (hendelser.length) data[ARKIV_HENDELSER] = hendelser;
   const siste = (await tx.arkiv(sesong)).at(-1);
   if (siste && nøkkelSortert(siste.data) === nøkkelSortert(data)) return siste;
   return tx.leggTil(sesong, grunn, data);
@@ -643,6 +815,9 @@ export function arkiver(
 ): Promise<Arkiv | null> {
   return store.låst((tx) => øyeblikk(tx, sesong, grunn));
 }
+
+/** Where a snapshot keeps the season's events (PRD engasjement §8). */
+export const ARKIV_HENDELSER = "hendelser";
 
 /** Season reset without a snapshot (MCP reset, tests). Sessions stay. */
 export function resetState(store: Store = getStore()): Promise<void> {
@@ -662,6 +837,8 @@ export async function arkiverOgNullstill(
     const a = await øyeblikk(tx, sesong, grunn);
     logg(sesong, grunn, a);
     await tx.skriv(tøm(tx.state));
+    // Only when the snapshot holds them (no state = no snapshot = keep).
+    if (a?.data[ARKIV_HENDELSER]) await tx.tømHendelser(sesong);
     return a;
   });
 }
@@ -715,6 +892,7 @@ export function sjekkSesong(store: Store = getStore()): Promise<void> {
         const a = await øyeblikk(tx, s, "sesongskifte");
         logg(s, "sesongskifte", a);
         ny = tøm(tx.state);
+        if (a?.data[ARKIV_HENDELSER]) await tx.tømHendelser(s);
       }
       await tx.skriv({ ...ny, [SEASON_KEY]: SEASON });
     })

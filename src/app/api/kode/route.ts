@@ -12,6 +12,7 @@ import { hasRole, jsonError, readJsonBody } from "@/lib/auth";
 import { getStore, storageBackend } from "@/lib/db";
 import { getServerDate } from "@/lib/date-utils";
 import { dagÅpen, feilForsøk, sjekkKode, ventSek } from "@/lib/kode";
+import { loggServer } from "@/lib/hendelser";
 import { notify } from "@/lib/notify";
 import { eventsForWrite } from "@/lib/notify/events";
 
@@ -44,6 +45,11 @@ export async function POST(request: NextRequest) {
   if (vent) return NextResponse.json({ ventSek: vent }, { status: 429 });
   const svar = sjekkKode(dag, kode);
   if (!svar.ok) feilForsøk(rolle);
+  // The outcome only: never the typed text, right or wrong.
+  void loggServer(store, "kode", {
+    utfall: !svar.ok ? "feil" : "kode" in svar ? "løst" : "bonus",
+    gjelder: dag,
+  });
   if (svar.ok && "kode" in svar && storageBackend() === "server") {
     const før = state["nissekomm-codes"];
     const dato = getServerDate(state["day-offset"]).toISOString();

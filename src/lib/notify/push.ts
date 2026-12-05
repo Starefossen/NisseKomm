@@ -8,6 +8,8 @@ import { dagFor, faseFor } from "@/lib/date-utils";
 import { FAMILIE } from "@/lib/familie";
 import { alleKoder, getOppdrag } from "@/lib/oppdrag";
 import { MILESTONES, solvedDays } from "./events";
+import { loggServer } from "@/lib/hendelser";
+import { hentGrunnlag, kveldLinje } from "@/lib/framdrift";
 
 /** Not in STATE_KEYS/SERVER_KEYS: never synced, survives a season reset. */
 export const PUSH_KEY = "nissekomm-push";
@@ -198,10 +200,13 @@ const kort = (t: string, n = 44) =>
  * Tonight's message: the evening before an advent day sets up that day. The
  * first two checklist lines that are safe to show, then «+N» for the rest.
  * Null outside that window, before 20:00, or when there is nothing to set up.
+ * `idag` (how today went, framdrift.kveldLinje) is added only when it passes
+ * `trygg`; otherwise it is left out.
  */
 export function kveldMelding(
   nå: Date,
   ting: (dag: number) => string[],
+  idag = "",
 ): PushMelding | null {
   const o = osloNå(nå);
   if (o.time < 20) return null;
@@ -219,9 +224,11 @@ export function kveldMelding(
   return {
     type: "kveld",
     title: `I kveld: dag ${dag}`,
-    body: vis.length
-      ? vis.join(" · ") + (rest ? ` · +${rest}` : "")
-      : `${alle.length} ting å sette opp til dag ${dag}.`,
+    body:
+      (vis.length
+        ? vis.join(" · ") + (rest ? ` · +${rest}` : "")
+        : `${alle.length} ting å sette opp til dag ${dag}.`) +
+      (idag && trygg(idag) ? ` · I dag: ${idag}` : ""),
     url: `/nissemor-guide/dag/${dag}#kveld`,
   };
 }
@@ -271,10 +278,25 @@ export async function sendHint(store: Store, nå = new Date()) {
   const nøkkel = `${PUSH_SENT_KEY}:hint:${osloNå(nå).dato}`;
   if ((await store.hit(nøkkel, 36 * 3600_000)) > 1) return false;
   await sendPush(store, m);
+  const o = osloNå(nå);
+  await loggServer(store, "hint", { kilde: "push" }, dagFor(o.måned, o.dag));
   return true;
 }
 
 const KVELD_FORSØK = 3;
+
+/** Today's engagement line; "" outside advent or when the log fails. */
+async function idagLinje(store: Store, nå: Date) {
+  const o = osloNå(nå);
+  if (faseFor(o.måned, o.dag) !== "advent") return "";
+  try {
+    const { state, hendelser } = await hentGrunnlag(store);
+    return kveldLinje(state, hendelser, dagFor(o.måned, o.dag));
+  } catch (e) {
+    console.warn("[push] kveldlinje feilet", e);
+    return "";
+  }
+}
 
 /** Sends tonight's message once per Oslo date. Returns whether it sent now. */
 export async function sendKveld(
@@ -282,8 +304,8 @@ export async function sendKveld(
   ting: (dag: number) => string[],
   nå = new Date(),
 ): Promise<boolean> {
-  const m = kveldMelding(nå, ting);
-  if (!m) return false;
+  if (!kveldMelding(nå, ting)) return false;
+  const m = kveldMelding(nå, ting, await idagLinje(store, nå))!;
   const dato = osloNå(nå).dato;
   // The hit counter is atomic in Postgres: the first caller of the day wins.
   const nøkkel = `${PUSH_SENT_KEY}:${dato}`;

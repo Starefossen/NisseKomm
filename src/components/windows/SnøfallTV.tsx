@@ -1,5 +1,6 @@
 "use client";
 
+import { meldHendelse } from "@/lib/hendelser-klient";
 import { useEffect, useState } from "react";
 import { RetroWindow } from "../ui/RetroWindow";
 import { JuliusVideo } from "../modules/JuliusVideo";
@@ -116,6 +117,7 @@ export function SnøfallTV({ onClose, currentDay }: SnøfallTVProps) {
     SoundManager.playSound("click");
     setPlaying(false);
     setChannel(id);
+    meldHendelse({ type: "tv_kanal", kanal: id });
   };
 
   const name = CHANNELS.find((c) => c.id === shownChannel)!.name;

@@ -12,6 +12,7 @@ import { LysbordBilde } from "../../lysbord";
 import { utskriftHref, utskriftTittel } from "../../printout/filer";
 import { UtskriftMiniatyr } from "../../printout/Miniatyr";
 import type { Bit, gaatekart, kveldDag } from "@/lib/guide-sesong";
+import { HintGitt } from "./idag";
 
 const box = "border-2 border-(--neon-green) bg-black p-3 sm:p-4 mb-4";
 
@@ -704,6 +705,7 @@ export function Gaatekart({
           Gi ett hint om gangen, og vent litt før neste.{" "}
           <LoggLenke seksjon="hint" />
         </p>
+        <HintGitt n={Number(vid.split("/")[1])} />
         <ol className="list-decimal pl-6 space-y-2">
           {d.hint.map((s) => {
             // «[…]» at the end says where in the house or the app the step points.

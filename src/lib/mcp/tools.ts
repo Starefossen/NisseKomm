@@ -848,7 +848,16 @@ export const TOOLS: Record<string, Tool> = {
     description:
       "Alt barna har låst opp (fremdrift, e-post, transkripsjon og PS for løste dager, NisseNet-filer, symboler) med fast `guidance` som skal følges ordrett. Dagens gåtebiter er «[skjult]» til koden er løst.",
     inputSchema: { type: "object", properties: {} },
-    run: async (_, c) => getKidContext(await read(), clockFor(c.sub)),
+    run: async (_, c) => {
+      const { hentGrunnlag, sammendrag } = await import("@/lib/framdrift");
+      const { state, hendelser } = await hentGrunnlag(getStore());
+      const at = clockFor(c.sub);
+      const ctx = getKidContext(state, at);
+      // Summary only (PRD engasjement §6): window names and counts, never raw events.
+      const dag = adventDay(now(state, at));
+      const s = dag ? sammendrag(state, hendelser, dag) : "";
+      return s ? { ...ctx, dagen_hittil: s } : ctx;
+    },
   },
   get_progress: {
     level: "read",
@@ -1104,6 +1113,57 @@ export const TOOLS: Record<string, Tool> = {
         )
       ).filter((p) => typeof siden !== "string" || p.tid > siden);
       return l.length ? l.map(loggLinje).join("\n") : "ingen loggnotater";
+    },
+  },
+  get_framdrift: {
+    level: "parent",
+    description:
+      "Barnas framdrift og engasjement fra hendelsesloggen: dagBilde (åpnet, ikke rørt, står fast, hvem spilte) for dag (standard i dag) og sesongBilde (løste dager, baner, Engasjement per dag; null = ukjent, før loggen begynte). Aldri koder.",
+    inputSchema: {
+      type: "object",
+      properties: { dag: { type: "integer", minimum: 2, maximum: 24 } },
+    },
+    run: async ({ dag }, c) => {
+      const { dagBilde, hentGrunnlag, sesongBilde } = await import(
+        "@/lib/framdrift"
+      );
+      const { state, hendelser } = await hentGrunnlag(getStore());
+      const d =
+        dag === undefined
+          ? (adventDay(now(state, clockFor(c.sub))) ?? FØRSTE_DAG)
+          : intArg(dag, FØRSTE_DAG, 24);
+      return {
+        dagBilde: dagBilde(state, hendelser, d),
+        sesongBilde: sesongBilde(state, hendelser),
+      };
+    },
+  },
+  list_hendelser: {
+    level: "parent",
+    description:
+      "Rå hendelser fra barnas skjermer og serveren (vindu, video_ferdig, epost_lest, nissenet_fil, ugle_scene, ugle_gaate, slede_tur, fri_sted, tv_kanal, kode, innlogging, hint), nyeste først, maks 500. dag, type, siden = ISO-tid, grense: alle valgfrie. Ingen kodetekst.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        dag: { type: "integer" },
+        type: { type: "string" },
+        siden: { type: "string" },
+        grense: { type: "integer", minimum: 1, maximum: 500 },
+      },
+    },
+    run: async ({ dag, type, siden, grense }) => {
+      const { SEASON } = await import("@/lib/storage-adapter");
+      return getStore().lesHendelser({
+        sesong: SEASON,
+        fraDag: typeof dag === "number" ? dag : undefined,
+        tilDag: typeof dag === "number" ? dag : undefined,
+        type: typeof type === "string" ? type : undefined,
+        siden:
+          typeof siden === "string" && !isNaN(Date.parse(siden))
+            ? new Date(siden).toISOString()
+            : undefined,
+        grense: typeof grense === "number" ? intArg(grense, 1, 500) : 500,
+      });
     },
   },
   list_beslutninger: {

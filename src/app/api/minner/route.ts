@@ -6,7 +6,7 @@
  */
 import { NextRequest, NextResponse } from "next/server";
 import { hasRole, jsonError } from "@/lib/auth";
-import { getStore, type Arkiv } from "@/lib/db";
+import { arkivData, getStore, type Arkiv } from "@/lib/db";
 import { lagMinner } from "@/lib/minner";
 
 export async function GET(request: NextRequest) {
@@ -14,7 +14,9 @@ export async function GET(request: NextRequest) {
     return jsonError("Ikke innlogget", 401);
   const sesong = Number(request.nextUrl.searchParams.get("sesong"));
   if (!Number.isInteger(sesong)) return jsonError("Ugyldig sesong", 400);
-  const størst = (d: unknown) => JSON.stringify(d).length;
+  // Events ride along in snapshots; only game state decides the fullest.
+  const størst = (d: Record<string, unknown>) =>
+    JSON.stringify(arkivData(d)).length;
   const a = (await getStore().arkiv(sesong)).reduce<Arkiv | undefined>(
     (best, x) => (!best || størst(x.data) >= størst(best.data) ? x : best),
     undefined,

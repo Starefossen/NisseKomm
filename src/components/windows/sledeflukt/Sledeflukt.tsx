@@ -1,4 +1,5 @@
 "use client";
+import { meldHendelse } from "@/lib/hendelser-klient";
 import { rivaler, slårJulius } from "../snofall-tv/rangering";
 import { NyttIDag } from "@/components/ui/NyttIDag";
 
@@ -655,6 +656,13 @@ function Etappeflukt({
           const før = GameEngine.getSledeResultater();
           const bedre = (p?: { poeng: number; bjeller: number }) =>
             !p || b > p.bjeller || (b === p.bjeller && sim.s.poeng > p.poeng);
+          meldHendelse({
+            type: "slede_tur",
+            etappe: e.id,
+            poeng: sim.s.poeng,
+            fullført: sim.s.ferdig,
+            spiller: spillerRef.current,
+          });
           const saved = GameEngine.recordSledeResultat(
             e.id,
             sim.s.poeng,
