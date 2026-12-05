@@ -26,3 +26,4 @@ Hele Snøfall kartlegges i 3D, så barna får bedre oversikt og et kart å orien
 
 - Stuekiosken (`/tv/landsby`) kjører på en eldre iPad med iOS 15. Test alt som vises på skjermen mot iOS 15 Safari. (3.12.2026)
 - Webkit-jobben i CI tester dag 1, som ikke finnes i 2026 (`ci.yml`, `DAYS=1,8,22`). Bytt til første spilldag.
+- Engasjement og framdrift: gå over til full hendelsesbasert lagring, der synkede nøkler (løste dager, sledeforsøk, Ugleposten) avledes fra hendelsesloggen. Se `docs/prd-engasjement.md`. (5.12.2026)
