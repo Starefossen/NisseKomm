@@ -1072,4 +1072,3 @@ export function sesongLinje(fasit: boolean) {
   };
 }
 export type SesongLinje = ReturnType<typeof sesongLinje>;
-

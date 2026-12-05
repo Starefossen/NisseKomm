@@ -21,7 +21,9 @@ export function IDagKort({ n }: { n: number }) {
     fetch(`/api/guide/framdrift?dag=${n}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d: DagBilde) => {
-        if (mitt === nr.current) (setB(d), setFeil(false));
+        if (mitt !== nr.current) return;
+        setB(d);
+        setFeil(false);
       })
       .catch(() => mitt === nr.current && setFeil(true));
   }, [n]);
@@ -77,10 +79,7 @@ export function IDagKort({ n }: { n: number }) {
             ukjent ? "–" : b.hoppetOver.join(", ") || "Ingenting",
           )}
           {linje("Står fast:", fast.join(", ") || (ukjent ? "–" : "Nei"))}
-          {linje(
-            "Spilte:",
-            ukjent ? "–" : b.spilte.join(", ") || "Ingen ennå",
-          )}
+          {linje("Spilte:", ukjent ? "–" : b.spilte.join(", ") || "Ingen ennå")}
         </ul>
       )}
       {ukjent && (

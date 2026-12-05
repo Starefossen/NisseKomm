@@ -146,16 +146,20 @@ export function meldEventyr(før: EventyrSave | null, etter: EventyrSave) {
   );
   for (const g of kap?.gaater ?? [])
     if (etter.flags.includes(g.ferdig) && !gamle.has(g.ferdig))
-      meldHendelse({ type: "ugle_gaate", kap: k, gaate: g.id, utfall: "løst", spiller });
+      meldHendelse({
+        type: "ugle_gaate",
+        kap: k,
+        gaate: g.id,
+        utfall: "løst",
+        spiller,
+      });
   for (const [g, n] of Object.entries(etter.feil ?? {}))
     if (kap?.gaater.some((x) => x.id === g) && n > (før?.feil?.[g] ?? 0))
-      meldHendelse({ type: "ugle_gaate", kap: k, gaate: g, utfall: "feil", spiller });
+      meldHendelse({
+        type: "ugle_gaate",
+        kap: k,
+        gaate: g,
+        utfall: "feil",
+        spiller,
+      });
 }
-
-/** Tests only. */
-export const _kø = () => kø.map(ren);
-export const _tøm = () => {
-  kø = [];
-  clearTimeout(tidtaker);
-  tidtaker = undefined;
-};

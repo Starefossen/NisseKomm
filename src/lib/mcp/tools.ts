@@ -1124,9 +1124,8 @@ export const TOOLS: Record<string, Tool> = {
       properties: { dag: { type: "integer", minimum: 2, maximum: 24 } },
     },
     run: async ({ dag }, c) => {
-      const { dagBilde, hentGrunnlag, sesongBilde } = await import(
-        "@/lib/framdrift"
-      );
+      const { dagBilde, hentGrunnlag, sesongBilde } =
+        await import("@/lib/framdrift");
       const { state, hendelser } = await hentGrunnlag(getStore());
       const d =
         dag === undefined

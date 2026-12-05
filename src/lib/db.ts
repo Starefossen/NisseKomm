@@ -87,7 +87,10 @@ export function overTak(liste: Hendelse[], sesong: number, tak = HENDELSE_TAK) {
   if (n <= 0) return new Set<number>();
   const kan = egne
     .filter((h) => !VERNEDE_HENDELSER.includes(h.type))
-    .sort((a, b) => Number(b.type === "vindu") - Number(a.type === "vindu") || a.id - b.id);
+    .sort(
+      (a, b) =>
+        Number(b.type === "vindu") - Number(a.type === "vindu") || a.id - b.id,
+    );
   return new Set(kan.slice(0, n).map((h) => h.id));
 }
 
@@ -421,7 +424,9 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
       serie(() => {
         let id = Math.max(0, ...hendelser.map((h) => h.id));
         const t = new Date().toISOString();
-        hendelser.push(...liste.map((h) => ({ ...structuredClone(h), id: ++id, t })));
+        hendelser.push(
+          ...liste.map((h) => ({ ...structuredClone(h), id: ++id, t })),
+        );
         for (const s of new Set(liste.map((h) => h.sesong))) {
           const ut = overTak(hendelser, s);
           if (ut.size) hendelser = hendelser.filter((h) => !ut.has(h.id));
@@ -525,7 +530,9 @@ export async function migrate(pool: Pool): Promise<void> {
 
 const ARKIV_KOL = "id, sesong, grunn, arkivert, data";
 const HENDELSE_KOL = "id, t, sesong, dag, type, skjerm, spiller, data";
-const hendelseRad = (r: Hendelse & { id: string | number; t: Date | string }): Hendelse => ({
+const hendelseRad = (
+  r: Hendelse & { id: string | number; t: Date | string },
+): Hendelse => ({
   ...r,
   id: Number(r.id),
   t: new Date(r.t).toISOString(),

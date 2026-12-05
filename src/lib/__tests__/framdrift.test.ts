@@ -43,7 +43,12 @@ const hendelser = [
   h(DAG, "hint", { kilde: "forelder" }),
   h(DAG, "ugle_gaate", { kap: 1, gaate, utfall: "feil" }, "Håkon"),
   h(DAG, "ugle_gaate", { kap: 1, gaate, utfall: "feil" }, "Håkon"),
-  h(DAG, "slede_tur", { etappe: "tundra", poeng: 10, fullført: true }, "Kristian"),
+  h(
+    DAG,
+    "slede_tur",
+    { etappe: "tundra", poeng: 10, fullført: true },
+    "Kristian",
+  ),
   h(DAG, "nissenet_fil", { fil: "x.txt" }),
 ];
 
@@ -89,7 +94,12 @@ describe("unknown is not 0", () => {
   it("a day before the log began is unknown («–»)", () => {
     const s = sesongBilde(state, hendelser);
     expect(s.engasjement[3]).toBeNull();
-    expect(s.engasjement[DAG]).toEqual({ vinduer: 2, min: 12, feil: 3, hint: 1 });
+    expect(s.engasjement[DAG]).toEqual({
+      vinduer: 2,
+      min: 12,
+      feil: 3,
+      hint: 1,
+    });
     expect(s.loggetFra).toBe(DAG);
     expect(dagBilde(state, hendelser, 3).kjent).toBe(false);
     expect(kveldLinje(state, hendelser, 3)).toBe("");
@@ -113,7 +123,11 @@ describe("push and Varden lines", () => {
   it("kveldLinje uses words, not digits, and passes trygg", () => {
     const l = kveldLinje(state, hendelser, DAG);
     expect(l).toBe("Åpnet to vinduer, tre feil, ett hint");
-    const m = kveldMelding(new Date("2026-12-08T19:30:00Z"), () => ["Sett frem lampen"], l);
+    const m = kveldMelding(
+      new Date("2026-12-08T19:30:00Z"),
+      () => ["Sett frem lampen"],
+      l,
+    );
     expect(m?.body).toContain(l);
   });
 
@@ -131,7 +145,9 @@ describe("push and Varden lines", () => {
       JSON.stringify(dagBilde(state, hendelser, DAG)),
       kveldLinje(state, hendelser, DAG),
       sammendrag(state, hendelser, DAG),
-    ].join(" ").toUpperCase();
+    ]
+      .join(" ")
+      .toUpperCase();
     for (const k of alleKoder())
       expect(tekst.includes(String(k).toUpperCase())).toBe(false);
     expect(sammendrag(state, hendelser, DAG).length).toBeLessThanOrEqual(300);

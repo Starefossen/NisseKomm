@@ -124,7 +124,6 @@ export function sesongFramdrift(state: Record<string, unknown>) {
     baner: { ugleposten, sledeflukt, symboler, krypto },
   };
 }
-export type SesongFramdrift = ReturnType<typeof sesongFramdrift>;
 
 /** A window counts as opened after this many seconds in a day (Hans 5.12, PRD §13). */
 export const ÅPNET_SEK = 10;
@@ -279,7 +278,21 @@ export function sesongBilde(
 }
 export type SesongBilde = ReturnType<typeof sesongBilde>;
 
-const ORD = ["null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv"];
+const ORD = [
+  "null",
+  "en",
+  "to",
+  "tre",
+  "fire",
+  "fem",
+  "seks",
+  "sju",
+  "åtte",
+  "ni",
+  "ti",
+  "elleve",
+  "tolv",
+];
 // Words, not digits: the push filter (trygg) drops any line with a digit.
 const tall = (n: number, intetkjønn = false) =>
   n === 1 && intetkjønn ? "ett" : (ORD[n] ?? "mange");
@@ -294,7 +307,9 @@ export function kveldLinje(
   if (!b.kjent) return "";
   const n = b.aapnet.length;
   const deler = [
-    n ? `Åpnet ${tall(n, true)} ${n === 1 ? "vindu" : "vinduer"}` : "Ingen vinduer åpnet",
+    n
+      ? `Åpnet ${tall(n, true)} ${n === 1 ? "vindu" : "vinduer"}`
+      : "Ingen vinduer åpnet",
     b.fast.feilKoder && `${tall(b.fast.feilKoder)} feil`,
     b.fast.hint && `${tall(b.fast.hint, true)} hint`,
   ];
@@ -333,7 +348,9 @@ export async function hentGrunnlag(store: Store) {
     // A failing event store reads as «unknown», never as an empty day.
     store
       .lesHendelser({ sesong: SEASON, grense: HENDELSE_TAK })
-      .catch((e) => (console.warn("[framdrift] hendelser utilgjengelig", e), [])),
+      .catch(
+        (e) => (console.warn("[framdrift] hendelser utilgjengelig", e), []),
+      ),
   ]);
   return { state, hendelser };
 }

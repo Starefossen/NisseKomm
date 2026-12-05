@@ -11,6 +11,7 @@ import {
   jest,
 } from "@jest/globals";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { NextRequest } from "next/server";
@@ -54,7 +55,13 @@ beforeAll(() => {
   // Day 5 in Oslo; timers stay real.
   jest.useFakeTimers({
     now: new Date("2026-12-05T10:00:00Z"),
-    doNotFake: ["setTimeout", "setInterval", "setImmediate", "nextTick", "queueMicrotask"],
+    doNotFake: [
+      "setTimeout",
+      "setInterval",
+      "setImmediate",
+      "nextTick",
+      "queueMicrotask",
+    ],
   });
 });
 afterAll(() => {
@@ -76,7 +83,9 @@ afterEach(() => {
 
 describe("POST /api/hendelser", () => {
   it("stores a valid batch with server day and time", async () => {
-    const r = await post({ hendelser: [vindu(), { type: "tv_kanal", kanal: 3 }] });
+    const r = await post({
+      hendelser: [vindu(), { type: "tv_kanal", kanal: 3 }],
+    });
     expect(r.status).toBe(204);
     const l = await alle();
     expect(l.map((h) => h.type).sort()).toEqual(["tv_kanal", "vindu"]);
@@ -84,19 +93,31 @@ describe("POST /api/hendelser", () => {
   });
 
   it("refuses an unknown type: the whole batch", async () => {
-    expect((await post({ hendelser: [vindu(), { type: "x" }] })).status).toBe(400);
+    expect((await post({ hendelser: [vindu(), { type: "x" }] })).status).toBe(
+      400,
+    );
     expect(await alle()).toEqual([]);
   });
 
   it("refuses kode and hint from a kid", async () => {
-    expect((await post({ hendelser: [{ type: "kode", utfall: "løst", kode: "LYKT" }] })).status).toBe(400);
+    expect(
+      (
+        await post({
+          hendelser: [{ type: "kode", utfall: "løst", kode: "LYKT" }],
+        })
+      ).status,
+    ).toBe(400);
     expect((await post({ hendelser: [{ type: "hint" }] })).status).toBe(400);
-    expect((await post({ hendelser: [{ type: "innlogging" }] })).status).toBe(400);
+    expect((await post({ hendelser: [{ type: "innlogging" }] })).status).toBe(
+      400,
+    );
     expect(await alle()).toEqual([]);
   });
 
   it("sets dag and t on the server", async () => {
-    await post({ hendelser: [{ ...vindu(), dag: 24, t: "2020-01-01T00:00:00Z" }] });
+    await post({
+      hendelser: [{ ...vindu(), dag: 24, t: "2020-01-01T00:00:00Z" }],
+    });
     const [h] = await alle();
     expect(h.dag).toBe(5);
     expect(h.t.startsWith("2026-12-05")).toBe(true);
@@ -104,10 +125,23 @@ describe("POST /api/hendelser", () => {
 
   it("checks ids and numbers against data", async () => {
     expect((await post({ hendelser: [vindu("finnesikke")] })).status).toBe(400);
-    expect((await post({ hendelser: [vindu("nissemail", 3601)] })).status).toBe(400);
-    expect((await post({ hendelser: [{ type: "fri_sted", sted: "nope" }] })).status).toBe(400);
-    expect((await post({ hendelser: [{ type: "nissenet_fil", fil: "../x" }] })).status).toBe(400);
-    expect((await post({ hendelser: [{ type: "ugle_scene", kap: 1, scene: "nope" }] })).status).toBe(400);
+    expect((await post({ hendelser: [vindu("nissemail", 3601)] })).status).toBe(
+      400,
+    );
+    expect(
+      (await post({ hendelser: [{ type: "fri_sted", sted: "nope" }] })).status,
+    ).toBe(400);
+    expect(
+      (await post({ hendelser: [{ type: "nissenet_fil", fil: "../x" }] }))
+        .status,
+    ).toBe(400);
+    expect(
+      (
+        await post({
+          hendelser: [{ type: "ugle_scene", kap: 1, scene: "nope" }],
+        })
+      ).status,
+    ).toBe(400);
     expect(await alle()).toEqual([]);
   });
 
@@ -118,15 +152,27 @@ describe("POST /api/hendelser", () => {
   });
 
   it("accepts only family names as spiller", async () => {
-    await post({ hendelser: [{ ...vindu(), spiller: "Ola" }, { ...vindu("sledeflukt"), spiller: "Kristian" }] });
+    await post({
+      hendelser: [
+        { ...vindu(), spiller: "Ola" },
+        { ...vindu("sledeflukt"), spiller: "Kristian" },
+      ],
+    });
     const l = await alle();
     expect(l.find((h) => h.data.vindu === "nissemail")?.spiller).toBe("");
-    expect(l.find((h) => h.data.vindu === "sledeflukt")?.spiller).toBe("Kristian");
+    expect(l.find((h) => h.data.vindu === "sledeflukt")?.spiller).toBe(
+      "Kristian",
+    );
   });
 
   it("caps a batch at 50 events and 16 KB", async () => {
-    expect((await post({ hendelser: Array.from({ length: 51 }, () => vindu()) })).status).toBe(413);
-    expect((await post({ hendelser: [vindu()], pad: "x".repeat(17 * 1024) })).status).toBe(413);
+    expect(
+      (await post({ hendelser: Array.from({ length: 51 }, () => vindu()) }))
+        .status,
+    ).toBe(413);
+    expect(
+      (await post({ hendelser: [vindu()], pad: "x".repeat(17 * 1024) })).status,
+    ).toBe(413);
   });
 
   it("limits a session to 30 calls a minute", async () => {
@@ -146,9 +192,15 @@ describe("POST /api/hendelser", () => {
   });
 
   it("lets a parent note a hint for a chosen day", async () => {
-    expect((await post({ hendelser: [{ type: "hint", dag: 4 }] }, parent)).status).toBe(204);
+    expect(
+      (await post({ hendelser: [{ type: "hint", dag: 4 }] }, parent)).status,
+    ).toBe(204);
     const [h] = await alle();
-    expect(h).toMatchObject({ type: "hint", dag: 4, data: { kilde: "forelder" } });
+    expect(h).toMatchObject({
+      type: "hint",
+      dag: 4,
+      data: { kilde: "forelder" },
+    });
   });
 
   it("needs a session", async () => {
@@ -159,13 +211,17 @@ describe("POST /api/hendelser", () => {
 describe("reading events", () => {
   it("only parents read: GET and list_hendelser", async () => {
     await post({ hendelser: [vindu()] });
-    expect((await GET(new NextRequest(url, { headers: kid }))).status).toBe(403);
+    expect((await GET(new NextRequest(url, { headers: kid }))).status).toBe(
+      403,
+    );
     expect((await GET(new NextRequest(url))).status).toBe(401);
     const r = await GET(new NextRequest(`${url}?dag=5`, { headers: parent }));
     expect(await r.json()).toHaveLength(1);
     await expect(callTool("read", "list_hendelser", {})).rejects.toThrow();
     expect(
-      JSON.parse(String(await callTool("parent", "list_hendelser", { dag: 5 }))),
+      JSON.parse(
+        String(await callTool("parent", "list_hendelser", { dag: 5 })),
+      ),
     ).toHaveLength(1);
   });
 
@@ -174,7 +230,10 @@ describe("reading events", () => {
     await new Promise((r) => setTimeout(r, 20)); // the route logs without waiting
     const l = await alle();
     expect(l).toHaveLength(1);
-    expect(l[0]).toMatchObject({ type: "kode", data: { utfall: "feil", gjelder: 5 } });
+    expect(l[0]).toMatchObject({
+      type: "kode",
+      data: { utfall: "feil", gjelder: 5 },
+    });
     expect(JSON.stringify(l)).not.toMatch(/FEILKODE/);
   });
 });
@@ -193,7 +252,9 @@ describe("store", () => {
     const s = createMemoryStore();
     await s.leggTilHendelser([ny("kode"), ny("innlogging"), ny("slede_tur")]);
     for (let i = 0; i < 20; i++)
-      await s.leggTilHendelser(Array.from({ length: 1000 }, (_, j) => ny("vindu", i * 1000 + j)));
+      await s.leggTilHendelser(
+        Array.from({ length: 1000 }, (_, j) => ny("vindu", i * 1000 + j)),
+      );
     await s.leggTilHendelser([ny("tv_kanal")]);
     const l = await s.lesHendelser({ sesong: SEASON });
     expect(l).toHaveLength(20_000);
@@ -204,7 +265,7 @@ describe("store", () => {
   });
 
   it("two batches at once both land (dev file store)", async () => {
-    const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "hendelser-"));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hendelser-"));
     const fil = path.join(dir, "store.json");
     const a = createMemoryStore(fil);
     const b = createMemoryStore(fil);
@@ -212,7 +273,9 @@ describe("store", () => {
       a.leggTilHendelser(Array.from({ length: 20 }, () => ny("vindu"))),
       b.leggTilHendelser(Array.from({ length: 20 }, () => ny("tv_kanal"))),
     ]);
-    expect(await createMemoryStore(fil).lesHendelser({ sesong: SEASON })).toHaveLength(40);
+    expect(
+      await createMemoryStore(fil).lesHendelser({ sesong: SEASON }),
+    ).toHaveLength(40);
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
@@ -229,7 +292,14 @@ describe("store", () => {
 });
 
 it("VINDUER lists every window page.tsx opens", () => {
-  const page = fs.readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
-  const ids = new Set([...page.matchAll(/openWindow === "([\w-]+)"/g)].map((m) => m[1]));
-  expect([...ids].filter((i) => !(VINDUER as readonly string[]).includes(i))).toEqual([]);
+  const page = fs.readFileSync(
+    path.join(process.cwd(), "src/app/page.tsx"),
+    "utf8",
+  );
+  const ids = new Set(
+    [...page.matchAll(/openWindow === "([\w-]+)"/g)].map((m) => m[1]),
+  );
+  expect(
+    [...ids].filter((i) => !(VINDUER as readonly string[]).includes(i)),
+  ).toEqual([]);
 });

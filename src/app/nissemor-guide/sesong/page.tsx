@@ -12,7 +12,10 @@ import {
   SPILLDAGER,
 } from "@/lib/date-utils";
 import type { SesongLinje } from "@/lib/guide-sesong";
-import type { Framdrift, SesongBilde as SesongFramdrift } from "@/lib/framdrift";
+import type {
+  Framdrift,
+  SesongBilde as SesongFramdrift,
+} from "@/lib/framdrift";
 
 type Dag = SesongLinje["dager"][number];
 type Element = {
@@ -812,8 +815,8 @@ function Kart() {
             </li>
             <li>★ Bonus: bonusoppdrag · KODE: dagens kode (bare med fasit)</li>
             <li>
-              Engasjement: N▣ vinduer åpnet (minst ti sekunder) · Nm minutter
-              · ✗N feil koder · ◇N hint gitt · – ukjent (før loggen begynte)
+              Engasjement: N▣ vinduer åpnet (minst ti sekunder) · Nm minutter ·
+              ✗N feil koder · ◇N hint gitt · – ukjent (før loggen begynte)
             </li>
             <li>Jakt / Helg / Bonus: dagtype · I DAG: dagens kolonne</li>
             <li>
