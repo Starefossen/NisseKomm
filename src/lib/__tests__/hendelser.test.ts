@@ -15,10 +15,12 @@ import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { NextRequest } from "next/server";
+import type { Pool } from "pg";
 import {
   ARKIV_HENDELSER,
   arkiverOgNullstill,
   createMemoryStore,
+  createPgStore,
   memoryStore,
   samleØkter,
   ØKT_MAKS_SEK,
@@ -375,6 +377,35 @@ describe("vindu sessions (one row per open window)", () => {
       data: { vindu: "nissemail", sek: 100, okt: "abcdef0123456789" },
     };
     expect(samleØkter([h, h]).map((x) => x.data.sek)).toEqual([200]);
+  });
+
+  it("a player picked later names the session; empty never clears it", async () => {
+    await post({ hendelser: [økt(60)] });
+    await post({ hendelser: [{ ...økt(60), spiller: "Kristian" }] });
+    await post({ hendelser: [økt(60)] });
+    expect((await alle())[0].spiller).toBe("Kristian");
+  });
+
+  it("the Postgres path gets one row per session per batch", async () => {
+    const sendt: unknown[][] = [];
+    const c = {
+      query: async (sql: string, p?: unknown[]) => {
+        if (sql.includes("INSERT INTO hendelser")) sendt.push(p ?? []);
+        return { rows: [] };
+      },
+      release() {},
+    };
+    const store = createPgStore({ connect: async () => c } as unknown as Pool);
+    const h = {
+      sesong: SEASON,
+      dag: 5,
+      type: "vindu",
+      skjerm: "",
+      spiller: "",
+      data: { vindu: "nissemail", sek: 60, okt: "abcdef0123456789" },
+    };
+    await store.leggTilHendelser([h, h]);
+    expect(JSON.parse(String(sendt[0][0]))).toHaveLength(1);
   });
 
   it("caps one row at ØKT_MAKS_SEK", async () => {

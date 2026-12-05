@@ -200,9 +200,10 @@ describe("review fixes", () => {
         q.tilDag === DAG ? Promise.reject(new Error("nede")) : ekte(q),
       );
     const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-    const d = await hentDag(s, DAG);
+    // A throw must fail the assertion, not the test runner.
+    const d = await hentDag(s, DAG).catch(() => null);
     expect(
-      dagBilde(d.state, d.hendelser, DAG, { ...d.ramme, idag: DAG }).kjent,
+      d && dagBilde(d.state, d.hendelser, DAG, { ...d.ramme, idag: DAG }).kjent,
     ).toBe(false);
     warn.mockRestore();
   });

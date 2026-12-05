@@ -100,12 +100,14 @@ export function samleØkter(liste: NyHendelse[]): NyHendelse[] {
   for (const h of liste) {
     const k = øktNøkkel(h);
     const f = k ? sett.get(k) : undefined;
-    if (f)
+    if (f) {
       f.data.sek = Math.min(
         ØKT_MAKS_SEK,
         Number(f.data.sek) + Number(h.data.sek),
       );
-    else {
+      // A player picked mid-session names the whole session.
+      f.spiller = h.spiller || f.spiller;
+    } else {
       const c = structuredClone(h);
       if (k) sett.set(k, c);
       ut.push(c);
@@ -468,6 +470,7 @@ export function createMemoryStore(file?: string): Store & { reset(): void } {
               Number(f.data.sek) + Number(h.data.sek),
             );
             f.t = t;
+            f.spiller = h.spiller || f.spiller;
           } else hendelser.push({ ...h, id: ++id, t });
         }
         for (const s of new Set(liste.map((h) => h.sesong))) {
@@ -762,7 +765,9 @@ export function createPgStore(pool: Pool): Store {
              FROM jsonb_to_recordset($1::jsonb)
                AS x(sesong int, dag smallint, type text, skjerm text, spiller text, data jsonb)
            ON CONFLICT (sesong, dag, okt)
-           DO UPDATE SET t = now(), data = jsonb_set(hendelser.data, '{sek}',
+           DO UPDATE SET t = now(),
+             spiller = COALESCE(NULLIF(EXCLUDED.spiller, ''), hendelser.spiller),
+             data = jsonb_set(hendelser.data, '{sek}',
              to_jsonb(LEAST($2::int, (hendelser.data->>'sek')::int + (EXCLUDED.data->>'sek')::int)))`,
           [JSON.stringify(samleØkter(liste)), ØKT_MAKS_SEK],
         );
