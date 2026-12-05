@@ -196,9 +196,9 @@ Ende-til-ende: gjennomspillingen (`gjennomspilling`) får et steg som åpner et 
 
 Bygges etter at skjerm-iframen er verifisert (`docs/beslutninger.md:269`). Hvert steg kan rulles tilbake uten datatap, fordi ingen synket nøkkel endres.
 
-## 13. Åpne spørsmål
+## 13. Besvart av Hans (2026-12-05)
 
-1. Hvor lenge skal et vindu være åpent før det teller som «åpnet»? Forslag: 10 sekunder.
-2. Tak på 20 000 per sesong: nok, eller for mye for Postgres-oppsettet på Varden?
-3. Skal Hanna (5) med i «hvem spilte»? I dag finnes hun bare som brevskriver, ikke i `SPILLERE`.
-4. Skal hint gitt muntlig (uten guiden) kunne registreres med ett trykk i Hint-folden?
+1. Et vindu teller som «åpnet» etter 10 sekunder.
+2. Taket er 20 000 hendelser per sesong. De eldste går først.
+3. Hanna er med i «hvem spilte» der appen vet det (brev, Ugleposten). Ingen nytt valg i Sledeflukt.
+4. Muntlige hint registreres med ett trykk i Hint-folden.
