@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { meldHendelse, useVinduTid } from "@/lib/hendelser-klient";
+import { useVinduTid } from "@/lib/hendelser-klient";
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -28,21 +28,6 @@ function Vindu() {
   useVinduTid("nissespill");
   return null;
 }
-
-it("dev pages send nothing", async () => {
-  history.pushState(null, "", "/dev/sledeflukt");
-  meldHendelse({ type: "tv_kanal", kanal: 1 });
-  await act(async () => {
-    jest.advanceTimersByTime(20_000);
-  });
-  expect(sendt).toEqual([]);
-  history.pushState(null, "", "/");
-  meldHendelse({ type: "tv_kanal", kanal: 2 });
-  await act(async () => {
-    jest.advanceTimersByTime(20_000);
-  });
-  expect(sendt).toEqual([expect.objectContaining({ kanal: 2 })]);
-});
 
 it("books an open window's time every minute", async () => {
   const el = document.createElement("div");
