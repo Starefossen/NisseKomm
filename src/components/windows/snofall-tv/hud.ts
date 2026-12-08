@@ -1,6 +1,5 @@
 /** TEKNISK HUD toys and their storyboard day; plain data so lib/opplasinger can read it without React. */
-export type GameId =
-  "kretslop" | "pakkerobot" | "sentrifuge" | "porten";
+export type GameId = "kretslop" | "pakkerobot" | "sentrifuge" | "porten";
 
 // Storyboard day each toy first appears (8 kretskort, 16 pakkerobot, 19 sentrifuge, 21 porten).
 export const GAMES: [GameId, string, number][] = [
