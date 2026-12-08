@@ -100,8 +100,7 @@ function bygg(): Opplasing[] {
       navn: `etappen ${e.navn} i SLEDEFLUKT`,
       varsel: `IQ: Ny etappe i SLEDEFLUKT: ${e.navn}${nyeSteder(e.dag)}. ${rull(SLEDE_HALE, i)}`,
     })),
-    // The HUD sleigh toy only points to SLEDEFLUKT now
-    ...GAMES.filter(([id]) => id !== "slede").map(([, navn, dag], i) => ({
+    ...GAMES.map(([, navn, dag], i) => ({
       dag,
       vindu: "nordpol_tv" as const,
       tekst: `Nytt i TEKNISK HUD: ${navn}`,

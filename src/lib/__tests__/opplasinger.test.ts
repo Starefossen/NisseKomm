@@ -37,7 +37,7 @@ describe("opplasinger", () => {
 
   it("TEKNISK HUD: matches gamesFor (sleigh toy excluded)", () => {
     expect(planDager("nordpol_tv")).toEqual(
-      nyeDager((d) => gamesFor(d).filter(([id]) => id !== "slede").length),
+      nyeDager((d) => gamesFor(d).length),
     );
   });
 

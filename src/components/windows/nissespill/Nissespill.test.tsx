@@ -274,6 +274,31 @@ describe("Nissespill: kapittel 1 spilles gjennom", () => {
     expect(GameEngine.getEventyrSave()?.fjaer).toEqual(["1:torget"]);
   });
 
+  it("et trykk på scenen eller panelet lukker dialog, tekst og Rampenissen", () => {
+    const el = mount();
+    tap(el, "SPILL");
+    tap(el, "HOPP OVER");
+    const scene = () => el.querySelector<HTMLElement>(".aspect-video")!;
+    tap(el, "Winter");
+    expect(el.textContent).toContain("Halt!");
+    act(() => scene().click());
+    expect(el.textContent).not.toContain("Halt!");
+    expect(find(el, "Winter")).toBeDefined();
+
+    tap(el, "RAMPENISSEN");
+    expect(el.textContent).toContain("hvisker fra hylla");
+    act(() =>
+      (el.querySelector('[aria-label="Rampenissen"] p') as HTMLElement).click(),
+    );
+    expect(el.textContent).not.toContain("hvisker fra hylla");
+
+    tap(el, "SE");
+    tap(el, "Stempelputa");
+    expect(find(el, "Lukk tekst")).toBeDefined();
+    act(() => scene().click());
+    expect(find(el, "Lukk tekst")).toBeUndefined();
+  });
+
   it("NOTAT åpner notatboka med dagens mål", () => {
     const el = mount();
     tap(el, "SPILL");

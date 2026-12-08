@@ -61,8 +61,8 @@ export function MiniGames({
   const [rpm, setRpm] = useState(0);
 
   return (
-    // Top and bottom bands stay clear for the channel OSD (label, REC, clock, TEMP)
-    <div className="absolute inset-x-2 top-[15%] bottom-[12%] overflow-y-auto z-30 bg-black/85 border-2 border-(--neon-green) p-3 flex flex-col gap-3 text-(--neon-green)">
+    // Slim strip at the bottom edge: the live feed stays visible behind it (Hans 8.12)
+    <div className="absolute inset-x-2 bottom-[12%] max-h-[45%] overflow-y-auto z-30 bg-black/55 border border-(--neon-green)/60 p-1.5 flex flex-col gap-1.5 text-(--neon-green) text-base">
       <NyttIDag vindu="nordpol_tv" />
       <div className="flex flex-wrap gap-2 items-center">
         {games.map(([id, label]) => (
@@ -118,11 +118,6 @@ export function MiniGames({
             <div className="text-(--gold)">SAMLEBÅND SYNKRONISERT!</div>
           )}
         </>
-      )}
-      {game === "slede" && (
-        <div className="text-(--cold-blue)">
-          IQs simulator er flyttet til SLEDEFLUKT på skrivebordet.
-        </div>
       )}
       {game === "sentrifuge" && (
         <>
