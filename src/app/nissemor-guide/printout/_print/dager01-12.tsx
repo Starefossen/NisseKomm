@@ -19,6 +19,7 @@ import Dag12FrostlappTredelt from "./dager01-12/dag12-frostlapp-tredelt";
 import RunerFasit from "./dager01-12/runer-fasit";
 import Runetavle from "./dager01-12/runetavle";
 import Operasjonsbrett from "./dager01-12/operasjonsbrett";
+import Milepaeler from "./dager01-12/milepaeler";
 import RodfilterRamme from "./dager01-12/rodfilter-ramme";
 import Dag13Krydderkort from "./dager13-16/dag13-krydderkort";
 import Dag13Gravskilt from "./dager13-16/dag13-gravskilt";
@@ -53,6 +54,7 @@ export const SIDER_01_12: Record<string, ComponentType> = {
   "dag15-redskapskort": Dag15Redskapskort,
   "dag16-hyllelapper": Dag16Hyllelapper,
   operasjonsbrett: Operasjonsbrett,
+  milepaeler: Milepaeler,
   "rodfilter-ramme": RodfilterRamme,
   runetavle: Runetavle,
   "runer-fasit": RunerFasit,
