@@ -1040,7 +1040,7 @@ export function FriFlyging({
           ref={kartRef}
           width={184}
           height={184}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 border-2 border-(--brass)"
+          className="absolute bottom-24 @max-2xl:bottom-36 right-1 w-36 h-36 @max-2xl:w-24 @max-2xl:h-24 border-2 border-(--brass)"
           style={{ imageRendering: "pixelated" }}
           aria-label="Kart over vidda"
         />

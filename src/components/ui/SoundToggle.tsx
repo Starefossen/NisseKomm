@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { Icons } from "@/lib/icons";
 import { SoundManager } from "@/lib/sounds";
+import {
+  nisseMusikkSpiller,
+  stoppNisseMusikk,
+} from "@/components/windows/NisseMusikk";
 
 export function SoundToggle() {
   const [enabled, setEnabled] = useState(() => {
@@ -27,6 +31,9 @@ export function SoundToggle() {
 
   const handleMusicToggle = () => {
     const newState = SoundManager.toggleMusic();
+    // One music source at a time: a playing jukebox wins over the jingle.
+    if (!newState) stoppNisseMusikk();
+    else if (nisseMusikkSpiller()) SoundManager.stopJingle();
     setMusicEnabled(newState);
     SoundManager.playSound("click");
   };

@@ -39,6 +39,42 @@ export const uploadedTrack = (path: string, id: number): Track => ({
   defaultDuration: "–:––",
 });
 
+/**
+ * The player outlives the window: closing NisseMusikk or opening another
+ * window keeps the music going. Only pause, MUSIKK off or a reload stop it.
+ */
+const spiller = {
+  audio: null as HTMLAudioElement | null,
+  spor: 0,
+  liste: PLAYLIST,
+};
+
+function lydspiller(): HTMLAudioElement {
+  if (!spiller.audio) {
+    const a = new Audio(PLAYLIST[0]?.src);
+    a.volume = 0.5;
+    // Advances while the window is closed too; an open window follows via its own listener.
+    a.addEventListener("ended", () => {
+      spiller.spor = (spiller.spor + 1) % spiller.liste.length;
+      a.src = spiller.liste[spiller.spor].src;
+      a.play().catch(() => {});
+    });
+    spiller.audio = a;
+  }
+  return spiller.audio;
+}
+
+export function nisseMusikkSpiller(): boolean {
+  return !!spiller.audio && !spiller.audio.paused;
+}
+
+/** MUSIKK off: stop the jukebox, open window or not. */
+export function stoppNisseMusikk() {
+  if (!spiller.audio) return;
+  spiller.audio.pause();
+  spiller.audio.dispatchEvent(new Event("nissemusikk-stopp"));
+}
+
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const mins = Math.floor(seconds / 60);
@@ -53,14 +89,17 @@ interface NisseMusikkProps {
 }
 
 export function NisseMusikk({ onClose, autoPlay = false }: NisseMusikkProps) {
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
-  const [currentTrack, setCurrentTrack] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(
+    () => autoPlay || nisseMusikkSpiller(),
+  );
+  const [currentTrack, setCurrentTrack] = useState(() => spiller.spor);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.5);
+  const [duration, setDuration] = useState(
+    () => spiller.audio?.duration || 0,
+  );
+  const [volume, setVolume] = useState(() => spiller.audio?.volume ?? 0.5);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playlist, setPlaylist] = useState(PLAYLIST);
-  const lengthRef = useRef(PLAYLIST.length);
+  const [playlist, setPlaylist] = useState(() => spiller.liste);
 
   useEffect(() => {
     const skjult = TIDBITS.musikk.skjultSpor;
@@ -86,7 +125,7 @@ export function NisseMusikk({ onClose, autoPlay = false }: NisseMusikkProps) {
             title: skjult.tittel,
             subtitle: skjult.tekst,
           });
-        lengthRef.current = list.length;
+        spiller.liste = list;
         setPlaylist(list);
       })
       .catch(() => {});
@@ -100,25 +139,24 @@ export function NisseMusikk({ onClose, autoPlay = false }: NisseMusikkProps) {
     !GameEngine.isQuestCompleted(12);
 
   useEffect(() => {
-    const audio = new Audio(PLAYLIST[0].src);
-    audio.volume = 0.5;
+    const audio = lydspiller();
     audioRef.current = audio;
 
     const handleTimeUpdate = () => setCurrentTime(audio.currentTime);
     const handleLoadedMetadata = () => setDuration(audio.duration || 0);
-    const handleEnded = () => {
-      setCurrentTrack((prev) => (prev + 1) % lengthRef.current);
-    };
+    const handleEnded = () => setCurrentTrack(spiller.spor);
+    const handleStopp = () => setIsPlaying(false);
 
     audio.addEventListener("timeupdate", handleTimeUpdate);
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
     audio.addEventListener("ended", handleEnded);
+    audio.addEventListener("nissemusikk-stopp", handleStopp);
 
     return () => {
       audio.removeEventListener("timeupdate", handleTimeUpdate);
       audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
       audio.removeEventListener("ended", handleEnded);
-      audio.pause();
+      audio.removeEventListener("nissemusikk-stopp", handleStopp);
       audioRef.current = null;
     };
   }, []);
@@ -126,6 +164,7 @@ export function NisseMusikk({ onClose, autoPlay = false }: NisseMusikkProps) {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    spiller.spor = currentTrack;
 
     // mediaUrl already encodes; encoding again turns %20 into %2520 and 404s.
     if (!audio.src.endsWith(track.src)) {

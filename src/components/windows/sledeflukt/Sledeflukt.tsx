@@ -1241,7 +1241,7 @@ function Etappeflukt({
           ref={kartRef}
           width={72}
           height={96}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 border-2 border-(--brass)"
+          className="absolute bottom-24 @max-2xl:bottom-36 right-1 border-2 border-(--brass)"
           style={{ imageRendering: "pixelated" }}
           aria-label="Kart over løypa"
         />
