@@ -55,7 +55,7 @@ export default function RampestrekRekvisitter() {
       instruks={{
         klipp:
           "langs de stiplede linjene, og klipp bort «dag …»-merket nede til høyre før skiltet legges fram (det er bare for dere). Fotsporene klippes ut langs omrisset (lim på en kornpakkebit for en stiv sjablong).",
-        hvor: "IKKJE DYTT! dag 8 (flagg på øseskaftet) · IKKJE SKRU PÅ OVNEN! dag 11 (ovnsdøra) · LYDBØLGE START HER dag 12 (der dorullen begynner) · RYDDESJEF dag 16 (på brystet) · DET VA RUDOLF dag 18 (utenpå jakken) · ÅSTED dag 19 (eller skriv det på teipen) · DRA I BEINA! dag 22 (på sokk 3) · fotspor dag 24 (sikt melis gjennom en tesil på gråpapir, skritt 6 cm). Reserve: UNNSKYLD dag 23 (på gaven), PRIVAT. Æ SOVE. dag 14 (på båten), IKKJE RØR. ÆKSPERIMENT. dag 9 (på skuffekanten, ikke på døra).",
+        hvor: "SIGMA-TÅRN dag 8 (foran tårnet) · IKKJE DYTT! dag 8 (flagg på øseskaftet) · IKKJE SKRU PÅ OVNEN! dag 11 (ovnsdøra) · LYDBØLGE START HER dag 12 (der dorullen begynner) · RYDDESJEF dag 16 (på brystet) · DET VA RUDOLF dag 18 (utenpå jakken) · ÅSTED dag 19 (eller skriv det på teipen) · DRA I BEINA! dag 22 (på sokk 3) · fotspor dag 24 (sikt melis gjennom en tesil på gråpapir, skritt 6 cm). Reserve: UNNSKYLD dag 23 (på gaven), PRIVAT. Æ SOVE. dag 14 (på båten), IKKJE RØR. ÆKSPERIMENT. dag 9 (på skuffekanten, ikke på døra).",
       }}
     />
   );

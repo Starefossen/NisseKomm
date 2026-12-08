@@ -49,6 +49,7 @@ export const UTSKRIFTER = Object.keys(INFO) as Utskriftnavn[];
 
 /** Signs on the shared rampestrek-rekvisitter sheet (day 0): text, prank day, spare. «Lever til dag N» lists each on its day. */
 export const STREK_SKILT: readonly [string, number, boolean?][] = [
+  ["SIGMA-TÅRN", 8],
   ["IKKJE DYTT!", 8],
   ["IKKJE SKRU PÅ OVNEN! INGEN!", 11],
   ["LYDBØLGE START HER", 12],
