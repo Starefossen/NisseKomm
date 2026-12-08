@@ -94,9 +94,7 @@ export function NisseMusikk({ onClose, autoPlay = false }: NisseMusikkProps) {
   );
   const [currentTrack, setCurrentTrack] = useState(() => spiller.spor);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(
-    () => spiller.audio?.duration || 0,
-  );
+  const [duration, setDuration] = useState(() => spiller.audio?.duration || 0);
   const [volume, setVolume] = useState(() => spiller.audio?.volume ?? 0.5);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playlist, setPlaylist] = useState(() => spiller.liste);
