@@ -5,7 +5,7 @@ import { LoggLenke } from "./logg";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { GameEngine } from "@/lib/game-engine";
-import type { kveldDag, scene } from "@/lib/guide-sesong";
+import type { kveldDag, Leveres, scene } from "@/lib/guide-sesong";
 import { Lukkbar, Vurder } from "../../vurdering";
 import { utskriftHref, utskriftTittel } from "../../printout/filer";
 import {
@@ -142,12 +142,60 @@ const klokka = (iso: string) =>
  * Morning status, answer, tonight's preparation and bonus for one day.
  * `t` hides the code until «Vis fasit» is on.
  */
+const NÅR = {
+  kveld: "I kveld, før barna står opp",
+  løst: "Etter at koden er løst",
+  vist: "Når barna viser det",
+} as const;
+
+function Lever({ n, lever }: { n: number; lever: Leveres[] }) {
+  return (
+    <>
+      <h3 id="lever" className="text-xl text-(--gold)">
+        Lever til dag {n}
+      </h3>
+      {(Object.keys(NÅR) as (keyof typeof NÅR)[]).map((k) => {
+        const l = lever.filter((x) => x.når === k);
+        return (
+          l.length > 0 && (
+            <div key={k}>
+              <p className="text-(--cold-blue)">{NÅR[k]}:</p>
+              <ul className="ml-6 list-disc">
+                {l.map((x) => (
+                  <li key={x.ting}>
+                    {x.utskrift ? (
+                      <a href={utskriftHref(x.utskrift)} className={lenke}>
+                        {x.ting}
+                      </a>
+                    ) : (
+                      x.ting
+                    )}
+                    {x.ting.startsWith("Symbolkort") && (
+                      <>
+                        {" "}
+                        <Link href="/nissemor-guide/symboler" className={lenke}>
+                          Skriv ut symbolkort
+                        </Link>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        );
+      })}
+    </>
+  );
+}
+
 export function Foreldredel({
   n,
   d,
   t,
   bareKveld,
   scene: sc,
+  lever,
 }: {
   n: number;
   d: ReturnType<typeof kveldDag>;
@@ -156,6 +204,8 @@ export function Foreldredel({
   t: (s: string) => string;
   /** Gjennomgang: tonight's checklist only. The answer is in the Gåtekart. */
   bareKveld?: boolean;
+  /** Physical things to put out, from data (guide-sesong `leverIKveld`). */
+  lever?: Leveres[];
 }) {
   useSynk();
   const q = GameEngine.getAllQuests().find((x) => x.dag === n);
@@ -197,17 +247,7 @@ export function Foreldredel({
         <p>
           <b>Utskrifter:</b> {f(d.utskrifterTekst)}
         </p>
-        {symbol && (
-          <>
-            <h3 className="text-xl text-(--gold)">Symbolkort</h3>
-            <p>
-              Gjem {symbol.description} der barna finner det i morgen.{" "}
-              <Link href="/nissemor-guide/symboler" className={lenke}>
-                Skriv ut symbolkort
-              </Link>
-            </p>
-          </>
-        )}
+        {!!lever?.length && <Lever n={n} lever={lever} />}
         <Vurder id={`dag/${dd}/kveld`} />
       </Seksjon>
 

@@ -19,6 +19,7 @@ import {
   delsystemer,
   gaatekart,
   kveldDag,
+  leverIKveld,
   scene,
   sammendrag,
   varden,
@@ -197,6 +198,8 @@ export async function dagInnhold(dag: number) {
     dag,
     sammendrag: sammendrag(dag),
     kveld: kveldDag(dag),
+    /** Physical things to put out tonight or after the code; never a code. */
+    lever: leverIKveld(dag),
     /** Only the first day has a scene to build. */
     scene: dag === FØRSTE_DAG ? scene() : null,
     kart: gaatekart(dag),

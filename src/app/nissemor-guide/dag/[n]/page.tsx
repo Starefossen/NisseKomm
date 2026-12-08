@@ -182,7 +182,13 @@ function DagInnhold() {
                 </div>
               </header>
 
-              <Foreldredel n={n} d={dag.kveld} t={t} scene={dag.scene} />
+              <Foreldredel
+                n={n}
+                d={dag.kveld}
+                t={t}
+                scene={dag.scene}
+                lever={dag.lever}
+              />
 
               <IDagKort n={n} />
 

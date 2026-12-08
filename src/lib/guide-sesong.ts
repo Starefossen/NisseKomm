@@ -25,7 +25,12 @@ import {
   leveringsoppdrag,
 } from "@/components/windows/snofall-tv/slede";
 import { STEDER } from "@/components/windows/snofall-tv/vidda";
-import { UTSKRIFTER } from "@/app/nissemor-guide/printout/filer";
+import {
+  UTSKRIFTER,
+  utskriftDag,
+  utskriftTittel,
+} from "@/app/nissemor-guide/printout/filer";
+import { nyeRuner } from "./runeorden";
 import { KAPITLER } from "@/components/windows/nissespill/kapitler";
 import { opplasingerPaaDag } from "./opplasinger";
 
@@ -1072,3 +1077,46 @@ export function sesongLinje(fasit: boolean) {
   };
 }
 export type SesongLinje = ReturnType<typeof sesongLinje>;
+
+// --- Lever i kveld (physical things to put out, derived from data) -----
+
+export type Leveres = {
+  ting: string;
+  /** «kveld» = tonight, before the kids wake; «løst» = once the day's code is solved; «vist» = when the kids show it. */
+  når: "kveld" | "løst" | "vist";
+  utskrift?: string;
+};
+
+/** Never a code or a rune letter: runes say only how many corners. */
+export function leverIKveld(n: number): Leveres[] {
+  const q = getQuestByDay(n);
+  const ut: Leveres[] = [];
+  const s = q?.symbol_clue;
+  if (s) ut.push({ ting: `Symbolkort: ${s.description}`, når: "kveld" });
+  for (const u of UTSKRIFTER)
+    if (utskriftDag(u) === n)
+      ut.push({
+        ting: `Utskrift: ${utskriftTittel(u).replace(/ \(dag \d+\)$/, "")}`,
+        når: "kveld",
+        utskrift: u,
+      });
+  const nye = nyeRuner(n).size;
+  if (nye)
+    ut.push({
+      ting: `${nye} kort med stiplet runehjørne: barna klipper av og limer på runetavla`,
+      når: "løst",
+    });
+  const milepaeler = eventyr.eventyr[0].milepaeler;
+  const i = milepaeler.findIndex((m) => m.dag === n);
+  if (i >= 0)
+    ut.push({
+      ting: `Milepæl M${i + 1} «${milepaeler[i].navn}» på operasjonsbrettet${n < 8 ? " (gullklistremerke; byttes med utklipp senere)" : " (utklipp fra milepaeler.pdf)"}`,
+      når: "løst",
+    });
+  if (q?.bonusoppdrag)
+    ut.push({
+      ting: "Bonusoppdraget: godkjenn under Bonus lenger ned",
+      når: "vist",
+    });
+  return ut;
+}
