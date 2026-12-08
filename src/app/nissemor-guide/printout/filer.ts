@@ -47,6 +47,22 @@ const INFO = {
 export type Utskriftnavn = keyof typeof INFO;
 export const UTSKRIFTER = Object.keys(INFO) as Utskriftnavn[];
 
+/** Signs on the shared rampestrek-rekvisitter sheet (day 0): text, prank day, spare. «Lever til dag N» lists each on its day. */
+export const STREK_SKILT: readonly [string, number, boolean?][] = [
+  ["IKKJE DYTT!", 8],
+  ["IKKJE SKRU PÅ OVNEN! INGEN!", 11],
+  ["LYDBØLGE START HER", 12],
+  ["RYDDESJEF", 16],
+  ["DET VA RUDOLF. IKKJE MÆ.", 18],
+  ["ÅSTED · IKKJE TRÅKK", 19],
+  ["DRA I BEINA! ↓↓", 22],
+  ["UNNSKYLD", 23, true],
+  ["PRIVAT. Æ SOVE.", 14, true],
+  ["IKKJE RØR. ÆKSPERIMENT.", 9, true],
+];
+/** Day of the melis footprint stencil on the same sheet. */
+export const STREK_FOTSPOR_DAG = 24;
+
 /** Day the print is used (0 = all season). */
 export const utskriftDag = (navn: string) =>
   (INFO as Record<string, readonly [string, number]>)[navn]?.[1];

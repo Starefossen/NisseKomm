@@ -1,18 +1,10 @@
 import { Utskrift } from "../Utskrift";
+import { STREK_FOTSPOR_DAG, STREK_SKILT } from "../../filer";
 
-// Short nordlandsk signs for the pranks on day 8–24; the last three are spares.
-const SKILT: [string, string][] = [
-  ["IKKJE DYTT!", "8"],
-  ["IKKJE SKRU PÅ OVNEN! INGEN!", "11"],
-  ["LYDBØLGE START HER", "12"],
-  ["RYDDESJEF", "16"],
-  ["DET VA RUDOLF. IKKJE MÆ.", "18"],
-  ["ÅSTED · IKKJE TRÅKK", "19"],
-  ["DRA I BEINA! ↓↓", "22"],
-  ["UNNSKYLD", "23 (reserve)"],
-  ["PRIVAT. Æ SOVE.", "14 (reserve)"],
-  ["IKKJE RØR. ÆKSPERIMENT.", "9 (reserve)"],
-];
+// Short nordlandsk signs for the pranks on day 8–24 (data in filer.ts); spares last.
+const SKILT = STREK_SKILT.map(
+  ([t, d, r]) => [t, r ? `${d} (reserve)` : `${d}`] as const,
+);
 
 /** Nisse shoe 40 × 16 mm: drop shape with an upturned toe. */
 const Sko = ({ speil }: { speil?: boolean }) => (
@@ -55,7 +47,7 @@ export default function RampestrekRekvisitter() {
           forside: (i) => (
             <div className="h-full flex flex-col items-center justify-center gap-[1mm] font-retro text-[3mm]">
               <Sko speil={i % 2 === 1} />
-              {i % 2 ? "høyre" : "venstre"} · dag 24
+              {i % 2 ? "høyre" : "venstre"} · dag {STREK_FOTSPOR_DAG}
             </div>
           ),
         },

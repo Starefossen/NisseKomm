@@ -26,6 +26,8 @@ import {
 } from "@/components/windows/snofall-tv/slede";
 import { STEDER } from "@/components/windows/snofall-tv/vidda";
 import {
+  STREK_FOTSPOR_DAG,
+  STREK_SKILT,
   UTSKRIFTER,
   utskriftDag,
   utskriftTittel,
@@ -1100,6 +1102,19 @@ export function leverIKveld(n: number): Leveres[] {
         når: "kveld",
         utskrift: u,
       });
+  for (const [tekst, d, reserve] of STREK_SKILT)
+    if (d === n)
+      ut.push({
+        ting: `Utskrift: Rampestrekskilt «${tekst}»${reserve ? " (valgfritt)" : ""}`,
+        når: "kveld",
+        utskrift: "rampestrek-rekvisitter",
+      });
+  if (n === STREK_FOTSPOR_DAG)
+    ut.push({
+      ting: "Utskrift: Rampestrekskilt, fotsporsjablong til melissporet",
+      når: "kveld",
+      utskrift: "rampestrek-rekvisitter",
+    });
   const nye = nyeRuner(n).size;
   if (nye)
     ut.push({
