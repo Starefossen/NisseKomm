@@ -652,6 +652,13 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
                   e.target === e.currentTarget ||
                   e.target instanceof HTMLImageElement
                 ) {
+                  // A tap on the bare scene clears open panels so the kids can see it
+                  if (dialog || rp || (tekst && !holdt)) {
+                    setDialog(null);
+                    setRp(null);
+                    setTekst("");
+                    return;
+                  }
                   setHint(true);
                   if (holdt) {
                     setTekst(
@@ -881,7 +888,8 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
                 }}
               />
             )}
-            {plukk && kap.gjenstander[plukk] && (
+            {/* Queued behind a dialog so the card never covers it */}
+            {plukk && !dialog && kap.gjenstander[plukk] && (
               <div
                 role="dialog"
                 aria-label={`Funnet: ${kap.gjenstander[plukk].navn}`}
@@ -928,6 +936,9 @@ export function Nissespill({ onClose }: { onClose: () => void }) {
               <div
                 role="dialog"
                 aria-label="Rampenissen"
+                onClick={(e) => {
+                  if (!(e.target as HTMLElement).closest("button")) setRp(null);
+                }}
                 className={`${PANEL} z-20 flex items-start gap-3`}
               >
                 <Portrett navn="rampenissen" />
