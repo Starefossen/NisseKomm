@@ -27,3 +27,7 @@ Hele Snøfall kartlegges i 3D, så barna får bedre oversikt og et kart å orien
 - Stuekiosken (`/tv/landsby`) kjører på en eldre iPad med iOS 15. Test alt som vises på skjermen mot iOS 15 Safari. (3.12.2026)
 - Webkit-jobben i CI tester dag 1, som ikke finnes i 2026 (`ci.yml`, `DAYS=1,8,22`). Bytt til første spilldag.
 - Engasjement og framdrift: gå over til full hendelsesbasert lagring, der synkede nøkler (løste dager, sledeforsøk, Ugleposten) avledes fra hendelsesloggen. Se `docs/prd-engasjement.md`. (5.12.2026)
+
+## Gjennomgang blir en produsent-pipeline (Hans, 2026-12-09)
+
+Bygg Gjennomgang om fra godkjenning av ferdige filer til en produsent-pipeline der alt bygger på valg. Agentene lager flere ulike varianter på høyt nivå, eller stiller spørsmål, og Hans velger variant for å styre den kreative retningen før noe ferdigstilles. Det gjelder alt barna ser: rampestreker, medier, historie, lore, gåter, tekster osv. Utvidelse av dagens beslutninger (2–4 alternativer); erstatter «lag én, vurder, lag på nytt».
